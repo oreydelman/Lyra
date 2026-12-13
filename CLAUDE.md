@@ -53,10 +53,10 @@ openChipMenu, closeChipMenu, toggleSidebar, submitBudgetForm
 ---
 ## MyUI (shared component library)
 
-`@orharush/myui` is our component library (public repo, never commit secrets to it) (web MUI + React Native), extracted from Lyra.
+`@oreydelman/myui` is our component library (public repo, never commit secrets to it) (web MUI + React Native), extracted from Lyra.
 - Local repo: `C:\Users\orhar\Desktop\Projects\MyUI` · GitHub: `oreydelman/MyUI` (use the oreydelman account)
-- Install form: `"@orharush/myui": "github:oreydelman/MyUI#vX.Y.Z"`. Installed in `client/`; the version there is the source of truth.
-- Imports: root `@orharush/myui`, or subpaths `/layout`, `/inputs`, `/ui`, `/dialogs`, `/hooks`. `/theme`, `/shell`, `/date`, `/motion` need extra peers.
+- Install form: `"@oreydelman/myui": "github:oreydelman/MyUI#vX.Y.Z"`. Installed in `client/`; the version there is the source of truth.
+- Imports: root `@oreydelman/myui`, or subpaths `/layout`, `/inputs`, `/ui`, `/dialogs`, `/hooks`. `/theme`, `/shell`, `/date`, `/motion` need extra peers.
 - **Before building any UI, read `MyUI/COMPONENTS.md`** ("what to use when").
 
 Rules:

@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy",
-  "date": "November 25, 2026",
+  "date": "December 12, 2026",
 
   "sections": {
     "intro": {
@@ -21,7 +21,7 @@
       },
       "financial": {
         "title": "Financial Data",
-        "body": "All financial data in Lyra is manually entered by you. We do not connect to banks, scrape financial institutions, use open banking APIs, or import data automatically. Your data is used only to display insights within the application. Premium accounts can also attach files (PDFs or images, such as receipts and payslips) to transactions. These files are stored encrypted on the same servers, are visible only to you and, in a shared household, its members, and are deleted when you delete the transaction or your account."
+        "body": "All financial data in Lyra is manually entered by you. We do not connect to banks, scrape financial institutions, use open banking APIs, or import data automatically. Your data is used only to display insights within the application. Premium accounts can also attach files (PDFs or images, such as receipts and payslips) to transactions. These files are stored encrypted in Cloudflare R2 storage in the European Union, are visible only to you and, in a shared household, its members, and are deleted when you delete the transaction or your account."
       },
       "technical": {
         "title": "Technical Data",
@@ -69,7 +69,7 @@
 
     "thirdParties": {
       "title": "9. Third-Party Services",
-      "body": "Lyra stores your data on MongoDB Atlas in the European Union (Frankfurt, Germany region). We use Google OAuth for authentication only — Google does not receive your financial data. The frontend is hosted on Vercel and the backend is hosted on Render. These providers process data only as required to operate the service. If you choose to connect an AI assistant (such as Claude) to Lyra, that assistant's provider receives read-only access to the financial data of the household you select, and processes it under its own privacy policy. Lyra shares nothing with it unless you connect it, and you can revoke the connection at any time from Settings › Connected apps."
+      "body": "Lyra stores your data on MongoDB Atlas in the European Union (Frankfurt, Germany region). We use Google OAuth for authentication only — Google does not receive your financial data. Attached files are stored on Cloudflare R2 in the European Union. The frontend is hosted on Vercel and the backend is hosted on Render. These providers process data only as required to operate the service. If you choose to connect an AI assistant (such as Claude) to Lyra, that assistant's provider receives read-only access to the financial data of the household you select, and processes it under its own privacy policy. Lyra shares nothing with it unless you connect it, and you can revoke the connection at any time from Settings › Connected apps."
     },
 
     "age": {

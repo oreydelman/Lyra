@@ -156,6 +156,7 @@ See `database-definition.md` §9 for the full table. Summary of the security sta
 | Google (OAuth) | Identity provider. Security is Google's responsibility; Lyra only verifies ID tokens. |
 | Google (Gemini API) | LLM. Subject to Google's API terms. The controller has reviewed Gemini's data-use terms — API inputs are not used to train consumer Gemini models when called via the paid API. |
 | Resend | Transactional email. Only used to send in-app feedback to the controller's mailbox — does not process end-user PII in volume. |
+| Cloudflare | Attached files (R2, EU). Access key is scoped to one bucket and lives only in server environment variables. |
 
 Vendor changes (adding, removing, or migrating a major subprocessor) are treated as material architecture changes and trigger a review (§11).
 

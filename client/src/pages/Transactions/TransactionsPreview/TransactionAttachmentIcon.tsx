@@ -1,6 +1,6 @@
 import { AttachmentDto } from '@lyra/shared';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
-import { Box } from '@mui/material';
+import { Box, IconButton, Tooltip } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
@@ -19,32 +19,36 @@ const TransactionAttachmentIcon = ({
   const { t } = useTranslation('transactions');
   const isSmallScreen = useIsSmallScreen();
   const [isPreviewOpen, openPreview, closePreview] = useOpen();
+  const openFilesLabel = t('attachments.openFiles', { count: attachments.length });
 
   // Dialogs render in a portal but React still bubbles their clicks to the row, which would open the edit sheet.
   return (
-    <Box component="span" sx={{ display: 'inline-flex' }} onClick={event => event.stopPropagation()}>
-      <Box
-        component="span"
-        role="button"
-        aria-label={t('attachments.openFiles', { count: attachments.length })}
-        sx={{
-          display: 'inline-flex',
-          cursor: 'pointer',
-          position: 'relative',
-          '&::after': { content: '""', position: 'absolute', inset: -14 },
-        }}
-        onClick={openPreview}
-      >
-        <AttachFileIcon
+    <Box
+      component="span"
+      sx={{ display: 'inline-flex' }}
+      onClick={event => event.stopPropagation()}
+    >
+      <Tooltip title={openFilesLabel}>
+        <IconButton
+          aria-label={openFilesLabel}
           sx={{
-            fontSize: isSmallScreen ? 16 : 19,
+            p: 0.5,
+            my: -0.5,
             color: 'text.secondary',
             opacity: 0.6,
-            flexShrink: 0,
-            transform: 'rotate(45deg)',
+            transition: theme => theme.transitions.create(['opacity', 'color', 'background-color']),
+            '&:hover, &:focus-visible': {
+              color: 'primary.main',
+              bgcolor: 'action.selected',
+              opacity: 1,
+            },
+            '&::after': { content: '""', position: 'absolute', inset: -10 },
           }}
-        />
-      </Box>
+          onClick={openPreview}
+        >
+          <AttachFileIcon sx={{ fontSize: isSmallScreen ? 16 : 19, transform: 'rotate(45deg)' }} />
+        </IconButton>
+      </Tooltip>
       {isPreviewOpen && (
         <AttachmentPreviewDialog
           isOpen

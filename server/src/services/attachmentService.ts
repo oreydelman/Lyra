@@ -48,7 +48,10 @@ const detectMimeType = (buffer: Buffer): AttachmentMimeType | null => {
     return 'image/png';
   }
 
-  if (startsWith(buffer, [0x52, 0x49, 0x46, 0x46]) && startsWith(buffer, [0x57, 0x45, 0x42, 0x50], 8)) {
+  if (
+    startsWith(buffer, [0x52, 0x49, 0x46, 0x46]) &&
+    startsWith(buffer, [0x57, 0x45, 0x42, 0x50], 8)
+  ) {
     return 'image/webp';
   }
 
@@ -124,10 +127,7 @@ export const uploadAttachment = async (input: UploadAttachmentInput): Promise<At
   await assertStorageRoom(userId, buffer.length);
 
   const name = sanitizeFilename(input.name);
-  const fileId = await attachmentRepository.uploadFile(buffer, name, {
-    workspaceId,
-    transactionId,
-  });
+  const fileId = await attachmentRepository.uploadFile(buffer, workspaceId);
 
   const attachment: ITransactionAttachment = {
     fileId,

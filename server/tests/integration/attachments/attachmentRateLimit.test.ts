@@ -33,10 +33,10 @@ describe('upload rate limiting', () => {
       expect(res.status).not.toBe(429);
     }
 
-    const filesBefore = await countStoredFiles();
+    const filesBefore = countStoredFiles();
     const blocked = await uploadAttachment(world.id, transactionId, pdfBytes());
 
     expect(blocked.status).toBe(429);
-    expect(await countStoredFiles()).toBe(filesBefore);
+    expect(countStoredFiles()).toBe(filesBefore);
   });
 });

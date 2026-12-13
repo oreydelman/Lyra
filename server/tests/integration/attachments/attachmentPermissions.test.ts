@@ -32,13 +32,13 @@ describe('who may upload', () => {
   it('rejects a non-premium user who sends a perfectly valid request', async () => {
     const world = await createWorld();
     const transactionId = await createTransactionFor(world);
-    const filesBefore = await countStoredFiles();
+    const filesBefore = countStoredFiles();
 
     const res = await uploadAttachment(world.id, transactionId, pdfBytes());
 
     expect(res.status).toBe(403);
     expect(await storedAttachmentCount(transactionId)).toBe(0);
-    expect(await countStoredFiles()).toBe(filesBefore);
+    expect(countStoredFiles()).toBe(filesBefore);
   });
 
   it('rejects a user whose premium flag is explicitly false', async () => {
@@ -150,6 +150,45 @@ describe('workspace isolation', () => {
     expect((await downloadAttachment(intruder.id, transactionId, fileId)).status).toBe(404);
     expect((await deleteAttachment(intruder.id, transactionId, fileId)).status).toBe(404);
     expect(await storedAttachmentCount(transactionId)).toBe(1);
+  });
+
+  it("does not serve someone else's file id through your own transaction", async () => {
+    const owner = await createPremiumWorld();
+    const intruder = await createPremiumWorld();
+    const uploaded = await uploadAttachment(
+      owner.id,
+      await createTransactionFor(owner),
+      pdfBytes()
+    );
+    const fileId = uploaded.body.data.fileId as string;
+    const ownTransactionId = await createTransactionFor(intruder);
+    const filesBefore = countStoredFiles();
+
+    expect((await downloadAttachment(intruder.id, ownTransactionId, fileId)).status).toBe(404);
+    expect((await deleteAttachment(intruder.id, ownTransactionId, fileId)).status).toBe(404);
+    expect(countStoredFiles()).toBe(filesBefore);
+  });
+
+  it("ignores someone else's file id slipped into a transaction update", async () => {
+    const owner = await createPremiumWorld();
+    const intruder = await createPremiumWorld();
+    const uploaded = await uploadAttachment(
+      owner.id,
+      await createTransactionFor(owner),
+      pdfBytes()
+    );
+    const fileId = uploaded.body.data.fileId as string;
+    const ownTransactionId = await createTransactionFor(intruder);
+
+    const { default: request } = await import('supertest');
+    const { default: app } = await import('../../../src/app');
+    await request(app)
+      .put(`/api/transactions/${ownTransactionId}`)
+      .set('Authorization', bearer(signTestToken({ userId: intruder.id })))
+      .send({ attachments: [{ fileId, name: 'x.pdf', mime: 'application/pdf', size: 1 }] });
+
+    expect(await storedAttachmentCount(ownTransactionId)).toBe(0);
+    expect((await downloadAttachment(intruder.id, ownTransactionId, fileId)).status).toBe(404);
   });
 
   it('requires authentication to download', async () => {

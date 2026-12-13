@@ -20,6 +20,8 @@ vi.mock('../../../src/services/analyticsService', async importOriginal => ({
   track: vi.fn(async () => undefined),
 }));
 
+vi.mock('../../../src/repositories/r2Store', () => import('../helpers/fakeR2Store'));
+
 // One database per test file keeps files independent when they run in parallel.
 beforeAll(async () => {
   const dbName = `lyra-test-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;

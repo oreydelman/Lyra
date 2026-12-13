@@ -1,6 +1,6 @@
 import mongoose, { Schema, Types } from 'mongoose';
 
-// One entry per file that lives in R2. A file without an entry is still in GridFS.
+// One entry per file in R2, so a workspace's files and orphans can be found without listing the bucket.
 export interface IAttachmentFile {
   _id: Types.ObjectId;
   workspaceId: string;

@@ -21,7 +21,6 @@
     "migrate:cents": "ts-node scripts/migrateToCents.ts",
     "migrate:fingerprint": "ts-node scripts/backfillImportFingerprint.ts",
     "migrate:workspaces": "ts-node scripts/migrate-workspaces.ts",
-    "migrate:attachments": "ts-node scripts/migrate-attachments-to-r2.ts",
     "restore:backup": "ts-node scripts/restore-backup.ts",
     "seed:invitations": "ts-node scripts/seed-invitation-states.ts",
     "clean:invitations": "ts-node scripts/clean-invitations.ts",

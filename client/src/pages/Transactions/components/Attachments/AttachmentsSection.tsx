@@ -11,6 +11,7 @@ import { AttachmentsController } from '@/pages/Transactions/components/Attachmen
 import AttachmentPreviewDialog from '@/pages/Transactions/components/Attachments/AttachmentPreviewDialog';
 import AttachmentSourceMenu from '@/pages/Transactions/components/Attachments/AttachmentSourceMenu';
 import LockedAttachmentsRow from '@/pages/Transactions/components/Attachments/LockedAttachmentsRow';
+import StorageNotice from '@/pages/Transactions/components/Attachments/StorageNotice';
 import { useAuth } from '@/providers/AuthProvider';
 
 interface AttachmentsSectionProps {
@@ -51,6 +52,7 @@ const AttachmentsSection = ({ controller, transactionId }: AttachmentsSectionPro
           </Typography>
         </>
       )}
+      {isPremium && <StorageNotice />}
       {!isPremium && <LockedAttachmentsRow contactUs={openContact} />}
       {isContactOpen && <FeedbackDialog isOpen={isContactOpen} closeDialog={closeContact} />}
       {previewFileId && transactionId && (

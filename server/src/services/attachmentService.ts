@@ -3,6 +3,8 @@ import {
   ATTACHMENT_MAX_SIZE_BYTES,
   AttachmentDto,
   AttachmentMimeType,
+  PREMIUM_STORAGE_LIMIT_BYTES,
+  StorageUsageDto,
 } from '@lyra/shared';
 import { isValidObjectId, Types } from 'mongoose';
 
@@ -84,6 +86,19 @@ const findAttachmentsOrThrow = async (transactionId: string, workspaceId: string
   return transaction.attachments ?? [];
 };
 
+export const getStorageUsage = async (userId: string): Promise<StorageUsageDto> => ({
+  usedBytes: await transactionRepository.sumAttachmentBytesByUploader(userId),
+  limitBytes: PREMIUM_STORAGE_LIMIT_BYTES,
+});
+
+const assertStorageRoom = async (userId: string, incomingBytes: number) => {
+  const { usedBytes, limitBytes } = await getStorageUsage(userId);
+
+  if (usedBytes + incomingBytes > limitBytes) {
+    throw ApiError.payloadTooLarge('Storage is full. Remove files to add new ones.');
+  }
+};
+
 export const uploadAttachment = async (input: UploadAttachmentInput): Promise<AttachmentDto> => {
   const { transactionId, workspaceId, userId, buffer } = input;
   assertValidIds(transactionId);
@@ -105,6 +120,8 @@ export const uploadAttachment = async (input: UploadAttachmentInput): Promise<At
   if (!mime) {
     throw ApiError.badRequest(ALLOWED_TYPES_MESSAGE);
   }
+
+  await assertStorageRoom(userId, buffer.length);
 
   const name = sanitizeFilename(input.name);
   const fileId = await attachmentRepository.uploadFile(buffer, name, {
@@ -157,7 +174,7 @@ export const openAttachment = async (
 
   return {
     attachment: toDto(attachment),
-    stream: attachmentRepository.openDownloadStream(attachment.fileId),
+    stream: await attachmentRepository.openDownloadStream(attachment.fileId),
   };
 };
 

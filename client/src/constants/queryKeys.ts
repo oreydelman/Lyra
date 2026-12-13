@@ -2,6 +2,7 @@ import { AccountDto } from '@/types/Account';
 
 export const queryKeys = {
   allTransactions: () => ['transactions'],
+  storageUsage: () => ['storageUsage'],
   transactions: (filters?: {
     year?: number;
     month?: number;

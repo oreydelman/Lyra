@@ -68,6 +68,11 @@
     "empty": "No recent activity",
     "actionCount": "{{count}} actions",
     "showMore": "Show more ({{count}})",
+    "shareMethod": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "copy_link": "link"
+    },
     "event": {
       "transaction_created": "transaction",
       "transaction_updated": "tx edited",
@@ -81,6 +86,7 @@
       "budget_created": "budget",
       "account_created": "account",
       "payment_method_created": "payment method",
+      "attachment_uploaded": "uploaded a file",
       "share_clicked": "shared",
       "user_created": "new user",
       "user_deleted": "deleted",

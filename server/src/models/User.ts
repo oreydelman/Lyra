@@ -13,6 +13,7 @@ export interface IUser {
   picture?: string;
   role: UserRole;
   isPremium: boolean;
+  premiumGiftSeenAt?: Date | null;
   providers: Provider[];
   acceptedTermsAt: Date | null;
   acceptedPrivacyAt: Date | null;
@@ -55,6 +56,7 @@ const UserSchema = new Schema<IUser>(
       required: true,
     },
     isPremium: { type: Boolean, default: false },
+    premiumGiftSeenAt: { type: Date, default: null },
     providers: { type: [ProviderSchema], default: [] },
     acceptedTermsAt: { type: Date, default: null },
     acceptedPrivacyAt: { type: Date, default: null },

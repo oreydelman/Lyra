@@ -3,7 +3,7 @@ import { Request, Response } from 'express';
 import { ApiError } from '../errors/ApiError';
 import { ApiResponse } from '../http/ApiResponse';
 import { asyncHandler } from '../middlewares/asyncHandler';
-import { AnnouncementTourBody } from '../schemas/analyticsSchemas';
+import { AnnouncementTourBody, ShareClickBody } from '../schemas/analyticsSchemas';
 import * as analyticsService from '../services/analyticsService';
 
 export const trackShareClickController = asyncHandler(async (req: Request, res: Response) => {
@@ -11,7 +11,8 @@ export const trackShareClickController = asyncHandler(async (req: Request, res: 
     throw ApiError.unauthorized('Unauthorized');
   }
 
-  await analyticsService.recordShareClick(req.userId);
+  const { method } = req.body as ShareClickBody;
+  await analyticsService.recordShareClick(req.userId, method);
 
   return ApiResponse.ok(res, { tracked: true });
 });

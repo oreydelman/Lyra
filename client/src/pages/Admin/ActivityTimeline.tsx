@@ -30,6 +30,7 @@ const ActivityTimeline = ({
           <ActivityTimelineEntry
             key={`${event.createdAt}-${index}`}
             event={event.event}
+            subjectId={event.subjectId}
             occurredAt={event.createdAt}
             latestAt={latestAt}
           />

@@ -21,6 +21,10 @@ export class ApiError extends Error {
     return new ApiError(409, message);
   }
 
+  static payloadTooLarge(message = 'Payload too large') {
+    return new ApiError(413, message);
+  }
+
   static gone(message = 'Gone') {
     return new ApiError(410, message);
   }

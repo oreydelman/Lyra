@@ -34,6 +34,7 @@ export interface RecentActivityRow {
   userName: string;
   userAvatar: string;
   event: AnalyticsEventType;
+  subjectId?: string | null;
   createdAt: Date;
 }
 
@@ -41,7 +42,7 @@ export const findRecent = async (limit: number): Promise<RecentActivityRow[]> =>
   AnalyticsEvent.find()
     .sort({ createdAt: -1 })
     .limit(limit)
-    .select('userName userAvatar event createdAt -_id')
+    .select('userName userAvatar event subjectId createdAt -_id')
     .lean();
 
 export const findRecentBefore = async (
@@ -53,7 +54,7 @@ export const findRecentBefore = async (
   return AnalyticsEvent.find(filter)
     .sort({ createdAt: -1 })
     .limit(limit)
-    .select('userName userAvatar event createdAt -_id')
+    .select('userName userAvatar event subjectId createdAt -_id')
     .lean();
 };
 

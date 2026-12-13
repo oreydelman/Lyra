@@ -3,6 +3,10 @@ import 'dotenv/config';
 import mongoose, { Types } from 'mongoose';
 import * as readline from 'readline';
 
+import { getR2Config } from '../src/config/r2';
+import AttachmentFile from '../src/models/AttachmentFile';
+import * as r2Store from '../src/repositories/attachmentStores/r2Store';
+
 const PROD_DB_NAME = 'lyra';
 const BUCKET_NAME = 'attachments';
 
@@ -68,6 +72,29 @@ const sweep = async (db: mongoose.mongo.Db, dryRun: boolean) => {
   }
 };
 
+const sweepR2 = async (db: mongoose.mongo.Db, dryRun: boolean) => {
+  if (!getR2Config()) {
+    console.log('R2 is not configured, skipping R2 files.');
+
+    return;
+  }
+
+  const referenced = await findReferencedFileIds(db);
+  const entries = await AttachmentFile.find().select('_id').lean<{ _id: Types.ObjectId }[]>();
+  const orphans = entries.filter(entry => !referenced.has(entry._id.toString()));
+
+  console.log(`Files in R2: ${entries.length}, orphans: ${orphans.length}`);
+
+  for (const orphan of orphans) {
+    console.log(`${dryRun ? 'WOULD DELETE' : 'DELETE'} R2 ${orphan._id.toString()}`);
+
+    if (!dryRun) {
+      await r2Store.deleteFile(orphan._id);
+      await AttachmentFile.deleteOne({ _id: orphan._id });
+    }
+  }
+};
+
 const main = async () => {
   const uri = process.env.MONGO_URI;
 
@@ -89,6 +116,7 @@ const main = async () => {
 
   try {
     await sweep(mongoose.connection.db!, dryRun);
+    await sweepR2(mongoose.connection.db!, dryRun);
   } finally {
     await mongoose.disconnect();
   }

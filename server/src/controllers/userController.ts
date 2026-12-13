@@ -11,10 +11,12 @@ import {
   UpdatePreferencesBody,
 } from '../schemas/userSchemas';
 import * as analyticsService from '../services/analyticsService';
+import { getStorageUsage } from '../services/attachmentService';
 import * as userExportService from '../services/userExportService';
 import {
   completeOnboarding,
   deleteUserCompletely,
+  markPremiumGiftSeen,
   updateAnalyticsConsent,
   updatePreferences,
 } from '../services/userService';
@@ -64,6 +66,18 @@ export const setActiveWorkspaceController = asyncHandler(
     return ApiResponse.ok(res, result);
   }
 );
+
+export const getStorageUsageController = asyncHandler(async (req: Request, res: Response) => {
+  const usage = await getStorageUsage(req.userId);
+
+  return ApiResponse.ok(res, usage);
+});
+
+export const markPremiumGiftSeenController = asyncHandler(async (req: Request, res: Response) => {
+  await markPremiumGiftSeen(req.userId);
+
+  return ApiResponse.ok(res, { premiumGiftSeen: true });
+});
 
 export const deleteUser = asyncHandler(async (req: Request, res: Response) => {
   const { userId } = req.params;

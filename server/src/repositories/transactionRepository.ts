@@ -418,6 +418,18 @@ export const pullAttachment = (id: string, workspaceId: string, fileId: Types.Ob
     { $pull: { attachments: { fileId } } }
   );
 
+export const sumAttachmentBytesByUploader = async (userId: string): Promise<number> => {
+  const uploadedByUser = { 'attachments.uploadedBy': new Types.ObjectId(userId) };
+  const [result] = await Transaction.aggregate<{ totalBytes: number }>([
+    { $match: uploadedByUser },
+    { $unwind: '$attachments' },
+    { $match: uploadedByUser },
+    { $group: { _id: null, totalBytes: { $sum: '$attachments.size' } } },
+  ]);
+
+  return result?.totalBytes ?? 0;
+};
+
 export const findAttachmentFileIds = async (filter: object): Promise<Types.ObjectId[]> => {
   const rows = await Transaction.find({ ...filter, 'attachments.0': { $exists: true } })
     .select('attachments.fileId')

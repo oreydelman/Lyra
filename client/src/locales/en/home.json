@@ -255,7 +255,7 @@
       "items": {
         "free": {
           "q": "Is Lyra really free?",
-          "a": "Yes, Lyra is completely free. No subscription, no premium tier, no surprises. Development is still early and it matters to me to build a product people love before thinking about a business model. If advanced capabilities are added in the future, the core will stay free.",
+          "a": "Yes. The core of Lyra is free, with no subscription and no surprises. There is also Premium, which adds file attachments and is currently given as a gift, not sold. Development is still early and it matters to me to build a product people love before thinking about a business model.",
           "readMore": {
             "prefix": "Read more: ",
             "linkText": "Free expense apps, an honest comparison",

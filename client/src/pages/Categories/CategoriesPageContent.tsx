@@ -1,33 +1,38 @@
-import CategoryIcon from '@mui/icons-material/Category';
-
-import EntityEmpty from '@/components/entities/EntityEmpty';
 import EntityError from '@/components/entities/EntityError';
+import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useCategories } from '@/hooks/entities/useCategories';
-import CategoryListSkeleton from '@/pages/Categories/components/CategoryListSkeleton';
-import { CategoryDto } from '@/types/Category';
-
-import CategoryList from './CategoryList';
+import CategoriesDesktopView from '@/pages/Categories/components/CategoriesDesktopView';
+import CategoriesMobileView from '@/pages/Categories/components/CategoriesMobileView';
+import CategoriesSkeleton from '@/pages/Categories/components/CategoriesSkeleton';
+import { CategoryDto, CreatableCategoryType } from '@/types/Category';
 
 interface CategoriesPageContentProps {
   selectCategory: (category: CategoryDto) => void;
+  openCreateDialog: (type: CreatableCategoryType) => void;
 }
 
-const CategoriesPageContent = ({ selectCategory }: CategoriesPageContentProps) => {
-  const { categories, isLoading, error, refetch } = useCategories();
+const CategoriesPageContent = ({ selectCategory, openCreateDialog }: CategoriesPageContentProps) => {
+  const isSmallScreen = useIsSmallScreen();
+  const { expenseCategories, incomeCategories, isLoading, error, refetch } = useCategories();
 
   if (error) {
-    return <EntityError entityName={'categories'} refetch={refetch} />;
+    return <EntityError entityName="categories" refetch={refetch} />;
   }
 
   if (isLoading) {
-    return <CategoryListSkeleton />;
+    return <CategoriesSkeleton />;
   }
 
-  if (!categories.length) {
-    return <EntityEmpty entityName={'categories'} icon={CategoryIcon} />;
-  }
+  const View = isSmallScreen ? CategoriesMobileView : CategoriesDesktopView;
 
-  return <CategoryList selectCategory={selectCategory} />;
+  return (
+    <View
+      expenseCategories={expenseCategories}
+      incomeCategories={incomeCategories}
+      selectCategory={selectCategory}
+      openCreateDialog={openCreateDialog}
+    />
+  );
 };
 
 export default CategoriesPageContent;

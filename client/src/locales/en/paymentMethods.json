@@ -53,5 +53,12 @@
     "setPrimaryError": "Failed to set payment method as primary",
     "deleteSuccess": "Payment method deleted successfully",
     "deleteError": "Failed to delete payment method"
+  },
+  "billingDayLabel": "Billing day {{day}}",
+  "invitation": {
+    "title": "Add another payment method",
+    "description": "When your cards bill on different days, the end-of-month number is more accurate.",
+    "emptyTitle": "No payment methods yet",
+    "emptyDescription": "Add your first one so we can follow your billing cycles."
   }
 }

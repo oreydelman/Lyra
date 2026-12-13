@@ -1,22 +1,24 @@
 import CreateCategoryDialog from '@/pages/Categories/components/dialogs/CreateCategoryDialog';
 import EditCategoryDialog from '@/pages/Categories/components/dialogs/EditCategoryDialog';
-import { CategoryDto } from '@/types/Category';
+import { CategoryDto, CreatableCategoryType } from '@/types/Category';
 
 interface CategoriesDialogManagerProps {
-  isCreateOpen: boolean;
+  createType?: CreatableCategoryType;
   selectedCategory?: CategoryDto;
   onCloseCreate: () => void;
   onCloseEdit: () => void;
 }
 
 const CategoriesDialogManager = ({
-  isCreateOpen,
+  createType,
   selectedCategory,
   onCloseCreate,
   onCloseEdit,
 }: CategoriesDialogManagerProps) => (
   <>
-    {isCreateOpen && <CreateCategoryDialog isOpen={isCreateOpen} closeDialog={onCloseCreate} />}
+    {createType && (
+      <CreateCategoryDialog isOpen closeDialog={onCloseCreate} categoryType={createType} />
+    )}
     {selectedCategory && (
       <EditCategoryDialog
         isOpen={!!selectedCategory}

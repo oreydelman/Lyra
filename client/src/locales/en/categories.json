@@ -84,5 +84,9 @@
     "subscriptions": "Subscriptions",
     "insurance": "Insurance",
     "loan": "Loan"
+  },
+  "emptySection": {
+    "Expense": "No expense categories yet. Add the first one to organize your spending.",
+    "Income": "No income categories yet. Add the first one to organize your income."
   }
 }

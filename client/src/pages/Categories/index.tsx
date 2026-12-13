@@ -1,49 +1,33 @@
-import AddIcon from '@mui/icons-material/Add';
-import { Button } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
-import { usePageHeader, usePrimaryAction } from '@/components/shared/layout/PageHeaderContext';
-import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
-import { useOpen } from '@/hooks/common/useOpen';
+import { usePageHeader } from '@/components/shared/layout/PageHeaderContext';
 import CategoriesDialogManager from '@/pages/Categories/CategoriesDialogManager';
 import CategoriesPageContent from '@/pages/Categories/CategoriesPageContent';
-import { CategoryDto } from '@/types/Category';
+import { CategoryDto, CreatableCategoryType } from '@/types/Category';
 
 const Categories = () => {
   const { t } = useTranslation('categories');
-  const isSmallScreen = useIsSmallScreen();
-  const [isCreateDialogOpen, openCreateDialog, closeCreateDialog] = useOpen();
-
-  usePageHeader(t('pageTitle'));
-  usePrimaryAction(openCreateDialog);
+  const [createType, setCreateType] = useState<CreatableCategoryType>();
   const [selectedCategory, setSelectedCategory] = useState<CategoryDto>();
 
-  const handleSelectCategory = (category: CategoryDto) => {
-    setSelectedCategory(category);
-  };
+  usePageHeader(t('pageTitle'));
 
-  const handleCloseEdit = () => {
-    setSelectedCategory(undefined);
-  };
+  const closeCreateDialog = () => setCreateType(undefined);
+  const closeEditDialog = () => setSelectedCategory(undefined);
 
   return (
     <PageLayout>
-      {!isSmallScreen && (
-        <Row justifyContent="flex-end">
-          <Button variant={'contained'} onClick={openCreateDialog} startIcon={<AddIcon />}>
-            {t('actions.create')}
-          </Button>
-        </Row>
-      )}
-      <CategoriesPageContent selectCategory={handleSelectCategory} />
+      <CategoriesPageContent
+        selectCategory={setSelectedCategory}
+        openCreateDialog={setCreateType}
+      />
       <CategoriesDialogManager
-        isCreateOpen={isCreateDialogOpen}
+        createType={createType}
         selectedCategory={selectedCategory}
         onCloseCreate={closeCreateDialog}
-        onCloseEdit={handleCloseEdit}
+        onCloseEdit={closeEditDialog}
       />
     </PageLayout>
   );

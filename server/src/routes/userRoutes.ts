@@ -5,6 +5,8 @@ import {
   completeOnboardingController,
   deleteUser,
   exportUserDataController,
+  getStorageUsageController,
+  markPremiumGiftSeenController,
   setActiveWorkspaceController,
   updateAnalyticsConsentController,
   updatePreferencesController,
@@ -21,6 +23,8 @@ import {
 const router = express.Router();
 
 router.get('/me/export', exportLimiter, exportUserDataController);
+router.get('/me/storage', getStorageUsageController);
+router.patch('/me/premium-gift', markPremiumGiftSeenController);
 router.patch('/me', validateBody(CompleteOnboardingSchema), completeOnboardingController);
 router.patch('/me/preferences', validateBody(UpdatePreferencesSchema), updatePreferencesController);
 router.patch(

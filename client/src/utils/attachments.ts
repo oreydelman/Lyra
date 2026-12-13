@@ -1,5 +1,8 @@
 import { ATTACHMENT_MAX_SIZE_BYTES, ATTACHMENT_MIME_TYPES } from '@lyra/shared';
 
+import { replaceExtension } from '@/utils/fileNames';
+import { shrinkPhoto } from '@/utils/shrinkPhoto';
+
 export const ATTACHMENT_ACCEPT = [
   ...ATTACHMENT_MIME_TYPES,
   'image/heic',
@@ -30,11 +33,8 @@ export const validateAttachmentFile = (file: File): AttachmentValidationError | 
   return null;
 };
 
-const replaceExtension = (name: string, extension: string) =>
-  `${name.replace(/\.[^.]+$/, '')}.${extension}`;
-
 // iPhones save photos as HEIC, which browsers can't display and the server doesn't accept.
-export const prepareAttachmentFile = async (file: File): Promise<File> => {
+const convertHeicToJpeg = async (file: File): Promise<File> => {
   if (!isHeic(file)) {
     return file;
   }
@@ -46,12 +46,18 @@ export const prepareAttachmentFile = async (file: File): Promise<File> => {
   return new File([blob], replaceExtension(file.name, 'jpg'), { type: 'image/jpeg' });
 };
 
+export const prepareAttachmentFile = async (file: File): Promise<File> =>
+  shrinkPhoto(await convertHeicToJpeg(file));
+
+// Without the isolate, Hebrew text shows the unit before the number.
+const isolateLtr = (text: string) => `\u2066${text}\u2069`;
+
 export const formatFileSize = (bytes: number) => {
   if (bytes < BYTES_PER_MB) {
-    return `${Math.max(1, Math.round(bytes / BYTES_PER_KB))} KB`;
+    return isolateLtr(`${Math.max(1, Math.round(bytes / BYTES_PER_KB))}\u00a0KB`);
   }
 
-  return `${(bytes / BYTES_PER_MB).toFixed(1)} MB`;
+  return isolateLtr(`${Number((bytes / BYTES_PER_MB).toFixed(1))}\u00a0MB`);
 };
 
 export const downloadBlob = (blob: Blob, filename: string) => {

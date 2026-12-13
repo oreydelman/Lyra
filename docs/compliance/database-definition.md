@@ -124,6 +124,7 @@ Lyra does not enrich, purchase, or import user data from any other source.
 ## 6. Storage location
 
 - **Primary store:** MongoDB Atlas, shared-tier cluster `lyra`, region `eu-central-1` (Frankfurt, Germany).
+- **Attached files:** Cloudflare R2, EU location. Encrypted at rest by the provider. Each account is limited to 500 MB.
 - **At-rest encryption:** enabled by default on MongoDB Atlas (AES-256, provider-managed keys).
 - **Backups:** see `security-procedure.md` §6. The free-tier cluster does not include continuous backups; an upgrade to a paid tier with automated backups is planned.
 - **Application servers:** stateless. The Express backend on Render and the React frontend on Vercel hold no persistent data — they read from and write to Atlas.
@@ -160,6 +161,7 @@ Lyra does not enrich, purchase, or import user data from any other source.
 | MongoDB Atlas (MongoDB, Inc.) | Database hosting (primary processor) | Germany (storage); US (corporate) | All collections listed in §4. DPA in place via Atlas terms. |
 | Vercel Inc. | Frontend hosting + edge CDN + Vercel Analytics (only if user opted in) | US (corporate); global edge network | Static assets, page-view metadata when consented. No application database access. |
 | Render Inc. | Backend (Node.js/Express) hosting | US (Oregon — Render free-tier default) | Stateless request processing. Holds JWT signing secret and Atlas connection string in environment variables. |
+| Cloudflare, Inc. | Storage of attached files (R2) | European Union (bucket location); US (corporate) | Files premium users attach to transactions. Keys are random file ids; names stay in the database. |
 | Google LLC | OAuth identity provider (ID-token verification) | US / global | OAuth `sub`, email, name, profile picture URL. Google does not receive any financial data. |
 | Resend (Resend, Inc.) | Transactional email — only used to deliver in-app feedback to the controller | US | Feedback subject + body when a user submits feedback. No bulk email, no marketing. |
 | Google (Gemini API) | LLM provider for the in-app chat assistant | US / global | User chat messages + Lyra-tool-formatted financial summaries sent at the user's explicit request. Subject to Google's API terms. |
@@ -173,6 +175,7 @@ There are no sub-subprocessors beyond what these vendors disclose in their own t
 | MongoDB Atlas | Database (EU/Frankfurt) | https://www.mongodb.com/legal/dpa |
 | Vercel | Frontend hosting | https://vercel.com/legal/dpa |
 | Render | Backend hosting | https://render.com/dpa |
+| Cloudflare | File storage (R2) | https://www.cloudflare.com/cloudflare-customer-dpa/ |
 | Resend | Email | https://resend.com/legal/dpa |
 | Google (OAuth + Gemini) | Auth + AI | https://cloud.google.com/terms/data-processing-addendum |
 

@@ -136,6 +136,8 @@ export const API_ROUTES = {
   USERS_ACTIVE_WORKSPACE: '/api/users/me/active-workspace',
   USERS_CONSENT: '/api/users/me/consent',
   USERS_EXPORT: '/api/users/me/export',
+  USERS_STORAGE: '/api/users/me/storage',
+  USERS_PREMIUM_GIFT: '/api/users/me/premium-gift',
 
   ADMIN: '/api/admin',
   ADMIN_USERS: '/api/admin/users',

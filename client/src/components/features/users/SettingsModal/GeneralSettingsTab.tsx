@@ -7,6 +7,7 @@ import { downloadMyData, downloadWorkspaceData } from '@/api/users';
 import DangerZone from '@/components/features/users/SettingsModal/DangerZone';
 import ExportPickerDialog from '@/components/features/users/SettingsModal/ExportPickerDialog';
 import LanguageSetting from '@/components/features/users/SettingsModal/LanguageSetting';
+import PremiumSettingsGroup from '@/components/features/users/SettingsModal/PremiumSettingsGroup';
 import SettingsGroup from '@/components/features/users/SettingsModal/SettingsGroup';
 import SettingsRow from '@/components/features/users/SettingsModal/SettingsRow';
 import Column from '@/components/shared/layout/containers/Column';
@@ -162,6 +163,8 @@ const GeneralSettingsTab = ({ openDeletionDialog }: GeneralSettingsTabProps) => 
           </Select>
         </SettingsRow>
       </SettingsGroup>
+
+      {user?.isPremium && <PremiumSettingsGroup />}
 
       <SettingsGroup title={t('settingsModal.privacy')}>
         <SettingsRow

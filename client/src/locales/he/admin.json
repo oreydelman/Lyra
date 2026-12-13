@@ -68,6 +68,11 @@
     "empty": "אין פעילות אחרונה",
     "actionCount": "{{count}} פעולות",
     "showMore": "הצג עוד ({{count}})",
+    "shareMethod": {
+      "whatsapp": "וואטסאפ",
+      "telegram": "טלגרם",
+      "copy_link": "קישור"
+    },
     "event": {
       "transaction_created": "תנועה",
       "transaction_updated": "עריכת תנועה",
@@ -81,6 +86,7 @@
       "budget_created": "תקציב",
       "account_created": "חשבון",
       "payment_method_created": "אמצעי תשלום",
+      "attachment_uploaded": "העלאת קובץ",
       "share_clicked": "שיתוף",
       "user_created": "משתמש חדש",
       "user_deleted": "נמחק",
@@ -105,6 +111,8 @@
     }
   },
   "allUsers": {
+    "filterLabel": "אילו משתמשים להציג",
+    "filter": { "all": "כולם", "premium": "פרימיום ({{count}})" },
     "title": "כל המשתמשים",
     "user": "משתמש",
     "email": "אימייל",
@@ -159,6 +167,7 @@
     },
     "setupComplete": "סיים את ההגדרה",
     "premium": "פרימיום",
+    "storageUsed": "קבצים: {{used}} מתוך {{limit}}",
     "grantPremium": "הענקת פרימיום",
     "removePremium": "הסרת פרימיום",
     "premiumError": "לא הצלחנו לשנות את מצב הפרימיום. נסו שוב."

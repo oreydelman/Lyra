@@ -57,7 +57,7 @@ export const getLoginEvents = async (days: number): Promise<LoginEventDto[]> => 
 
   const events = await userActivityRepository.findLoginEventsWithPictureSince(since);
 
-  return events.map((e) => ({
+  return events.map(e => ({
     userId: e.userId.toString(),
     username: e.userName,
     occurredAt: e.occurredAt,
@@ -132,6 +132,7 @@ export interface AdminUserSummaryDto {
   goals: number;
   investments: number;
   households: number;
+  storageBytes: number;
 }
 
 export const getUserSummary = async (targetId: string): Promise<AdminUserSummaryDto> => {
@@ -145,16 +146,18 @@ export const getUserSummary = async (targetId: string): Promise<AdminUserSummary
     throw ApiError.notFound('User not found');
   }
 
-  const [transactions, recurring, budgets, goals, investments, households] = await Promise.all([
-    transactionRepository.countByUser(targetId),
-    recurringTemplateRepository.countByUser(targetId),
-    budgetRepository.countByUser(targetId),
-    goalRepository.countByUser(targetId),
-    investmentPurchaseRepository.countByUser(targetId),
-    workspaceMemberRepository.countSharedByUser(targetId),
-  ]);
+  const [transactions, recurring, budgets, goals, investments, households, storageBytes] =
+    await Promise.all([
+      transactionRepository.countByUser(targetId),
+      recurringTemplateRepository.countByUser(targetId),
+      budgetRepository.countByUser(targetId),
+      goalRepository.countByUser(targetId),
+      investmentPurchaseRepository.countByUser(targetId),
+      workspaceMemberRepository.countSharedByUser(targetId),
+      transactionRepository.sumAttachmentBytesByUploader(targetId),
+    ]);
 
-  return { transactions, recurring, budgets, goals, investments, households };
+  return { transactions, recurring, budgets, goals, investments, households, storageBytes };
 };
 
 export interface ChangeUserRoleResult {
@@ -165,7 +168,7 @@ export interface ChangeUserRoleResult {
 export const changeUserRole = async (
   actorId: string,
   targetId: string,
-  role: UserRole,
+  role: UserRole
 ): Promise<ChangeUserRoleResult> => {
   if (!isValidObjectId(targetId)) {
     throw ApiError.badRequest('Invalid user id');
@@ -205,7 +208,7 @@ export interface ChangeUserPremiumResult {
 export const changeUserPremium = async (
   actorId: string,
   targetId: string,
-  isPremium: boolean,
+  isPremium: boolean
 ): Promise<ChangeUserPremiumResult> => {
   if (!isValidObjectId(targetId)) {
     throw ApiError.badRequest('Invalid user id');
@@ -233,7 +236,7 @@ export const changeUserPremium = async (
 
 export const getRecentActivity = async (
   cursor: string | undefined,
-  limit: number,
+  limit: number
 ): Promise<RecentActivityPage> => {
   const cursorDate = cursor ? new Date(cursor) : undefined;
   const items = await analyticsEventRepository.findRecentBefore(cursorDate, limit);
@@ -282,9 +285,7 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     ANALYTICS_EVENT_TYPES.map((event, i) => [event, eventCountValues[i]])
   ) as Record<AnalyticsEventType, number>;
 
-  const activationRate = totalUsers > 0
-    ? Math.round((activatedUsers / totalUsers) * 100) / 100
-    : 0;
+  const activationRate = totalUsers > 0 ? Math.round((activatedUsers / totalUsers) * 100) / 100 : 0;
 
   return {
     totalUsers,

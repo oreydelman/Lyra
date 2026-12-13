@@ -11,6 +11,7 @@ import { LYRA_PUBLIC_URL } from '@/constants/app';
 import { API_ROUTES } from '@/constants/Routes';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSnackbar } from '@/providers/SnackbarProvider';
+import { ShareMethod } from '@/types/Admin';
 
 const WHATSAPP_GREEN = '#25D366';
 const TELEGRAM_BLUE = '#3897e0';
@@ -26,31 +27,31 @@ const SidebarShareCard = () => {
     return null;
   }
 
-  const trackShareClick = () => {
+  const trackShareClick = (method: ShareMethod) => {
     if (user?.analyticsConsent !== 'accepted') {
       return;
     }
 
-    void api.post(API_ROUTES.ANALYTICS_SHARE_CLICK, {}).catch(() => {});
+    void api.post(API_ROUTES.ANALYTICS_SHARE_CLICK, { method }).catch(() => {});
   };
 
   const shareToWhatsApp = () => {
     const url = `https://wa.me/?text=${encodeURIComponent(`${t('share.shareText')} ${LYRA_PUBLIC_URL}`)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
-    trackShareClick();
+    trackShareClick('whatsapp');
   };
 
   const shareToTelegram = () => {
     const url = `https://t.me/share/url?url=${encodeURIComponent(LYRA_PUBLIC_URL)}&text=${encodeURIComponent(t('share.shareText'))}`;
     window.open(url, '_blank', 'noopener,noreferrer');
-    trackShareClick();
+    trackShareClick('telegram');
   };
 
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(LYRA_PUBLIC_URL);
       alertSuccess(t('share.linkCopied'));
-      trackShareClick();
+      trackShareClick('copy_link');
     } catch {
       // Clipboard API unavailable (HTTP / insecure context) — silent
     }

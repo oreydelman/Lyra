@@ -21,6 +21,7 @@ interface UseAttachmentItemsProps {
 
 const HTTP_FORBIDDEN = 403;
 const HTTP_BAD_REQUEST = 400;
+const HTTP_PAYLOAD_TOO_LARGE = 413;
 
 export const useAttachmentItems = ({
   transactionId,
@@ -37,14 +38,19 @@ export const useAttachmentItems = ({
   const patchItem = (key: string, patch: Partial<AttachmentItem>) =>
     setItems(prev => prev.map(item => (item.key === key ? { ...item, ...patch } : item)));
 
-  const refreshTransactions = () =>
-    queryClient.invalidateQueries({ queryKey: queryKeys.allTransactions() });
+  const refreshAfterFileChange = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: queryKeys.allTransactions() }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.storageUsage() }),
+    ]);
 
   const alertUploadError = (err: unknown) => {
     const status = isAxiosError(err) ? err.response?.status : undefined;
 
     if (status === HTTP_FORBIDDEN) {
       alertError(t('attachments.errors.premiumRequired'));
+    } else if (status === HTTP_PAYLOAD_TOO_LARGE) {
+      alertError(t('attachments.errors.storageFull'));
     } else if (status === HTTP_BAD_REQUEST) {
       alertError(t('attachments.errors.notAllowed'));
     } else {
@@ -58,7 +64,7 @@ export const useAttachmentItems = ({
     try {
       const saved = await uploadAttachment(targetTransactionId, file);
       patchItem(key, { status: 'uploaded', fileId: saved.fileId, file: undefined });
-      await refreshTransactions();
+      await refreshAfterFileChange();
 
       return true;
     } catch (err) {
@@ -137,7 +143,7 @@ export const useAttachmentItems = ({
     if (item?.fileId && transactionId) {
       try {
         await deleteAttachment(transactionId, item.fileId);
-        await refreshTransactions();
+        await refreshAfterFileChange();
       } catch {
         alertError(t('attachments.errors.removeFailed'));
 

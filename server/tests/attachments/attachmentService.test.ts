@@ -1,3 +1,4 @@
+import { PREMIUM_STORAGE_LIMIT_BYTES } from '@lyra/shared';
 import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -16,6 +17,7 @@ vi.mock('../../src/repositories/transactionRepository', () => ({
   pushAttachment: vi.fn(),
   pullAttachment: vi.fn(),
   findAttachmentFileIds: vi.fn(),
+  sumAttachmentBytesByUploader: vi.fn(async () => 0),
 }));
 vi.mock('../../src/services/analyticsService', () => ({ track: vi.fn(async () => undefined) }));
 
@@ -29,6 +31,7 @@ const EXE_BYTES = Buffer.from([0x4d, 0x5a, 0x90, 0x00, 0, 0, 0, 0]);
 
 const findAttachments = vi.mocked(transactionRepository.findAttachments);
 const pushAttachment = vi.mocked(transactionRepository.pushAttachment);
+const sumUsedBytes = vi.mocked(transactionRepository.sumAttachmentBytesByUploader);
 const uploadFile = vi.mocked(attachmentRepository.uploadFile);
 const deleteFile = vi.mocked(attachmentRepository.deleteFile);
 
@@ -56,6 +59,22 @@ describe('attachmentService.uploadAttachment', () => {
     findAttachments.mockResolvedValue({ attachments: [] });
     pushAttachment.mockResolvedValue(true);
     uploadFile.mockResolvedValue(new Types.ObjectId());
+    sumUsedBytes.mockResolvedValue(0);
+  });
+
+  it('refuses a file that would pass the storage limit, without storing it', async () => {
+    sumUsedBytes.mockResolvedValue(PREMIUM_STORAGE_LIMIT_BYTES - 1);
+
+    await expect(
+      attachmentService.uploadAttachment({
+        transactionId: TRANSACTION_ID,
+        workspaceId: WORKSPACE_ID,
+        userId: USER_ID,
+        buffer: Buffer.from('%PDF-1.7'),
+        name: 'full.pdf',
+      })
+    ).rejects.toMatchObject({ statusCode: 413 });
+    expect(uploadFile).not.toHaveBeenCalled();
   });
 
   it('stores a PDF and detects its type from the bytes', async () => {

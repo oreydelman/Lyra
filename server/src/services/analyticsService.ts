@@ -1,7 +1,7 @@
 import { AnalyticsEventType } from '../models/AnalyticsEvent';
 import User from '../models/User';
 import * as analyticsEventRepository from '../repositories/analyticsEventRepository';
-import { AnnouncementTourOutcome } from '../schemas/analyticsSchemas';
+import { AnnouncementTourOutcome, ShareClickBody } from '../schemas/analyticsSchemas';
 import { isExcludedEmail } from '../utils/excludedEmails';
 
 export interface UserAnalyticsSnapshot {
@@ -74,8 +74,8 @@ export const trackWithSnapshot = async (
 export const countByEvent = async (event: AnalyticsEventType, since?: Date) =>
   analyticsEventRepository.countByEvent(event, since);
 
-export const recordShareClick = async (userId: string) => {
-  void track(userId, 'share_clicked').catch(err =>
+export const recordShareClick = async (userId: string, method?: ShareClickBody['method']) => {
+  void track(userId, 'share_clicked', method ?? null).catch(err =>
     console.error('Failed to track share_clicked:', err)
   );
 };

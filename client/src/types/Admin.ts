@@ -31,10 +31,13 @@ export type AnalyticsEventType =
   | 'announcement_tour_completed'
   | 'announcement_tour_skipped';
 
+export type ShareMethod = 'whatsapp' | 'telegram' | 'copy_link';
+
 export interface RecentActivityDto {
   userName: string;
   userAvatar: string;
   event: AnalyticsEventType;
+  subjectId?: string | null;
   createdAt: string;
 }
 
@@ -64,6 +67,7 @@ export interface AdminUserSummaryDto {
   goals: number;
   investments: number;
   households: number;
+  storageBytes: number;
 }
 
 export interface AnalyticsOverviewDto {

@@ -353,6 +353,7 @@
       "firstPageOnly": "Showing the first page. Download to see the whole file.",
       "pdfUnavailable": "Couldn't show a preview of this PDF. Download it to open it."
     },
+    "storageAlmostFull": "Your file storage is almost full: {{used}} of {{limit}} used.",
     "errors": {
       "unsupportedType": "This file type isn't supported. You can attach a PDF or an image (JPG, PNG, WebP, HEIC).",
       "tooLarge": "The file is too large. The maximum size is 10MB.",
@@ -360,6 +361,7 @@
       "unreadable": "We couldn't read the file. Try a different one.",
       "uploadFailed": "The upload failed. Check your connection and try again.",
       "notAllowed": "The file was not accepted. You can attach a PDF or an image up to 10MB.",
+      "storageFull": "Your file storage is full. Remove files to add new ones.",
       "premiumRequired": "Attaching files is available on premium accounts.",
       "savedButUploadFailed": "The transaction was saved, but the file wasn't uploaded. You can try again from the edit screen.",
       "removeFailed": "Couldn't remove the file. Try again."

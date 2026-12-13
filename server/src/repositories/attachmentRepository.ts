@@ -1,62 +1,57 @@
-import mongoose, { Types } from 'mongoose';
-import { Readable } from 'stream';
+import { Types } from 'mongoose';
 
-const BUCKET_NAME = 'attachments';
+import { getR2Config } from '../config/r2';
+import AttachmentFile from '../models/AttachmentFile';
+import * as gridFsStore from './attachmentStores/gridFsStore';
+import * as r2Store from './attachmentStores/r2Store';
 
-interface AttachmentFileMetadata {
-  workspaceId: string;
-  transactionId: string;
-}
-
-const getBucket = () => {
-  const db = mongoose.connection.db;
-
-  if (!db) {
-    throw new Error('Database connection is not ready');
-  }
-
-  return new mongoose.mongo.GridFSBucket(db, { bucketName: BUCKET_NAME });
-};
-
-export const uploadFile = (
+export const uploadFile = async (
   buffer: Buffer,
   filename: string,
-  metadata: AttachmentFileMetadata
-): Promise<Types.ObjectId> =>
-  new Promise((resolve, reject) => {
-    const stream = getBucket().openUploadStream(filename, { metadata });
+  metadata: gridFsStore.AttachmentFileMetadata
+): Promise<Types.ObjectId> => {
+  const fileId = new Types.ObjectId();
 
-    stream.once('error', reject);
-    stream.once('finish', () => resolve(stream.id as Types.ObjectId));
-    Readable.from(buffer).pipe(stream);
-  });
+  if (!getR2Config()) {
+    await gridFsStore.putFile(fileId, buffer, filename, metadata);
 
-export const openDownloadStream = (fileId: Types.ObjectId) =>
-  getBucket().openDownloadStream(fileId);
-
-// A missing file is already the desired end state, so it is not an error.
-export const deleteFile = async (fileId: Types.ObjectId) => {
-  try {
-    await getBucket().delete(fileId);
-  } catch (err) {
-    if (err instanceof Error && err.message.includes('FileNotFound')) {
-      return;
-    }
-
-    throw err;
+    return fileId;
   }
+
+  await r2Store.putFile(fileId, buffer);
+  await AttachmentFile.create({ _id: fileId, workspaceId: metadata.workspaceId });
+
+  return fileId;
+};
+
+const isInR2 = async (fileId: Types.ObjectId) => !!(await AttachmentFile.exists({ _id: fileId }));
+
+export const openDownloadStream = async (fileId: Types.ObjectId): Promise<NodeJS.ReadableStream> => {
+  if (await isInR2(fileId)) {
+    return r2Store.openDownloadStream(fileId);
+  }
+
+  return gridFsStore.openDownloadStream(fileId);
+};
+
+export const deleteFile = async (fileId: Types.ObjectId) => {
+  if (await isInR2(fileId)) {
+    await r2Store.deleteFile(fileId);
+    await AttachmentFile.deleteOne({ _id: fileId });
+  }
+
+  await gridFsStore.deleteFile(fileId);
 };
 
 export const findFileIdsByWorkspace = async (workspaceId: string): Promise<Types.ObjectId[]> => {
-  const files = await getBucket()
-    .find({ 'metadata.workspaceId': workspaceId }, { projection: { _id: 1 } })
-    .toArray();
+  const [inR2, inGridFs] = await Promise.all([
+    AttachmentFile.distinct('_id', { workspaceId }),
+    gridFsStore.findFileIds({ 'metadata.workspaceId': workspaceId }),
+  ]);
 
-  return files.map(file => file._id as Types.ObjectId);
+  return uniqueIds([...(inR2 as Types.ObjectId[]), ...inGridFs]);
 };
 
-export const findAllFileIds = async (): Promise<Types.ObjectId[]> => {
-  const files = await getBucket().find({}, { projection: { _id: 1 } }).toArray();
-
-  return files.map(file => file._id as Types.ObjectId);
-};
+const uniqueIds = (ids: Types.ObjectId[]) => [
+  ...new Map(ids.map(id => [id.toString(), id])).values(),
+];

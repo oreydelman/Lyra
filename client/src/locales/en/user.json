@@ -364,5 +364,31 @@
         "answer": "Data export is coming soon. In the meantime, you can view your transactions on the Transactions page and summaries on the Dashboard."
       }
     ]
+  },
+  "premium": {
+    "badge": "Premium",
+    "gift": {
+      "eyebrow": "A gift for our early users",
+      "includes": "Includes",
+      "includesValue": "File uploads",
+      "status": "Status",
+      "statusLocked": "Locked",
+      "statusActive": "Active",
+      "waiting": "Waiting for you",
+      "title": "Thank you for being here from the start",
+      "titleUnlocked": "Your Premium is active",
+      "line": "As a gift, you can now attach receipts and images to transactions, when you create or edit them. More to come.",
+      "lineUnlocked": "File uploads are open for you from now on. Enjoy.",
+      "hint": "Slide to open",
+      "sliderLabel": "Slide to open Premium",
+      "start": "Let's start",
+      "footer": "A gift from Lyra, thank you for being here"
+    },
+    "settings": {
+      "title": "Premium",
+      "storageLabel": "File storage",
+      "storageHelper": "{{used}} of {{limit}} used",
+      "storageError": "Couldn't load your storage use."
+    }
   }
 }

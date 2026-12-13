@@ -98,6 +98,9 @@ export const findIsPremiumById = async (userId: string): Promise<boolean> => {
   return user?.isPremium === true;
 };
 
+export const markPremiumGiftSeen = async (userId: string) =>
+  User.updateOne({ _id: userId, premiumGiftSeenAt: null }, { $set: { premiumGiftSeenAt: new Date() } });
+
 export const updatePremium = async (userId: string, isPremium: boolean) =>
   User.updateOne({ _id: userId }, { $set: { isPremium } });
 

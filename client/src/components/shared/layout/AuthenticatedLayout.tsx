@@ -4,6 +4,7 @@ import { Outlet } from 'react-router-dom';
 import ConsentBanner from '@/components/features/consent/ConsentBanner';
 import FeedbackDialog from '@/components/features/feedback/FeedbackDialog';
 import MonthlyReportDialog from '@/components/features/monthlyReport/MonthlyReportDialog';
+import PremiumGiftScreen from '@/components/features/premium/PremiumGiftScreen';
 import { FeatureTourProvider } from '@/components/features/tour/FeatureTourProvider';
 import BottomNav from '@/components/shared/layout/BottomNav';
 import Column from '@/components/shared/layout/containers/Column';
@@ -14,6 +15,7 @@ import Sidebar from '@/components/shared/layout/sidebar';
 import { usePwaInstallTracking } from '@/hooks/analytics/usePwaInstallTracking';
 import { useFeedbackPopup } from '@/hooks/feedback/useFeedbackPopup';
 import { useMonthlyReportPopup } from '@/hooks/monthlyReport/useMonthlyReportPopup';
+import { usePremiumGift } from '@/hooks/premium/usePremiumGift';
 import { BillApprovalProvider } from '@/providers/BillApprovalProvider';
 import { SettingsDialogProvider } from '@/providers/SettingsDialogProvider';
 
@@ -22,6 +24,7 @@ const AuthenticatedLayout = () => {
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
   const { isOpen: isSurveyOpen, closeSurvey } = useFeedbackPopup();
   const { isOpen: isReportOpen, closeReport, eligibleData } = useMonthlyReportPopup();
+  const premiumGift = usePremiumGift();
   usePwaInstallTracking();
 
   const openMobile = () => setMobileOpen(true);
@@ -57,10 +60,11 @@ const AuthenticatedLayout = () => {
         </FeatureTourProvider>
       </SettingsDialogProvider>
       <ConsentBanner />
-      {isSurveyOpen && (
+      {premiumGift.isOpen && <PremiumGiftScreen complete={premiumGift.complete} />}
+      {!premiumGift.isOpen && isSurveyOpen && (
         <FeedbackDialog isOpen={isSurveyOpen} closeDialog={closeSurvey} variant="popup" />
       )}
-      {isReportOpen && eligibleData && (
+      {!premiumGift.isOpen && isReportOpen && eligibleData && (
         <MonthlyReportDialog
           isOpen={isReportOpen}
           closeDialog={closeReport}

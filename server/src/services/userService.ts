@@ -30,6 +30,7 @@ import * as userActivityRepository from '../repositories/userActivityRepository'
 import {
   deleteUserById,
   findById,
+  markPremiumGiftSeen as markPremiumGiftSeenRepo,
   updateAnalyticsConsent as updateAnalyticsConsentRepo,
   updateOnboarding,
   updatePreferences as updatePreferencesRepo,
@@ -60,6 +61,10 @@ export const updateAnalyticsConsent = async (
   userId: string,
   analyticsConsent: 'accepted' | 'rejected'
 ) => updateAnalyticsConsentRepo(userId, analyticsConsent);
+
+export const markPremiumGiftSeen = async (userId: string) => {
+  await markPremiumGiftSeenRepo(userId);
+};
 
 export const createDefaultEntitiesForNewUser = async (
   userId: string,

@@ -47,7 +47,7 @@ describe('allowed file types', () => {
 describe('rejected file types', () => {
   it('rejects an executable renamed to .pdf and declared as a PDF', async () => {
     const { world, transactionId } = await setup();
-    const filesBefore = await countStoredFiles();
+    const filesBefore = countStoredFiles();
 
     const res = await uploadAttachment(world.id, transactionId, windowsExecutableBytes(), {
       filename: 'receipt.pdf',
@@ -56,7 +56,7 @@ describe('rejected file types', () => {
 
     expect(res.status).toBe(400);
     expect(await storedAttachments(transactionId)).toHaveLength(0);
-    expect(await countStoredFiles()).toBe(filesBefore);
+    expect(countStoredFiles()).toBe(filesBefore);
   });
 
   it('rejects an HTML file declared as an image', async () => {
@@ -138,14 +138,14 @@ describe('file size', () => {
 
   it('rejects a file one byte over 10MB', async () => {
     const { world, transactionId } = await setup();
-    const filesBefore = await countStoredFiles();
+    const filesBefore = countStoredFiles();
 
     const res = await uploadAttachment(world.id, transactionId, pdfBytes(10 * MB + 1));
 
     expect(res.status).toBe(400);
     expect(res.body.error).toMatch(/10MB/);
     expect(await storedAttachments(transactionId)).toHaveLength(0);
-    expect(await countStoredFiles()).toBe(filesBefore);
+    expect(countStoredFiles()).toBe(filesBefore);
   });
 });
 
@@ -161,11 +161,11 @@ describe('files per transaction', () => {
       expect(res.status).toBe(201);
     }
 
-    const filesBefore = await countStoredFiles();
+    const filesBefore = countStoredFiles();
     const sixth = await uploadAttachment(world.id, transactionId, pdfBytes());
 
     expect(sixth.status).toBe(400);
     expect(await storedAttachments(transactionId)).toHaveLength(5);
-    expect(await countStoredFiles()).toBe(filesBefore);
+    expect(countStoredFiles()).toBe(filesBefore);
   });
 });

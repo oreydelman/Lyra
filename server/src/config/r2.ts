@@ -8,11 +8,13 @@ export interface R2Config {
 let cachedConfig: R2Config | null = null;
 
 // Read lazily so scripts and tests can load environment variables after importing this module.
-export const getR2Config = (): R2Config | null => {
+export const getR2Config = (): R2Config => {
   const { R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = process.env;
 
   if (!R2_ENDPOINT || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY || !R2_BUCKET) {
-    return null;
+    throw new Error(
+      'R2 storage is not configured (R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET).'
+    );
   }
 
   cachedConfig ??= {
@@ -25,14 +27,4 @@ export const getR2Config = (): R2Config | null => {
   };
 
   return cachedConfig;
-};
-
-export const requireR2Config = (): R2Config => {
-  const config = getR2Config();
-
-  if (!config) {
-    throw new Error('R2 storage is not configured (R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET).');
-  }
-
-  return config;
 };

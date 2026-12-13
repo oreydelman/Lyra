@@ -1,10 +1,10 @@
-import mongoose from 'mongoose';
 import request from 'supertest';
 
 import app from '../../../src/app';
 import User from '../../../src/models/User';
 import { bearer, signTestToken } from '../../helpers/tokens';
 import { createWorld, seedTransaction, World } from './factories';
+import { storedFiles } from './fakeR2Store';
 
 export const MB = 1024 * 1024;
 
@@ -54,8 +54,7 @@ export const deleteAttachment = (userId: string, transactionId: string, fileId: 
 export const setPremium = (userId: string, isPremium: boolean) =>
   User.updateOne({ _id: userId }, { isPremium });
 
-export const countStoredFiles = () =>
-  mongoose.connection.db!.collection('attachments.files').countDocuments();
+export const countStoredFiles = () => storedFiles.size;
 
 export const createTransactionFor = (world: World) =>
   seedTransaction({

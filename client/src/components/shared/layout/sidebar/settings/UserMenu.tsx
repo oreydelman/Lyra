@@ -2,7 +2,7 @@ import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoutIcon from '@mui/icons-material/Logout';
 import SettingsIcon from '@mui/icons-material/Settings';
-import { AccountMenu } from '@orharush/myui/ui';
+import { AccountMenu } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
 import HelpModal from '@/components/features/users/HelpModal';

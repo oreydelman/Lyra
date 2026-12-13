@@ -1,4 +1,4 @@
-import { SettingsGroup } from '@orharush/myui/ui';
+import { SettingsGroup } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
 import StorageUsageContent from '@/components/features/users/SettingsModal/StorageUsageContent';

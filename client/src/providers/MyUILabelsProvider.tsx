@@ -1,4 +1,4 @@
-import { MyUIProvider } from '@orharush/myui';
+import { MyUIProvider } from '@oreydelman/myui';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 

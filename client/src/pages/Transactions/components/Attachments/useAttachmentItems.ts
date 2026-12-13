@@ -33,6 +33,7 @@ export const useAttachmentItems = ({
   const [items, setItems] = useState<AttachmentItem[]>(() =>
     initialAttachments.map(toUploadedItem)
   );
+  const [preparingCount, setPreparingCount] = useState(0);
   const keyCounter = useRef(0);
 
   const patchItem = (key: string, patch: Partial<AttachmentItem>) =>
@@ -113,6 +114,9 @@ export const useAttachmentItems = ({
       alertError(t('attachments.errors.tooMany', { max: ATTACHMENT_MAX_PER_TRANSACTION }));
     }
 
+    // A file is not listed until it is prepared, so preparing has to count as busy on its own.
+    setPreparingCount(count => count + 1);
+
     for (const original of files.slice(0, Math.max(room, 0))) {
       const prepared = await prepareFile(original);
 
@@ -127,6 +131,8 @@ export const useAttachmentItems = ({
         void uploadItem(item.key, prepared, transactionId);
       }
     }
+
+    setPreparingCount(count => count - 1);
   };
 
   const retryItem = async (key: string) => {
@@ -137,21 +143,31 @@ export const useAttachmentItems = ({
     }
   };
 
+  const dropItem = (key: string) => setItems(prev => prev.filter(item => item.key !== key));
+
+  const deleteUploadedItem = async (key: string, fileId: string, targetTransactionId: string) => {
+    patchItem(key, { status: 'removing' });
+
+    try {
+      await deleteAttachment(targetTransactionId, fileId);
+      dropItem(key);
+      await refreshAfterFileChange();
+    } catch {
+      patchItem(key, { status: 'uploaded' });
+      alertError(t('attachments.errors.removeFailed'));
+    }
+  };
+
   const removeItem = async (key: string) => {
     const item = items.find(candidate => candidate.key === key);
 
     if (item?.fileId && transactionId) {
-      try {
-        await deleteAttachment(transactionId, item.fileId);
-        await refreshAfterFileChange();
-      } catch {
-        alertError(t('attachments.errors.removeFailed'));
+      await deleteUploadedItem(key, item.fileId, transactionId);
 
-        return;
-      }
+      return;
     }
 
-    setItems(prev => prev.filter(candidate => candidate.key !== key));
+    dropItem(key);
   };
 
   const uploadPending = async (newTransactionId: string) => {
@@ -166,6 +182,9 @@ export const useAttachmentItems = ({
   return {
     items,
     canAddMore: items.length < ATTACHMENT_MAX_PER_TRANSACTION,
+    isBusy:
+      preparingCount > 0 ||
+      items.some(item => item.status === 'uploading' || item.status === 'removing'),
     addFiles,
     removeItem,
     retryItem,

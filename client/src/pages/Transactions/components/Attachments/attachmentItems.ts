@@ -1,6 +1,6 @@
 import { AttachmentDto } from '@lyra/shared';
 
-export type AttachmentItemStatus = 'pending' | 'uploading' | 'uploaded' | 'failed';
+export type AttachmentItemStatus = 'pending' | 'uploading' | 'uploaded' | 'removing' | 'failed';
 
 export interface AttachmentItem {
   key: string;
@@ -15,6 +15,7 @@ export interface AttachmentItem {
 export interface AttachmentsController {
   items: AttachmentItem[];
   canAddMore: boolean;
+  isBusy: boolean;
   addFiles: (files: File[]) => Promise<void>;
   removeItem: (key: string) => Promise<void>;
   retryItem: (key: string) => Promise<void>;

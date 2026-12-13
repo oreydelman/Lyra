@@ -115,6 +115,9 @@ const EditTransactionDialog = ({
     ],
   });
 
+  const isSaving =
+    updateTransaction.isPending || splitTemplate.isPending || materializeOccurrence.isPending;
+
   const submitEdit = async (data: TransactionFormValues) => {
     if (transaction.templateId) {
       setPendingData(data);
@@ -180,18 +183,8 @@ const EditTransactionDialog = ({
               <Button onClick={closeDialog} variant="outlined">
                 {tCommon('buttons.cancel')}
               </Button>
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={
-                  updateTransaction.isPending ||
-                  splitTemplate.isPending ||
-                  materializeOccurrence.isPending
-                }
-              >
-                {updateTransaction.isPending ||
-                splitTemplate.isPending ||
-                materializeOccurrence.isPending ? (
+              <Button type="submit" variant="contained" disabled={isSaving || attachments.isBusy}>
+                {isSaving ? (
                   <CircularProgress size={20} color="inherit" />
                 ) : (
                   tCommon('buttons.update')

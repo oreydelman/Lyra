@@ -24,7 +24,7 @@ const AttachmentCard = ({ item, openPreview, removeItem, retryItem }: Attachment
   const isImage = item.mime.startsWith('image/');
   const isUploaded = item.status === 'uploaded';
   const isFailed = item.status === 'failed';
-  const isUploading = item.status === 'uploading';
+  const isWorking = item.status === 'uploading' || item.status === 'removing';
   const TypeIcon = isImage ? ImageOutlinedIcon : DescriptionOutlinedIcon;
 
   return (
@@ -45,13 +45,13 @@ const AttachmentCard = ({ item, openPreview, removeItem, retryItem }: Attachment
               : `${getTypeLabel(item.mime)} · ${formatFileSize(item.size)}`}
           </Typography>
         </Column>
-        {isUploading && <CircularProgress size={20} />}
+        {isWorking && <CircularProgress size={20} />}
         {isFailed && (
           <IconButton size="small" aria-label={t('attachments.card.retry')} onClick={retryItem}>
             <RefreshIcon fontSize="small" />
           </IconButton>
         )}
-        {!isUploading && (
+        {!isWorking && (
           <IconButton
             size="small"
             aria-label={t('attachments.card.remove')}

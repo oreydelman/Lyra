@@ -166,6 +166,7 @@ const CreateTransactionDialog = ({
         closeDialog={closeDialog}
         title={t('actions.create')}
         onSubmit={createNewTransaction}
+        isSubmitDisabled={attachments.isBusy}
         maxWidth={isSmallScreen ? 'xs' : 'sm'}
       >
         <TransactionForm showQuickChips attachments={attachments} />

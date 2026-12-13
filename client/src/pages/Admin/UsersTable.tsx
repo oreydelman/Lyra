@@ -19,6 +19,7 @@ import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
 import { AdminUserDto } from '@/types/Admin';
 
+import PremiumFilterToggle, { UserFilter } from './PremiumFilterToggle';
 import { useAdminUsers } from './useAdminUsers';
 import { formatDate, formatRelative, getInitials } from './userDisplay';
 import UserPreviewDialog from './UserPreviewDialog';
@@ -50,6 +51,7 @@ const UsersTable = () => {
   const { t } = useTranslation('admin');
   const { data, isLoading } = useAdminUsers();
   const [search, setSearch] = useState('');
+  const [userFilter, setUserFilter] = useState<UserFilter>('all');
   const [sortKey, setSortKey] = useState<SortKey>('createdAt');
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
@@ -79,7 +81,8 @@ const UsersTable = () => {
     }
 
     const term = search.trim();
-    const base = term ? data.filter(u => matchesSearch(u, term)) : data;
+    const inFilter = userFilter === 'premium' ? data.filter(u => u.isPremium) : data;
+    const base = term ? inFilter.filter(u => matchesSearch(u, term)) : inFilter;
 
     const sorted = [...base].sort((a, b) => getSortValue(a, sortKey) - getSortValue(b, sortKey));
 
@@ -88,7 +91,7 @@ const UsersTable = () => {
     }
 
     return sorted;
-  }, [data, search, sortKey, sortDirection]);
+  }, [data, search, userFilter, sortKey, sortDirection]);
 
   if (isLoading || !data) {
     return (
@@ -106,6 +109,11 @@ const UsersTable = () => {
         <Typography variant="body2" color="text.secondary">
           {t('allUsers.count', { count: filtered.length, total: data.length })}
         </Typography>
+        <PremiumFilterToggle
+          value={userFilter}
+          onChange={setUserFilter}
+          premiumCount={data.filter(u => u.isPremium).length}
+        />
         <TextField
           size="small"
           placeholder={t('allUsers.searchPlaceholder')}

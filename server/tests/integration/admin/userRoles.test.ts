@@ -135,6 +135,7 @@ describe('admin user summary', () => {
       goals: 0,
       investments: 0,
       households: 0,
+      storageBytes: 0,
     });
 
     await seedTransaction({

@@ -16,6 +16,7 @@ import { useChangeUserPremium } from './useChangeUserPremium';
 import UserActivityPills from './UserActivityPills';
 import UserPreviewHeader from './UserPreviewHeader';
 import UserSetupProgress from './UserSetupProgress';
+import UserStorageUsage from './UserStorageUsage';
 
 interface UserPreviewDialogProps extends BaseDialogProps {
   user: AdminUserDto | null;
@@ -55,6 +56,9 @@ const UserPreviewDialog = ({ isOpen, closeDialog, user }: UserPreviewDialogProps
           <Column spacing={2.5}>
             <UserPreviewHeader user={user} />
             <UserActivityPills summary={summary} />
+            {summary && (user.isPremium || summary.storageBytes > 0) && (
+              <UserStorageUsage usedBytes={summary.storageBytes} />
+            )}
             <UserSetupProgress user={user} summary={summary} />
 
             {isOwnCard && (
@@ -75,11 +79,7 @@ const UserPreviewDialog = ({ isOpen, closeDialog, user }: UserPreviewDialogProps
                 {t(isAdmin ? 'userPreview.removeAdmin' : 'userPreview.makeAdmin')}
               </Button>
             )}
-            <Button
-              variant="outlined"
-              disabled={changePremium.isPending}
-              onClick={togglePremium}
-            >
+            <Button variant="outlined" disabled={changePremium.isPending} onClick={togglePremium}>
               {t(user.isPremium ? 'userPreview.removePremium' : 'userPreview.grantPremium')}
             </Button>
             <Button variant="outlined" color="inherit" onClick={closeDialog}>

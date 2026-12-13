@@ -67,6 +67,7 @@ export interface AdminUserSummaryDto {
   goals: number;
   investments: number;
   households: number;
+  storageBytes: number;
 }
 
 export interface AnalyticsOverviewDto {

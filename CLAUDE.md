@@ -132,6 +132,15 @@ Canonical patterns: `server/scripts/restore-backup.ts`, `server/scripts/migrate-
 
 ---
 
+## One Session, One Branch
+
+- **Every session works on its own branch in its own worktree**, made from the latest `origin/main`. Never edit, commit or switch branches in the main checkout (`C:\Users\orhar\Desktop\Projects\Lyra\Lyra`); it belongs to Or.
+- If a session finds itself in the main checkout, it creates a worktree (`git worktree add .claude/worktrees/<name> -b <type>/<name> origin/main`) and works there.
+- The session's work leaves only through a pull request from that branch. Before finishing, nothing of it is left uncommitted anywhere.
+- Never commit or revert files this session didn't change; they may be another session's work.
+
+---
+
 ## Git Commit Messages
 
 - When the user explicitly asks for a commit message, give a single-line conventional-commit (`type(scope): summary`). No body, no bullets, no Co-Authored-By line — just one line. Don't volunteer commit messages unprompted.

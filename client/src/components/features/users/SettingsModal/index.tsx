@@ -4,7 +4,8 @@ import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
 import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
 import TuneIcon from '@mui/icons-material/Tune';
-import { Box, DialogContent, Divider, Tab, Tabs } from '@mui/material';
+import { DialogContent, Divider, Tab, Tabs } from '@mui/material';
+import { ScrollableColumn } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -124,16 +125,16 @@ const SettingsModal = ({ isOpen, closeDialog, initialTab = 'general' }: Settings
                   <Tab key={tab.key} value={tab.key} label={t(tab.labelKey)} />
                 ))}
               </Tabs>
-              <Box sx={getSettingsPanelStyle(isSmallScreen)}>
+              <ScrollableColumn sx={getSettingsPanelStyle(isSmallScreen)}>
                 <SettingsTabContent
                   activeTab={activeTab}
                   openDeletionDialog={openDeletionDialog}
                 />
-              </Box>
+              </ScrollableColumn>
             </Column>
           ) : (
             <Row alignItems="stretch" sx={{ width: '100%', minHeight: 0 }}>
-              <Column spacing={0.5} sx={getSettingsSidebarStyle()}>
+              <ScrollableColumn spacing={0.5} sx={getSettingsSidebarStyle()}>
                 {tabs.map(tab => (
                   <SettingsTabButton
                     key={tab.key}
@@ -143,13 +144,13 @@ const SettingsModal = ({ isOpen, closeDialog, initialTab = 'general' }: Settings
                     onClick={() => setActiveTab(tab.key)}
                   />
                 ))}
-              </Column>
-              <Box sx={getSettingsPanelStyle(isSmallScreen)}>
+              </ScrollableColumn>
+              <ScrollableColumn sx={getSettingsPanelStyle(isSmallScreen)}>
                 <SettingsTabContent
                   activeTab={activeTab}
                   openDeletionDialog={openDeletionDialog}
                 />
-              </Box>
+              </ScrollableColumn>
             </Row>
           )}
         </DialogContent>

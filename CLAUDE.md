@@ -76,6 +76,7 @@ Where a rule below (`Row`/`Column`, `TextInput`, `CurrencyText`, `LyraDialog`) o
 ---
 ## UI / Layout Rules
 - Use `Row` and `Column` (MUI Stack wrappers) for layout — not `Box`, `div`, or `Stack` directly. They must include children.
+- **Any area that scrolls uses `ScrollableColumn`** (MyUI, `@oreydelman/myui/layout`) so it gets the themed scrollbar. Never a raw `overflowY: auto` on a `Box`/`Column`/dialog panel; for an element that cannot be a column, apply `getScrollbarStyle`. Check every new or touched panel, dialog and list for this without being asked.
 - Never use `vh`/`vw` for font sizes — use `rem` or `%`.
 - No one-line `if` returns — always use curly braces and newlines.
 - Add a blank line before `if` and `return` statements.

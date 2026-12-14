@@ -1,6 +1,7 @@
 import { ThemeOptions } from '@mui/material';
 import {} from '@mui/x-date-pickers/themeAugmentation';
-import dayjs from 'dayjs';
+
+import { MAX_SELECTABLE_DATE, MIN_SELECTABLE_DATE } from '@/constants/dateRange';
 
 export const commonTheme: ThemeOptions = {
   components: {
@@ -155,8 +156,8 @@ export const commonTheme: ThemeOptions = {
     },
     MuiDatePicker: {
       defaultProps: {
-        minDate: dayjs().subtract(5, 'year'),
-        maxDate: dayjs().add(2, 'year'),
+        minDate: MIN_SELECTABLE_DATE,
+        maxDate: MAX_SELECTABLE_DATE,
         slotProps: {
           textField: {
             size: 'small',

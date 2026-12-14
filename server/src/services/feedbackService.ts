@@ -31,7 +31,7 @@ export const submit = async (feedback: SubmitFeedbackBody, userId: string) => {
 export const getSurveyEligibility = async (userId: string): Promise<{ shouldShow: boolean }> => {
   const user = await userRepository.findById(userId);
 
-  if (!user || !!user.feedbackSurveySeenAt) {
+  if (!user || !!user.seen?.feedbackSurveyAt) {
     return { shouldShow: false };
   }
 

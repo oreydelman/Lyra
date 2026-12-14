@@ -328,7 +328,7 @@ export const create = async (
 
   void Promise.all([
     User.findByIdAndUpdate(userId, {
-      $set: { lastActiveAt: new Date() },
+      $set: { 'activity.lastActiveAt': new Date() },
     }),
     analyticsService.track(userId, 'transaction_created'),
   ]).catch(err => console.error('Failed to track transaction activity:', err));

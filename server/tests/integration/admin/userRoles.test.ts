@@ -106,8 +106,8 @@ describe('admin users list', () => {
     const notConsented = await createUser();
     const lastActiveAt = new Date('2026-12-01T10:00:00.000Z');
 
-    await User.updateOne({ _id: consented.id }, { analyticsConsent: 'accepted', lastActiveAt });
-    await User.updateOne({ _id: notConsented.id }, { analyticsConsent: 'rejected', lastActiveAt });
+    await User.updateOne({ _id: consented.id }, { 'consent.analytics': 'accepted', 'activity.lastActiveAt': lastActiveAt });
+    await User.updateOne({ _id: notConsented.id }, { 'consent.analytics': 'rejected', 'activity.lastActiveAt': lastActiveAt });
 
     const res = await asUser(admin.id).get('/api/admin/users');
     const byId = new Map<string, { role: string; lastActiveAt?: string }>(

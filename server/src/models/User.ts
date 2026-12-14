@@ -1,10 +1,14 @@
 import { USER_ROLES, UserRole } from '@lyra/shared';
 import mongoose, { Schema, Types } from 'mongoose';
 
+import { toUserResponse } from './toUserResponse';
+
 interface Provider {
   provider: string;
   providerId: string;
 }
+
+export type AnalyticsConsent = 'pending' | 'accepted' | 'rejected';
 
 export interface IUser {
   _id: string;
@@ -12,25 +16,36 @@ export interface IUser {
   name: string;
   picture?: string;
   role: UserRole;
-  isPremium: boolean;
-  premiumGiftSeenAt?: Date | null;
   providers: Provider[];
-  acceptedTermsAt: Date | null;
-  acceptedPrivacyAt: Date | null;
-  consentVersion?: string;
-  consentLocale?: string;
-  consentIp?: string;
-  consentUserAgent?: string;
-  lastLoginAt?: Date;
-  displayCurrency: string;
-  hasCompletedOnboarding: boolean;
-  lastActiveAt?: Date;
-  activatedAt?: Date;
-  analyticsConsent: 'pending' | 'accepted' | 'rejected';
-  analyticsConsentUpdatedAt: Date | null;
-  feedbackSurveySeenAt?: Date | null;
-  lastMonthlyReportSeenMonth: string | null;
-  seenAnnouncementIds: string[];
+  premium?: {
+    isActive?: boolean;
+    grantedAt?: Date;
+  };
+  consent?: {
+    termsAt?: Date;
+    privacyAt?: Date;
+    version?: string;
+    locale?: string;
+    ip?: string;
+    userAgent?: string;
+    analytics?: AnalyticsConsent;
+    analyticsUpdatedAt?: Date;
+  };
+  preferences?: {
+    displayCurrency?: string;
+  };
+  activity?: {
+    lastLoginAt?: Date;
+    lastActiveAt?: Date;
+    activatedAt?: Date;
+    onboarded?: boolean;
+  };
+  seen?: {
+    premiumGiftAt?: Date;
+    feedbackSurveyAt?: Date;
+    monthlyReportMonth?: string;
+    announcementIds?: string[];
+  };
   activeWorkspaceId?: Types.ObjectId;
   createdAt?: Date;
   updatedAt?: Date;
@@ -55,33 +70,42 @@ const UserSchema = new Schema<IUser>(
       default: USER_ROLES.USER,
       required: true,
     },
-    isPremium: { type: Boolean, default: false },
-    premiumGiftSeenAt: { type: Date, default: null },
     providers: { type: [ProviderSchema], default: [] },
-    acceptedTermsAt: { type: Date, default: null },
-    acceptedPrivacyAt: { type: Date, default: null },
-    consentVersion: { type: String },
-    consentLocale: { type: String },
-    consentIp: { type: String },
-    consentUserAgent: { type: String },
-    lastLoginAt: { type: Date },
-    displayCurrency: { type: String, default: 'ILS' },
-    hasCompletedOnboarding: { type: Boolean, default: false },
-    lastActiveAt: { type: Date },
-    activatedAt: { type: Date },
-    analyticsConsent: {
-      type: String,
-      enum: ['pending', 'accepted', 'rejected'],
-      default: 'pending',
-      required: true,
+    // Fields are grouped by subject. Only values the code relies on have defaults.
+    premium: {
+      isActive: { type: Boolean },
+      grantedAt: { type: Date },
     },
-    analyticsConsentUpdatedAt: { type: Date, default: null },
-    feedbackSurveySeenAt: { type: Date, default: null },
-    lastMonthlyReportSeenMonth: { type: String, default: null },
-    seenAnnouncementIds: { type: [String], default: [] },
+    consent: {
+      termsAt: { type: Date },
+      privacyAt: { type: Date },
+      version: { type: String },
+      locale: { type: String },
+      ip: { type: String },
+      userAgent: { type: String },
+      analytics: { type: String, enum: ['pending', 'accepted', 'rejected'], default: 'pending' },
+      analyticsUpdatedAt: { type: Date },
+    },
+    preferences: {
+      displayCurrency: { type: String, default: 'ILS' },
+    },
+    activity: {
+      lastLoginAt: { type: Date },
+      lastActiveAt: { type: Date },
+      activatedAt: { type: Date },
+      onboarded: { type: Boolean, default: false },
+    },
+    // What this user was already shown, so it isn't shown twice. New "has seen it" flags go here.
+    // No defaults: a missing field means not seen yet.
+    seen: {
+      premiumGiftAt: { type: Date },
+      feedbackSurveyAt: { type: Date },
+      monthlyReportMonth: { type: String },
+      announcementIds: { type: [String], default: undefined },
+    },
     activeWorkspaceId: { type: Schema.Types.ObjectId, ref: 'Workspace' },
   },
-  { timestamps: true }
+  { timestamps: true, toJSON: { transform: toUserResponse } }
 );
 
 UserSchema.index(
@@ -89,6 +113,6 @@ UserSchema.index(
   { unique: true, sparse: true }
 );
 
-UserSchema.index({ lastActiveAt: -1 });
+UserSchema.index({ 'activity.lastActiveAt': -1 });
 
 export default mongoose.model<IUser>('User', UserSchema);

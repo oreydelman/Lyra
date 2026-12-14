@@ -1,7 +1,7 @@
 import mongoose, { Types } from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
-import User from '../models/User';
+import User, { IUser } from '../models/User';
 import Workspace from '../models/Workspace';
 import WorkspaceMember from '../models/WorkspaceMember';
 import * as userRepository from '../repositories/userRepository';
@@ -95,8 +95,8 @@ export const findPersonalWorkspaceIdForUser = async (
 // Future caching candidate: per-user TTL cache; today this is 1–2 indexed lookups per request.
 export const resolveWorkspaceForRequest = async (userId: string): Promise<Types.ObjectId> => {
   const user = await User.findById(userId)
-    .select('activeWorkspaceId displayCurrency')
-    .lean<{ activeWorkspaceId?: Types.ObjectId; displayCurrency?: string } | null>();
+    .select('activeWorkspaceId preferences.displayCurrency')
+    .lean<Pick<IUser, 'activeWorkspaceId' | 'preferences'> | null>();
 
   if (!user) {
     throw ApiError.internal(`User ${userId} not found while resolving workspace`);
@@ -113,7 +113,7 @@ export const resolveWorkspaceForRequest = async (userId: string): Promise<Types.
     return personal;
   }
 
-  return createPersonalWorkspaceForNewUser(userId, user.displayCurrency);
+  return createPersonalWorkspaceForNewUser(userId, user.preferences?.displayCurrency);
 };
 
 export const setActiveWorkspace = async (

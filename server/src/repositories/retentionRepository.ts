@@ -110,7 +110,7 @@ export const aggregateUserRetention = async (
             0,
           ],
         },
-        activated: { $ne: [{ $ifNull: ['$activatedAt', null] }, null] },
+        activated: { $ne: [{ $ifNull: ['$activity.activatedAt', null] }, null] },
         activationDepth: { $gte: ['$txCount', 2] },
         ageInDays: {
           $floor: { $divide: [{ $subtract: [now, '$createdAt'] }, DAY_MS] },

@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
-import { IUser } from '../models/User';
+import { AnalyticsConsent, IUser } from '../models/User';
 import * as accountRepository from '../repositories/accountRepository';
 import * as budgetRepository from '../repositories/budgetRepository';
 import * as categoryRepository from '../repositories/categoryRepository';
@@ -24,14 +24,14 @@ const EXPORT_VERSION = '1.0' as const;
 export interface ExportedUser {
   email: string;
   name: string;
-  displayCurrency: string;
+  displayCurrency: string | undefined;
   createdAt: Date | undefined;
   acceptedTermsAt: Date | null;
   acceptedPrivacyAt: Date | null;
   consentVersion: string | undefined;
   consentLocale: string | undefined;
   hasCompletedOnboarding: boolean;
-  analyticsConsent: IUser['analyticsConsent'];
+  analyticsConsent: AnalyticsConsent | undefined;
 }
 
 export interface UserExport {
@@ -51,14 +51,14 @@ export interface UserExport {
 const pickExportedUserFields = (user: IUser): ExportedUser => ({
   email: user.email,
   name: user.name,
-  displayCurrency: user.displayCurrency,
+  displayCurrency: user.preferences?.displayCurrency,
   createdAt: user.createdAt,
-  acceptedTermsAt: user.acceptedTermsAt,
-  acceptedPrivacyAt: user.acceptedPrivacyAt,
-  consentVersion: user.consentVersion,
-  consentLocale: user.consentLocale,
-  hasCompletedOnboarding: user.hasCompletedOnboarding,
-  analyticsConsent: user.analyticsConsent,
+  acceptedTermsAt: user.consent?.termsAt ?? null,
+  acceptedPrivacyAt: user.consent?.privacyAt ?? null,
+  consentVersion: user.consent?.version,
+  consentLocale: user.consent?.locale,
+  hasCompletedOnboarding: user.activity?.onboarded === true,
+  analyticsConsent: user.consent?.analytics,
 });
 
 const stripOpsFields = (doc: object): Record<string, unknown> => {

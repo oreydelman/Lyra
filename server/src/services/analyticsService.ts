@@ -15,7 +15,7 @@ export interface UserAnalyticsSnapshot {
 export const captureUserSnapshot = async (
   userId: string
 ): Promise<UserAnalyticsSnapshot | null> => {
-  const user = await User.findById(userId).select('email name picture analyticsConsent').lean();
+  const user = await User.findById(userId).select('email name picture consent.analytics').lean();
 
   if (!user) {
     return null;
@@ -26,7 +26,7 @@ export const captureUserSnapshot = async (
     email: user.email ?? '',
     name: user.name ?? '',
     picture: user.picture ?? '',
-    analyticsConsent: user.analyticsConsent ?? '',
+    analyticsConsent: user.consent?.analytics ?? '',
   };
 };
 

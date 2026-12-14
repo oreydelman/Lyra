@@ -14,7 +14,6 @@ export const getSettingsPaperStyle = (): SxProps<Theme> => ({
 export const getSettingsSidebarStyle = (): SxProps<Theme> => ({
   width: 220,
   flexShrink: 0,
-  overflowY: 'auto',
   p: 1.5,
   backgroundColor: 'background.default',
   borderInlineEnd: 1,
@@ -25,7 +24,6 @@ export const getSettingsPanelStyle = (isSmallScreen: boolean): SxProps<Theme> =>
   flex: 1,
   minWidth: 0,
   minHeight: 0,
-  overflowY: 'auto',
   px: isSmallScreen ? 0 : 3,
   py: 2.5,
 });

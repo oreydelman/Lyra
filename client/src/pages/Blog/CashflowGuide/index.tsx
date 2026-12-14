@@ -9,6 +9,7 @@ import Row from '@/components/shared/layout/containers/Row';
 import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import Footer from '@/components/shared/layout/Footer';
 import { ROUTES } from '@/constants/Routes';
+import { DEFAULT_OG_IMAGE_URL } from '@/constants/Site';
 import CalculatorsCrossLink from '@/pages/Blog/CalculatorsCrossLink';
 import IsraelCallout from '@/pages/Blog/CashflowGuide/IsraelCallout';
 import KeyFactsStrip from '@/pages/Blog/CashflowGuide/KeyFactsStrip';
@@ -63,7 +64,7 @@ const CashflowGuide = () => {
     '@type': 'Article',
     headline: title,
     description: seoDescription,
-    image: 'https://lyra-il.com/og-image.png',
+    image: DEFAULT_OG_IMAGE_URL,
     inLanguage: i18n.language,
     author: { '@type': 'Organization', name: 'Lyra', url: 'https://lyra-il.com' },
     publisher: {

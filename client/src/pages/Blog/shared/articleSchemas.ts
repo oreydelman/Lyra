@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE_URL } from '@/constants/Site';
 import { ArticleFaqItem } from '@/pages/Blog/shared/types';
 
 const SITE_URL = 'https://lyra-il.com';
@@ -19,7 +20,7 @@ export const buildArticleSchema = ({
   '@type': 'Article',
   headline,
   description,
-  image: `${SITE_URL}/og-image.png`,
+  image: DEFAULT_OG_IMAGE_URL,
   inLanguage: 'he',
   author: { '@type': 'Organization', name: 'Lyra', url: SITE_URL },
   publisher: {

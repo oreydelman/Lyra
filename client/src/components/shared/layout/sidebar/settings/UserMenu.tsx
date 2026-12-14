@@ -45,6 +45,7 @@ const UserMenu = () => {
     <>
       <AccountMenu
         name={user.name}
+        badge={user.isPremium ? t('user:premium.badge') : undefined}
         email={user.email}
         photoSrc={user.picture}
         items={accountActions}

@@ -19,6 +19,7 @@ import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
 import { AdminUserDto } from '@/types/Admin';
 
+import { LAZY_AVATAR_SLOT_PROPS } from './avatarImageProps';
 import PremiumFilterToggle, { UserFilter } from './PremiumFilterToggle';
 import { useAdminUsers } from './useAdminUsers';
 import { formatDate, formatRelative, getInitials } from './userDisplay';
@@ -173,6 +174,7 @@ const UsersTable = () => {
                   <Row alignItems="center" spacing={1.5}>
                     <Avatar
                       src={user.picture || undefined}
+                      slotProps={LAZY_AVATAR_SLOT_PROPS}
                       sx={{ width: 28, height: 28, fontSize: 12, bgcolor: 'primary.main' }}
                     >
                       {getInitials(user.name)}

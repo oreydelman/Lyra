@@ -2,6 +2,7 @@ import { Avatar, ListItemAvatar, ListItemText, Typography } from '@mui/material'
 import { ReactNode } from 'react';
 
 import { formatTimeAgo } from './activityTime';
+import { LAZY_AVATAR_SLOT_PROPS } from './avatarImageProps';
 import { getInitials } from './getInitials';
 
 interface ActivityUserSummaryProps {
@@ -21,6 +22,7 @@ const ActivityUserSummary = ({
     <ListItemAvatar sx={{ minWidth: 44 }}>
       <Avatar
         src={userAvatar || undefined}
+        slotProps={LAZY_AVATAR_SLOT_PROPS}
         sx={{
           width: 32,
           height: 32,

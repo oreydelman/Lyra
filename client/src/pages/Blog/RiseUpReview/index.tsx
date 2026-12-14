@@ -9,6 +9,7 @@ import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
 import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import Footer from '@/components/shared/layout/Footer';
+import { DEFAULT_OG_IMAGE_URL } from '@/constants/Site';
 import CalculatorsCrossLink from '@/pages/Blog/CalculatorsCrossLink';
 import IntroWithCashflowLink from '@/pages/Blog/RiseUpReview/IntroWithCashflowLink';
 import ProsConsCards from '@/pages/Blog/RiseUpReview/ProsConsCards';
@@ -50,7 +51,7 @@ const RiseUpReview = () => {
     '@type': 'Article',
     headline: title,
     description: seoDescription,
-    image: 'https://lyra-il.com/og-image.png',
+    image: DEFAULT_OG_IMAGE_URL,
     inLanguage: i18n.language,
     author: { '@type': 'Organization', name: 'Lyra', url: 'https://lyra-il.com' },
     publisher: {

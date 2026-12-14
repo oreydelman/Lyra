@@ -2,11 +2,12 @@ import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { ButtonBase, IconButton, Popover, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
-import dayjs, { Dayjs } from 'dayjs';
+import { Dayjs } from 'dayjs';
 import { MouseEvent, useState } from 'react';
 
 import Row from '@/components/shared/layout/containers/Row';
 import MonthGridPanel from '@/components/shared/ui/MonthDateSelector/MonthGridPanel';
+import { MAX_SELECTABLE_DATE, MIN_SELECTABLE_DATE } from '@/constants/dateRange';
 import { useMonthLabels } from '@/hooks/common/useMonthsLabels';
 
 interface DateSelectorProps {
@@ -17,9 +18,6 @@ interface DateSelectorProps {
 const flipIconForRtl = (theme: Theme) =>
   theme.direction === 'rtl' ? 'scaleX(-1)' : 'none';
 
-const MAX_YEAR = dayjs().year();
-const MIN_YEAR = MAX_YEAR - 5;
-
 const MonthDateSelector = ({ value, onChange }: DateSelectorProps) => {
   const monthLabels = useMonthLabels();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -28,8 +26,8 @@ const MonthDateSelector = ({ value, onChange }: DateSelectorProps) => {
 
   const nextMonth = value.add(1, 'month').startOf('month');
   const prevMonth = value.subtract(1, 'month').startOf('month');
-  const isNextDisabled = nextMonth.year() > MAX_YEAR;
-  const isPrevDisabled = prevMonth.year() < MIN_YEAR;
+  const isNextDisabled = nextMonth.isAfter(MAX_SELECTABLE_DATE);
+  const isPrevDisabled = prevMonth.isBefore(MIN_SELECTABLE_DATE);
 
   const goToPrevMonth = () => onChange(prevMonth);
   const goToNextMonth = () => onChange(nextMonth);
@@ -82,8 +80,8 @@ const MonthDateSelector = ({ value, onChange }: DateSelectorProps) => {
       >
         <MonthGridPanel
           value={value}
-          minYear={MIN_YEAR}
-          maxYear={MAX_YEAR}
+          minYear={MIN_SELECTABLE_DATE.year()}
+          maxYear={MAX_SELECTABLE_DATE.year()}
           onSelect={selectMonth}
         />
       </Popover>

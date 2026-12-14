@@ -22,12 +22,9 @@ interface UserRow {
   _id: Types.ObjectId;
   role?: string;
   createdAt: Date;
-  hasCompletedOnboarding?: boolean;
-  activatedAt?: Date;
-  acceptedTermsAt?: Date | null;
-  analyticsConsent?: string;
-  displayCurrency?: string;
-  consentLocale?: string;
+  activity?: { onboarded?: boolean; activatedAt?: Date };
+  consent?: { termsAt?: Date; analytics?: string; locale?: string };
+  preferences?: { displayCurrency?: string };
   providers?: { provider: string }[];
 }
 
@@ -189,12 +186,12 @@ const loadContext = async (db: Db): Promise<Context> => {
   const allUsers = await loadRows<UserRow>(db, 'users', {
     role: 1,
     createdAt: 1,
-    hasCompletedOnboarding: 1,
-    activatedAt: 1,
-    acceptedTermsAt: 1,
-    analyticsConsent: 1,
-    displayCurrency: 1,
-    consentLocale: 1,
+    'activity.onboarded': 1,
+    'activity.activatedAt': 1,
+    'consent.termsAt': 1,
+    'consent.analytics': 1,
+    'consent.locale': 1,
+    'preferences.displayCurrency': 1,
     'providers.provider': 1,
   });
   const users = INCLUDE_ADMINS ? allUsers : allUsers.filter(u => u.role !== 'admin');
@@ -254,7 +251,7 @@ const usersSection = (ctx: Context): Section => {
   const last30 = signups.filter(d => d >= daysAgo(now, 30)).length;
   const prev30 = signups.filter(d => d >= daysAgo(now, 60) && d < daysAgo(now, 30)).length;
   const providers = countBy(users.flatMap(u => (u.providers ?? []).map(p => p.provider)), p => p);
-  const currencies = countBy(users, u => u.displayCurrency ?? 'unknown');
+  const currencies = countBy(users, u => u.preferences?.displayCurrency ?? 'unknown');
   const formatCounts = (counts: Map<string, number>) =>
     topEntries(counts, 5)
       .map(([key, count]) => `${key} ${pct(count, users.length)}`)
@@ -308,14 +305,14 @@ const funnelSection = (ctx: Context): Section => {
     .map(u => firstTx.get(String(u._id))!.getTime() - u.createdAt.getTime())
     .filter(ms => ms >= 0);
   const msToActivation = users
-    .filter(u => u.activatedAt)
-    .map(u => u.activatedAt!.getTime() - u.createdAt.getTime())
+    .filter(u => u.activity?.activatedAt)
+    .map(u => u.activity!.activatedAt!.getTime() - u.createdAt.getTime())
     .filter(ms => ms >= 0);
 
   const steps: [string, number][] = [
     ['Signed up', users.length],
-    ['Completed onboarding', users.filter(u => u.hasCompletedOnboarding).length],
-    ['Activated (activatedAt set)', users.filter(u => u.activatedAt).length],
+    ['Completed onboarding', users.filter(u => u.activity?.onboarded).length],
+    ['Activated (activatedAt set)', users.filter(u => u.activity?.activatedAt).length],
     ['Logged >= 1 transaction', users.filter(u => txCountOf(u) >= 1).length],
     ['Logged >= 2 transactions', users.filter(u => txCountOf(u) >= 2).length],
     ['Logged >= 10 transactions', users.filter(u => txCountOf(u) >= 10).length],
@@ -323,7 +320,7 @@ const funnelSection = (ctx: Context): Section => {
     ['Active on 2+ distinct days', users.filter(u => activeDaysOf(u) >= 2).length],
     ['Active on 7+ distinct days', users.filter(u => activeDaysOf(u) >= 7).length],
   ];
-  const consent = countBy(users, u => u.analyticsConsent ?? 'pending');
+  const consent = countBy(users, u => u.consent?.analytics ?? 'pending');
   const onboardingDone = steps[1][1];
   const withTx = steps[3][1];
 

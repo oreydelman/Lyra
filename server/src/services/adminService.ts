@@ -3,7 +3,7 @@ import { isValidObjectId } from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
 import { ANALYTICS_EVENT_TYPES, AnalyticsEventType } from '../models/AnalyticsEvent';
-import { IUser } from '../models/User';
+import { AnalyticsConsent, IUser } from '../models/User';
 import * as analyticsEventRepository from '../repositories/analyticsEventRepository';
 import { RecentActivityRow } from '../repositories/analyticsEventRepository';
 import * as budgetRepository from '../repositories/budgetRepository';
@@ -91,7 +91,7 @@ export interface AdminUserDto {
   picture?: string;
   role: UserRole;
   isPremium: boolean;
-  analyticsConsent: IUser['analyticsConsent'];
+  analyticsConsent: AnalyticsConsent;
   createdAt: Date;
   totalTransactions: number;
   lastActiveAt?: Date;
@@ -100,7 +100,7 @@ export interface AdminUserDto {
 
 // lastActiveAt is usage tracking, so it is only revealed to users who accepted analytics.
 const getConsentedLastActiveAt = (user: userRepository.AdminUserRow) =>
-  user.analyticsConsent === 'accepted' ? user.lastActiveAt : undefined;
+  user.consent?.analytics === 'accepted' ? user.activity?.lastActiveAt : undefined;
 
 export const getAllUsers = async (): Promise<AdminUserDto[]> => {
   const [users, countsByUser] = await Promise.all([
@@ -116,12 +116,12 @@ export const getAllUsers = async (): Promise<AdminUserDto[]> => {
     email: u.email,
     picture: u.picture,
     role: u.role,
-    isPremium: u.isPremium === true,
-    analyticsConsent: u.analyticsConsent,
+    isPremium: u.premium?.isActive === true,
+    analyticsConsent: u.consent?.analytics ?? 'pending',
     createdAt: u.createdAt,
     totalTransactions: countByUserId.get(u._id.toString()) ?? 0,
     lastActiveAt: getConsentedLastActiveAt(u),
-    hasCompletedOnboarding: u.hasCompletedOnboarding,
+    hasCompletedOnboarding: u.activity?.onboarded === true,
   }));
 };
 
@@ -223,13 +223,14 @@ export const changeUserPremium = async (
     throw ApiError.notFound('User not found');
   }
 
-  if ((target.isPremium === true) === isPremium) {
+  if ((target.premium?.isActive === true) === isPremium) {
     return { id: targetId, isPremium };
   }
 
   const eventType = isPremium ? 'PREMIUM_GRANTED' : 'PREMIUM_REVOKED';
   await userActivityRepository.createEvent(actorId, actor?.name ?? '', eventType, targetId);
-  await userRepository.updatePremium(targetId, isPremium);
+  const applyPremium = isPremium ? userRepository.grantPremium : userRepository.revokePremium;
+  await applyPremium(targetId);
 
   return { id: targetId, isPremium };
 };

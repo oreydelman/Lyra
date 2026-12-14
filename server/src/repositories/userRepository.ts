@@ -32,7 +32,7 @@ export const saveUser = async (
 ): Promise<IUser> => user.save({ session });
 
 export const updateLastLogin = async (userId: string) =>
-  User.findByIdAndUpdate(userId, { lastLoginAt: new Date() }, { new: true });
+  User.findByIdAndUpdate(userId, { 'activity.lastLoginAt': new Date() }, { new: true });
 
 export const deleteUserById = (id: string, session?: ClientSession) =>
   User.findByIdAndDelete(id).session(session ?? null);
@@ -62,10 +62,10 @@ export const countCreatedSince = async (since: Date): Promise<number> =>
   User.countDocuments({ createdAt: { $gte: since } });
 
 export const countActiveSince = async (since: Date): Promise<number> =>
-  User.countDocuments({ lastActiveAt: { $gte: since } });
+  User.countDocuments({ 'activity.lastActiveAt': { $gte: since } });
 
 export const countActivated = async (): Promise<number> =>
-  User.countDocuments({ activatedAt: { $exists: true, $ne: null } });
+  User.countDocuments({ 'activity.activatedAt': { $exists: true, $ne: null } });
 
 export interface AdminUserRow {
   _id: Types.ObjectId;
@@ -73,17 +73,18 @@ export interface AdminUserRow {
   email: string;
   picture?: string;
   role: UserRole;
-  isPremium?: boolean;
-  analyticsConsent: IUser['analyticsConsent'];
+  premium?: IUser['premium'];
+  consent?: IUser['consent'];
+  activity?: IUser['activity'];
   createdAt: Date;
-  lastActiveAt?: Date;
-  hasCompletedOnboarding: boolean;
 }
 
 export const findAllForAdmin = async (): Promise<AdminUserRow[]> =>
   User.find()
     .sort({ createdAt: -1 })
-    .select('name email picture role isPremium analyticsConsent createdAt lastActiveAt hasCompletedOnboarding')
+    .select(
+      'name email picture role createdAt premium.isActive consent.analytics activity.lastActiveAt activity.onboarded'
+    )
     .lean<AdminUserRow[]>();
 
 export const findRoleById = async (userId: string): Promise<UserRole | null> => {
@@ -93,42 +94,56 @@ export const findRoleById = async (userId: string): Promise<UserRole | null> => 
 };
 
 export const findIsPremiumById = async (userId: string): Promise<boolean> => {
-  const user = await User.findById(userId).select('isPremium').lean<{ isPremium?: boolean }>();
+  const user = await User.findById(userId)
+    .select('premium.isActive')
+    .lean<Pick<IUser, 'premium'>>();
 
-  return user?.isPremium === true;
+  return user?.premium?.isActive === true;
 };
 
 export const markPremiumGiftSeen = async (userId: string) =>
-  User.updateOne({ _id: userId, premiumGiftSeenAt: null }, { $set: { premiumGiftSeenAt: new Date() } });
+  User.updateOne(
+    { _id: userId, 'seen.premiumGiftAt': null },
+    { $set: { 'seen.premiumGiftAt': new Date() } }
+  );
 
-export const updatePremium = async (userId: string, isPremium: boolean) =>
-  User.updateOne({ _id: userId }, { $set: { isPremium } });
+export const grantPremium = async (userId: string) =>
+  User.updateOne(
+    { _id: userId },
+    {
+      $set: { 'premium.isActive': true, 'premium.grantedAt': new Date() },
+      $unset: { 'seen.premiumGiftAt': 1 },
+    }
+  );
+
+export const revokePremium = async (userId: string) =>
+  User.updateOne({ _id: userId }, { $set: { 'premium.isActive': false } });
 
 export const updateRole = async (userId: string, role: UserRole) =>
   User.updateOne({ _id: userId }, { $set: { role } });
 
 export const updatePreferences = async (userId: string, displayCurrency: string) =>
-  User.findByIdAndUpdate(userId, { displayCurrency }, { new: true });
+  User.findByIdAndUpdate(userId, { 'preferences.displayCurrency': displayCurrency }, { new: true });
 
 export const markFeedbackSurveySeen = async (userId: string) =>
   User.findByIdAndUpdate(
     userId,
-    { feedbackSurveySeenAt: new Date() },
+    { 'seen.feedbackSurveyAt': new Date() },
     { new: true }
   );
 
 export const markMonthlyReportSeen = async (userId: string, month: string) =>
   User.findByIdAndUpdate(
     userId,
-    { lastMonthlyReportSeenMonth: month },
+    { 'seen.monthlyReportMonth': month },
     { new: true }
   );
 
 export const markAnnouncementSeen = async (userId: string, announcementId: string) =>
-  User.updateOne({ _id: userId }, { $addToSet: { seenAnnouncementIds: announcementId } });
+  User.updateOne({ _id: userId }, { $addToSet: { 'seen.announcementIds': announcementId } });
 
 export const findAnnouncementState = async (userId: string) =>
-  User.findById(userId).select('createdAt seenAnnouncementIds').lean();
+  User.findById(userId).select('createdAt seen.announcementIds').lean();
 
 export const updateAnalyticsConsent = async (
   userId: string,
@@ -136,7 +151,7 @@ export const updateAnalyticsConsent = async (
 ) =>
   User.findByIdAndUpdate(
     userId,
-    { analyticsConsent, analyticsConsentUpdatedAt: new Date() },
+    { 'consent.analytics': analyticsConsent, 'consent.analyticsUpdatedAt': new Date() },
     { new: true }
   );
 
@@ -146,8 +161,8 @@ export const updateOnboarding = async (userId: string) =>
     [
       {
         $set: {
-          hasCompletedOnboarding: true,
-          activatedAt: { $ifNull: ['$activatedAt', new Date()] },
+          'activity.onboarded': true,
+          'activity.activatedAt': { $ifNull: ['$activity.activatedAt', new Date()] },
         },
       },
     ],
@@ -174,12 +189,12 @@ export const acceptTerms = async ({
   return User.findByIdAndUpdate(
     userId,
     {
-      acceptedTermsAt: now,
-      acceptedPrivacyAt: now,
-      consentVersion: version,
-      consentLocale: locale,
-      consentIp: ip,
-      consentUserAgent: userAgent,
+      'consent.termsAt': now,
+      'consent.privacyAt': now,
+      'consent.version': version,
+      'consent.locale': locale,
+      'consent.ip': ip,
+      'consent.userAgent': userAgent,
     },
     { new: true }
   );

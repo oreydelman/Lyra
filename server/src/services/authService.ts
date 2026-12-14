@@ -57,7 +57,7 @@ const registerNewUserAtomically = async (
 
     const workspaceId = await createPersonalWorkspaceForNewUser(
       userId,
-      created.displayCurrency,
+      created.preferences?.displayCurrency,
       session
     );
     await createDefaultEntitiesForNewUser(userId, workspaceId, session);
@@ -172,7 +172,7 @@ export const loginAsDevUser = async () => {
     subject: user._id.toString(),
   });
 
-  const showTerms = !user.acceptedTermsAt || user.consentVersion !== CURRENT_TERMS_VERSION;
+  const showTerms = !user.consent?.termsAt || user.consent.version !== CURRENT_TERMS_VERSION;
 
   return { token, user, showTerms };
 };
@@ -217,7 +217,7 @@ export const loginWithGoogle = async (googleToken: string) => {
     subject: user._id.toString(),
   });
 
-  const showTerms = !user.acceptedTermsAt || user.consentVersion !== CURRENT_TERMS_VERSION;
+  const showTerms = !user.consent?.termsAt || user.consent.version !== CURRENT_TERMS_VERSION;
 
   return { token, user, showTerms };
 };

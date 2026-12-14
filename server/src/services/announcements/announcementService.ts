@@ -12,7 +12,7 @@ export const findVisibleAnnouncements = async (userId: string, now = new Date())
     return [];
   }
 
-  const seenIds = new Set(user.seenAnnouncementIds ?? []);
+  const seenIds = new Set(user.seen?.announcementIds ?? []);
 
   return selectVisibleAnnouncements(ANNOUNCEMENTS, user.createdAt, now).map(announcement => ({
     announcement,

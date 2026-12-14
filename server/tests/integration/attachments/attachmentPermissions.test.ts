@@ -43,7 +43,7 @@ describe('who may upload', () => {
 
   it('rejects a user whose premium flag is explicitly false', async () => {
     const world = await createWorld();
-    await User.updateOne({ _id: world.id }, { isPremium: false });
+    await User.updateOne({ _id: world.id }, { 'premium.isActive': false });
     const transactionId = await createTransactionFor(world);
 
     const res = await uploadAttachment(world.id, transactionId, pdfBytes());

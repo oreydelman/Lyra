@@ -52,7 +52,7 @@ export const deleteAttachment = (userId: string, transactionId: string, fileId: 
     .set('Authorization', bearer(signTestToken({ userId })));
 
 export const setPremium = (userId: string, isPremium: boolean) =>
-  User.updateOne({ _id: userId }, { isPremium });
+  User.updateOne({ _id: userId }, { 'premium.isActive': isPremium });
 
 export const countStoredFiles = () => storedFiles.size;
 

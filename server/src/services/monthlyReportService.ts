@@ -74,7 +74,7 @@ export const getEligibility = async (
 ): Promise<EligibilityResult> => {
   const user = await userRepository.findById(userId);
 
-  if (!user || user.lastMonthlyReportSeenMonth === month) {
+  if (!user || user.seen?.monthlyReportMonth === month) {
     return { shouldShow: false };
   }
 

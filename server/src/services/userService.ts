@@ -160,7 +160,7 @@ const buildDeletionSnapshot = (
     wantsReply: feedback?.wantsReply ?? false,
     transactionCount,
     daysSinceSignup,
-    hadCompletedOnboarding: !!user.hasCompletedOnboarding,
+    hadCompletedOnboarding: !!user.activity?.onboarded,
     locale: feedback?.locale ?? 'he',
   };
 };

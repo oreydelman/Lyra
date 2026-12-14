@@ -7,6 +7,7 @@ export interface UserDto {
   picture?: string;
   role: UserRole;
   isPremium?: boolean;
+  premiumGrantedAt?: string | null;
   premiumGiftSeenAt?: string | null;
   acceptedTermsAt?: string;
   consentVersion?: string;

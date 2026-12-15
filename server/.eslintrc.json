@@ -47,6 +47,36 @@
   "overrides": [
     {
       "files": [
+        "src/controllers/**/*.ts",
+        "src/routes/**/*.ts"
+      ],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/repositories/**",
+                  "**/models/*"
+                ],
+                "allowTypeImports": true,
+                "message": "Controllers and routes reach data only through a service."
+              }
+            ]
+          }
+        ],
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "TryStatement",
+            "message": "No try/catch here: the error middleware handles it."
+          }
+        ]
+      }
+    },
+    {
+      "files": [
         "src/mcp/tools/**/*.ts"
       ],
       "rules": {

@@ -1,0 +1,50 @@
+{
+  "rules": {
+    "curly": ["error", "all"],
+    "func-style": ["error", "expression"],
+    "padding-line-between-statements": [
+      "error",
+      { "blankLine": "always", "prev": "*", "next": ["if", "return"] }
+    ],
+    "react/no-multi-comp": "error",
+    "@typescript-eslint/no-explicit-any": "error",
+    "max-lines-per-function": ["error", { "max": 40, "skipComments": true }],
+    "@typescript-eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@mui/material",
+            "importNames": ["TextField"],
+            "message": "Use the shared TextInput instead of TextField."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "VariableDeclarator[id.name=/^handle[A-Z]/]",
+        "message": "Name the function after what it does, not handle*."
+      },
+      {
+        "selector": "Property[key.name=/^overflowY?$/][value.value=/^(auto|scroll)$/]",
+        "message": "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.tsx"],
+      "rules": { "max-lines-per-function": ["error", { "max": 150, "skipComments": true }] }
+    },
+    {
+      "files": ["**/use[A-Z]*.ts"],
+      "rules": { "max-lines-per-function": ["error", { "max": 100, "skipComments": true }] }
+    },
+    {
+      "files": ["**/*Style.ts", "**/styles.ts", "**/*Theme.ts"],
+      "rules": { "max-lines-per-function": "off" }
+    }
+  ]
+}

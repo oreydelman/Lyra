@@ -3,7 +3,9 @@
   "private": true,
   "workspaces": ["client", "server", "shared"],
   "scripts": {
-    "build:server": "npm run build -w shared && npm run build -w server"
+    "build:server": "npm run build -w shared && npm run build -w server",
+    "lint:rules": "node scripts/lint-rules.mjs",
+    "lint:rules:update": "node scripts/lint-rules.mjs --update"
   },
   "dependencies": {
     "zod": "3.25.76"

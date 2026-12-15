@@ -1,0 +1,58 @@
+{
+  "rules": {
+    "curly": ["error", "all"],
+    "func-style": ["error", "expression"],
+    "padding-line-between-statements": [
+      "error",
+      { "blankLine": "always", "prev": "*", "next": ["if", "return"] }
+    ],
+    "@typescript-eslint/no-explicit-any": "error",
+    "max-lines-per-function": ["error", { "max": 40, "skipComments": true }],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "VariableDeclarator[id.name=/^handle[A-Z]/]",
+        "message": "Name the function after what it does, not handle*."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/{controllers,services,repositories}/**/*.ts"],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "VariableDeclarator[id.name=/^handle[A-Z]/]",
+            "message": "Name the function after what it does, not handle*."
+          },
+          {
+            "selector": "NewExpression[callee.name='Error']",
+            "message": "Throw an ApiError instead of new Error()."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/services/**/*.ts"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/models/*"],
+                "allowTypeImports": true,
+                "message": "Services reach the database through a repository. Use `import type` for types."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["tests/**/*.ts", "scripts/**/*.ts", "**/*Prompt.ts"],
+      "rules": { "max-lines-per-function": "off" }
+    }
+  ]
+}

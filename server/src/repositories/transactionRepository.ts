@@ -223,6 +223,23 @@ export const deleteByTemplateIdFromDate = (
     date: { $gte: fromDate },
   });
 
+export const findAccountIdsByTemplateIdFromDate = async (
+  templateId: string,
+  fromDate: Date,
+  workspaceId: string
+) => {
+  const rows = await Transaction.find({
+    templateId: new Types.ObjectId(templateId),
+    workspaceId: new Types.ObjectId(workspaceId),
+    date: { $gte: fromDate },
+  })
+    .select('account fromAccount toAccount')
+    .lean<Pick<ITransaction, 'account' | 'fromAccount' | 'toAccount'>[]>()
+    .exec();
+
+  return rows.flatMap(row => [row.account, row.fromAccount, row.toAccount]).map(id => id?.toString());
+};
+
 export const findOneByTemplateAndMonth = (
   templateId: string,
   workspaceId: string,

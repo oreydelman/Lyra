@@ -7,7 +7,7 @@ interface BadgeConfig {
   color: string;
 }
 
-interface AdminStatCardProps {
+export interface AdminStatCardProps {
   label: string;
   value: number | string;
   sub?: string;

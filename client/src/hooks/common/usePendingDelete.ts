@@ -1,19 +1,17 @@
-import { useQueryClient } from '@tanstack/react-query';
+import { QueryClient, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
-import { ApiResponse, PaginationMeta } from '@/hooks/common/useFetch';
+import { removeTransactionFromCache } from '@/hooks/common/transactionCacheSnapshot';
 import { useSnackbar } from '@/providers/SnackbarProvider';
-import { ExpandedTransactionDto, TransactionDto } from '@/types/Transaction';
-
-type CacheSnapshot = [readonly unknown[], ApiResponse<{ data: TransactionDto[]; pagination?: PaginationMeta }> | undefined][];
+import { ExpandedTransactionDto } from '@/types/Transaction';
 
 interface PendingDelete {
   transactionId: string;
   executeDelete: () => Promise<void>;
   restoreCache: () => void;
-  buildDeleteUrl: string;
+  deleteUrl: string;
 }
 
 const UNDO_DURATION = 5000;
@@ -25,189 +23,115 @@ export const usePendingDelete = () => {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRef = useRef<PendingDelete | null>(null);
 
-  const clearTimer = () => {
+  const takePending = useCallback(() => {
+    const pending = pendingRef.current;
+
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
-  };
 
-  const invalidateAfterDelete = async () => {
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: queryKeys.allTransactions() }),
-      queryClient.invalidateQueries({ queryKey: ['transactionSummary'] }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.quickChips() }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.categories() }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.accounts() }),
-    ]);
-  };
+    pendingRef.current = null;
 
-  const flushPendingDelete = useCallback(async () => {
-    const pending = pendingRef.current;
+    return pending;
+  }, []);
+
+  const commitPendingDelete = useCallback(async () => {
+    const pending = takePending();
+    setPendingDelete(null);
 
     if (!pending) {
-      return;
+      return true;
     }
-
-    clearTimer();
-    pendingRef.current = null;
-    setPendingDelete(null);
 
     try {
       await pending.executeDelete();
-      await invalidateAfterDelete();
+      await invalidateAfterDelete(queryClient);
+
+      return true;
     } catch {
       pending.restoreCache();
-      alertError('');
+
+      return false;
     }
-  }, []);
-
-  const snapshotAndRemoveFromCache = (transactionId: string): CacheSnapshot => {
-    const snapshot: CacheSnapshot = [];
-
-    const queries = queryClient.getQueriesData<
-      ApiResponse<{ data: TransactionDto[]; pagination?: PaginationMeta }>
-    >({ queryKey: queryKeys.allTransactions() });
-
-    for (const [key, data] of queries) {
-      snapshot.push([key, data ? structuredClone(data) : undefined]);
-
-      if (!data?.data?.data || !Array.isArray(data.data.data)) {
-        continue;
-      }
-
-      queryClient.setQueryData(key, {
-        ...data,
-        data: {
-          ...data.data,
-          data: data.data.data.filter(
-            (tx: TransactionDto) => tx._id !== transactionId && (tx as ExpandedTransactionDto).originalId !== transactionId
-          ),
-          pagination: data.data.pagination
-            ? { ...data.data.pagination, total: Math.max(0, data.data.pagination.total - 1) }
-            : undefined,
-        },
-      });
-    }
-
-    return snapshot;
-  };
-
-  const restoreCacheFromSnapshot = (snapshot: CacheSnapshot) => {
-    for (const [key, data] of snapshot) {
-      queryClient.setQueryData(key, data);
-    }
-  };
+  }, [queryClient, takePending]);
 
   const triggerDelete = useCallback(
     async (transaction: ExpandedTransactionDto, deleteAction: () => Promise<void>) => {
-      if (pendingRef.current) {
-        await flushPendingDelete();
+      const isPreviousDeleted = await commitPendingDelete();
+
+      if (!isPreviousDeleted) {
+        alertError('');
       }
 
       const transactionId = transaction.originalId ?? transaction._id;
-      const snapshot = snapshotAndRemoveFromCache(transactionId);
-
-      const restoreCache = () => restoreCacheFromSnapshot(snapshot);
-
-      const buildDeleteUrl = `${import.meta.env.VITE_API_URL}${API_ROUTES.TRANSACTIONS}/${transactionId}`;
-
       const pending: PendingDelete = {
         transactionId,
         executeDelete: deleteAction,
-        restoreCache,
-        buildDeleteUrl,
+        restoreCache: removeTransactionFromCache(queryClient, transactionId),
+        deleteUrl: `${import.meta.env.VITE_API_URL}${API_ROUTES.TRANSACTIONS}/${transactionId}`,
       };
 
       pendingRef.current = pending;
       setPendingDelete(pending);
 
-      timeoutRef.current = setTimeout(async () => {
-        if (pendingRef.current?.transactionId !== transactionId) {
-          return;
-        }
-
-        pendingRef.current = null;
-        setPendingDelete(null);
-
-        try {
-          await deleteAction();
-          await invalidateAfterDelete();
-        } catch {
-          restoreCache();
+      timeoutRef.current = setTimeout(() => {
+        if (pendingRef.current?.transactionId === transactionId) {
+          void commitPendingDelete();
         }
       }, UNDO_DURATION);
     },
-    [flushPendingDelete]
+    [commitPendingDelete, queryClient, alertError]
   );
 
   const undoDelete = useCallback(() => {
-    const pending = pendingRef.current;
-
-    if (!pending) {
-      return;
-    }
-
-    clearTimer();
-    pending.restoreCache();
-    pendingRef.current = null;
+    takePending()?.restoreCache();
     setPendingDelete(null);
-  }, []);
+  }, [takePending]);
 
   const onExpire = useCallback(async () => {
-    const pending = pendingRef.current;
-
-    if (!pending) {
-      return;
-    }
-
-    clearTimer();
-    pendingRef.current = null;
-    setPendingDelete(null);
-
-    try {
-      await pending.executeDelete();
-      await invalidateAfterDelete();
-    } catch {
-      pending.restoreCache();
-    }
-  }, []);
+    await commitPendingDelete();
+  }, [commitPendingDelete]);
 
   useEffect(() => {
     const flushOnUnload = () => {
       const pending = pendingRef.current;
 
-      if (!pending) {
-        return;
+      if (pending) {
+        sendDeleteOnUnload(pending.deleteUrl);
+        pendingRef.current = null;
       }
-
-      const token = localStorage.getItem('token');
-
-      fetch(pending.buildDeleteUrl, {
-        method: 'DELETE',
-        keepalive: true,
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-      });
-
-      pendingRef.current = null;
     };
 
     window.addEventListener('beforeunload', flushOnUnload);
 
     return () => {
       window.removeEventListener('beforeunload', flushOnUnload);
-      const pending = pendingRef.current;
-
-      if (pending) {
-        clearTimer();
-        pendingRef.current = null;
-        pending.executeDelete().then(() => invalidateAfterDelete());
-      }
+      void takePending()
+        ?.executeDelete()
+        .then(() => invalidateAfterDelete(queryClient));
     };
-  }, []);
+  }, [queryClient, takePending]);
 
   return { pendingDelete, triggerDelete, undoDelete, onExpire };
 };
+
+const invalidateAfterDelete = (queryClient: QueryClient) =>
+  Promise.all([
+    queryClient.invalidateQueries({ queryKey: queryKeys.allTransactions() }),
+    queryClient.invalidateQueries({ queryKey: ['transactionSummary'] }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.quickChips() }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.categories() }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.accounts() }),
+  ]);
+
+// The page is closing, so only a keepalive request can still reach the server.
+const sendDeleteOnUnload = (deleteUrl: string) =>
+  fetch(deleteUrl, {
+    method: 'DELETE',
+    keepalive: true,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem('token')}`,
+      'Content-Type': 'application/json',
+    },
+  });

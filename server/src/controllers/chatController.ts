@@ -32,15 +32,13 @@ export const sendMessage = asyncHandler(async (req: Request, res: Response) => {
     message: responseText,
     model,
     parsed,
-  } = await chatService.chat(
-    req.userId,
-    message.trim(),
+  } = await chatService.chat({
+    userId: req.userId,
+    message: message.trim(),
     conversationHistory,
-    currentDate,
-    currentYear,
-    currentMonth,
-    isAdmin
-  );
+    date: { currentDate, currentYear, currentMonth },
+    isAdmin,
+  });
 
   return ApiResponse.ok(res, {
     message: responseText,

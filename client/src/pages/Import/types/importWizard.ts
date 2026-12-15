@@ -32,3 +32,31 @@ export interface WizardSettings {
   cardAssignments: Record<string, string>;
   dateFilter: { from: string; to: string } | null;
 }
+
+export interface BulkAssignState {
+  name: string;
+  indices: number[];
+  categoryId: string;
+}
+
+export interface BulkRenameState {
+  oldName: string;
+  newName: string;
+  indices: number[];
+}
+
+export interface CategorizeViewProps {
+  rows: WizardRow[];
+  hasRefunds: boolean;
+  activeTab: 'expense' | 'income';
+  onTabChange: (tab: 'expense' | 'income') => void;
+  onAssign: (categoryId: string, indices: number[]) => void;
+  onRenameRow: (index: number, name: string) => void;
+  onDeleteRows: (indices: number[]) => void;
+  bulkAssign: BulkAssignState | null;
+  onConfirmBulkAssign: () => void;
+  onDismissBulkAssign: () => void;
+  bulkRename: BulkRenameState | null;
+  onConfirmBulkRename: () => void;
+  onDismissBulkRename: () => void;
+}

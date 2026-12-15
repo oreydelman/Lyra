@@ -1,9 +1,7 @@
 import { Request, Response } from 'express';
 
-import { ApiError } from '../errors/ApiError';
 import { ApiResponse } from '../http/ApiResponse';
 import { asyncHandler } from '../middlewares/asyncHandler';
-import * as accountRepository from '../repositories/accountRepository';
 import {
   ApproveDTO,
   ShortcutAndroidTransactionDTO,
@@ -12,8 +10,7 @@ import {
 } from '../schemas/shortcutSchemas';
 import * as shortcutService from '../services/shortcutService';
 import * as automationTransactionService from '../services/transactions/automationTransactionService';
-import * as transactionService from '../services/transactions/transactionService';
-import { resolveWorkspaceForRequest } from '../services/workspaceService';
+import * as shortcutTransactionService from '../services/transactions/shortcutTransactionService';
 
 const toDisplayName = (category: shortcutService.ShortcutCategory) => {
   if (!category.workspaceName || category.isPersonal) {
@@ -93,30 +90,9 @@ export const getShortcutCategories = asyncHandler(async (req: Request, res: Resp
 });
 
 export const createShortcutTransaction = asyncHandler(async (req: Request, res: Response) => {
-  const { amount, merchant, date, categoryId, note } = req.validatedBody as ShortcutTransactionDTO;
-
-  const workspaceId = categoryId
-    ? await shortcutService.resolveWorkspaceForCategory(req.userId, categoryId)
-    : (await resolveWorkspaceForRequest(req.userId)).toString();
-
-  const primary = await accountRepository.findPrimary(workspaceId);
-
-  if (!primary) {
-    throw ApiError.badRequest('No primary account found for this workspace');
-  }
-
-  const result = await transactionService.create(
-    {
-      type: 'Expense',
-      amount,
-      date,
-      categoryId,
-      note,
-      name: merchant,
-      accountId: primary._id.toString(),
-    },
+  const result = await shortcutTransactionService.createShortcutTransaction(
     req.userId,
-    workspaceId
+    req.validatedBody as ShortcutTransactionDTO
   );
 
   return ApiResponse.created(res, { id: result.transaction._id });

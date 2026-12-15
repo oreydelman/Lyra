@@ -253,6 +253,21 @@ export const setBalanceCheckpoint = async (
   return syncAccountBalance(workspaceId, accountId);
 };
 
+export const syncBalancesFor = async (
+  workspaceId: string,
+  accountIds: (string | undefined)[]
+) => {
+  const unique = [...new Set(accountIds.filter(Boolean))] as string[];
+
+  const results = await Promise.allSettled(unique.map(id => syncAccountBalance(workspaceId, id)));
+
+  results.forEach((result, index) => {
+    if (result.status === 'rejected') {
+      console.error(`Balance sync failed for account ${unique[index]}:`, result.reason);
+    }
+  });
+};
+
 // Called from the auth flow at login (before workspaceContextMiddleware runs), so we bridge userId→workspaceId here.
 export const syncAllAccountsForUser = async (userId: string) => {
   const workspaceId = (await getActiveWorkspaceIdOrThrow(userId)).toString();

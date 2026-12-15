@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import Account from '../../../src/models/Account';
 import RecurringTemplate from '../../../src/models/RecurringTemplate';
 import Transaction from '../../../src/models/Transaction';
+import { syncAccountBalance } from '../../../src/services/balanceService';
 import { generatePendingTransactions } from '../../../src/services/recurringTemplateService';
 import { asUser } from '../helpers/api';
 import { createWorld, World } from '../helpers/factories';
@@ -299,13 +301,57 @@ describe('changing one occurrence versus the series', () => {
     const templateId = res.body.data.template._id;
 
     await asUser(world.id).post(`/api/recurring-templates/${templateId}/deactivate-from`, {
-      fromDate: '2026-01-20',
+      fromDate: '2026-01-15',
     });
 
     const template = await RecurringTemplate.findById(templateId).lean();
 
     expect(template?.isActive).toBe(false);
     expect(await Transaction.countDocuments({ templateId })).toBe(0);
+  });
+
+  it('"this and future" delete keeps the earlier month\'s own row when a later row was moved into it', async () => {
+    const world = await createWorld();
+    const res = await createWithTransactions(world);
+    const templateId = res.body.data.template._id;
+    const [, , , april] = await Transaction.find({ templateId }).sort({ date: 1 });
+
+    await asUser(world.id).put(`/api/transactions/${april._id}`, { date: '2026-03-31' });
+    await asUser(world.id).post(`/api/recurring-templates/${templateId}/deactivate-from`, {
+      fromDate: '2026-03-31T00:00:00.000Z',
+    });
+
+    expect(await generatedDates(templateId)).toEqual(['2026-01-15', '2026-02-15', '2026-03-15']);
+  });
+
+  it('"this and future" delete from the first month removes a first row that was moved earlier', async () => {
+    const world = await createWorld();
+    const res = await createWithTransactions(world, { startDate: '2026-03-15' });
+    const templateId = res.body.data.template._id;
+    const [first] = await Transaction.find({ templateId }).sort({ date: 1 });
+
+    await asUser(world.id).put(`/api/transactions/${first._id}`, { date: '2026-03-10' });
+    await asUser(world.id).post(`/api/recurring-templates/${templateId}/deactivate-from`, {
+      fromDate: '2026-03-10T00:00:00.000Z',
+    });
+
+    expect(await Transaction.countDocuments({ templateId })).toBe(0);
+    expect((await RecurringTemplate.findById(templateId).lean())?.isActive).toBe(false);
+  });
+
+  it('"this and future" delete brings the account balance back right away', async () => {
+    const world = await createWorld();
+    const res = await createWithTransactions(world);
+    const templateId = res.body.data.template._id;
+
+    await syncAccountBalance(world.workspaceId, world.accountId);
+    expect((await Account.findById(world.accountId).lean())?.balance).toBe(-100000);
+
+    await asUser(world.id).post(`/api/recurring-templates/${templateId}/deactivate-from`, {
+      fromDate: '2026-08-15',
+    });
+
+    expect((await Account.findById(world.accountId).lean())?.balance).toBe(-70000);
   });
 
   it('"this and future" edit ends the old series and starts a new one with the changes', async () => {

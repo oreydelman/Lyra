@@ -32,7 +32,7 @@ import * as accountService from '../accountService';
 import * as analyticsService from '../analyticsService';
 import * as attachmentService from '../attachmentService';
 import { findScheduledTransactions } from '../balance/findScheduledTransactions';
-import { computeAccountBalance, getBalanceForecast, syncAccountBalance } from '../balanceService';
+import { computeAccountBalance, getBalanceForecast, syncBalancesFor } from '../balanceService';
 import { confirmsAwaitingBill } from '../bills/billApproval';
 import { assertRefsBelongToWorkspace } from '../workspaceRefsService';
 import { buildCalendarDays, flattenEvents } from './buildCalendarDays';
@@ -46,18 +46,6 @@ import {
 } from './typeChange';
 
 dayjs.extend(utc);
-
-const syncBalanceFor = async (workspaceId: string, accountIds: (string | undefined)[]) => {
-  const unique = [...new Set(accountIds.filter(Boolean))] as string[];
-
-  const results = await Promise.allSettled(unique.map(id => syncAccountBalance(workspaceId, id)));
-
-  results.forEach((result, index) => {
-    if (result.status === 'rejected') {
-      console.error(`Balance sync failed for account ${unique[index]}:`, result.reason);
-    }
-  });
-};
 
 type TxWithEffective = ITransactionPopulated & {
   effectiveYear: number;
@@ -329,7 +317,7 @@ export const create = async (
   const created = await transactionRepository.insert(mapped);
 
   invalidateQuickChipsCache(workspaceId);
-  await syncBalanceFor(workspaceId, [data.accountId, data.fromAccountId, data.toAccountId]);
+  await syncBalancesFor(workspaceId, [data.accountId, data.fromAccountId, data.toAccountId]);
   const accounts = await accountService.findAll(workspaceId);
 
   void Promise.all([
@@ -430,7 +418,7 @@ export const update = async (
   }
 
   invalidateQuickChipsCache(workspaceId);
-  await syncBalanceFor(workspaceId, [
+  await syncBalancesFor(workspaceId, [
     existing.account?._id.toString(),
     existing.fromAccount?._id.toString(),
     existing.toAccount?._id.toString(),
@@ -485,7 +473,7 @@ export const deleteTransaction = async (id: string, workspaceId: string, userId:
 
   await attachmentService.deleteFiles((existing.attachments ?? []).map(file => file.fileId));
   invalidateQuickChipsCache(workspaceId);
-  await syncBalanceFor(workspaceId, [
+  await syncBalancesFor(workspaceId, [
     existing.account?._id.toString(),
     existing.fromAccount?._id.toString(),
     existing.toAccount?._id.toString(),

@@ -32,6 +32,8 @@ const CollapsibleSection = ({
         </Typography>
         <IconButton
           size="small"
+          aria-label={title}
+          aria-expanded={isOpen}
           sx={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s' }}
         >
           <ExpandMoreIcon fontSize="small" />

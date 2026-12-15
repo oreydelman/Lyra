@@ -26,6 +26,7 @@ import {
 } from '@/pages/Import/steps/confirmSummary/styles';
 import SummaryEntityCard from '@/pages/Import/steps/confirmSummary/SummaryEntityCard';
 import { SINGLE_CARD_KEY, WizardRow } from '@/pages/Import/types/importWizard';
+import { hasMultipleCards } from '@/pages/Import/utils/cardKeys';
 import { getAccountDisplayName } from '@/utils/entities/account';
 import { getPaymentMethodDisplayName } from '@/utils/entities/paymentMethod';
 
@@ -106,7 +107,7 @@ const ConfirmStep = () => {
 
   const account = accounts.find(a => a._id === settings.accountId);
   const AccountIcon = (account?.icon && bankAccountIconMap[account.icon]) || AccountBalanceIcon;
-  const isMultiCard = cards.length >= 2;
+  const isMultiCard = hasMultipleCards(cards);
   const singlePaymentMethodId = settings.cardAssignments[SINGLE_CARD_KEY];
   const singlePaymentMethod = paymentMethods.find(pm => pm._id === singlePaymentMethodId);
   const dateRange = settings.dateFilter ?? preview?.dateRange;

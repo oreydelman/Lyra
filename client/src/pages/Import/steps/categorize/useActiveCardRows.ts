@@ -2,10 +2,11 @@ import { useMemo } from 'react';
 
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
 import { WizardRow } from '@/pages/Import/types/importWizard';
+import { hasMultipleCards } from '@/pages/Import/utils/cardKeys';
 
 export const useActiveCardRows = () => {
   const { rows, cards, activeCardIndex } = useImportWizard();
-  const isMultiCard = cards.length >= 2;
+  const isMultiCard = hasMultipleCards(cards);
   const activeCardKey = isMultiCard ? cards[activeCardIndex] : null;
 
   const globalIndices = useMemo(() => {

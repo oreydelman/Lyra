@@ -8,7 +8,6 @@ type TransactionsResponse = ApiResponse<{ data: TransactionDto[]; pagination?: P
 
 type CacheSnapshot = [readonly unknown[], TransactionsResponse | undefined][];
 
-// Returns a function that puts the removed transaction back.
 export const removeTransactionFromCache = (queryClient: QueryClient, transactionId: string) => {
   const snapshot: CacheSnapshot = [];
   const queries = queryClient.getQueriesData<TransactionsResponse>({

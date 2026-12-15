@@ -1,48 +1,21 @@
 import { Request, Response } from 'express';
 
-import { ApiError } from '../errors/ApiError';
 import { ApiResponse } from '../http/ApiResponse';
 import { asyncHandler } from '../middlewares/asyncHandler';
+import { SendChatMessageDTO } from '../schemas/chatSchemas';
 import * as chatService from '../services/chatService';
 
-interface ChatRequest {
-  message: string;
-  conversationHistory?: Array<{ role: string; content: string }>;
-  currentDate?: string;
-  currentYear?: number;
-  currentMonth?: number;
-}
-
 export const sendMessage = asyncHandler(async (req: Request, res: Response) => {
-  const {
-    message,
-    conversationHistory = [],
-    currentDate,
-    currentYear,
-    currentMonth,
-  } = req.body as ChatRequest;
+  const { message, conversationHistory, currentDate, currentYear, currentMonth } =
+    req.validatedBody as SendChatMessageDTO;
 
-  if (!message) {
-    throw ApiError.badRequest('Message is required');
-  }
-
-  const isAdmin = req.userRole === 'admin';
-
-  const {
-    message: responseText,
-    model,
-    parsed,
-  } = await chatService.chat({
+  const reply = await chatService.chat({
     userId: req.userId,
-    message: message.trim(),
+    message,
     conversationHistory,
     date: { currentDate, currentYear, currentMonth },
-    isAdmin,
+    isAdmin: req.userRole === 'admin',
   });
 
-  return ApiResponse.ok(res, {
-    message: responseText,
-    model,
-    parsed,
-  });
+  return ApiResponse.ok(res, reply);
 });

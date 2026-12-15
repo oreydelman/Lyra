@@ -27,23 +27,23 @@ export const AdminDashboard = () => {
 
   usePageHeader(t('title'));
 
-  const { data, isLoading, isError, funnel, funnelMax, adoption, adoptionMax } =
+  const { data, isError, funnel, funnelMax, adoption, adoptionMax } =
     useAdminAnalytics();
 
-  if (isLoading || !data) {
+  if (isError && !data) {
     return (
       <PageLayout hasNaturalHeight spacing={3}>
-        <AdminDashboardSkeleton />
+        <Column sx={{ alignItems: 'center', justifyContent: 'center', minHeight: 300 }}>
+          <Typography color="error">{t('loadError')}</Typography>
+        </Column>
       </PageLayout>
     );
   }
 
-  if (isError) {
+  if (!data) {
     return (
       <PageLayout hasNaturalHeight spacing={3}>
-        <Column sx={{ alignItems: 'center', justifyContent: 'center', minHeight: 300 }}>
-          <Typography color="error">Failed to load analytics</Typography>
-        </Column>
+        <AdminDashboardSkeleton />
       </PageLayout>
     );
   }

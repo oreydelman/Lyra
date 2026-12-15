@@ -7,7 +7,6 @@ import Column from '@/components/shared/layout/containers/Column';
 import { useIsMobile } from '@/hooks/common/useIsMobile';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
 import CardAssignments from '@/pages/Import/steps/settings/CardAssignments';
-import { isMultiCard } from '@/pages/Import/steps/settings/cardKeys';
 import DateRangeFields from '@/pages/Import/steps/settings/DateRangeFields';
 import MissingBankTransferNotice from '@/pages/Import/steps/settings/MissingBankTransferNotice';
 import SinglePaymentMethodField from '@/pages/Import/steps/settings/SinglePaymentMethodField';
@@ -16,6 +15,7 @@ import { useDuplicateCheck } from '@/pages/Import/steps/settings/useDuplicateChe
 import { useImportPaymentMethods } from '@/pages/Import/steps/settings/useImportPaymentMethods';
 import { useImportSettingsForm } from '@/pages/Import/steps/settings/useImportSettingsForm';
 import { SINGLE_CARD_KEY } from '@/pages/Import/types/importWizard';
+import { hasMultipleCards } from '@/pages/Import/utils/cardKeys';
 
 const SettingsStep = () => {
   const { t } = useTranslation('transactions');
@@ -24,7 +24,7 @@ const SettingsStep = () => {
   const { isLoaded, isBankStatement, isMissingBankTransfer, defaultMethodId, groups } =
     useImportPaymentMethods();
   const { methods, cardKeys } = useImportSettingsForm(defaultMethodId);
-  const needsBankTransfer = isMissingBankTransfer && !isMultiCard(cards);
+  const needsBankTransfer = isMissingBankTransfer && !hasMultipleCards(cards);
 
   useDuplicateCheck(() => methods.getValues('accountId'));
 
@@ -35,7 +35,7 @@ const SettingsStep = () => {
   });
 
   const renderPaymentMethodFields = () => {
-    if (isMultiCard(cards)) {
+    if (hasMultipleCards(cards)) {
       return <CardAssignments cardKeys={cardKeys} groups={groups} />;
     }
 

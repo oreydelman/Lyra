@@ -18,7 +18,6 @@ const fetchDuplicateRowIndices = async (accountId: string, rows: WizardRow[]) =>
   return res.data.duplicateRowIndices ?? [];
 };
 
-// Holds the wizard on this step until the rows were checked once for the chosen account.
 export const useDuplicateCheck = (getAccountId: () => string) => {
   const { t } = useTranslation('transactions');
   const {

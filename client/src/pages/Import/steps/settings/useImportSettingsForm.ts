@@ -4,8 +4,8 @@ import { useForm } from 'react-hook-form';
 
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
-import { getCardKeysForForm } from '@/pages/Import/steps/settings/cardKeys';
 import { ImportPreview, WizardSettings } from '@/pages/Import/types/importWizard';
+import { getCardKeysForForm } from '@/pages/Import/utils/cardKeys';
 
 export interface SettingsFormValues {
   accountId: string;

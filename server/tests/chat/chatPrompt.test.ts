@@ -21,8 +21,8 @@ describe('buildSystemInstruction dates', () => {
     expect(prompt).toContain('"next month" = targetMonth: 6, targetYear: 2026');
   });
 
-  it('gives the budgets tool a 1-12 month', () => {
-    expect(promptFor(2026, 0)).toContain('use current month (1) and current year (2026)');
+  it('gives the budgets tool the same 0-11 month as the other tools', () => {
+    expect(promptFor(2026, 0)).toContain('getBudgets: if no month/year specified, use current month (0) and current year (2026)');
   });
 
   it('marks the dates as unknown when the client sends none', () => {

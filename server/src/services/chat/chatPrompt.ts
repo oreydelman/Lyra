@@ -1,10 +1,10 @@
+import { shiftMonth } from '../../utils/shiftMonth';
+
 export interface ChatDate {
   currentDate?: string;
   currentYear?: number;
   currentMonth?: number;
 }
-
-const MONTHS_IN_YEAR = 12;
 
 const ADMIN_TOOL_DISCLOSURE =
   '\n\n## ADMIN MODE — Tool Transparency:\nYou may mention which tools you used to gather the information (e.g., "I used getTransactionSummary to fetch this data").';
@@ -37,7 +37,7 @@ ${describeCurrentDate(date)}
 
 ## Tool usage rules:
 - getCategories: if user does NOT specify "income" or "expense", fetch ALL categories (do not filter by type, do not ask).
-- getBudgets: months are 1-12 for this tool only. If no month/year specified, use current month (${currentMonth === undefined ? 'unknown' : currentMonth + 1}) and current year (${currentYear ?? 'unknown'}).
+- getBudgets: if no month/year specified, use current month (${currentMonth ?? 'unknown'}) and current year (${currentYear ?? 'unknown'}).
 - getTransactions: if no date range specified, use current month and year.
 
 ## IMPORTANT — Structured response format:
@@ -88,9 +88,7 @@ const describeMonthOffset = ({ currentYear, currentMonth }: ChatDate, offset: nu
     return 'targetMonth: unknown, targetYear: unknown';
   }
 
-  const shifted = currentMonth + offset;
-  const month = (shifted + MONTHS_IN_YEAR) % MONTHS_IN_YEAR;
-  const year = currentYear + Math.floor(shifted / MONTHS_IN_YEAR);
+  const { year, month } = shiftMonth({ year: currentYear, month: currentMonth }, offset);
 
   return `targetMonth: ${month}, targetYear: ${year}`;
 };

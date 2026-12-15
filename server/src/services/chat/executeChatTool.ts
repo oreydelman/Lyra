@@ -67,6 +67,7 @@ const getTransactions: ToolHandler = async (args, { workspaceId }) => {
     paymentMethodIds: args.paymentMethodId ? [args.paymentMethodId as string] : undefined,
     accountId: args.accountId as string | undefined,
     search: args.search as string | undefined,
+    type: toIncomeOrExpense(args.type),
   };
   const found = await transactionService.findAll(workspaceId, options);
   const transactions = (Array.isArray(found) ? found : found.data) as ITransactionPopulated[];
@@ -121,7 +122,7 @@ const getPaymentMethods: ToolHandler = async (args, { workspaceId }) => {
 const getBudgets: ToolHandler = (args, { workspaceId }) =>
   budgetService.findAll(workspaceId, {
     year: args.year as number,
-    month: args.month === undefined ? undefined : (args.month as number) - 1,
+    month: args.month as number | undefined,
     ...(args.categoryId !== undefined && { categoryId: args.categoryId as string }),
   });
 
@@ -141,6 +142,9 @@ const adminToolHandlers = new Map<string, () => Promise<unknown>>([
 ]);
 
 const toDate = (value: unknown) => (value ? new Date(value as string) : undefined);
+
+const toIncomeOrExpense = (type: unknown) =>
+  type === 'Income' || type === 'Expense' ? type : undefined;
 
 const matchesPrimary = (item: { isPrimary?: boolean }, { isPrimary }: ToolArgs) =>
   !isPrimary || item.isPrimary === isPrimary;

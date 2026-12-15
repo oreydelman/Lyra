@@ -111,7 +111,7 @@ const baseTools: Tool[] = [
           type: SchemaType.OBJECT,
           properties: {
             year: { type: SchemaType.INTEGER, description: 'Filter by year' },
-            month: { type: SchemaType.INTEGER, description: 'Filter by month (1-12)' },
+            month: { type: SchemaType.INTEGER, description: 'Filter by month (0-11)' },
             categoryId: { type: SchemaType.STRING, description: 'Filter by category ID' },
           },
         } as unknown as FunctionDeclarationSchema,

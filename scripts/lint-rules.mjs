@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { countByFileAndRule, countImproved, findIncreases } from './compareRuleCounts.mjs';
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE_PATH = path.join(ROOT, 'lint-baseline.json');
 const WORKSPACES = ['client', 'server'];
@@ -53,17 +55,6 @@ const lintWorkspace = async workspace => {
   );
 };
 
-const countByFileAndRule = violations => {
-  const counts = {};
-
-  for (const { file, rule } of violations) {
-    counts[file] ??= {};
-    counts[file][rule] = (counts[file][rule] ?? 0) + 1;
-  }
-
-  return counts;
-};
-
 const sortKeys = record =>
   Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : 1)));
 
@@ -74,18 +65,6 @@ const writeBaseline = counts => {
 
   fs.writeFileSync(BASELINE_PATH, `${JSON.stringify(sorted, null, 2)}\n`);
 };
-
-const findIncreases = (counts, baseline) =>
-  Object.entries(counts).flatMap(([file, rules]) =>
-    Object.entries(rules)
-      .map(([rule, count]) => ({ file, rule, count, allowed: baseline[file]?.[rule] ?? 0 }))
-      .filter(({ count, allowed }) => count > allowed)
-  );
-
-const countImproved = (counts, baseline) =>
-  Object.entries(baseline).flatMap(([file, rules]) =>
-    Object.entries(rules).filter(([rule, allowed]) => (counts[file]?.[rule] ?? 0) < allowed)
-  ).length;
 
 const reportIncreases = (increases, violations) => {
   for (const { file, rule, count, allowed } of increases) {

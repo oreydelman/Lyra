@@ -5,6 +5,7 @@
   "scripts": {
     "build:server": "npm run build -w shared && npm run build -w server",
     "lint:rules": "node scripts/lint-rules.mjs",
+    "test:scripts": "node --test scripts/*.test.mjs",
     "lint:rules:update": "node scripts/lint-rules.mjs --update"
   },
   "dependencies": {

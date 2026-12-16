@@ -9,21 +9,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  server:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-
-      - name: Build shared
-        run: npm run build -w shared
+      - uses: ./.github/actions/install
 
       - name: Shared tests
         run: npm test -w shared
@@ -45,6 +37,14 @@ jobs:
 
       - name: Server integration tests
         run: npm run test:integration -w server
+
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/install
 
       - name: Client lint
         run: npm run lint -w client

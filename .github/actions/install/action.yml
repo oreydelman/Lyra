@@ -1,0 +1,29 @@
+name: Install dependencies
+description: Set up Node and restore node_modules from cache, running npm ci only when the lockfile changed.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - name: Restore node_modules
+      id: node-modules
+      uses: actions/cache@v4
+      with:
+        path: |
+          node_modules
+          client/node_modules
+          server/node_modules
+          shared/node_modules
+        key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+
+    - name: Install
+      if: steps.node-modules.outputs.cache-hit != 'true'
+      shell: bash
+      run: npm ci
+
+    - name: Build shared
+      shell: bash
+      run: npm run build -w shared

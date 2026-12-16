@@ -1,5 +1,6 @@
 {
   "title": "Product health",
+  "loadError": "Couldn't load the data. Refresh the page to try again.",
   "activity": {
     "title": "DAU",
     "sub": "Last 24h",

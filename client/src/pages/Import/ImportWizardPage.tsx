@@ -9,7 +9,7 @@ import ImportWizardNav from '@/pages/Import/ImportWizardNav';
 import CategorizeStep from '@/pages/Import/steps/categorize';
 import ConfirmStep from '@/pages/Import/steps/ConfirmStep';
 import DuplicateReviewPanel from '@/pages/Import/steps/DuplicateReviewPanel';
-import SettingsStep from '@/pages/Import/steps/SettingsStep';
+import SettingsStep from '@/pages/Import/steps/settings';
 import UploadStep from '@/pages/Import/steps/upload';
 
 const STEP_COMPONENTS = [UploadStep, SettingsStep, CategorizeStep, ConfirmStep];

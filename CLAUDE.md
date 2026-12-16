@@ -23,6 +23,20 @@ Backend: Node.js + Express + MongoDB — layered architecture: Routes → Contro
 - Code should read top-to-bottom like a newspaper: lead with the high-level story, push details lower (stepdown rule). Optimize for readability and easy maintenance; prefer a few cohesive files over many tiny fragmented ones.
 ---
 
+## Enforced Rules
+`npm run lint:rules` (also in CI) fails when a file has **more** violations than `lint-baseline.json` records for it. Old code keeps passing; new code must comply. It covers:
+- function length: 40 lines, hooks 100, components 150
+- braces on every `if`, and a blank line before `if` and `return`
+- no `function` declarations, no `handle*` names, no `any`
+- one component per file, no raw `TextField`, no raw `overflow: auto`
+- services import models as types only, and throw `ApiError`
+
+Controllers and routes importing a repository or model is a normal lint error, with no exceptions.
+
+Run it before opening a PR. After fixing old violations, run `npm run lint:rules:update` to lock the lower count in. Never run the update to let new violations through.
+
+---
+
 ## React Component Patterns
 - For loading states: always use skeleton components. Never mix loading logic into the actual component.
 - Never create 2 components in the same file. Each component must be in its own file, even if it's small.

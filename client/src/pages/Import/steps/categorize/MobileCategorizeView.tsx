@@ -11,35 +11,7 @@ import BulkRenamePrompt from '@/pages/Import/steps/categorize/BulkRenamePrompt';
 import CategorizeTabBar from '@/pages/Import/steps/categorize/CategorizeTabBar';
 import CategoryBottomSheet from '@/pages/Import/steps/categorize/CategoryBottomSheet';
 import MobileTransactionCard from '@/pages/Import/steps/categorize/MobileTransactionCard';
-import { WizardRow } from '@/pages/Import/types/importWizard';
-
-interface BulkAssignState {
-  name: string;
-  indices: number[];
-  categoryId: string;
-}
-
-interface BulkRenameState {
-  oldName: string;
-  newName: string;
-  indices: number[];
-}
-
-interface MobileCategorizeViewProps {
-  rows: WizardRow[];
-  hasRefunds: boolean;
-  activeTab: 'expense' | 'income';
-  onTabChange: (tab: 'expense' | 'income') => void;
-  onAssign: (categoryId: string, indices: number[]) => void;
-  onRenameRow: (index: number, name: string) => void;
-  onDeleteRows: (indices: number[]) => void;
-  bulkAssign: BulkAssignState | null;
-  onConfirmBulkAssign: () => void;
-  onDismissBulkAssign: () => void;
-  bulkRename: BulkRenameState | null;
-  onConfirmBulkRename: () => void;
-  onDismissBulkRename: () => void;
-}
+import { CategorizeViewProps } from '@/pages/Import/types/importWizard';
 
 const MobileCategorizeView = ({
   rows,
@@ -55,7 +27,7 @@ const MobileCategorizeView = ({
   bulkRename,
   onConfirmBulkRename,
   onDismissBulkRename,
-}: MobileCategorizeViewProps) => {
+}: CategorizeViewProps) => {
   const { t } = useTranslation('transactions');
   const { expenseCategories, incomeCategories } = useCategories();
   const [selectedIndices, setSelectedIndices] = useState<Set<number>>(new Set());

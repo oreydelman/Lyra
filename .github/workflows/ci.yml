@@ -49,5 +49,8 @@ jobs:
       - name: Client lint
         run: npm run lint -w client
 
+      - name: Code rules (no new violations)
+        run: npm run test:scripts && npm run lint:rules
+
       - name: Client build
         run: npm run build:no-prerender -w client

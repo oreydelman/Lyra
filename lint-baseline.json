@@ -1,0 +1,541 @@
+{
+  "client/src/components/dialogs/AndroidInstallDialog.tsx": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/components/dialogs/FormDialog.tsx": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/components/dialogs/LyraDialog.tsx": {
+    "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll.": 1,
+    "react/no-multi-comp": 1
+  },
+  "client/src/components/dialogs/deletion/DeleteWithReassignDialog/index.tsx": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/components/features/bills/BillApprovalDialog.tsx": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/components/features/budgets/budgetColorUtils.ts": {
+    "curly": 2,
+    "padding-line-between-statements": 2
+  },
+  "client/src/components/features/categories/CreateCategoryBottomSheet.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/components/features/feedback/FeedbackDialog.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/components/features/tour/FeatureTourProvider.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/components/features/tour/tourDom.ts": {
+    "func-style": 1
+  },
+  "client/src/components/features/users/BillingDayOnboardingModal/BalanceStepContent.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/components/features/users/HelpModal.tsx": {
+    "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll.": 1
+  },
+  "client/src/components/features/users/SettingsModal/ApplePayShortcutSection.tsx": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/components/features/users/SettingsModal/ExportPickerDialog.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/components/features/users/SettingsModal/GeneralSettingsTab.tsx": {
+    "max-lines-per-function": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/components/features/users/SettingsModal/GooglePayShortcutSection.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/components/features/users/UserDeletionDialog/ConfirmStep.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "client/src/components/features/users/UserDeletionDialog/HelpCard.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "client/src/components/legal/LegalBulletList.tsx": {
+    "curly": 1
+  },
+  "client/src/components/legal/LegalContentRenderer.tsx": {
+    "padding-line-between-statements": 1,
+    "react/no-multi-comp": 3
+  },
+  "client/src/components/seo/PageSeo.tsx": {
+    "padding-line-between-statements": 3
+  },
+  "client/src/components/shared/inputs/MultiSelectChip/MultiSelectChipList.tsx": {
+    "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll.": 1
+  },
+  "client/src/components/shared/inputs/RHFDatePicker.tsx": {
+    "func-style": 1
+  },
+  "client/src/components/shared/inputs/TextInput.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "Name the function after what it does, not handle*.": 1,
+    "padding-line-between-statements": 3
+  },
+  "client/src/components/shared/layout/containers/ScrollableColumn.tsx": {
+    "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll.": 1
+  },
+  "client/src/components/shared/layout/sidebar/settings/ThemeToggle.tsx": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/components/shared/ui/DayDateSelector.tsx": {
+    "Name the function after what it does, not handle*.": 3,
+    "curly": 2,
+    "padding-line-between-statements": 1
+  },
+  "client/src/components/shared/ui/IconPicker/IconPickerButton.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "client/src/components/shared/ui/IconPicker/IconPickerDialog.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/components/shared/ui/LanguageSelect.tsx": {
+    "Name the function after what it does, not handle*.": 3
+  },
+  "client/src/components/shared/ui/MenuTriggerButton.tsx": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/components/shared/ui/SwipeableCard.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/hooks/business/useSortedBudgetCategories.ts": {
+    "curly": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/hooks/common/useMinLoadingDuration.ts": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/hooks/common/useOnlineStatus.ts": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/hooks/entities/useBudgetMutations.ts": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/hooks/installation/useMobileInstallation.ts": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/Accounts/components/AccountCard/index.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/Accounts/index.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/Admin/AdminDashboardSkeleton.tsx": {
+    "max-lines-per-function": 1,
+    "react/no-multi-comp": 2
+  },
+  "client/src/pages/Admin/Debug/BalanceBreakdownCard.tsx": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/pages/Admin/Debug/formatBreakdownClipboard.ts": {
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Admin/UsersTable.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Blog/CashflowGuide/index.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Blog/shared/ArticleSection.tsx": {
+    "react/no-multi-comp": 1
+  },
+  "client/src/pages/Budgets/components/BudgetsList/BudgetCard.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/Calculators/NetSalary/buildNetSalarySummaryText.ts": {
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Categories/index.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/Chat/ChatInput.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/pages/Goals/components/GoalForm.tsx": {
+    "curly": 3
+  },
+  "client/src/pages/Goals/components/form/GoalDeadlinePicker.tsx": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/pages/Home/HeroSection/DashboardPreview/BillingCycleFrame.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Home/HeroSection/DashboardPreview/PrivacyFrame.tsx": {
+    "max-lines-per-function": 1,
+    "react/no-multi-comp": 1
+  },
+  "client/src/pages/Home/HeroSection/DashboardPreview/index.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Home/HowItWorksSection/StepsMobile.tsx": {
+    "Name the function after what it does, not handle*.": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/pages/Import/ImportWizardContext.tsx": {
+    "max-lines-per-function": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/pages/Import/ImportWizardNav.tsx": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/pages/Import/ImportWizardPage.tsx": {
+    "react/no-multi-comp": 1
+  },
+  "client/src/pages/Import/steps/ConfirmStep.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Import/steps/DuplicateReviewPanel/index.tsx": {
+    "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll.": 1
+  },
+  "client/src/pages/Import/steps/categorize/CategoryCard.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/Import/steps/categorize/MobileCategorizeView.tsx": {
+    "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll.": 1
+  },
+  "client/src/pages/Import/steps/categorize/TransactionPanel.tsx": {
+    "react/no-multi-comp": 1
+  },
+  "client/src/pages/Import/steps/categorize/useInlineRename.ts": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/pages/Import/steps/upload/index.tsx": {
+    "padding-line-between-statements": 3
+  },
+  "client/src/pages/Investments/FundSearchField.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "client/src/pages/Login/LegalLinks.tsx": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/pages/Login/index.tsx": {
+    "Name the function after what it does, not handle*.": 1,
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Overview/MonthlyFinancialOverview/index.tsx": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "client/src/pages/Overview/TopSpendingCategories/TopCategoriesChart.tsx": {
+    "@typescript-eslint/no-explicit-any": 1,
+    "Name the function after what it does, not handle*.": 1
+  },
+  "client/src/pages/PaymentMethods/components/PaymentMethodCard/index.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/PaymentMethods/index.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/ShortcutAuth/index.tsx": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/pages/Transactions/Review/ReviewForm.tsx": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/pages/Transactions/TransactionsFilters/styles.ts": {
+    "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll.": 1
+  },
+  "client/src/pages/Transactions/TransactionsPreview/GhostTransactionRow.tsx": {
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Transactions/TransactionsPreview/TransactionsCardsView/index.tsx": {
+    "Name the function after what it does, not handle*.": 1,
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Transactions/TransactionsPreview/TransactionsTableView/index.tsx": {
+    "Name the function after what it does, not handle*.": 2
+  },
+  "client/src/pages/Transactions/components/Attachments/useAttachmentItems.ts": {
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Transactions/components/EditTransactionDialog.tsx": {
+    "max-lines-per-function": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/pages/Transactions/components/MobileTransactionsTotalsSkeleton.tsx": {
+    "react/no-multi-comp": 1
+  },
+  "client/src/pages/Transactions/components/TransactionForm/PaymentSection.tsx": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/pages/Transactions/components/TransactionForm/index.tsx": {
+    "Name the function after what it does, not handle*.": 1,
+    "max-lines-per-function": 1
+  },
+  "client/src/pages/Transactions/index.tsx": {
+    "Use ScrollableColumn (or getScrollbarStyle) for areas that scroll.": 1,
+    "react/no-multi-comp": 1
+  },
+  "client/src/pages/Transactions/useTransactionRow.ts": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/providers/AppThemeProvider.tsx": {
+    "curly": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/providers/AuthProvider.tsx": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/providers/SnackbarProvider.tsx": {
+    "Name the function after what it does, not handle*.": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/queryClient.ts": {
+    "curly": 1,
+    "padding-line-between-statements": 1
+  },
+  "client/src/routes/guards/ProtectedRoute.tsx": {
+    "react/no-multi-comp": 2
+  },
+  "client/src/utils/date.ts": {
+    "padding-line-between-statements": 1
+  },
+  "client/src/utils/entities/category.ts": {
+    "curly": 1
+  },
+  "server/scripts/backfill-personal-workspace-icon.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/scripts/backfillImportFingerprint.ts": {
+    "func-style": 1
+  },
+  "server/scripts/migrate-workspaces.ts": {
+    "padding-line-between-statements": 3
+  },
+  "server/scripts/migrateToCents.ts": {
+    "curly": 1,
+    "func-style": 1,
+    "padding-line-between-statements": 1
+  },
+  "server/scripts/mintShortcutToken.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/scripts/restore-backup.ts": {
+    "padding-line-between-statements": 2
+  },
+  "server/scripts/seed-bill-alerts.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/src/auth/jwt.ts": {
+    "func-style": 2
+  },
+  "server/src/config/security.ts": {
+    "curly": 1
+  },
+  "server/src/jobs/restoreDebugSnapshotJob.ts": {
+    "max-lines-per-function": 1
+  },
+  "server/src/jobs/runForDebugUserJob.ts": {
+    "max-lines-per-function": 1
+  },
+  "server/src/mcp/mcpHttp.ts": {
+    "Name the function after what it does, not handle*.": 1
+  },
+  "server/src/mcp/tools/getOverview.ts": {
+    "max-lines-per-function": 1
+  },
+  "server/src/middlewares/validate.ts": {
+    "@typescript-eslint/no-explicit-any": 2
+  },
+  "server/src/repositories/accountRepository.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/src/repositories/retentionRepository.ts": {
+    "max-lines-per-function": 1
+  },
+  "server/src/repositories/transactionRepository.ts": {
+    "max-lines-per-function": 1
+  },
+  "server/src/repositories/userRepository.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/src/repositories/workspaceInvitationRepository.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/src/repositories/workspaceMemberRepository.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/src/repositories/workspaceRepository.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/src/services/accountService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/adminService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/analyticsService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2
+  },
+  "server/src/services/attachmentService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/attributionService.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/src/services/authService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 2
+  },
+  "server/src/services/backupService.ts": {
+    "@typescript-eslint/no-restricted-imports": 10
+  },
+  "server/src/services/balanceService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "curly": 2,
+    "max-lines-per-function": 2,
+    "padding-line-between-statements": 1
+  },
+  "server/src/services/bills/billApproval.ts": {
+    "@typescript-eslint/no-restricted-imports": 3
+  },
+  "server/src/services/budgetService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "curly": 1,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/categoryService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "curly": 4,
+    "padding-line-between-statements": 3
+  },
+  "server/src/services/chatService.ts": {
+    "Throw an ApiError instead of new Error().": 1
+  },
+  "server/src/services/emailService.ts": {
+    "max-lines-per-function": 3,
+    "padding-line-between-statements": 3
+  },
+  "server/src/services/feedbackService.ts": {
+    "padding-line-between-statements": 1
+  },
+  "server/src/services/goalService.ts": {
+    "@typescript-eslint/no-restricted-imports": 3,
+    "curly": 17,
+    "max-lines-per-function": 1,
+    "padding-line-between-statements": 11
+  },
+  "server/src/services/importService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 1,
+    "padding-line-between-statements": 1
+  },
+  "server/src/services/investments/investmentService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/investments/marketData/MarketDataGateway.ts": {
+    "Throw an ApiError instead of new Error().": 1
+  },
+  "server/src/services/investments/portfolioMath.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 2
+  },
+  "server/src/services/mcp/mcpAuditService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2
+  },
+  "server/src/services/mcp/mcpConnectionService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "server/src/services/mcp/mcpOAuthService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "server/src/services/mcp/mcpTokenService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2
+  },
+  "server/src/services/merchantRulesService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "server/src/services/monthlyReportService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/paymentMethodService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 2,
+    "padding-line-between-statements": 4
+  },
+  "server/src/services/recurring/fixedExpenseDetails.ts": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "server/src/services/recurringTemplateService.ts": {
+    "@typescript-eslint/no-restricted-imports": 5,
+    "curly": 14,
+    "max-lines-per-function": 6,
+    "padding-line-between-statements": 14
+  },
+  "server/src/services/sharedWorkspaceService.ts": {
+    "@typescript-eslint/no-restricted-imports": 3,
+    "max-lines-per-function": 3
+  },
+  "server/src/services/shortcutService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2
+  },
+  "server/src/services/transactions/automationTransactionService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/transactions/buildCategoryTrends.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/transactions/buildVirtualTransactions.ts": {
+    "max-lines-per-function": 1
+  },
+  "server/src/services/transactions/quickChipsService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2
+  },
+  "server/src/services/transactions/transactionReviewService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 1
+  },
+  "server/src/services/transactions/transactionService.ts": {
+    "@typescript-eslint/no-restricted-imports": 2,
+    "curly": 11,
+    "max-lines-per-function": 3,
+    "padding-line-between-statements": 10
+  },
+  "server/src/services/userExportService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1,
+    "max-lines-per-function": 2
+  },
+  "server/src/services/userService.ts": {
+    "@typescript-eslint/no-restricted-imports": 5,
+    "max-lines-per-function": 2,
+    "padding-line-between-statements": 2
+  },
+  "server/src/services/workspaceLifecycleService.ts": {
+    "@typescript-eslint/no-restricted-imports": 1
+  },
+  "server/src/services/workspaceService.ts": {
+    "@typescript-eslint/no-restricted-imports": 3,
+    "padding-line-between-statements": 1
+  },
+  "server/src/utils/fileParser.ts": {
+    "max-lines-per-function": 4
+  },
+  "server/src/utils/transaction.ts": {
+    "@typescript-eslint/no-explicit-any": 3,
+    "curly": 1,
+    "func-style": 2,
+    "max-lines-per-function": 2,
+    "padding-line-between-statements": 1
+  },
+  "server/tests/mcp/mcpOAuthFlow.test.ts": {
+    "@typescript-eslint/no-explicit-any": 1
+  },
+  "server/tests/mcp/mcpTools.test.ts": {
+    "@typescript-eslint/no-explicit-any": 1
+  }
+}

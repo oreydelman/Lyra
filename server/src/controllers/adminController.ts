@@ -6,10 +6,10 @@ import { runBalanceBreakdownJob } from '../jobs/balanceBreakdownJob';
 import { restoreDebugSnapshot } from '../jobs/restoreDebugSnapshotJob';
 import { runForDebugUser } from '../jobs/runForDebugUserJob';
 import { asyncHandler } from '../middlewares/asyncHandler';
-import * as debugSnapshotRepository from '../repositories/debugSnapshotRepository';
 import { ChangeUserPremiumBody, ChangeUserRoleBody } from '../schemas/adminSchemas';
 import * as adminService from '../services/adminService';
 import * as adminSnapshotService from '../services/adminSnapshotService';
+import * as debugSnapshotService from '../services/debugSnapshotService';
 import * as retentionService from '../services/retentionService';
 
 export const getKpiOverview = asyncHandler(async (_req: Request, res: Response) => {
@@ -110,17 +110,13 @@ export const restoreDebugForMe = asyncHandler(async (req: Request, res: Response
 });
 
 export const getDebugSnapshots = asyncHandler(async (req: Request, res: Response) => {
-  const snapshots = await debugSnapshotRepository.findManyByUser(req.userId, 20);
+  const snapshots = await debugSnapshotService.listSnapshots(req.userId);
 
   return ApiResponse.ok(res, snapshots);
 });
 
 export const deleteDebugSnapshot = asyncHandler(async (req: Request, res: Response) => {
-  const deleted = await debugSnapshotRepository.removeById(req.params.id as string, req.userId);
-
-  if (!deleted) {
-    throw ApiError.notFound('Snapshot not found');
-  }
+  await debugSnapshotService.deleteSnapshot(req.params.id as string, req.userId);
 
   return ApiResponse.ok(res, { deleted: true });
 });

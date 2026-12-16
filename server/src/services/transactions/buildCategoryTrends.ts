@@ -7,6 +7,7 @@ import {
 
 import { IBudget } from '../../models/Budget';
 import { ITransactionPopulated } from '../../types/Transaction';
+import { MonthRef, shiftMonth } from '../../utils/shiftMonth';
 import { getEffectiveMonth } from '../../utils/transaction';
 
 export const MIN_BASE_CENTS = 100 * 100;
@@ -14,11 +15,6 @@ export const MIN_MONTH_TO_DATE_DAY = 7;
 export const MAX_PERCENT = 999;
 
 const MS_PER_DAY = 86_400_000;
-
-interface MonthRef {
-  year: number;
-  month: number;
-}
 
 interface MonthSpend {
   full: number;
@@ -51,12 +47,6 @@ interface TrendDeltaInput {
 
 const toPeriodKey = ({ year, month }: MonthRef) =>
   `${year}-${String(month + 1).padStart(2, '0')}`;
-
-const shiftMonth = ({ year, month }: MonthRef, offset: number): MonthRef => {
-  const index = year * 12 + month + offset;
-
-  return { year: Math.floor(index / 12), month: ((index % 12) + 12) % 12 };
-};
 
 const buildPeriods = (endYear: number, endMonth: number, months: number) =>
   Array.from({ length: months }, (_, i) =>

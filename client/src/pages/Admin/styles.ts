@@ -12,6 +12,16 @@ const offsetFromRowStart = (offset: number) => ({
   md: `${ROW_PADDING_X.md + offset}px`,
 });
 
+export const getSectionCardStyle = (): SxProps<Theme> => ({
+  bgcolor: 'background.paper',
+  borderRadius: 2,
+  border: 1,
+  borderColor: 'divider',
+  overflow: 'hidden',
+});
+
+export const getSectionTitleStyle = () => ({ fontWeight: 700, letterSpacing: 1.5 });
+
 export const getActivityRowStyle = (): SxProps<Theme> => ({
   px: offsetFromRowStart(0),
   py: 1.25,

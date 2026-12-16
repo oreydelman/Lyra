@@ -79,16 +79,6 @@ const registerNewUserAtomically = async (
   return reloaded;
 };
 
-// Google photo links change over time, and a user who existed before signing in with Google has none.
-const refreshPicture = async (user: HydratedDocument<IUser>, picture?: string) => {
-  if (!picture || user.picture === picture) {
-    return;
-  }
-
-  user.picture = picture;
-  await saveUser(user);
-};
-
 export const loginOrRegister = async (payload: AuthPayload): Promise<IUser> => {
   const { provider, providerId, email } = payload;
 
@@ -105,10 +95,6 @@ export const loginOrRegister = async (payload: AuthPayload): Promise<IUser> => {
       isNewUser = true;
       user = await registerNewUserAtomically(payload);
     }
-  }
-
-  if (!isNewUser) {
-    await refreshPicture(user, payload.picture);
   }
 
   if (isNewUser) {

@@ -1,4 +1,3 @@
-import { CssBaseline } from '@mui/material';
 import { useLayoutEffect } from 'react';
 
 import AndroidInstallDialog from '@/components/dialogs/AndroidInstallDialog';
@@ -40,7 +39,6 @@ const App = () => {
   return (
     <ErrorBoundary>
       <AppProviders>
-        <CssBaseline />
         <AndroidInstallDialog />
         <IosInstallGuideDialog />
 <AppRoutes />

@@ -10,8 +10,8 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactNode } from 'react';
 
 import i18n from '@/i18n';
-import { AppThemeProvider } from '@/providers/AppThemeProvider';
 import { AuthProvider } from '@/providers/AuthProvider';
+import LyraThemeProvider from '@/providers/LyraThemeProvider';
 import MyUILabelsProvider from '@/providers/MyUILabelsProvider';
 import { queryClient } from '@/queryClient';
 
@@ -36,12 +36,12 @@ const AppProviders = ({ children }: AppProvidersProps) => (
               : undefined
           }
         >
-          <AppThemeProvider>
+          <LyraThemeProvider>
             <MyUILabelsProvider>
               <SnackbarProvider>{children}</SnackbarProvider>
             </MyUILabelsProvider>
             <ReactQueryDevtools initialIsOpen={false} />
-          </AppThemeProvider>
+          </LyraThemeProvider>
         </LocalizationProvider>
       </AuthProvider>
     </GoogleOAuthProvider>

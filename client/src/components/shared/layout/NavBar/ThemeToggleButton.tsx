@@ -1,8 +1,8 @@
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import { alpha, IconButton, useTheme } from '@mui/material';
+import { useAppTheme } from '@oreydelman/myui/theme';
 
-import { useAppTheme } from '@/providers/AppThemeProvider';
 
 const ThemeToggleButton = () => {
   const theme = useTheme();

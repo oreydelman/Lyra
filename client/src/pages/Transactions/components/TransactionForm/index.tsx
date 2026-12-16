@@ -27,6 +27,7 @@ import PreviousMonthCollapse from '@/pages/Transactions/components/TransactionFo
 import RecurringDatePills from '@/pages/Transactions/components/TransactionForm/RecurringDatePills';
 import TransactionBaseDetails from '@/pages/Transactions/components/TransactionForm/TransactionBaseDetails';
 import TransactionTypeSelector from '@/pages/Transactions/components/TransactionForm/TransactionTypeSelector';
+import { useCategoryPerType } from '@/pages/Transactions/components/TransactionForm/useCategoryPerType';
 
 const amountInputSx = {
   '& .MuiFilledInput-root': { height: '72px' },
@@ -88,6 +89,7 @@ const TransactionForm = ({
   const transactionType = useWatch({ control, name: 'type' });
   const date = useWatch({ control, name: 'date' });
   const isSmallScreen = useIsSmallScreen();
+  useCategoryPerType();
   const [activeChipId, setActiveChipId] = useState<string | null>(null);
 
   const isRecurring = !hideRecurrence && recurrence !== 'None';

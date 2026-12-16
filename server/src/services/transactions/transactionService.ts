@@ -38,6 +38,12 @@ import { assertRefsBelongToWorkspace } from '../workspaceRefsService';
 import { buildCalendarDays, flattenEvents } from './buildCalendarDays';
 import { buildVirtualTransactions } from './buildVirtualTransactions';
 import { invalidateQuickChipsCache } from './quickChipsService';
+import {
+  assertBillKeepsItsType,
+  assertCompleteForType,
+  mergeForType,
+  unusedFieldsFor,
+} from './typeChange';
 
 dayjs.extend(utc);
 
@@ -354,7 +360,14 @@ export const update = async (
     throw ApiError.notFound('Transaction not found');
   }
 
-  await assertTransactionRefsBelongToWorkspace(workspaceId, data, data.type ?? existing.type);
+  const newType = data.type ?? existing.type;
+  const isTypeChanging = newType !== existing.type;
+
+  if (isTypeChanging) {
+    await assertTypeCanChange(existing, data, workspaceId);
+  } else {
+    await assertTransactionRefsBelongToWorkspace(workspaceId, data, newType);
+  }
 
   const mapped: Partial<ITransaction> = {};
 
@@ -395,7 +408,7 @@ export const update = async (
   const becomesReviewed =
     AUTOMATION_SOURCES.includes(existing.source) &&
     existing.reviewedAt == null &&
-    data.categoryId !== undefined;
+    (data.categoryId !== undefined || isTypeChanging);
 
   if (becomesReviewed) {
     mapped.reviewedAt = new Date();
@@ -405,7 +418,12 @@ export const update = async (
     mapped.isAwaitingApproval = false;
   }
 
-  const updated = await transactionRepository.updateById(id, mapped, workspaceId);
+  const updated = await transactionRepository.updateById(
+    id,
+    mapped,
+    workspaceId,
+    isTypeChanging ? unusedFieldsFor(newType) : []
+  );
 
   if (!updated) {
     throw ApiError.internal('Unexpected error updating transaction');
@@ -427,6 +445,25 @@ export const update = async (
     .catch(err => console.error('Failed to track transaction_updated:', err));
 
   return { transaction: { ...updated, amount: fromCents(updated.amount) }, accounts };
+};
+
+const assertTypeCanChange = async (
+  existing: ITransactionPopulated,
+  data: UpdateTransactionDTO & { type?: ITransaction['type'] },
+  workspaceId: string
+) => {
+  const newType = data.type ?? existing.type;
+  const template = existing.templateId
+    ? await recurringTemplateRepository.findById(existing.templateId.toString(), workspaceId)
+    : null;
+
+  assertBillKeepsItsType(template?.kind, true);
+
+  const merged = mergeForType(newType, data, existing);
+  const amount = data.amount ?? fromCents(existing.amount);
+
+  assertCompleteForType(newType, merged, amount, data.date ?? existing.date?.toISOString());
+  await assertTransactionRefsBelongToWorkspace(workspaceId, merged, newType);
 };
 
 export const deleteTransaction = async (id: string, workspaceId: string, userId: string) => {

@@ -65,6 +65,7 @@ export const API_ROUTES = {
   TRANSACTION_QUICK_CHIPS: '/api/transactions/quick-chips',
   TRANSACTIONS_REVIEW: '/api/transactions/review',
   TRANSACTIONS_REVIEW_COUNT: '/api/transactions/review-count',
+  RECURRING_TEMPLATE_BY_ID: (id: string) => `/api/recurring-templates/${id}`,
   RECURRING_TEMPLATES_WITH_TRANSACTIONS: '/api/recurring-templates/with-transactions',
   RECURRING_TEMPLATES_SPLIT: (id: string) => `/api/recurring-templates/${id}/split`,
   RECURRING_TEMPLATES_DEACTIVATE_FROM: (id: string) => `/api/recurring-templates/${id}/deactivate-from`,

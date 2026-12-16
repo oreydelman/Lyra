@@ -45,7 +45,7 @@ const MonthDateSelector = ({ value, onChange }: DateSelectorProps) => {
 
   return (
     <>
-      <Row width="160px" alignItems="center" justifyContent="space-between">
+      <Row minWidth="160px" alignItems="center" justifyContent="space-between">
         <IconButton
           onClick={goToPrevMonth}
           size="small"
@@ -58,7 +58,7 @@ const MonthDateSelector = ({ value, onChange }: DateSelectorProps) => {
           onClick={openMonthPanel}
           sx={{ borderRadius: 1, px: 0.5, py: 0.25 }}
         >
-          <Typography variant="body1" fontWeight={600}>
+          <Typography variant="body1" fontWeight={600} noWrap>
             {formattedMonth}
           </Typography>
         </ButtonBase>

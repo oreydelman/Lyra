@@ -1,6 +1,7 @@
 import { Box, Button, Dialog, Typography, useMediaQuery } from '@mui/material';
 import { ThemeProvider, useTheme } from '@mui/material/styles';
-import { useEffect, useRef, useState } from 'react';
+import { createAppTheme, defaultBrand } from '@oreydelman/myui/theme';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import PremiumGiftCard from '@/components/features/premium/PremiumGiftCard';
@@ -14,7 +15,6 @@ import {
 import Column from '@/components/shared/layout/containers/Column';
 import { useConfetti } from '@/hooks/premium/useConfetti';
 import { useGiftFont } from '@/hooks/premium/useGiftFont';
-import { darkTheme } from '@/theme/darkTheme';
 
 interface PremiumGiftScreenProps {
   complete: () => void;
@@ -27,7 +27,7 @@ const FAREWELL_MS = 900;
 const PremiumGiftScreen = ({ complete }: PremiumGiftScreenProps) => {
   const { t } = useTranslation('user');
   const { direction } = useTheme();
-  const theme = { ...darkTheme, direction };
+  const theme = useMemo(() => createAppTheme(defaultBrand, 'dark', { direction }), [direction]);
   const isStill = useMediaQuery('(prefers-reduced-motion: reduce)', { noSsr: true });
   const { canvasRef, celebrateUnlock, celebrateStart } = useConfetti(theme, isStill);
   const cardAreaRef = useRef<HTMLDivElement>(null);

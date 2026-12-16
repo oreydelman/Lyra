@@ -1,6 +1,6 @@
+import { usePageHeader } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 
-import { usePageHeader } from '@/components/shared/layout/PageHeaderContext';
 import InvestmentsPage from '@/pages/Investments/InvestmentsPage';
 
 const Investments = () => {

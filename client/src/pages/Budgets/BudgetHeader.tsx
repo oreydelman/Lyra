@@ -1,12 +1,13 @@
 import AddIcon from '@mui/icons-material/Add';
 import { Button } from '@mui/material';
+import { usePageHeader } from '@oreydelman/myui/shell';
 import { Dayjs } from 'dayjs';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Row from '@/components/shared/layout/containers/Row';
-import { useNavBarDate, usePageHeader } from '@/components/shared/layout/PageHeaderContext';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
+import { useNavBarMonth } from '@/hooks/common/useNavBarMonth';
 
 interface BudgetHeaderProps {
   date: Dayjs;
@@ -18,7 +19,7 @@ const BudgetHeader = ({ date, onDateChange, onCreateBudget }: BudgetHeaderProps)
   const { t } = useTranslation('budgets');
   const isSmallScreen = useIsSmallScreen();
 
-  usePageHeader(t('pageTitle'), true);
+  usePageHeader(t('pageTitle'));
 
   const changeDate = useCallback(
     (newDate: Dayjs) => {
@@ -29,7 +30,7 @@ const BudgetHeader = ({ date, onDateChange, onCreateBudget }: BudgetHeaderProps)
     [onDateChange]
   );
 
-  useNavBarDate(date, changeDate);
+  useNavBarMonth(date, changeDate);
 
   if (isSmallScreen) {
     return null;

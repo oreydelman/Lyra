@@ -36,5 +36,12 @@
     "ariaTelegram": "שתף ב-Telegram",
     "ariaCopyLink": "העתק קישור"
   },
-  "fixedExpenses": "הוצאות קבועות"
+  "fixedExpenses": "הוצאות קבועות",
+  "a11y": {
+    "mainNavigation": "ניווט ראשי",
+    "openMenu": "פתיחת התפריט",
+    "closeMenu": "סגירת התפריט",
+    "collapseSidebar": "כיווץ סרגל הצד",
+    "expandSidebar": "הרחבת סרגל הצד"
+  }
 }

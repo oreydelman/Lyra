@@ -11,6 +11,7 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
+import { usePageHeader } from '@oreydelman/myui/shell';
 import dayjs from 'dayjs';
 import { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,11 +23,11 @@ import OverviewMetric from '@/components/features/overview/OverviewMetric';
 import ProjectedBalanceBreakdown from '@/components/features/overview/ProjectedBalanceBreakdown';
 import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
-import { useNavBarDate, usePageHeader } from '@/components/shared/layout/PageHeaderContext';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { useFetch } from '@/hooks/common/useFetch';
 import { useIsMobile } from '@/hooks/common/useIsMobile';
+import { useNavBarMonth } from '@/hooks/common/useNavBarMonth';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useBalanceForecast } from '@/hooks/entities/useBalanceForecast';
 import MonthlyFinancialOverviewSkeleton from '@/pages/Overview/MonthlyFinancialOverview/MonthlyFinancialOverviewSkeleton';
@@ -59,8 +60,8 @@ const MonthlyFinancialOverview = () => {
 
   const { accounts } = useAccounts();
 
-  usePageHeader(t('pageTitle'), true);
-  useNavBarDate(date, setDate);
+  usePageHeader(t('pageTitle'));
+  useNavBarMonth(date, setDate);
 
   const changeAccount = (e: ChangeEvent<HTMLInputElement>) => {
     const selected = accounts.find(a => a._id === e.target.value);

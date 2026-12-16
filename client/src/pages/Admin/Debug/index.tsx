@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { usePageHeader } from '@oreydelman/myui/shell';
 
 import Column from '@/components/shared/layout/containers/Column';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
-import { usePageHeader } from '@/components/shared/layout/PageHeaderContext';
 
 import BalanceBreakdownCard from './BalanceBreakdownCard';
 import RunCard from './RunCard';

@@ -60,15 +60,20 @@ openChipMenu, closeChipMenu, toggleSidebar, submitBudgetForm
 - **Before building any UI, read `MyUI/COMPONENTS.md`** ("what to use when").
 
 Rules:
-1. **No migration sweep.** Don't replace existing Lyra components; existing screens stay as they are. (`UploadDropzone` → `FileDropZone` is a good later swap, not now.)
+1. **Convert existing components in planned steps.** Generic Lyra components move to MyUI one group at a time, each in its own PR that also deletes Lyra's copy. Don't swap one as a side effect of other work.
 2. **New UI uses MyUI wherever a component fits**, even if the look isn't exactly what was imagined. Only build a Lyra-only component when MyUI has nothing suitable, and add a one-line comment saying why it isn't MyUI.
 3. **Never restyle or wrap a MyUI component inside Lyra.** If it needs a different look or behavior: stop, flag it (name the component and the change), then change MyUI:
-   - Follow `MyUI/CLAUDE.md` (usually both web and native).
-   - Update the story, tests and `COMPONENTS.md`.
+   - Follow `MyUI/CLAUDE.md` (every change goes to both web and native, with the same behavior, unless Or says otherwise).
+   - Update the story, tests, `COMPONENTS.md` and `CHANGELOG.md` (what and why).
    - Run `npm run check`.
    - Release per the MyUI README (bump version, tag `vX.Y.Z`, push).
    - Bump the version Lyra installs. npm can keep the old git commit on a bump, so check `package-lock.json` shows the new version; if not, uninstall and reinstall.
-4. **Generic component in Lyra that MyUI lacks** → propose adding it to MyUI instead of keeping it in Lyra.
+4. **What belongs in MyUI.** Only what passes all four; if unsure, keep it in Lyra. Full rules: `MyUI/CLAUDE.md`, "What belongs in MyUI".
+   - No app words: you can describe it without saying budget, bill or transaction.
+   - Two apps need it. With one, it stays in that app.
+   - It only displays: no data loading, API calls or knowledge of app pages.
+   - Apps differ only by props or slots, never an "if this is Lyra" option.
+   - **Lyra is the design baseline:** what moves to MyUI keeps Lyra's current design exactly, and where the two differ, MyUI changes to match Lyra.
 5. **Every existing component replaced with a MyUI one needs before + after screenshots** shown to the user so they can verify the swap. Take the "before" prior to editing, and the "after" in the same state (theme, language, viewport, open/closed). Run the app as described under "Secrets & Local Dev". If a screenshot can't be taken, say so; don't call the swap verified.
 
 Where a rule below (`Row`/`Column`, `TextInput`, `CurrencyText`, `LyraDialog`) overlaps with a MyUI component, MyUI wins for new code; the rules below still describe existing Lyra code.

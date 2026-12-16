@@ -2,12 +2,12 @@ import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoutIcon from '@mui/icons-material/Logout';
 import SettingsIcon from '@mui/icons-material/Settings';
+import { useSidebar } from '@oreydelman/myui/shell';
 import { AccountMenu } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
 import HelpModal from '@/components/features/users/HelpModal';
 import LegalModal from '@/components/legal/LegalModal';
-import { useSidebar } from '@/components/shared/layout/sidebar/SidebarContext';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSettingsDialog } from '@/providers/SettingsDialogProvider';

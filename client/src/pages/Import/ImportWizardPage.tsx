@@ -1,9 +1,9 @@
 import { Step, StepLabel, Stepper } from '@mui/material';
+import { usePageHeader } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 
 import Column from '@/components/shared/layout/containers/Column';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
-import { usePageHeader } from '@/components/shared/layout/PageHeaderContext';
 import { ImportWizardProvider, useImportWizard } from '@/pages/Import/ImportWizardContext';
 import ImportWizardNav from '@/pages/Import/ImportWizardNav';
 import CategorizeStep from '@/pages/Import/steps/categorize';

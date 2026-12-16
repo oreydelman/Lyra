@@ -37,5 +37,12 @@
     "ariaTelegram": "Share on Telegram",
     "ariaCopyLink": "Copy link"
   },
-  "fixedExpenses": "Fixed expenses"
+  "fixedExpenses": "Fixed expenses",
+  "a11y": {
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
+  }
 }

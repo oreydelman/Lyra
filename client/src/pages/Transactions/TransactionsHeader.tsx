@@ -1,13 +1,10 @@
 import ImportExportIcon from '@mui/icons-material/ImportExport';
 import { IconButton, useMediaQuery, useTheme } from '@mui/material';
+import { useNavBarActions, usePageHeader } from '@oreydelman/myui/shell';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  useNavBarActions,
-  useNavBarDate,
-  usePageHeader,
-} from '@/components/shared/layout/PageHeaderContext';
+import { useNavBarMonth } from '@/hooks/common/useNavBarMonth';
 import { useTransactions } from '@/hooks/entities/useTransactions';
 import { useExportTransactions } from '@/hooks/useExportTransactions';
 import DataTransferBottomSheet from '@/pages/Transactions/DataTransferBottomSheet';
@@ -24,8 +21,8 @@ const TransactionsHeader = () => {
   const { transactions } = useTransactions(selectedMonth.year(), selectedMonth.month());
   const canExport = transactions.length > 0;
 
-  usePageHeader(t('pageTitle'), true);
-  useNavBarDate(selectedMonth, setSelectedMonth);
+  usePageHeader(t('pageTitle'));
+  useNavBarMonth(selectedMonth, setSelectedMonth);
 
   const navBarActions = useMemo(() => {
     if (isSm) {

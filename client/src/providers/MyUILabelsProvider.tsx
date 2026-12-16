@@ -7,11 +7,19 @@ interface MyUILabelsProviderProps {
 }
 
 const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
-  const { t } = useTranslation('sidebar');
+  const { t } = useTranslation(['sidebar', 'common']);
 
   return (
     <MyUIProvider
-      labels={{ signedInAs: t('settings.signedInAs', { defaultValue: 'Signed in as' }) }}
+      labels={{
+        signedInAs: t('settings.signedInAs', { defaultValue: 'Signed in as' }),
+        mainNavigation: t('a11y.mainNavigation'),
+        openMenu: t('a11y.openMenu'),
+        closeMenu: t('a11y.closeMenu'),
+        collapseSidebar: t('a11y.collapseSidebar'),
+        expandSidebar: t('a11y.expandSidebar'),
+        create: t('common:buttons.create'),
+      }}
     >
       {children}
     </MyUIProvider>

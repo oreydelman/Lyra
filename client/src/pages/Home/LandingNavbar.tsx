@@ -1,8 +1,9 @@
 import { Button, Link } from '@mui/material';
+import { BrandLogo } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 
+import lyraIcon from '@/assets/lyraIcon.webp';
 import Row from '@/components/shared/layout/containers/Row';
-import LyraLogo from '@/components/shared/layout/LyraLogo';
 import AppearanceSettings from '@/components/shared/layout/NavBar/AppearanceSettings';
 import NavBarContainer from '@/components/shared/layout/NavBar/NavBarContainer';
 import { ROUTES } from '@/constants/Routes';
@@ -24,7 +25,7 @@ const LandingNavbar = () => {
           '&:hover': { opacity: 0.8 },
         }}
       >
-        <LyraLogo iconSize={32} showWordmark={!isMobile} alt={t('landing.a11y.logoAlt')} />
+        <BrandLogo icon={lyraIcon} name="Lyra" showWordmark={!isMobile} />
       </Link>
       <Row
         alignItems="center"

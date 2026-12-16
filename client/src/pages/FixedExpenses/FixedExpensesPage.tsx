@@ -1,4 +1,5 @@
 import { FixedExpenseKind } from '@lyra/shared';
+import { usePrimaryAction } from '@oreydelman/myui/shell';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -6,7 +7,6 @@ import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import Column from '@/components/shared/layout/containers/Column';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
-import { usePrimaryAction } from '@/components/shared/layout/PageHeaderContext';
 import ActionFab from '@/components/shared/ui/ActionFab';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useFixedExpenses, useUpdateFixedExpenseDetails } from '@/hooks/entities/useFixedExpenses';

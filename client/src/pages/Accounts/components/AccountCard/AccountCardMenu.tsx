@@ -1,8 +1,8 @@
+import { ActionMenu, type ActionMenuItem } from '@oreydelman/myui/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import DeleteWithReassignDialog from '@/components/dialogs/deletion/DeleteWithReassignDialog';
-import ActionMenu, { ActionMenuItem } from '@/components/shared/ui/ActionMenu';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { useAccounts } from '@/hooks/entities/useAccounts';

@@ -9,12 +9,12 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
+import { ViewAllLink } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
 import Row from '@/components/shared/layout/containers/Row';
 import { getTrendColor } from '@/components/shared/ui/trendColor';
-import ViewAllLink from '@/components/shared/ui/ViewAllLink';
 import { useTrendDeltaLabel } from '@/hooks/business/useTrendDeltaLabel';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { DASHBOARD_CARD_PADDING } from '@/pages/Overview/styles';

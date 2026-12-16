@@ -1,11 +1,11 @@
 import { TransactionFormValues } from '@lyra/shared';
 import { alpha, Box, Collapse, useTheme } from '@mui/material';
+import { InfoTooltip } from '@oreydelman/myui/ui';
 import dayjs from 'dayjs';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import Row from '@/components/shared/layout/containers/Row';
-import InfoTooltip from '@/components/shared/ui/InfoTooltip';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
 
 const BillingCycleHint = () => {

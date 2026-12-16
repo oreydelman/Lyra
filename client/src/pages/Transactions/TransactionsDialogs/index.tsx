@@ -1,9 +1,9 @@
+import { UndoSnackbar } from '@oreydelman/myui/ui';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import api from '@/api/axios';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
-import UndoSnackbar from '@/components/shared/ui/UndoSnackbar';
 import { API_ROUTES } from '@/constants/Routes';
 import { usePendingDelete } from '@/hooks/common/usePendingDelete';
 import { useAccounts } from '@/hooks/entities/useAccounts';

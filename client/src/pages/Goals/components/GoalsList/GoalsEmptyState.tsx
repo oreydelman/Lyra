@@ -1,7 +1,7 @@
 import TrackChangesIcon from '@mui/icons-material/TrackChanges';
+import { EmptyState } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
-import EmptyState from '@/components/shared/ui/EmptyState';
 
 interface GoalsEmptyStateProps {
   onCreate: () => void;

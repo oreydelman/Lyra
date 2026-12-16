@@ -1,5 +1,6 @@
 import { FixedExpenseKind } from '@lyra/shared';
 import { usePrimaryAction } from '@oreydelman/myui/shell';
+import { ActionFab } from '@oreydelman/myui/ui';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,7 +8,6 @@ import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import Column from '@/components/shared/layout/containers/Column';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
-import ActionFab from '@/components/shared/ui/ActionFab';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useFixedExpenses, useUpdateFixedExpenseDetails } from '@/hooks/entities/useFixedExpenses';
 import CancelFixedExpenseDialog from '@/pages/FixedExpenses/CancelFixedExpenseDialog';
@@ -125,7 +125,10 @@ const FixedExpensesPage = () => {
         {renderContent()}
       </Column>
       {!isSmallScreen && (
-        <ActionFab onClick={openCreateDialog} tourId={TOUR_TARGETS.fixedExpensesAdd} />
+        <ActionFab
+          onClick={openCreateDialog}
+          buttonProps={{ 'data-tour': TOUR_TARGETS.fixedExpensesAdd }}
+        />
       )}
       {openGroup && (
         <GroupDialog

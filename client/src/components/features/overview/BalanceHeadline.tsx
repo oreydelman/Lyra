@@ -1,11 +1,11 @@
 import { Typography } from '@mui/material';
+import { InfoTooltip } from '@oreydelman/myui/ui';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
-import InfoTooltip from '@/components/shared/ui/InfoTooltip';
 
 export interface BalanceHeadlineProps {
   balance: number;

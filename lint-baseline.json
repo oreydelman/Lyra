@@ -472,7 +472,7 @@
   "server/src/services/recurringTemplateService.ts": {
     "@typescript-eslint/no-restricted-imports": 5,
     "curly": 14,
-    "max-lines-per-function": 6,
+    "max-lines-per-function": 5,
     "padding-line-between-statements": 14
   },
   "server/src/services/sharedWorkspaceService.ts": {

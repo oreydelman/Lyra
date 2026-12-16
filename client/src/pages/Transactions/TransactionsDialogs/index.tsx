@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import api from '@/api/axios';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import UndoSnackbar from '@/components/shared/ui/UndoSnackbar';
 import { API_ROUTES } from '@/constants/Routes';
@@ -49,9 +48,7 @@ const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: Transacti
   const startSingleDelete = (transaction: ExpandedTransactionDto) => {
     const id = transaction.originalId ?? transaction._id;
 
-    triggerDelete(transaction, async () => {
-      await api.delete(`${API_ROUTES.TRANSACTIONS}/${id}`);
-    });
+    triggerDelete(transaction, { method: 'DELETE', url: `${API_ROUTES.TRANSACTIONS}/${id}` });
   };
 
   useEffect(() => {
@@ -112,22 +109,15 @@ const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: Transacti
           isOpen={!!selectedTransaction}
           closeDialog={resetSelectedTransaction}
           hasAttachments={hasAttachments}
-          deleteSingleOccurrence={() => {
-            const tx = selectedTransaction;
-            const id = tx.originalId ?? tx._id;
-
-            triggerDelete(tx, async () => {
-              await api.delete(`${API_ROUTES.TRANSACTIONS}/${id}`);
-            });
-          }}
+          deleteSingleOccurrence={() => startSingleDelete(selectedTransaction)}
           deleteThisAndFutureOccurrences={() => {
             const tx = selectedTransaction;
 
             if (tx.date && tx.templateId) {
-              triggerDelete(tx, async () => {
-                await api.post(API_ROUTES.RECURRING_TEMPLATES_DEACTIVATE_FROM(tx.templateId!), {
-                  fromDate: tx.date,
-                });
+              triggerDelete(tx, {
+                method: 'POST',
+                url: API_ROUTES.RECURRING_TEMPLATES_DEACTIVATE_FROM(tx.templateId),
+                data: { fromDate: tx.date },
               });
             }
           }}

@@ -3,6 +3,9 @@ name: CI
 on:
   pull_request:
     branches: [main]
+  # Caches saved on main are the only ones every PR can read.
+  push:
+    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}

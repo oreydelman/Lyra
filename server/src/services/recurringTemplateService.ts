@@ -24,7 +24,7 @@ import { isCategoryCompatibleWithTransactionType } from '../utils/categoryCompat
 import { fingerprintForTransaction } from '../utils/importFingerprint';
 import * as analyticsService from './analyticsService';
 import * as attachmentService from './attachmentService';
-import { syncAllAccountsForUser } from './balanceService';
+import { syncAccountBalance, syncAllAccountsForUser } from './balanceService';
 import {
   BILLS_IN_ESTIMATE,
   confirmsAwaitingBill,
@@ -36,6 +36,14 @@ import { normalizeFixedExpenseDetails } from './recurring/fixedExpenseDetails';
 import { isOccurrenceMonth } from './recurring/occurrence';
 import { clampedDate } from './transactions/buildVirtualTransactions';
 import { invalidateQuickChipsCache } from './transactions/quickChipsService';
+import {
+  assertBillKeepsItsType,
+  assertCompleteForType,
+  mergeForType,
+  StoredTypedFields,
+  TypedFields,
+  unusedFieldsFor,
+} from './transactions/typeChange';
 
 dayjs.extend(utc);
 
@@ -347,7 +355,19 @@ export const splitTemplate = async (
   const endOfPrevMonth = splitPoint.subtract(1, 'day').toDate();
   const effectiveType = (changes.type ?? existing.type) as 'Income' | 'Expense' | 'Transfer';
 
-  await validateRefs(effectiveType, changes, workspaceId);
+  const isTypeChanging = effectiveType !== existing.type;
+  let refs: TypedFields = changes;
+
+  if (isTypeChanging) {
+    assertBillKeepsItsType(existing.kind, true);
+    refs = mergeForType(effectiveType, changes, toStoredFields(existing));
+
+    const amount = changes.amount ?? fromCents(existing.amount);
+
+    assertCompleteForType(effectiveType, refs, amount, fromDate);
+  }
+
+  await validateRefs(effectiveType, refs, workspaceId);
 
   await recurringTemplateRepository.updateById(
     templateId,
@@ -386,6 +406,10 @@ export const splitTemplate = async (
     }),
   };
 
+  if (isTypeChanging) {
+    unusedFieldsFor(effectiveType).forEach(field => delete newTemplateData[field]);
+  }
+
   const newTemplate = await recurringTemplateRepository.insert(newTemplateData);
 
   const newTemplateId = String(newTemplate._id);
@@ -414,9 +438,14 @@ export const splitTemplate = async (
     workspaceId
   );
 
-  generatePendingTransactions(userId).catch(err =>
+  const generation = generatePendingTransactions(userId).catch(err =>
     console.error('Failed to generate pending transactions after split:', err)
   );
+
+  if (isTypeChanging) {
+    await generation;
+    await syncBalances(workspaceId, [existing, newTemplateData]);
+  }
 
   return {
     oldTemplate: existing,
@@ -565,17 +594,35 @@ export const materializeOccurrence = async (
 
   const effectiveType = (dto.type ?? template.type) as 'Income' | 'Expense' | 'Transfer';
 
-  await validateRefs(
-    effectiveType,
-    {
-      categoryId: dto.categoryId ?? template.category?.toString(),
-      accountId: dto.accountId ?? template.account?.toString(),
-      paymentMethodId: dto.paymentMethodId ?? template.paymentMethod?.toString(),
-      fromAccountId: dto.fromAccountId ?? template.fromAccount?.toString(),
-      toAccountId: dto.toAccountId ?? template.toAccount?.toString(),
-    },
-    workspaceId
+  const existing = await transactionRepository.findOneByTemplateAndMonth(
+    templateId,
+    workspaceId,
+    occurrence.year(),
+    occurrence.month()
   );
+
+  const differsFromTemplate = effectiveType !== template.type;
+  const differsFromRow = existing !== null && effectiveType !== existing.type;
+  const isTypeChanging = differsFromTemplate || differsFromRow;
+  const refs = isTypeChanging
+    ? mergeForType(effectiveType, dto, toStoredFields(template))
+    : {
+        categoryId: dto.categoryId ?? template.category?.toString(),
+        accountId: dto.accountId ?? template.account?.toString(),
+        paymentMethodId: dto.paymentMethodId ?? template.paymentMethod?.toString(),
+        fromAccountId: dto.fromAccountId ?? template.fromAccount?.toString(),
+        toAccountId: dto.toAccountId ?? template.toAccount?.toString(),
+      };
+
+  if (isTypeChanging) {
+    assertBillKeepsItsType(template.kind, true);
+
+    const amount = dto.amount ?? fromCents(template.amount);
+
+    assertCompleteForType(effectiveType, refs, amount, dto.date ?? dto.occurrenceDate);
+  }
+
+  await validateRefs(effectiveType, refs, workspaceId);
 
   const txDate = dto.date
     ? new Date(dto.date)
@@ -602,16 +649,18 @@ export const materializeOccurrence = async (
     source: 'manual',
   });
 
-  const existing = await transactionRepository.findOneByTemplateAndMonth(
-    templateId,
-    workspaceId,
-    occurrence.year(),
-    occurrence.month()
-  );
+  const removedFields = isTypeChanging ? unusedFieldsFor(effectiveType) : [];
+  const buildTypedTxData = (fallbackAmount: number) => {
+    const txData = buildTxData(fallbackAmount);
+
+    removedFields.forEach(field => delete txData[field]);
+
+    return txData;
+  };
 
   if (existing) {
     // A recorded bill keeps its own amount unless a new one is given.
-    const txData = buildTxData(template.kind === 'bill' ? existing.amount : template.amount);
+    const txData = buildTypedTxData(template.kind === 'bill' ? existing.amount : template.amount);
 
     if (confirmsAwaitingBill(existing, txData.amount)) {
       txData.isAwaitingApproval = false;
@@ -621,11 +670,16 @@ export const materializeOccurrence = async (
     const updated = await transactionRepository.updateById(
       existing._id.toString(),
       txData,
-      workspaceId
+      workspaceId,
+      removedFields
     );
 
     if (!updated) {
       throw ApiError.internal('Unexpected error updating materialized occurrence');
+    }
+
+    if (isTypeChanging) {
+      await syncBalances(workspaceId, [template, existing, txData]);
     }
 
     if (template.workspaceId) {
@@ -635,7 +689,7 @@ export const materializeOccurrence = async (
     return { ...updated, amount: fromCents(updated.amount) };
   }
 
-  const txData = buildTxData(template.amount);
+  const txData = buildTypedTxData(template.amount);
   txData.importFingerprint = fingerprintForTransaction(txData);
 
   const created = await transactionRepository.insert(txData);
@@ -644,7 +698,31 @@ export const materializeOccurrence = async (
     invalidateQuickChipsCache(template.workspaceId.toString());
   }
 
+  if (isTypeChanging) {
+    await syncBalances(workspaceId, [template, txData]);
+  }
+
   return { ...created.toObject(), amount: fromCents(created.amount) };
+};
+
+const toStoredFields = (record: IRecurringTemplate): StoredTypedFields => ({
+  name: record.name,
+  category: record.category,
+  account: record.account,
+  fromAccount: record.fromAccount,
+  toAccount: record.toAccount,
+  paymentMethod: record.paymentMethod,
+});
+
+type AccountRefs = Pick<IRecurringTemplate, 'account' | 'fromAccount' | 'toAccount'>;
+
+const syncBalances = async (workspaceId: string, records: AccountRefs[]) => {
+  const accountIds = records
+    .flatMap(record => [record.account, record.fromAccount, record.toAccount])
+    .filter(account => account !== undefined && account !== null)
+    .map(account => account._id.toString());
+
+  await Promise.all([...new Set(accountIds)].map(id => syncAccountBalance(workspaceId, id)));
 };
 
 // Per-user cron-driven generator. Templates query stays userId-scoped (findActiveByUser),

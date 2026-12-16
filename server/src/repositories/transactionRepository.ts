@@ -182,11 +182,36 @@ export const insert = async (data: Omit<ITransaction, '_id'>) => {
   return transaction.save();
 };
 
-export const updateById = async (id: string, data: Partial<ITransaction>, workspaceId: string) =>
-  Transaction.findOneAndUpdate({ _id: id, workspaceId: new Types.ObjectId(workspaceId) }, data, {
-    new: true,
-    runValidators: true,
-  })
+// MongoDB rejects a field that is both set and removed, so removal wins over the given data.
+const toUpdateQuery = (
+  data: Partial<ITransaction>,
+  removedFields: readonly (keyof ITransaction)[]
+) => {
+  if (!removedFields.length) {
+    return data;
+  }
+
+  const kept = Object.entries(data).filter(
+    ([field]) => !removedFields.includes(field as keyof ITransaction)
+  );
+
+  return {
+    $set: Object.fromEntries(kept),
+    $unset: Object.fromEntries(removedFields.map(field => [field, 1])),
+  };
+};
+
+export const updateById = async (
+  id: string,
+  data: Partial<ITransaction>,
+  workspaceId: string,
+  removedFields: readonly (keyof ITransaction)[] = []
+) =>
+  Transaction.findOneAndUpdate(
+    { _id: id, workspaceId: new Types.ObjectId(workspaceId) },
+    toUpdateQuery(data, removedFields),
+    { new: true, runValidators: true }
+  )
     .populate('category')
     .populate('paymentMethod')
     .populate('account')

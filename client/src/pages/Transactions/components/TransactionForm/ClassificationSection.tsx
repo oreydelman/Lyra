@@ -1,6 +1,5 @@
 import { TransactionFormValues } from '@lyra/shared';
 import { Grid, Skeleton } from '@mui/material';
-import { useEffect, useRef } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 import CategoriesSelect from '@/components/features/categories/CategoriesSelect';
@@ -18,8 +17,6 @@ const ClassificationSection = () => {
   const [isCreateNewCategoryOpen, openCreateNewCategory, closeCreateNewCategory] = useOpen();
 
   const transactionType = useWatch({ control, name: 'type' });
-
-  const previousTransactionType = useRef(transactionType);
 
   const isExpenseOrIncomeTx = transactionType === 'Expense' || transactionType === 'Income';
 
@@ -41,15 +38,6 @@ const ClassificationSection = () => {
   };
 
   const categoryType = transactionType === 'Transfer' ? 'Expense' : transactionType;
-
-  useEffect(() => {
-    if (previousTransactionType.current === transactionType) {
-      return;
-    }
-
-    previousTransactionType.current = transactionType;
-    setValue('category', '', { shouldDirty: true });
-  }, [transactionType, setValue]);
 
   return (
     <>

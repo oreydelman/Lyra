@@ -17,6 +17,7 @@ import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { ApiResponse } from '@/hooks/common/useFetch';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
+import { useIsRecurringBill } from '@/hooks/entities/useIsRecurringBill';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import { useAttachmentItems } from '@/pages/Transactions/components/Attachments/useAttachmentItems';
 import EditRecurringTransactionDialog from '@/pages/Transactions/components/EditRecurringTransactionDialog';
@@ -44,6 +45,9 @@ const EditTransactionDialog = ({
   const [pendingData, setPendingData] = useState<TransactionFormValues | null>(null);
   const isSmallScreen = useIsSmallScreen();
   const queryClient = useQueryClient();
+  const { isRecurringBill, isLoading: isLoadingTemplate } = useIsRecurringBill(
+    transaction.templateId
+  );
   const realTransactionId = transaction.originalId ?? transaction._id;
   const attachments = useAttachmentItems({
     transactionId: realTransactionId,
@@ -173,7 +177,7 @@ const EditTransactionDialog = ({
           <form onSubmit={methods.handleSubmit(submitEdit)} noValidate>
             <DialogContent sx={{ pt: 1 }}>
               <TransactionForm
-                disableTypeSelector
+                disableTypeSelector={isRecurringBill || isLoadingTemplate}
                 hideRecurrence
                 attachments={transaction.isVirtual ? undefined : attachments}
                 attachmentsTransactionId={realTransactionId}

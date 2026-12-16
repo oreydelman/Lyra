@@ -49,6 +49,9 @@ jobs:
 
       - uses: ./.github/actions/install
 
+      - name: Client tests
+        run: npm test -w client
+
       - name: Client lint
         run: npm run lint -w client
 

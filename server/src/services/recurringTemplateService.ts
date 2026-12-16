@@ -24,7 +24,7 @@ import { isCategoryCompatibleWithTransactionType } from '../utils/categoryCompat
 import { fingerprintForTransaction } from '../utils/importFingerprint';
 import * as analyticsService from './analyticsService';
 import * as attachmentService from './attachmentService';
-import { syncAccountBalance, syncAllAccountsForUser } from './balanceService';
+import { syncAllAccountsForUser, syncAllAccountsForWorkspace } from './balanceService';
 import {
   BILLS_IN_ESTIMATE,
   confirmsAwaitingBill,
@@ -266,6 +266,7 @@ export const createWithTransactions = async (
 ) => {
   const template = await create(dto, userId, workspaceId);
   const rawTransactions = await generatePendingTransactions(userId);
+  await syncAllAccountsForWorkspace(workspaceId);
   const transactions = rawTransactions.map(tx => ({
     ...tx.toObject(),
     amount: fromCents(tx.amount),
@@ -328,6 +329,8 @@ export const deactivateFrom = async (
       workspaceId
     );
   }
+
+  await syncAllAccountsForWorkspace(workspaceId);
 
   const updated = await recurringTemplateRepository.findById(templateId, workspaceId);
 
@@ -438,14 +441,10 @@ export const splitTemplate = async (
     workspaceId
   );
 
-  const generation = generatePendingTransactions(userId).catch(err =>
+  await generatePendingTransactions(userId).catch(err =>
     console.error('Failed to generate pending transactions after split:', err)
   );
-
-  if (isTypeChanging) {
-    await generation;
-    await syncBalances(workspaceId, [existing, newTemplateData]);
-  }
+  await syncAllAccountsForWorkspace(workspaceId);
 
   return {
     oldTemplate: existing,
@@ -678,9 +677,7 @@ export const materializeOccurrence = async (
       throw ApiError.internal('Unexpected error updating materialized occurrence');
     }
 
-    if (isTypeChanging) {
-      await syncBalances(workspaceId, [template, existing, txData]);
-    }
+    await syncAllAccountsForWorkspace(workspaceId);
 
     if (template.workspaceId) {
       invalidateQuickChipsCache(template.workspaceId.toString());
@@ -698,9 +695,7 @@ export const materializeOccurrence = async (
     invalidateQuickChipsCache(template.workspaceId.toString());
   }
 
-  if (isTypeChanging) {
-    await syncBalances(workspaceId, [template, txData]);
-  }
+  await syncAllAccountsForWorkspace(workspaceId);
 
   return { ...created.toObject(), amount: fromCents(created.amount) };
 };
@@ -713,17 +708,6 @@ const toStoredFields = (record: IRecurringTemplate): StoredTypedFields => ({
   toAccount: record.toAccount,
   paymentMethod: record.paymentMethod,
 });
-
-type AccountRefs = Pick<IRecurringTemplate, 'account' | 'fromAccount' | 'toAccount'>;
-
-const syncBalances = async (workspaceId: string, records: AccountRefs[]) => {
-  const accountIds = records
-    .flatMap(record => [record.account, record.fromAccount, record.toAccount])
-    .filter(account => account !== undefined && account !== null)
-    .map(account => account._id.toString());
-
-  await Promise.all([...new Set(accountIds)].map(id => syncAccountBalance(workspaceId, id)));
-};
 
 // Per-user cron-driven generator. Templates query stays userId-scoped (findActiveByUser),
 // updates use the userId-variant repo helper. Both flip when the cron path moves to workspace iteration.

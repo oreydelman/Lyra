@@ -256,6 +256,11 @@ export const setBalanceCheckpoint = async (
 // Called from the auth flow at login (before workspaceContextMiddleware runs), so we bridge userId→workspaceId here.
 export const syncAllAccountsForUser = async (userId: string) => {
   const workspaceId = (await getActiveWorkspaceIdOrThrow(userId)).toString();
+
+  await syncAllAccountsForWorkspace(workspaceId);
+};
+
+export const syncAllAccountsForWorkspace = async (workspaceId: string) => {
   const accounts = await accountRepository.findMany(workspaceId);
 
   const results = await Promise.allSettled(

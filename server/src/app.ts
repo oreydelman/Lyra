@@ -13,6 +13,7 @@ import { mcpRouter } from './mcp/mcpHttp';
 import { errorHandlerMiddleware } from './middlewares/errorHandlerMiddleware';
 import { notFoundMiddleware } from './middlewares/notFoundMiddleware';
 import { requestIdMiddleware } from './middlewares/requestIdMiddleware';
+import { requestLoggerMiddleware } from './middlewares/requestLoggerMiddleware';
 import apiRouter from './routes';
 
 const app = express();
@@ -33,6 +34,8 @@ app.use(corsConfig);
 app.use(express.json({ limit: '200kb' }));
 
 app.use(requestIdMiddleware);
+
+app.use(requestLoggerMiddleware);
 
 app.get('/health', (_req, res) => {
   res.status(200).json({ ok: true });

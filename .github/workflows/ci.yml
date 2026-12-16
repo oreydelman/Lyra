@@ -46,6 +46,9 @@ jobs:
       - name: Server integration tests
         run: npm run test:integration -w server
 
+      - name: Client tests
+        run: npm test -w client
+
       - name: Client lint
         run: npm run lint -w client
 

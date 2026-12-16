@@ -1,27 +1,19 @@
-import { QueryClient, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { removeTransactionFromCache } from '@/hooks/common/transactionCacheSnapshot';
-import { useSnackbar } from '@/providers/SnackbarProvider';
+import { PendingDelete, useDeleteSender } from '@/hooks/common/useDeleteSender';
 import { ExpandedTransactionDto } from '@/types/Transaction';
-
-interface PendingDelete {
-  transactionId: string;
-  executeDelete: () => Promise<void>;
-  restoreCache: () => void;
-  deleteUrl: string;
-}
 
 const UNDO_DURATION = 5000;
 
 export const usePendingDelete = () => {
   const queryClient = useQueryClient();
-  const { alertError } = useSnackbar();
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRef = useRef<PendingDelete | null>(null);
+  const { sendDelete, refreshWhenAllSent } = useDeleteSender(pendingRef);
 
   const takePending = useCallback(() => {
     const pending = pendingRef.current;
@@ -36,34 +28,19 @@ export const usePendingDelete = () => {
     return pending;
   }, []);
 
-  const commitPendingDelete = useCallback(async () => {
+  const commitPendingDelete = useCallback(() => {
     const pending = takePending();
     setPendingDelete(null);
 
-    if (!pending) {
-      return true;
+    if (pending) {
+      sendDelete(pending);
     }
-
-    try {
-      await pending.executeDelete();
-      await invalidateAfterDelete(queryClient);
-
-      return true;
-    } catch {
-      pending.restoreCache();
-
-      return false;
-    }
-  }, [queryClient, takePending]);
+  }, [sendDelete, takePending]);
 
   const triggerDelete = useCallback(
-    async (transaction: ExpandedTransactionDto, deleteAction: () => Promise<void>) => {
-      const isPreviousDeleted = await commitPendingDelete();
-
-      if (!isPreviousDeleted) {
-        alertError('');
-      }
-
+    (transaction: ExpandedTransactionDto, deleteAction: () => Promise<void>) => {
+      // Taking the previous delete and registering the new one must happen with no await between.
+      const previous = takePending();
       const transactionId = transaction.originalId ?? transaction._id;
       const pending: PendingDelete = {
         transactionId,
@@ -74,24 +51,20 @@ export const usePendingDelete = () => {
 
       pendingRef.current = pending;
       setPendingDelete(pending);
+      timeoutRef.current = setTimeout(commitPendingDelete, UNDO_DURATION);
 
-      timeoutRef.current = setTimeout(() => {
-        if (pendingRef.current?.transactionId === transactionId) {
-          void commitPendingDelete();
-        }
-      }, UNDO_DURATION);
+      if (previous) {
+        sendDelete(previous);
+      }
     },
-    [commitPendingDelete, queryClient, alertError]
+    [commitPendingDelete, queryClient, sendDelete, takePending]
   );
 
   const undoDelete = useCallback(() => {
     takePending()?.restoreCache();
     setPendingDelete(null);
-  }, [takePending]);
-
-  const onExpire = useCallback(async () => {
-    await commitPendingDelete();
-  }, [commitPendingDelete]);
+    void refreshWhenAllSent();
+  }, [refreshWhenAllSent, takePending]);
 
   useEffect(() => {
     const flushOnUnload = () => {
@@ -107,23 +80,16 @@ export const usePendingDelete = () => {
 
     return () => {
       window.removeEventListener('beforeunload', flushOnUnload);
-      void takePending()
-        ?.executeDelete()
-        .then(() => invalidateAfterDelete(queryClient));
+      const pending = takePending();
+
+      if (pending) {
+        sendDelete(pending);
+      }
     };
-  }, [queryClient, takePending]);
+  }, [sendDelete, takePending]);
 
-  return { pendingDelete, triggerDelete, undoDelete, onExpire };
+  return { pendingDelete, triggerDelete, undoDelete, onExpire: commitPendingDelete };
 };
-
-const invalidateAfterDelete = (queryClient: QueryClient) =>
-  Promise.all([
-    queryClient.invalidateQueries({ queryKey: queryKeys.allTransactions() }),
-    queryClient.invalidateQueries({ queryKey: ['transactionSummary'] }),
-    queryClient.invalidateQueries({ queryKey: queryKeys.quickChips() }),
-    queryClient.invalidateQueries({ queryKey: queryKeys.categories() }),
-    queryClient.invalidateQueries({ queryKey: queryKeys.accounts() }),
-  ]);
 
 // The page is closing, so only a keepalive request can still reach the server.
 const sendDeleteOnUnload = (deleteUrl: string) =>

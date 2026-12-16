@@ -4,7 +4,13 @@
     {
       "name": "Client (Vite)",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["../node_modules/vite/bin/vite.js", "--mode", "claude", "--port", "3001"],
+      "runtimeArgs": [
+        "../node_modules/vite/bin/vite.js",
+        "--mode",
+        "claude",
+        "--port",
+        "3001"
+      ],
       "cwd": "client",
       "envFile": ".env.claude",
       "autoPort": false,
@@ -13,11 +19,80 @@
     {
       "name": "Server (Express)",
       "runtimeExecutable": "npm.cmd",
-      "runtimeArgs": ["run", "dev:claude"],
+      "runtimeArgs": [
+        "run",
+        "dev:claude"
+      ],
       "cwd": "server",
       "envFile": ".env.claude",
       "autoPort": false,
       "port": 5001
+    },
+    {
+      "name": "Client (Vite, 3000)",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "../node_modules/vite/bin/vite.js",
+        "--port",
+        "3000",
+        "--strictPort"
+      ],
+      "cwd": "client",
+      "autoPort": false,
+      "port": 3000
+    },
+    {
+      "name": "Server (Express, 5000)",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "cwd": "server",
+      "autoPort": false,
+      "port": 5000
+    },
+    {
+      "name": "Main preview server (5000)",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": ".claude/worktrees/main-preview/server",
+      "autoPort": false,
+      "port": 5000
+    },
+    {
+      "name": "Main preview client (3000)",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["../node_modules/vite/bin/vite.js", "--port", "3000", "--strictPort"],
+      "cwd": ".claude/worktrees/main-preview/client",
+      "autoPort": false,
+      "port": 3000
+    },
+    {
+      "name": "Reconcile server (5002)",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": [
+        "run",
+        "dev:claude"
+      ],
+      "cwd": ".claude/worktrees/reconcile-with-bank/server",
+      "autoPort": false,
+      "port": 5002
+    },
+    {
+      "name": "Reconcile client (3002)",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "../node_modules/vite/bin/vite.js",
+        "--mode",
+        "claude",
+        "--port",
+        "3002",
+        "--strictPort"
+      ],
+      "cwd": ".claude/worktrees/reconcile-with-bank/client",
+      "autoPort": false,
+      "port": 3002
     }
   ]
 }

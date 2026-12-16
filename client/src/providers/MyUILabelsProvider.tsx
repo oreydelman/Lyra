@@ -19,6 +19,10 @@ const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
         collapseSidebar: t('a11y.collapseSidebar'),
         expandSidebar: t('a11y.expandSidebar'),
         create: t('common:buttons.create'),
+        loading: t('common:loading'),
+        errorTitle: t('common:errorBoundary.title'),
+        errorDescription: t('common:errorBoundary.subtitle'),
+        reload: t('common:errorBoundary.reload'),
       }}
     >
       {children}

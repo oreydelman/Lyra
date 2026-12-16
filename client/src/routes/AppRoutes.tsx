@@ -1,8 +1,9 @@
+import { LoadingScreen } from '@oreydelman/myui/ui';
 import { Analytics } from '@vercel/analytics/react';
 import { Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-import LoadingScreen from '@/components/shared/feedback/LoadingScreen';
+import lyraIcon from '@/assets/lyraIconNoBg.webp';
 import AuthenticatedLayout from '@/components/shared/layout/AuthenticatedLayout';
 import Column from '@/components/shared/layout/containers/Column';
 import PublicLayout from '@/components/shared/layout/PublicLayout';
@@ -72,7 +73,7 @@ const AppRoutes = () => {
   if (showLoading) {
     return (
       <Column height={'100vh'}>
-        <LoadingScreen />
+        <LoadingScreen icon={lyraIcon} />
       </Column>
     );
   }
@@ -80,7 +81,7 @@ const AppRoutes = () => {
   return (
     <BrowserRouter>
       {trackAnalytics && <Analytics />}
-      <Suspense fallback={<LoadingScreen />}>
+      <Suspense fallback={<LoadingScreen icon={lyraIcon} />}>
         <Routes>
           <Route element={<PublicLayout />}>
             <Route

@@ -1,8 +1,8 @@
 import { CategoryTrend, CategoryTrendsResponse, TrendDelta } from '@lyra/shared';
+import { usePageHeader } from '@oreydelman/myui/shell';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { usePageHeader } from '@/components/shared/layout/PageHeaderContext';
 import { useCategoryTrendsViewTracking } from '@/hooks/analytics/useCategoryTrendsViewTracking';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useCategoryTrends } from '@/hooks/entities/useCategoryTrends';

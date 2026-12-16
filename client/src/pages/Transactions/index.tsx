@@ -1,9 +1,9 @@
 import { Paper } from '@mui/material';
+import { usePrimaryAction } from '@oreydelman/myui/shell';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import Column from '@/components/shared/layout/containers/Column';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
-import { usePrimaryAction } from '@/components/shared/layout/PageHeaderContext';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useGhosts } from '@/hooks/entities/useGoals';

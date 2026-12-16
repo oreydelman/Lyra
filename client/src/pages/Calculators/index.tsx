@@ -1,11 +1,11 @@
 import { Tab, Tabs } from '@mui/material';
+import { usePageHeader } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import Column from '@/components/shared/layout/containers/Column';
 import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
-import { usePageHeader } from '@/components/shared/layout/PageHeaderContext';
 import { ROUTES } from '@/constants/Routes';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import OutdatedRatesNotice from '@/pages/Calculators/components/OutdatedRatesNotice';

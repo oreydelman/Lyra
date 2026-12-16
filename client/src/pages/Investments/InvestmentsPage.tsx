@@ -1,8 +1,8 @@
 import type { HistoryRangeValue } from '@lyra/shared';
+import { usePrimaryAction } from '@oreydelman/myui/shell';
 import { useCallback, useMemo, useState } from 'react';
 
 import PageLayout from '@/components/shared/layout/page/PageLayout';
-import { usePrimaryAction } from '@/components/shared/layout/PageHeaderContext';
 import { useInvestmentPurchases, useInvestmentSummary } from '@/hooks/entities/useInvestments';
 import InvestmentsEmptyState from '@/pages/Investments/InvestmentsEmptyState';
 import InvestmentsErrorCard from '@/pages/Investments/InvestmentsErrorCard';

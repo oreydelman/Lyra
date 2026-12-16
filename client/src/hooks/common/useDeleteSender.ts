@@ -2,15 +2,22 @@ import { QueryClient, useQueryClient } from '@tanstack/react-query';
 import { RefObject, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import api from '@/api/axios';
 import { queryKeys } from '@/constants/queryKeys';
 import { removeTransactionFromCache } from '@/hooks/common/transactionCacheSnapshot';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
+// Plain data rather than a callback, so a closing page can send the very same request.
+export interface DeleteRequest {
+  method: 'DELETE' | 'POST';
+  url: string;
+  data?: Record<string, unknown>;
+}
+
 export interface PendingDelete {
   transactionId: string;
-  executeDelete: () => Promise<void>;
+  request: DeleteRequest;
   restoreCache: () => void;
-  deleteUrl: string;
 }
 
 export const useDeleteSender = (pendingRef: RefObject<PendingDelete | null>) => {
@@ -47,7 +54,7 @@ export const useDeleteSender = (pendingRef: RefObject<PendingDelete | null>) => 
     sendingCountRef.current += 1;
     hiddenIdsRef.current.add(pending.transactionId);
 
-    const isDeleted = await pending.executeDelete().then(
+    const isDeleted = await api.request(pending.request).then(
       () => true,
       () => false
     );

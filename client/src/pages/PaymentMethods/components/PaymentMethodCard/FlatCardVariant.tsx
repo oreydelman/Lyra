@@ -1,9 +1,9 @@
 import { Card, Chip, Typography } from '@mui/material';
+import { MenuTriggerButton } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
 import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
-import MenuTriggerButton from '@/components/shared/ui/MenuTriggerButton';
 import FlatCardTypeIcon from '@/pages/PaymentMethods/components/PaymentMethodCard/FlatCardTypeIcon';
 import PrimaryBadge from '@/pages/PaymentMethods/components/PaymentMethodCard/PrimaryBadge';
 import { getCardStyle } from '@/pages/PaymentMethods/components/PaymentMethodCard/styles';
@@ -28,7 +28,7 @@ const FlatCardVariant = ({ paymentMethod, onCardClick, onMenuOpen }: FlatCardVar
       onClick={onCardClick}
       sx={{ ...getCardStyle(paymentMethod.isPrimary), position: 'relative' }}
     >
-      <MenuTriggerButton openMenu={onMenuOpen} />
+      <MenuTriggerButton onClick={onMenuOpen} sx={{ position: 'absolute', top: 8, right: 8 }} />
       <Row sx={{ px: 2, py: 1.25, height: '100%' }} alignItems="center" spacing={1.5}>
         <FlatCardTypeIcon type={paymentMethod.type} />
         <Column spacing={0} sx={{ flex: 1, minWidth: 0 }}>

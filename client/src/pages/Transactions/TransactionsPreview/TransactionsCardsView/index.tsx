@@ -1,5 +1,6 @@
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import { Box, CircularProgress, Pagination } from '@mui/material';
+import { UndoSnackbar } from '@oreydelman/myui/ui';
 import { ChangeEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,7 +8,6 @@ import EntityEmpty from '@/components/entities/EntityEmpty';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import Column from '@/components/shared/layout/containers/Column';
 import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
-import UndoSnackbar from '@/components/shared/ui/UndoSnackbar';
 import { useInViewTrigger } from '@/hooks/common/useInViewTrigger';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useCategories } from '@/hooks/entities/useCategories';

@@ -1,9 +1,9 @@
 import { Card, Chip, Typography } from '@mui/material';
+import { MenuTriggerButton } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
 import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
-import MenuTriggerButton from '@/components/shared/ui/MenuTriggerButton';
 import CardNetworkIcon from '@/pages/PaymentMethods/components/PaymentMethodCard/CardNetworkIcon';
 import PrimaryBadge from '@/pages/PaymentMethods/components/PaymentMethodCard/PrimaryBadge';
 import { getCardStyle } from '@/pages/PaymentMethods/components/PaymentMethodCard/styles';
@@ -47,7 +47,7 @@ const CreditCardVariant = ({ paymentMethod, onCardClick, onMenuOpen }: CreditCar
               )}
             </Column>
           </Column>
-          <MenuTriggerButton openMenu={onMenuOpen} />
+          <MenuTriggerButton onClick={onMenuOpen} sx={{ position: 'absolute', top: 8, right: 8 }} />
         </Row>
         <Row justifyContent="space-between" alignItems="center">
           <Typography

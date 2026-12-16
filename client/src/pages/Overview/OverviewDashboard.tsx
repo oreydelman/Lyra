@@ -1,10 +1,10 @@
 import { Grid } from '@mui/material';
 import { usePrimaryAction } from '@oreydelman/myui/shell';
+import { ActionFab } from '@oreydelman/myui/ui';
 import { useCallback, useState } from 'react';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import Column from '@/components/shared/layout/containers/Column';
-import ActionFab from '@/components/shared/ui/ActionFab';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useOpen } from '@/hooks/common/useOpen';
 import BudgetsOverview from '@/pages/Overview/BudgetsOverview';

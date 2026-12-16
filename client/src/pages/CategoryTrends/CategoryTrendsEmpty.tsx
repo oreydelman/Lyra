@@ -1,7 +1,7 @@
 import InsightsIcon from '@mui/icons-material/Insights';
+import { EmptyState } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
-import EmptyState from '@/components/shared/ui/EmptyState';
 
 const CategoryTrendsEmpty = () => {
   const { t } = useTranslation('categoryTrends');

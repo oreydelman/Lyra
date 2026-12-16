@@ -1,7 +1,7 @@
 import type { HistoryRangeValue } from '@lyra/shared';
+import { SegmentedToggle } from '@oreydelman/myui/inputs';
 import { useTranslation } from 'react-i18next';
 
-import SegmentedToggle from '@/components/shared/ui/SegmentedToggle';
 
 interface RangeChipsProps {
   range: HistoryRangeValue;

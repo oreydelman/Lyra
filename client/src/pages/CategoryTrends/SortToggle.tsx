@@ -1,6 +1,6 @@
+import { SegmentedToggle } from '@oreydelman/myui/inputs';
 import { useTranslation } from 'react-i18next';
 
-import SegmentedToggle from '@/components/shared/ui/SegmentedToggle';
 import { TrendSort } from '@/utils/entities/categoryTrends';
 
 interface SortToggleProps {

@@ -17,6 +17,7 @@ const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
         openMenu: t('a11y.openMenu'),
         closeMenu: t('a11y.closeMenu'),
         collapseSidebar: t('a11y.collapseSidebar'),
+        help: t('a11y.moreInfo'),
         expandSidebar: t('a11y.expandSidebar'),
         create: t('common:buttons.create'),
         loading: t('common:loading'),

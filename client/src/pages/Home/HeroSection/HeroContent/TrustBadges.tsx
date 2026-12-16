@@ -1,11 +1,11 @@
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import { alpha, Typography, useTheme } from '@mui/material';
+import { InfoTooltip } from '@oreydelman/myui/ui';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
 import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
-import InfoTooltip from '@/components/shared/ui/InfoTooltip';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 
 const containerVariants = {

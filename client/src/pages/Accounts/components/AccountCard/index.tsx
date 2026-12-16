@@ -1,11 +1,11 @@
 import { Card, CardContent, Typography } from '@mui/material';
+import { MenuTriggerButton } from '@oreydelman/myui/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AccountIcon from '@/components/features/accounts/AccountIcon';
 import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
-import MenuTriggerButton from '@/components/shared/ui/MenuTriggerButton';
 import AccountCardMenu from '@/pages/Accounts/components/AccountCard/AccountCardMenu';
 import AccountDetails from '@/pages/Accounts/components/AccountCard/AccountDetails';
 import { AccountDto } from '@/types/Account';
@@ -67,7 +67,7 @@ const AccountCard = ({ account, selectAccount }: AccountCardProps) => {
                   )}
                 </Column>
               </Row>
-              <MenuTriggerButton openMenu={handleMenuOpen} />
+              <MenuTriggerButton onClick={handleMenuOpen} sx={{ position: 'absolute', top: 8, right: 8 }} />
             </Row>
             <AccountDetails account={account} />
           </Column>

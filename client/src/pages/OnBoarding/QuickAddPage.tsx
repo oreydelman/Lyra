@@ -1,8 +1,9 @@
 import { Grid } from '@mui/material';
+import { PulseIcon } from '@oreydelman/myui/ui';
 import { useState } from 'react';
 
+import lyraIcon from '@/assets/lyraIconNoBg.webp';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
-import LyraPulseIcon from '@/components/shared/feedback/LyraPulseIcon';
 import Column from '@/components/shared/layout/containers/Column';
 import { useOpen } from '@/hooks/common/useOpen';
 
@@ -41,10 +42,7 @@ const QuickAddPage = () => {
             sx={{ display: { xs: 'none', sm: 'flex' }, justifyContent: 'center' }}
             order={{ xs: 1, sm: 2 }}
           >
-            <LyraPulseIcon
-              size={160}
-              iconSx={{ width: { xs: 68, sm: 84 }, height: { xs: 68, sm: 84 } }}
-            />
+            <PulseIcon icon={lyraIcon} size={160} />
           </Grid>
           <Grid size={{ xs: 12, sm: 7 }} order={{ xs: 2, sm: 1 }}>
             <Column spacing={3} alignItems={{ xs: 'center', sm: 'flex-start' }}>

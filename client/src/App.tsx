@@ -1,8 +1,9 @@
+import { ErrorBoundary, ErrorFallback } from '@oreydelman/myui/ui';
 import { useLayoutEffect } from 'react';
 
+import lyraIcon from '@/assets/lyraIconNoBg.webp';
 import AndroidInstallDialog from '@/components/dialogs/AndroidInstallDialog';
 import IosInstallGuideDialog from '@/components/dialogs/IosInstallGuideDialog';
-import { ErrorBoundary } from '@/components/shared/feedback/ErrorBoundary';
 import { useOnlineStatus } from '@/hooks/common/useOnlineStatus';
 import MaintenancePage from '@/pages/MaintenancePage';
 import OfflinePage from '@/pages/OfflinePage';
@@ -10,6 +11,8 @@ import AppProviders from '@/providers/AppProviders';
 import AppRoutes from '@/routes/AppRoutes';
 
 const isMaintenanceMode = import.meta.env.VITE_MAINTENANCE_MODE === 'true';
+
+const renderCrashPage = () => <ErrorFallback icon={lyraIcon} />;
 
 const App = () => {
   const isOnline = useOnlineStatus();
@@ -37,13 +40,13 @@ const App = () => {
   }
 
   return (
-    <ErrorBoundary>
-      <AppProviders>
+    <AppProviders>
+      <ErrorBoundary fallback={renderCrashPage}>
         <AndroidInstallDialog />
         <IosInstallGuideDialog />
-<AppRoutes />
-      </AppProviders>
-    </ErrorBoundary>
+        <AppRoutes />
+      </ErrorBoundary>
+    </AppProviders>
   );
 };
 

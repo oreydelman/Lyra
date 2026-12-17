@@ -54,3 +54,12 @@ jobs:
 
       - name: Client build
         run: npm run build:no-prerender -w client
+
+  # Main's branch protection requires a check named "test"; it passes only when both jobs pass.
+  test:
+    needs: [server, client]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Server and client passed
+        run: test "${{ needs.server.result }}" = success && test "${{ needs.client.result }}" = success

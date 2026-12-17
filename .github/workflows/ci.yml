@@ -3,27 +3,22 @@ name: CI
 on:
   pull_request:
     branches: [main]
+  # Caches saved on main are the only ones every PR can read.
+  push:
+    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  test:
+  server:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-
-      - name: Build shared
-        run: npm run build -w shared
+      - uses: ./.github/actions/install
 
       - name: Shared tests
         run: npm test -w shared
@@ -46,8 +41,25 @@ jobs:
       - name: Server integration tests
         run: npm run test:integration -w server
 
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/install
+
       - name: Client lint
         run: npm run lint -w client
 
       - name: Client build
         run: npm run build:no-prerender -w client
+
+  # Main's branch protection requires a check named "test"; it passes only when both jobs pass.
+  test:
+    needs: [server, client]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Server and client passed
+        run: test "${{ needs.server.result }}" = success && test "${{ needs.client.result }}" = success

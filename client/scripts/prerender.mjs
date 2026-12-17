@@ -216,6 +216,9 @@ const prerenderRoute = async (launchOptions, baseUrl, route) => {
   }
 };
 
+// Only the production site is read by search engines, so previews skip the slow Chromium pass.
+const isPreviewDeploy = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production';
+
 const PRISTINE_SHELL_MARKER = '<div id="root"></div>';
 
 // Everything that is not prerendered falls back to this shell. It must not be indexable, or each
@@ -261,6 +264,12 @@ const main = async () => {
   }
 
   await writeAppShell();
+
+  if (isPreviewDeploy) {
+    console.log('[prerender] preview deploy, skipping page prerender');
+
+    return;
+  }
 
   console.log('[prerender] starting static server + chromium');
   const { server, port } = await startServer();

@@ -4,8 +4,19 @@ User-agent: *
 Allow: /
 
 Disallow: /login
-Disallow: /dashboard
+Disallow: /overview
 Disallow: /transactions
 Disallow: /accounts
 Disallow: /categories
+Disallow: /category-trends
 Disallow: /payment-methods
+Disallow: /budget
+Disallow: /fixed-expenses
+Disallow: /goals
+Disallow: /investments
+Disallow: /tools
+Disallow: /admin
+Disallow: /chat
+Disallow: /invitations
+Disallow: /shortcut-auth
+Disallow: /oauth

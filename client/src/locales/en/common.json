@@ -65,8 +65,11 @@
     "dec": "Dec"
   },
   "nav": {
-    "blog": "בלוג",
-    "calculators": "Calculators"
+    "about": "About Lyra",
+    "blog": "Blog",
+    "calculators": "Calculators",
+    "freeApps": "Free apps",
+    "billingCycle": "Billing cycle"
   },
   "legal": {
     "termsOfService": "Terms of Service",

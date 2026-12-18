@@ -4,18 +4,137 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/(login|overview|transactions|accounts|categories|category-trends|payment-methods|budget|fixed-expenses|goals|investments|tools|admin|chat|invitations|shortcut-auth|oauth)(/.*)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/home", "destination": "/", "statusCode": 301 }
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lyra-il.com"
+        }
+      ],
+      "destination": "https://lyra-il.com/$1",
+      "statusCode": 301
+    }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/app.html" }
-  ]
+    {
+      "source": "/login",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/overview",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/transactions",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/transactions/(.*)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/accounts",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/categories",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/category-trends",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/payment-methods",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/budget",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/fixed-expenses",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/goals",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/goals/(.*)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/investments",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/tools/(.*)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/chat",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/invitations/(.*)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/shortcut-auth",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/oauth/(.*)",
+      "destination": "/app.html"
+    }
+  ],
+  "trailingSlash": false
 }

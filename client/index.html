@@ -9,8 +9,8 @@
     <meta name="author" content="Lyra" />
     <meta name="format-detection" content="telephone=no, email=no" />
 
-    <title>Lyra – ניהול תזרים מזומנים וניהול הוצאות | אפליקציה חינמית בעברית</title>
-    <meta name="description" content="ליירה — אפליקציה חינמית לניהול תזרים מזומנים ומעקב הוצאות. בלי חיבור לבנק, מחזור חיוב לכל כרטיס, ייבוא CSV מקאל ומקס. ניהול הוצאות והכנסות בעברית." />
+    <title>Lyra – מעקב הכנסות והוצאות וכמה באמת נשאר בסוף החודש | אפליקציה חינמית בעברית</title>
+    <meta name="description" content="לירה — אפליקציה חינמית לגמרי למעקב הכנסות והוצאות שמראה כמה באמת נשאר בסוף החודש, אחרי שכל כרטיס יורד ביום שלו. בלי חיבור לבנק, עם תשלומים, הוצאות קבועות וייבוא CSV/XLSX מקאל, מקס, ישראכרט ואמקס. ניהול תזרים מזומנים בעברית, גם לזוגות." />
 
     <link rel="canonical" href="https://lyra-il.com/" />
 
@@ -23,16 +23,16 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image" content="https://lyra-il.com/og-lyra-v2.jpg" />
-    <meta property="og:image:alt" content="Lyra: כמה באמת נשאר לך עד סוף החודש? כרטיס עם היתרה הצפויה וימי החיוב של כרטיסי האשראי" />
+    <meta property="og:image:alt" content="Lyra: כמה באמת נשאר לך עד סוף החודש? כרטיס שמראה כמה באמת נשאר ומתי כל כרטיס יורד" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://lyra-il.com" />
+    <meta property="og:url" content="https://lyra-il.com/" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Lyra: כמה באמת נשאר לך עד סוף החודש?" />
     <meta name="twitter:description" content="ניהול הוצאות לפי יום החיוב של כל כרטיס. חינם, בלי חיבור לבנק." />
     <meta name="twitter:image" content="https://lyra-il.com/og-lyra-v2.jpg" />
-    <meta name="twitter:image:alt" content="Lyra: כמה באמת נשאר לך עד סוף החודש? כרטיס עם היתרה הצפויה וימי החיוב של כרטיסי האשראי" />
+    <meta name="twitter:image:alt" content="Lyra: כמה באמת נשאר לך עד סוף החודש? כרטיס שמראה כמה באמת נשאר ומתי כל כרטיס יורד" />
 
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/webp" href="/lyraIcon.webp" />
@@ -40,17 +40,19 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&display=swap" rel="stylesheet">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://lyra-il.com/#organization",
       "name": "Lyra",
-      "url": "https://lyra-il.com",
+      "alternateName": "לירה",
+      "description": "אפליקציה חינמית לגמרי למעקב הכנסות והוצאות בישראל, שמראה כמה באמת נשאר בסוף החודש לפי יום החיוב של כל כרטיס, בלי חיבור לבנק.",
+      "url": "https://lyra-il.com/",
       "logo": "https://lyra-il.com/lyraIcon.webp",
       "email": "support@lyra-il.com",
-      "foundingDate": "2025-08",
       "areaServed": {
         "@type": "Country",
         "name": "Israel"
@@ -66,9 +68,38 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://lyra-il.com/#website",
+      "publisher": { "@id": "https://lyra-il.com/#organization" },
       "name": "Lyra",
-      "url": "https://lyra-il.com",
+      "alternateName": "לירה",
+      "url": "https://lyra-il.com/",
       "inLanguage": "he"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": "https://lyra-il.com/#app",
+      "publisher": { "@id": "https://lyra-il.com/#organization" },
+      "screenshot": "https://lyra-il.com/og-lyra-v2.jpg",
+      "name": "Lyra",
+      "alternateName": "לירה",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "url": "https://lyra-il.com/",
+      "description": "אפליקציה חינמית לגמרי למעקב הכנסות והוצאות בישראל, שמראה כמה באמת נשאר בסוף החודש לפי יום החיוב של כל כרטיס, בלי חיבור לבנק.",
+      "inLanguage": ["he", "en"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ILS" },
+      "featureList": [
+        "מעקב הכנסות והוצאות",
+        "כמה באמת נשאר בסוף החודש",
+        "כל כרטיס יורד ביום שלו",
+        "ייבוא CSV/XLSX מקאל, מקס, ישראכרט ואמקס",
+        "תשלומים והוצאות קבועות",
+        "ניהול כסף לזוגות",
+        "בלי חיבור לבנק"
+      ]
     }
     </script>
 

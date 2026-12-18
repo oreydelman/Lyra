@@ -9,6 +9,7 @@ import Column from '@/components/shared/layout/containers/Column';
 import PublicLayout from '@/components/shared/layout/PublicLayout';
 import { ROUTES } from '@/constants/Routes';
 import { useMinLoadingDuration } from '@/hooks/common/useMinLoadingDuration';
+import AboutPage from '@/pages/About';
 import Accounts from '@/pages/Accounts';
 import { AdminDashboard } from '@/pages/Admin';
 import AdminDebugPage from '@/pages/Admin/Debug';
@@ -90,6 +91,7 @@ const AppRoutes = () => {
             />
             <Route path={ROUTES.PRIVACY_POLICY_URL} element={<LegalPage type="privacyPolicy" />} />
             <Route path={ROUTES.ACCESSIBILITY_URL} element={<LegalPage type="accessibility" />} />
+            <Route path={ROUTES.ABOUT_URL} element={<AboutPage />} />
             <Route path={ROUTES.BLOG_URL} element={<BlogIndex />} />
             <Route path={ROUTES.BLOG_RISEUP_REVIEW_URL} element={<RiseUpReview />} />
             <Route path={ROUTES.BLOG_CASHFLOW_GUIDE_URL} element={<CashflowGuide />} />

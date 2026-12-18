@@ -31,9 +31,11 @@ interface BlogArticleProps {
   route: keyof typeof ROUTES;
   readingMinutes: number;
   publishedDate: string;
+  modifiedDate?: string;
+  image?: string;
 }
 
-const BlogArticle = ({ namespace, route, readingMinutes, publishedDate }: BlogArticleProps) => {
+const BlogArticle = ({ namespace, route, readingMinutes, publishedDate, modifiedDate, image }: BlogArticleProps) => {
   const { t } = useTranslation(namespace);
   const { t: tBlog } = useTranslation('blog');
 
@@ -53,6 +55,8 @@ const BlogArticle = ({ namespace, route, readingMinutes, publishedDate }: BlogAr
     description: seoDescription,
     canonical,
     publishedDate,
+    modifiedDate,
+    image: image ? `${SITE_URL}${image}` : undefined,
   });
   const breadcrumbSchema = buildBreadcrumbSchema({
     homeLabel: tBlog('breadcrumbs.home'),
@@ -68,6 +72,9 @@ const BlogArticle = ({ namespace, route, readingMinutes, publishedDate }: BlogAr
         description={seoDescription}
         canonical={canonical}
         ogType="article"
+        image={image ? `${SITE_URL}${image}` : undefined}
+        publishedTime={publishedDate}
+        modifiedTime={modifiedDate ?? publishedDate}
       />
       <JsonLd id={`${namespace}-article-jsonld`} schema={articleSchema} />
       <JsonLd id={`${namespace}-faq-jsonld`} schema={buildFaqSchema(content.faq.items)} />

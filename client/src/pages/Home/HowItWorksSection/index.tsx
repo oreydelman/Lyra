@@ -1,3 +1,4 @@
+import { useMediaQuery, useTheme } from '@mui/material';
 import { useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +20,8 @@ const HowItWorksSection = () => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-80px 0px' });
   const [activeStage, setActiveStage] = useState(0);
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
 
   const steps: HowItWorksStep[] = [
     {
@@ -76,8 +79,11 @@ const HowItWorksSection = () => {
       }}
     >
       <Header isInView={isInView} />
-      <StepsPC steps={steps} isInView={isInView} />
-      <StepsMobile steps={steps} activeStage={activeStage} onSelectStage={goToStage} />
+      {isDesktop ? (
+        <StepsPC steps={steps} isInView={isInView} />
+      ) : (
+        <StepsMobile steps={steps} activeStage={activeStage} onSelectStage={goToStage} />
+      )}
     </Column>
   );
 };

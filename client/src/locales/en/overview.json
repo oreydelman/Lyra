@@ -6,7 +6,7 @@
     "income": "Income",
     "expenses": "Expenses",
     "net": "Net",
-    "projectedBalance": "Projected Balance",
+    "projectedBalance": "Left at month-end",
     "asOf": "as of"
   },
 
@@ -14,7 +14,7 @@
     "currentBalance": "Current balance",
     "expectedIncome": "Expected income",
     "expectedExpenses": "Expected expenses",
-    "projected": "Projected balance"
+    "projected": "Left at month-end"
   },
 
   "dateSelector": {
@@ -25,9 +25,9 @@
     "placeholder": "Select account"
   },
   "setup": {
-    "headline": "Start with your recurring cash flow",
+    "headline": "Start with regular income and bills",
     "body": "The things that come back every month: salary, rent or mortgage, loans, subscriptions. Once they're in, Lyra can show you a much more accurate picture from day one.",
-    "addRecurring": "Add recurring cash flow",
+    "addRecurring": "Add regular income or bill",
     "orAddRegular": "Or add a one-off transaction",
     "newTransaction": "New transaction",
     "importFile": "Import credit card or bank statement",
@@ -46,7 +46,7 @@
   },
   "recurringBanner": {
     "title": "Your numbers reflect what you've entered",
-    "bodyLink": "Add recurring cash flow",
+    "bodyLink": "Add regular income or bill",
     "bodyRest": " like salary and rent so Lyra can show a more accurate balance and forecast.",
     "dismiss": "Dismiss"
   },

@@ -1,0 +1,58 @@
+{
+  "contact": "Question or idea? support@lyra-il.com",
+  "cta": "Start free",
+  "eyebrow": "About Lyra",
+  "facts": [
+    "Completely free",
+    "No bank connection",
+    "Each card on its own day",
+    "Built for couples too"
+  ],
+  "guides": [
+    {
+      "href": "/blog/free-expense-apps-comparison",
+      "label": "Which expense app is really free?"
+    },
+    {
+      "href": "/blog/credit-card-billing-cycle",
+      "label": "Why does the bank balance lie?"
+    },
+    {
+      "href": "/blog/couples-money",
+      "label": "How do couples manage money?"
+    },
+    {
+      "href": "/calculators",
+      "label": "Calculators with no sign-up"
+    }
+  ],
+  "guidesTitle": "Start with the question on your mind",
+  "sections": [
+    {
+      "body": "Lyra tracks income and expenses by the date money actually enters and leaves. Salary, rent, standing orders, installments and credit cards do not all land on the same day, so one bank balance is not enough to know where you stand.",
+      "title": "What Lyra does"
+    },
+    {
+      "body": "Set the billing day for each card separately. A purchase on a card that bills on the 10th does not mix with a card that bills on the 2nd, and every expense lands in the right month. The result is one clear number: what is really left at month-end.",
+      "title": "Why each card bills on its own day"
+    },
+    {
+      "body": "Add an expense manually in seconds, or import CSV and XLSX files from Cal, Max, Isracard and Amex. Attaching receipt PNGs is included free.",
+      "title": "Without typing everything"
+    },
+    {
+      "body": "Lyra does not connect to your bank and does not ask for bank login details. Information enters only when you add it or import a file, and you can delete it at any time.",
+      "title": "Privacy and control"
+    },
+    {
+      "body": "For people who want order in their money without connecting their bank, people tired of spreadsheets, and couples who want the same picture of their money without sharing a password. Lyra is not for investment, pension or financial-advice management.",
+      "title": "Who it is for"
+    }
+  ],
+  "seo": {
+    "description": "Lyra is a completely free income and expense tracking app for Israel. Each card bills on its own day, with no bank connection, so you can see what is really left at month-end.",
+    "title": "About Lyra | What Is Really Left at Month-End"
+  },
+  "subtitle": "Lyra shows what will really be left at month-end, after every charge still due to come out.",
+  "title": "Your bank balance does not tell the whole story."
+}

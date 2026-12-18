@@ -2,7 +2,7 @@
   "pageTitle": "Payment Methods",
   "empty": {
     "title": "No payment methods yet",
-    "subtitle": "Create your first payment method to start tracking billing cycles"
+    "subtitle": "Create your first payment method so each card bills on its own day"
   },
   "fields": {
     "name": "Name",

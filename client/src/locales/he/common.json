@@ -65,8 +65,11 @@
     "dec": "דצמ׳"
   },
   "nav": {
+    "about": "על Lyra",
     "blog": "בלוג",
-    "calculators": "מחשבונים"
+    "calculators": "מחשבונים",
+    "freeApps": "אפליקציות חינם",
+    "billingCycle": "מחזור חיוב"
   },
   "legal": {
     "termsOfService": "תנאי שימוש",

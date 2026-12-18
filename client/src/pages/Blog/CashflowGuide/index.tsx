@@ -9,7 +9,6 @@ import Row from '@/components/shared/layout/containers/Row';
 import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import Footer from '@/components/shared/layout/Footer';
 import { ROUTES } from '@/constants/Routes';
-import { DEFAULT_OG_IMAGE_URL } from '@/constants/Site';
 import CalculatorsCrossLink from '@/pages/Blog/CalculatorsCrossLink';
 import IsraelCallout from '@/pages/Blog/CashflowGuide/IsraelCallout';
 import KeyFactsStrip from '@/pages/Blog/CashflowGuide/KeyFactsStrip';
@@ -24,6 +23,7 @@ import LandingNavbar from '@/pages/Home/LandingNavbar';
 
 const CANONICAL_URL = 'https://lyra-il.com/blog/cashflow-guide';
 const PUBLISHED_DATE = '2026-06-01';
+const MODIFIED_DATE = '2026-12-18';
 const READING_MINUTES = 5;
 
 interface FaqItem {
@@ -64,16 +64,18 @@ const CashflowGuide = () => {
     '@type': 'Article',
     headline: title,
     description: seoDescription,
-    image: DEFAULT_OG_IMAGE_URL,
+    image: 'https://lyra-il.com/blog-cashflow-hero.webp',
     inLanguage: i18n.language,
-    author: { '@type': 'Organization', name: 'Lyra', url: 'https://lyra-il.com' },
+    author: { '@type': 'Organization', name: 'Lyra', alternateName: 'לירה', url: 'https://lyra-il.com' },
     publisher: {
       '@type': 'Organization',
       name: 'Lyra',
+      alternateName: 'לירה',
+      url: 'https://lyra-il.com',
       logo: { '@type': 'ImageObject', url: 'https://lyra-il.com/lyraIcon.webp' },
     },
     datePublished: PUBLISHED_DATE,
-    dateModified: PUBLISHED_DATE,
+    dateModified: MODIFIED_DATE,
     mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL_URL },
   };
 
@@ -90,7 +92,7 @@ const CashflowGuide = () => {
 
   return (
     <>
-      <PageSeo title={t('seo.title')} description={seoDescription} canonical={CANONICAL_URL} ogType="article" />
+      <PageSeo title={t('seo.title')} description={seoDescription} canonical={CANONICAL_URL} ogType="article" image="https://lyra-il.com/blog-cashflow-hero.webp" publishedTime={PUBLISHED_DATE} modifiedTime={MODIFIED_DATE} />
       <JsonLd id="cashflow-article-jsonld" schema={articleSchema} />
       <JsonLd id="cashflow-faq-jsonld" schema={faqSchema} />
       <JsonLd

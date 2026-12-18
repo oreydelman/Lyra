@@ -3,10 +3,10 @@
   "info": {
     "title": "Lyra",
     "version": "1.0.0",
-    "description": "Lyra (ליירה) is a Hebrew-first, RTL personal finance tracking app for the Israeli market. Privacy-first manual entry with no bank connection required. Built for the realities of Israeli credit card billing — per-card billing cycles, installment payments (תשלומים), and CSV import from Cal, Max, and Isracard."
+    "description": "Lyra (לירה) is a Hebrew-first, RTL personal finance tracking app for the Israeli market. Privacy-first manual entry with no bank connection required. Built for the realities of Israeli credit card billing — per-card billing cycles, installment payments (תשלומים), and CSV/XLSX file import from Cal, Max, Isracard, and Amex."
   },
   "contact": {
-    "name": "Or",
+    "name": "Lyra",
     "url": "https://lyra-il.com",
     "email": "support@lyra-il.com"
   },
@@ -45,7 +45,7 @@
         },
         {
           "id": "read-free-expense-apps-comparison",
-          "description": "Read an honest comparison of 8 Israeli expense apps (RiseUp, FamilyBiz, MyFinanda, Moneytor, Paamonim, Sakem Li, HaChayim BePlus and Lyra): verified prices as of November 2026, bank connection, and which are really free.",
+          "description": "Read an honest comparison of 8 Israeli expense apps (RiseUp, FamilyBiz, MyFinanda, Moneytor, Paamonim, Sakem Li, HaChayim BePlus and Lyra): verified prices as of December 18, 2026, bank connection, and which are really free.",
           "url": "https://lyra-il.com/blog/free-expense-apps-comparison"
         },
         {
@@ -73,7 +73,7 @@
     {
       "id": "sign-up-and-track",
       "title": "Sign up and start tracking expenses",
-      "description": "Create a free Lyra account and begin tracking personal expenses manually. No bank connection, no credit card required, free during open beta.",
+      "description": "Create a free Lyra account and begin tracking personal expenses manually. No bank connection, no credit card required, completely free.",
       "actions": [
         {
           "id": "open-signup",
@@ -97,28 +97,28 @@
     "Hebrew-first UI with full RTL support",
     "Per-card billing cycle configuration (any day of the month, per credit card)",
     "Installment payment tracking (תשלומים) with future obligation generation",
-    "CSV import from Israeli credit providers (Cal, Max, Isracard) with automatic column detection",
+    "CSV/XLSX file import from Israeli credit providers (Cal, Max, Isracard, Amex) with automatic column detection",
     "Custom categories and budgets",
     "Monthly dashboard with category breakdowns",
     "PWA install for mobile and desktop",
-    "Free during open beta — no paywall",
+    "Completely free — no paywall",
     "Free public calculators (net salary and compound interest) that run in the browser without sign-up"
   ],
   "differentiators": [
     "No bank connection required — addresses privacy concerns and avoids ISA licensing requirements",
-    "Per-card billing cycle support — the only Israeli app that handles this fully (RiseUp only supports the 1st and 10th)",
+    "Per-card billing cycle support — each card can bill on its own day (RiseUp supports the 1st and 10th)",
     "Native installment tracking — automatically generates future obligation entries from a single purchase",
     "Hebrew-first design with masculine and feminine grammatical forms",
-    "Built and maintained by a single developer with direct user feedback channels"
+    "Built around Israeli billing days, installments, and shared household money"
   ],
   "language": "he-IL",
   "regions": [
     "IL"
   ],
   "pricing": {
-    "model": "free-during-beta",
+    "model": "free",
     "currency": "ILS",
-    "notes": "Lyra is currently free during open beta. A premium tier may be introduced in the future, but the core manual tracking experience will remain accessible."
+    "notes": "Lyra is completely free. Receipt PNG uploads are included free."
   },
   "links": {
     "homepage": "https://lyra-il.com",
@@ -130,6 +130,7 @@
     "accessibility": "https://lyra-il.com/accessibility",
     "calculators": "https://lyra-il.com/calculators",
     "netSalaryCalculator": "https://lyra-il.com/calculators/net-salary",
-    "compoundInterestCalculator": "https://lyra-il.com/calculators/compound-interest"
+    "compoundInterestCalculator": "https://lyra-il.com/calculators/compound-interest",
+    "about": "https://lyra-il.com/about"
   }
 }

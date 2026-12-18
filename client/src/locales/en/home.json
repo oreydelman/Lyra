@@ -2,7 +2,7 @@
   "landing": {
     "hero": {
       "headline": "Your balance doesn’t tell the whole story.",
-      "subheadline": "Credit card charges are delayed, rent is paid on different dates, and upcoming expenses are easy to miss.\nLyra shows how much money you'll really have left after everything already planned to come out.",
+      "subheadline": "Your bank shows only what already came out.\nLyra shows what will really be left at month-end, after everything still due.",
       "trustLine": "No bank connection. No ads. Your data stays yours.",
       "ctaPrimary": "Start Free",
       "ctaSecondary": "See how it works",
@@ -12,11 +12,11 @@
         "setup": "Ready in 1 minute"
       },
       "privacy": "Your data is protected",
-      "privacyTooltip": "Your data is encrypted. We never connect to your bank. You import your own CSV files and we never share your information with third parties. If you choose to connect an AI assistant, it can read the household you pick, and you can revoke that access anytime.",
+      "privacyTooltip": "Your data is encrypted. We never connect to your bank. You import your own CSV or XLSX files and we never share your information with third parties. If you choose to connect an AI assistant, it can read only the data you choose to share, and you can revoke that access anytime.",
       "frames": {
         "billingCycle": {
-          "title": "Per-card billing cycle",
-          "caption": "Every card, with its own day",
+          "title": "Each card bills on its own day",
+          "caption": "Even if it is not the 1st or 10th",
           "perMonth": "per month",
           "card1Name": "Main card",
           "card1Subtitle": "Visa primary",
@@ -26,10 +26,10 @@
           "bankSubtitle": "Checking"
         },
         "csvImport": {
-          "title": "Excel import",
+          "title": "Import without typing",
           "filename": "visa_cal_dec.xlsx",
           "summary": "Found 88 transactions",
-          "caption": "Auto-categorized",
+          "caption": "From Cal, Max, Isracard and Amex. Auto-categorized",
           "tx1Name": "Shufersal",
           "tx1Category": "Food",
           "tx2Name": "Paz Gas",
@@ -52,7 +52,7 @@
         "number": "01",
         "title": "Enter your fixed items once",
         "description": "Salary, rent, gym, Netflix. Everything that repeats.",
-        "fixedTitle": "Recurring cash flow",
+        "fixedTitle": "Regular income and bills",
         "items": {
           "salary": {
             "name": "Salary",
@@ -75,7 +75,7 @@
       "step02": {
         "number": "02",
         "title": "Add your daily transactions",
-        "description": "Manually in seconds, or by importing a file from Cal, Max, or Isracard.",
+        "description": "Manually in seconds, or by importing a file from Cal, Max, Isracard or Amex, without typing every expense.",
         "quickAddLabel": "Quick add",
         "pillCoffee": "Coffee",
         "pillFood": "Food",
@@ -104,8 +104,8 @@
       "step04": {
         "number": "04",
         "title": "Manage money together",
-        "description": "Invite your partner by email. Each logs in with their own account, and you both see one shared cash flow.",
-        "workspaceName": "Shared household",
+        "description": "Invite your partner by email. Each logs in with their own account, and you both see the same picture of your money.",
+        "workspaceName": "Our money, together",
         "memberName": "Roi",
         "memberEmail": "roi@example.com",
         "memberInitials": "R",
@@ -113,21 +113,21 @@
         "inviteLabel": "Invite your partner",
         "emailPlaceholder": "Email",
         "inviteButton": "Invite",
-        "footnote": "Everyone with their own login, one shared cash flow"
+        "footnote": "Everyone with their own login, the same picture of your money"
       }
     },
     "ai": {
       "eyebrow": "New · Lyra + AI",
       "headline": "Ask about your money. <accent>In plain words.</accent>",
-      "subheadline": "Connect Lyra to Claude or other MCP-compatible assistants and ask about your spending, cash flow and goals. Answers come from your real numbers, not guesses.",
+      "subheadline": "Connect Lyra to Claude or other MCP-compatible assistants and ask about your spending, what is left at month-end, and your goals. Answers come from your real numbers, not guesses.",
       "chat": {
         "assistantLabel": "AI assistant",
         "connectedBadge": "Connected to Lyra · View only",
         "question1": "How much did we spend on food this month compared to last month?",
         "answer1": "Food is at <total></total> so far this month, <drop></drop> less than October. Most of the drop is groceries at Shufersal.",
-        "workspacePill": "Shared household",
+        "workspacePill": "Our money, together",
         "question2": "And what will be left at the end of the month?",
-        "answer2": "Your projected balance is <projected></projected>, after rent and the Visa charge still due."
+        "answer2": "You should have <projected></projected> left at month-end, after rent and the Visa charge still due."
       },
       "steps": {
         "title": "Connect in three steps",
@@ -136,8 +136,8 @@
           "description": "In Claude, open Settings › Connectors › Add custom connector and paste this address:"
         },
         "allow": {
-          "title": "Sign in and pick a household",
-          "description": "Log in to Lyra, choose which household the assistant can see, and tap Allow."
+          "title": "Sign in and pick what to share",
+          "description": "Log in to Lyra, choose which account or household the assistant can see, and tap Allow."
         },
         "ask": {
           "title": "Just ask",
@@ -150,8 +150,8 @@
           "description": "It can't add, edit or delete anything in Lyra."
         },
         "workspace": {
-          "title": "You pick the household",
-          "description": "It only sees the one you choose, nothing else."
+          "title": "You choose what to share",
+          "description": "It only sees the data you choose to share, nothing else."
         },
         "revoke": {
           "title": "Revoke anytime",
@@ -161,13 +161,13 @@
     },
     "clarity": {
       "headline": "One number tells you where you stand",
-      "subheadline": "The projected balance already accounts for everything still expected this month",
+      "subheadline": "This number already includes every charge still ahead of you this month",
       "month": "May 2026",
       "account": "My checking",
       "cards": {
         "projected": {
-          "title": "Projected balance",
-          "body": "How much money will really be left at the end of the month, after everything still expected."
+          "title": "What is really left",
+          "body": "How much money will really be left at the end of the month, after everything still expected. That is your projected balance."
         },
         "balance": {
           "title": "Balance",
@@ -187,7 +187,7 @@
       }
     },
     "a11y": {
-      "logoAlt": "Lyra logo — expense management app",
+      "logoAlt": "Lyra logo — free expense-tracking app for income and expenses",
       "privacyDiagramLogoAlt": "Lyra logo in the data privacy diagram"
     },
     "comparison": {
@@ -206,7 +206,7 @@
           "excel": "Free"
         },
         "billingCycles": {
-          "label": "Per-card billing cycles",
+          "label": "Separate billing day for each card",
           "lyra": "All dates",
           "riseup": "1st & 10th only",
           "excel": "—"
@@ -218,7 +218,7 @@
           "excel": "✓"
         },
         "dashboard": {
-          "label": "Real-time dashboard",
+          "label": "See what is left right away",
           "lyra": "✓",
           "riseup": "✓",
           "excel": "End of month"
@@ -255,7 +255,7 @@
       "items": {
         "free": {
           "q": "Is Lyra really free?",
-          "a": "Yes. The core of Lyra is free, with no subscription and no surprises. There is also Premium, which adds file attachments and is currently given as a gift, not sold. Development is still early and it matters to me to build a product people love before thinking about a business model.",
+          "a": "Yes. Lyra is completely free, with no subscription and no surprises. Attaching receipt PNGs is also included free.",
           "readMore": {
             "prefix": "Read more: ",
             "linkText": "Free expense apps, an honest comparison",
@@ -268,11 +268,11 @@
         },
         "noBank": {
           "q": "Why isn't there an automatic bank connection?",
-          "a": "It's a deliberate choice. Connecting to a bank means handing a third-party service access to your account. Convenient, but also the biggest risk. In Lyra you enter expenses yourself (or import a CSV from Cal/Max), and your data never leaves your control. We'll add an automatic-connection option in the future as an option, not a requirement."
+          "a": "It's a deliberate choice. Connecting to a bank means handing a third-party service access to your account. Convenient, but also the biggest risk. In Lyra you enter expenses yourself (or import a file from Cal, Max, Isracard or Amex), and your data never leaves your control. We'll add an automatic-connection option in the future as an option, not a requirement."
         },
         "vsRiseUp": {
           "q": "What's the difference between Lyra and RiseUp?",
-          "a": "RiseUp costs ₪55/month, requires a bank connection, and only supports billing cycles on the 1st and 10th. Lyra is free, doesn't require a bank connection, and supports any day of the month, especially useful if you use multiple credit cards with different billing dates.",
+          "a": "RiseUp costs ₪55/month, requires a bank connection, and only supports billing days on the 1st and 10th. Lyra is free, doesn't require a bank connection, and each card can bill on its own day, especially useful if you use multiple credit cards with different billing dates.",
           "readMore": {
             "prefix": "Further reading: ",
             "linkText": "RiseUp review 2026",
@@ -281,7 +281,7 @@
         },
         "billingCycle": {
           "q": "How does the per-card billing cycle work?",
-          "a": "Every Israeli credit card bills on a different day: some on the 2nd, some on the 15th, some on the 22nd. Lyra lets you set the billing day for each card separately, so every expense lands in the correct cycle. That means the dashboard shows a real month-end projection, not a mash-up of different months.",
+          "a": "Every Israeli credit card bills on a different day: some on the 2nd, some on the 15th, some on the 22nd. Lyra lets you set the billing day for each card separately, so every expense lands in the correct month. That means Lyra shows what will really be left at month-end, not a mash-up of different months.",
           "readMore": {
             "prefix": "Read more: ",
             "linkText": "Why your bank balance lies",
@@ -289,8 +289,8 @@
           }
         },
         "import": {
-          "q": "Can I import data from Excel or Cal/Max?",
-          "a": "Yes. Lyra supports CSV imports directly from Cal and Max, and from Excel files if you've been tracking on your own. Categories and dates are auto-detected, and you can edit before saving."
+          "q": "Can I import data from Cal, Max, Isracard or Amex?",
+          "a": "Yes. Lyra supports CSV and XLSX file imports from Cal, Max, Isracard and Amex. Categories and dates are auto-detected, and you can edit before saving."
         },
         "mobile": {
           "q": "Does Lyra work on mobile?",
@@ -307,7 +307,7 @@
         },
         "couples": {
           "q": "Can I manage money together with my partner?",
-          "a": "Yes. You can open a shared household and invite your partner by email. Each of you logs in with your own account, and you both see a single shared cash flow in real time. What's personal stays personal, only the shared household is shared. No password sharing.",
+          "a": "Yes. You can open a shared account for couples and invite your partner by email. Each of you logs in with your own account, and you both see the same picture of your money in real time. What's personal stays personal, and only the shared account is shared. No password sharing.",
           "readMore": {
             "prefix": "Read more: ",
             "linkText": "Money in a relationship",
@@ -323,7 +323,7 @@
   "navLogin": "Log in",
   "bottomCta": {
     "title": "Want to start tracking,\nwithout committing to anything?",
-    "subtitle": "A few minutes to set up. No bank, no payment, no Excel.",
+    "subtitle": "Track income and expenses with no bank connection, no payment, and no Excel. Set up in a few minutes.",
     "cards": {
       "feedback": {
         "title": "Feedback → Feature",
@@ -331,14 +331,14 @@
       },
       "israeli": {
         "title": "Built for Israelis",
-        "description": "Billing cycles, installments, CSV"
+        "description": "Each card on its own day, installments, CSV/XLSX import"
       },
       "fast": {
         "title": "Seconds",
         "description": "to add an expense"
       }
     },
-    "helper": "Manual entry. Your data stays yours. You can delete it anytime."
+    "helper": "No bank connection. Your data stays yours. You can delete it anytime."
   },
   "footerContact": "Contact: support@lyra-il.com"
 }

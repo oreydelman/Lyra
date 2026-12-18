@@ -243,7 +243,7 @@
   },
   "messages": {
     "createSuccess": "Transaction created successfully",
-    "createSuccessBillingCycle": "Transaction saved to {{month}}'s billing cycle",
+    "createSuccessBillingCycle": "Transaction saved to the {{month}} charges",
     "createError": "Failed to create transaction",
     "updateSuccess": "Transaction updated successfully",
     "updateError": "Failed to update transaction",

@@ -8,6 +8,9 @@ interface PageSeoProps {
   canonical: string;
   ogType?: string;
   image?: string;
+  imageAlt?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const DEFAULT_IMAGE = DEFAULT_OG_IMAGE_URL;
@@ -78,10 +81,20 @@ const upsertCanonical = (href: string) => {
   };
 };
 
-const PageSeo = ({ title, description, canonical, ogType = 'article', image = DEFAULT_IMAGE }: PageSeoProps) => {
+const PageSeo = ({
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  image = DEFAULT_IMAGE,
+  imageAlt,
+  publishedTime,
+  modifiedTime,
+}: PageSeoProps) => {
   useEffect(() => {
     const previousTitle = document.title;
     document.title = title;
+    const alt = imageAlt ?? title;
 
     const restores = [
       upsertByName('description', description),
@@ -90,17 +103,32 @@ const PageSeo = ({ title, description, canonical, ogType = 'article', image = DE
       upsertByProperty('og:description', description),
       upsertByProperty('og:type', ogType),
       upsertByProperty('og:url', canonical),
+      upsertByProperty('og:site_name', 'Lyra'),
+      upsertByProperty('og:locale', 'he_IL'),
       upsertByProperty('og:image', image),
+      upsertByProperty('og:image:alt', alt),
+      upsertByName('twitter:card', 'summary_large_image'),
       upsertByName('twitter:title', title),
       upsertByName('twitter:description', description),
       upsertByName('twitter:image', image),
+      upsertByName('twitter:image:alt', alt),
     ];
+
+    if (ogType === 'article') {
+      restores.push(upsertByProperty('article:author', 'Lyra'));
+      if (publishedTime) {
+        restores.push(upsertByProperty('article:published_time', publishedTime));
+      }
+      if (modifiedTime) {
+        restores.push(upsertByProperty('article:modified_time', modifiedTime));
+      }
+    }
 
     return () => {
       document.title = previousTitle;
       restores.forEach(restore => restore());
     };
-  }, [title, description, canonical, ogType, image]);
+  }, [title, description, canonical, ogType, image, imageAlt, publishedTime, modifiedTime]);
 
   return null;
 };

@@ -42,12 +42,24 @@ const Footer = () => {
 
   const links: FooterLink[] = [
     {
+      label: t('common:nav.about'),
+      href: ROUTES.ABOUT_URL,
+    },
+    {
       label: t('common:nav.blog'),
       href: ROUTES.BLOG_URL,
     },
     {
       label: t('common:nav.calculators'),
       href: ROUTES.CALCULATORS_URL,
+    },
+    {
+      label: t('common:nav.freeApps'),
+      href: ROUTES.BLOG_FREE_EXPENSE_APPS_URL,
+    },
+    {
+      label: t('common:nav.billingCycle'),
+      href: ROUTES.BLOG_CREDIT_CARD_BILLING_CYCLE_URL,
     },
     {
       label: t('common:legal.termsOfService'),

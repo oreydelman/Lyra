@@ -3,49 +3,56 @@
 
     <url>
         <loc>https://lyra-il.com/</loc>
-        <lastmod>2026-05-31</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
 
     <url>
+        <loc>https://lyra-il.com/about</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://lyra-il.com/blog</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://lyra-il.com/blog/riseup-review</loc>
-        <lastmod>2026-05-31</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://lyra-il.com/blog/cashflow-guide</loc>
-        <lastmod>2026-06-01</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://lyra-il.com/blog/free-expense-apps-comparison</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://lyra-il.com/blog/credit-card-billing-cycle</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
         <loc>https://lyra-il.com/blog/couples-money</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

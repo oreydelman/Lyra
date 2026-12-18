@@ -1,10 +1,10 @@
 {
   "seo": {
-    "title": "Blog | Lyra",
-    "description": "Guides on cash flow management, budgeting, and financial apps for the Israeli market."
+    "title": "Guides to Income and Expense Tracking, Cash Flow and Credit Cards | Lyra",
+    "description": "Hebrew guides for choosing an expense app, understanding credit-card billing cycles, managing cash flow and money as a couple, plus financial calculators for Israel."
   },
-  "heading": "בלוג",
-  "subtitle": "מדריכים פיננסיים לשוק הישראלי",
+  "heading": "Money guides for Israel",
+  "subtitle": "Choose an app, understand what is really left, and organize money by the days it actually leaves.",
   "readingTime": "{{minutes}} min read",
   "calculatorsCrossLink": {
     "before": "Before you start tracking, it helps to know what you actually take home each month with the ",
@@ -43,5 +43,34 @@
   "breadcrumbs": {
     "home": "Home",
     "blog": "Blog"
+  },
+  "updated": "Updated",
+  "sections": {
+    "choose": {
+      "title": "Choose an app",
+      "description": "What is really free, who connects to the bank, and what RiseUp costs."
+    },
+    "understand": {
+      "title": "Understand what is really left",
+      "description": "Billing cycles, cash flow, and the gap between bank balance and reality."
+    },
+    "couples": {
+      "title": "Money as a couple",
+      "description": "Joint, separate or hybrid accounts without losing the full picture."
+    },
+    "calculators": {
+      "title": "Calculators",
+      "description": "Fast browser calculations with no sign-up."
+    }
+  },
+  "calculators": {
+    "netSalary": {
+      "title": "Net salary calculator",
+      "description": "From gross to net with income tax, national insurance, pension and credit points."
+    },
+    "compoundInterest": {
+      "title": "Compound interest calculator",
+      "description": "How monthly savings grow over years, with a chart and table."
+    }
   }
 }

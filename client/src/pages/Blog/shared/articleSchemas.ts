@@ -8,6 +8,8 @@ interface ArticleSchemaInput {
   description: string;
   canonical: string;
   publishedDate: string;
+  modifiedDate?: string;
+  image?: string;
 }
 
 export const buildArticleSchema = ({
@@ -15,21 +17,25 @@ export const buildArticleSchema = ({
   description,
   canonical,
   publishedDate,
+  modifiedDate,
+  image,
 }: ArticleSchemaInput) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline,
   description,
-  image: DEFAULT_OG_IMAGE_URL,
+  image: image ?? DEFAULT_OG_IMAGE_URL,
   inLanguage: 'he',
-  author: { '@type': 'Organization', name: 'Lyra', url: SITE_URL },
+  author: { '@type': 'Organization', name: 'Lyra', alternateName: 'לירה', url: SITE_URL },
   publisher: {
     '@type': 'Organization',
     name: 'Lyra',
+    alternateName: 'לירה',
+    url: SITE_URL,
     logo: { '@type': 'ImageObject', url: `${SITE_URL}/lyraIcon.webp` },
   },
   datePublished: publishedDate,
-  dateModified: publishedDate,
+  dateModified: modifiedDate ?? publishedDate,
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
 });
 

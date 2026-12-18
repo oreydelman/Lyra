@@ -9,7 +9,6 @@ import Column from '@/components/shared/layout/containers/Column';
 import Row from '@/components/shared/layout/containers/Row';
 import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import Footer from '@/components/shared/layout/Footer';
-import { DEFAULT_OG_IMAGE_URL } from '@/constants/Site';
 import CalculatorsCrossLink from '@/pages/Blog/CalculatorsCrossLink';
 import IntroWithCashflowLink from '@/pages/Blog/RiseUpReview/IntroWithCashflowLink';
 import ProsConsCards from '@/pages/Blog/RiseUpReview/ProsConsCards';
@@ -24,6 +23,7 @@ import LandingNavbar from '@/pages/Home/LandingNavbar';
 
 const CANONICAL_URL = 'https://lyra-il.com/blog/riseup-review';
 const PUBLISHED_DATE = '2026-05-30';
+const MODIFIED_DATE = '2026-12-18';
 const READING_MINUTES = 3;
 const SIMPLE_SECTION_KEYS = ['what', 'cost'] as const;
 
@@ -51,16 +51,18 @@ const RiseUpReview = () => {
     '@type': 'Article',
     headline: title,
     description: seoDescription,
-    image: DEFAULT_OG_IMAGE_URL,
+    image: 'https://lyra-il.com/blog-riseup-review-hero.webp',
     inLanguage: i18n.language,
-    author: { '@type': 'Organization', name: 'Lyra', url: 'https://lyra-il.com' },
+    author: { '@type': 'Organization', name: 'Lyra', alternateName: 'לירה', url: 'https://lyra-il.com' },
     publisher: {
       '@type': 'Organization',
       name: 'Lyra',
+      alternateName: 'לירה',
+      url: 'https://lyra-il.com',
       logo: { '@type': 'ImageObject', url: 'https://lyra-il.com/lyraIcon.webp' },
     },
     datePublished: PUBLISHED_DATE,
-    dateModified: PUBLISHED_DATE,
+    dateModified: MODIFIED_DATE,
     mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL_URL },
   };
 
@@ -77,7 +79,7 @@ const RiseUpReview = () => {
 
   return (
     <>
-      <PageSeo title={t('seo.title')} description={seoDescription} canonical={CANONICAL_URL} ogType="article" />
+      <PageSeo title={t('seo.title')} description={seoDescription} canonical={CANONICAL_URL} ogType="article" image="https://lyra-il.com/blog-riseup-review-hero.webp" publishedTime={PUBLISHED_DATE} modifiedTime={MODIFIED_DATE} />
       <JsonLd id="article-jsonld" schema={articleSchema} />
       <JsonLd id="article-faq-jsonld" schema={faqSchema} />
       <JsonLd

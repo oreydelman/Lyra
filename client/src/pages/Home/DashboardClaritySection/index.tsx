@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 
@@ -12,6 +12,8 @@ import PhoneFrame from '@/pages/Home/DashboardClaritySection/PhoneFrame';
 const DashboardClaritySection = () => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-80px 0px' });
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up('lg'));
 
   return (
     <Column
@@ -26,11 +28,12 @@ const DashboardClaritySection = () => {
         scrollMarginTop: '80px',
       }}
     >
+      {isDesktop ? (
       <Row
         spacing={8}
         alignItems="center"
         justifyContent="center"
-        sx={{ display: { xs: 'none', lg: 'flex' }, width: '100%', maxWidth: 1100, mx: 'auto' }}
+        sx={{ width: '100%', maxWidth: 1100, mx: 'auto' }}
       >
         <Box sx={{ width: 380, flexShrink: 0 }}>
           <PhoneFrame>
@@ -42,11 +45,11 @@ const DashboardClaritySection = () => {
           <ClarityCards />
         </Column>
       </Row>
-
+      ) : (
       <Column
         spacing={4}
         alignItems="center"
-        sx={{ display: { xs: 'flex', lg: 'none' }, width: '100%' }}
+        sx={{ width: '100%' }}
       >
         <Header isInView={isInView} align="center" />
         <Box sx={{ width: '100%', maxWidth: 380 }}>
@@ -58,6 +61,7 @@ const DashboardClaritySection = () => {
           <ClarityCards />
         </Box>
       </Column>
+      )}
     </Column>
   );
 };

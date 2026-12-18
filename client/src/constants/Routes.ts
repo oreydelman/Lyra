@@ -4,6 +4,7 @@ export const ROUTES = {
   TERMS_OF_SERVICE_URL: '/terms-of-service',
   PRIVACY_POLICY_URL: '/privacy-policy',
   ACCESSIBILITY_URL: '/accessibility',
+  ABOUT_URL: '/about',
   BLOG_URL: '/blog',
   BLOG_RISEUP_REVIEW_URL: '/blog/riseup-review',
   BLOG_CASHFLOW_GUIDE_URL: '/blog/cashflow-guide',

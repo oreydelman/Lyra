@@ -18,6 +18,7 @@ const ROUTES = [
   '/privacy-policy',
   '/terms-of-service',
   '/accessibility',
+  '/about',
   '/blog',
   '/blog/riseup-review',
   '/blog/cashflow-guide',

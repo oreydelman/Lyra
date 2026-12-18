@@ -1,11 +1,11 @@
 {
   "name": "Lyra",
   "short_name": "Lyra",
-  "description": "Personal finance tracking app",
+  "description": "לירה — אפליקציה חינמית לגמרי למעקב הכנסות והוצאות, שמראה כמה באמת נשאר בסוף החודש לפי יום החיוב של כל כרטיס, בלי חיבור לבנק.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#1a1a2e",
+  "background_color": "#0a0f16",
+  "theme_color": "#0a0f16",
   "orientation": "portrait",
   "icons": [
     {
@@ -63,19 +63,10 @@
       "purpose": "any"
     }
   ],
-  "screenshots": [
-    {
-      "src": "/desktop-dashboard.png",
-      "sizes": "1901x900",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Analyze your spending with Lyra"
-    },
-    {
-      "src": "/mobile-hero.png",
-      "sizes": "358x747",
-      "type": "image/png",
-      "label": "Track your money on the go"
-    }
+  "lang": "he",
+  "dir": "rtl",
+  "categories": [
+    "finance",
+    "productivity"
   ]
 }

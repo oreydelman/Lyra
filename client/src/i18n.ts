@@ -6,6 +6,7 @@ import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
+import enAbout from '@/locales/en/about.json';
 import enAccessibility from '@/locales/en/accessibility.json';
 import enAccounts from '@/locales/en/accounts.json';
 import enAdmin from '@/locales/en/admin.json';
@@ -38,6 +39,7 @@ import enSidebar from '@/locales/en/sidebar.json';
 import enTermsOfService from '@/locales/en/termsOfService.json';
 import enTransactions from '@/locales/en/transactions.json';
 import enUser from '@/locales/en/user.json';
+import heAbout from '@/locales/he/about.json';
 import heAccessibility from '@/locales/he/accessibility.json';
 import heAccounts from '@/locales/he/accounts.json';
 import heAdmin from '@/locales/he/admin.json';
@@ -78,6 +80,7 @@ i18n
     resources: {
       en: {
         admin: enAdmin,
+        about: enAbout,
         accessibility: enAccessibility,
         common: enCommon,
         home: enHome,
@@ -112,6 +115,7 @@ i18n
       },
       he: {
         admin: heAdmin,
+        about: heAbout,
         accessibility: heAccessibility,
         common: heCommon,
         home: heHome,

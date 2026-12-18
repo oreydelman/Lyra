@@ -31,9 +31,7 @@ describe('shortcut routes that need a user JWT', () => {
   });
 
   it.each(userJwtRoutes)('%s %s with a shortcut token is 401', async (method, path) => {
-    const res = await request(app)
-      [method](path)
-      .set('Authorization', 'Shortcut valid-shortcut-token');
+    const res = await request(app)[method](path).set('Authorization', 'Shortcut valid-shortcut-token');
 
     expect(res.status).toBe(401);
   });
@@ -52,22 +50,17 @@ describe('shortcut routes that need a shortcut token', () => {
     expect(res.status).toBe(401);
   });
 
-  it.each(shortcutTokenRoutes)(
-    '%s %s with an invalid shortcut token is 401',
-    async (method, path) => {
-      const res = await request(app)[method](path).set('Authorization', 'Shortcut bad-token');
+  it.each(shortcutTokenRoutes)('%s %s with an invalid shortcut token is 401', async (method, path) => {
+    const res = await request(app)[method](path).set('Authorization', 'Shortcut bad-token');
 
-      expect(res.status).toBe(401);
-    }
-  );
+    expect(res.status).toBe(401);
+  });
 
   it.each([
     ['get', '/api/shortcut/status'],
     ['get', '/api/shortcut/categories'],
   ] as const)('%s %s with a valid shortcut token is allowed', async (method, path) => {
-    const res = await request(app)
-      [method](path)
-      .set('Authorization', 'Shortcut valid-shortcut-token');
+    const res = await request(app)[method](path).set('Authorization', 'Shortcut valid-shortcut-token');
 
     expect(res.status).toBe(200);
   });

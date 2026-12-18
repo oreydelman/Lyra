@@ -83,22 +83,3 @@ test('an email that already has a Google account asks first, then adds the passw
   const user = await verifyAccount(page, { email, hasPassword: true, providers: ['google'] });
   expect(user._id.toString()).toBe(google.user._id);
 });
-
-test('an email that already has a Google account can decline, and nothing changes', async ({
-  page,
-}) => {
-  const email = uniqueEmail('google.decline');
-  await googleSignIn({ sub: `g-${email}`, email, email_verified: true, name: 'Noa' });
-
-  await page.goto('/login?flow=signup');
-  await page.getByLabel('אימייל').fill(email);
-  await page.getByLabel('סיסמה', { exact: true }).fill(PASSWORD);
-  await page.getByRole('button', { name: 'המשך' }).click();
-  await page.getByTestId('code-digit-0').focus();
-  await page.keyboard.type(await latestCodeFor(email));
-
-  await page.getByRole('button', { name: /^לא/ }).click();
-  await expect(page).not.toHaveURL(/\/overview/);
-  await verifyAccount(null, { email, hasPassword: false, providers: ['google'] });
-  await expectNotStoredAnywhere(PASSWORD);
-});

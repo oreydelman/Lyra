@@ -6,6 +6,7 @@ import OnboardingShell from '@/components/features/users/BillingDayOnboardingMod
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useAuth } from '@/providers/AuthProvider';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { t } from '@/test/t';
 
 vi.mock('@/api/axios', () => ({ default: { patch: vi.fn(), post: vi.fn(), get: vi.fn() } }));
 vi.mock('@/hooks/entities/useAccounts', () => ({ useAccounts: vi.fn() }));
@@ -39,9 +40,9 @@ describe('first-run steps', () => {
     accountsState({ isLoading: true });
     const { user } = renderWithProviders(<OnboardingShell />);
 
-    expect(screen.getByRole('button', { name: 'התנתק' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: t('user:onboarding.logout') })).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'התנתק' }));
+    await user.click(screen.getByRole('button', { name: t('user:onboarding.logout') }));
     expect(logout).toHaveBeenCalled();
   });
 
@@ -49,13 +50,13 @@ describe('first-run steps', () => {
     accountsState({ isError: true });
     const { user } = renderWithProviders(<OnboardingShell />);
 
-    expect(screen.getByRole('alert')).toHaveTextContent('לא הצלחנו לטעון את החשבון שלך');
-    await user.click(screen.getByRole('button', { name: 'נסה שוב' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(t('user:onboarding.loadError.title'));
+    await user.click(screen.getByRole('button', { name: t('user:onboarding.loadError.retry') }));
     expect(refetch).toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: 'דלג בינתיים' }));
-    expect(screen.getByRole('button', { name: 'חזרה' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'התנתק' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: t('user:onboarding.loadError.skip') }));
+    expect(screen.getByRole('button', { name: t('user:deleteDialog.back') })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: t('user:onboarding.logout') })).toBeInTheDocument();
   });
 
   it('finishes only once the server saved it, and offers a retry when saving fails', async () => {
@@ -66,16 +67,14 @@ describe('first-run steps', () => {
     const onDone = vi.fn();
     const { user } = renderWithProviders(<OnboardingShell onDone={onDone} />);
 
-    await user.click(screen.getByRole('button', { name: 'דלג בינתיים' }));
-    await user.click(screen.getByRole('button', { name: 'בוא נמשיך' }));
+    await user.click(screen.getByRole('button', { name: t('user:onboarding.loadError.skip') }));
+    await user.click(screen.getByRole('button', { name: t('user:onboardingModal.confirm') }));
 
-    expect(
-      await screen.findByText('לא הצלחנו לשמור. בדוק את החיבור ונסה שוב.')
-    ).toBeInTheDocument();
+    expect(await screen.findByText(t('user:onboarding.saveError'))).toBeInTheDocument();
     expect(onDone).not.toHaveBeenCalled();
     expect(updateUser).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: 'נסה שוב' }));
+    await user.click(screen.getByRole('button', { name: t('user:onboarding.loadError.retry') }));
     await waitFor(() => expect(onDone).toHaveBeenCalled());
     expect(updateUser).toHaveBeenCalledWith(
       expect.objectContaining({ hasCompletedOnboarding: true })

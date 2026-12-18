@@ -25,37 +25,22 @@ afterEach(() => {
 });
 
 describe('auth code email', () => {
-  it('sends the code in Hebrew right to left by default copy', async () => {
+  it.each([
+    ['he', 'rtl'],
+    ['en', 'ltr'],
+  ] as const)('writes the %s email %s, with the code, for every purpose', async (locale, dir) => {
     send.mockResolvedValue({ data: { id: '1' }, error: null });
 
-    const result = await sendAuthCodeEmail({
-      to: 'a@b.co',
-      code: '482917',
-      purpose: 'signup',
-      locale: 'he',
-    });
+    for (const purpose of ['signup', 'reset', 'set_password'] as const) {
+      send.mockClear();
+      await sendAuthCodeEmail({ to: 'a@b.co', code: '000123', purpose, locale });
 
-    expect(result).toEqual({ delivered: true });
-    const mail = send.mock.calls[0][0];
-    expect(mail.to).toBe('a@b.co');
-    expect(mail.subject).toBe('קוד האימות שלך ל-Lyra');
-    expect(mail.subject).not.toContain('482917');
-    expect(mail.text).toContain('482917');
-    expect(mail.html).toContain('dir="rtl"');
-    expect(mail.html).toContain('482917');
-  });
-
-  it.each(['signup', 'reset', 'set_password'] as const)(
-    'has English copy for %s',
-    async purpose => {
-      send.mockResolvedValue({ data: { id: '1' }, error: null });
-
-      await sendAuthCodeEmail({ to: 'a@b.co', code: '000123', purpose, locale: 'en' });
-
-      expect(send.mock.calls[0][0].html).toContain('dir="ltr"');
-      expect(send.mock.calls[0][0].subject).toMatch(/Lyra/);
+      const sent = send.mock.calls[0][0];
+      expect(sent.html).toContain(`dir="${dir}" lang="${locale}"`);
+      expect(sent.html).toContain('000123');
+      expect(sent.subject).toMatch(/Lyra/);
     }
-  );
+  });
 
   it('reports a rejected send as not delivered, without logging the address or the code', async () => {
     send.mockResolvedValue({

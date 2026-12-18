@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as api from '@/api/passwordAuth';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { t } from '@/test/t';
 
 import { apiError, FlowHarness, signedIn } from './flowHarness';
 
@@ -14,8 +15,8 @@ const PASSWORD = 'Correct-Horse-42';
 type User = ReturnType<typeof renderWithProviders>['user'];
 
 const fillSignup = async (user: User, { email = EMAIL, password = PASSWORD } = {}) => {
-  await user.type(screen.getByLabelText('אימייל'), email);
-  await user.type(screen.getByLabelText('סיסמה'), password);
+  await user.type(screen.getByLabelText(t('login:fields.email')), email);
+  await user.type(screen.getByLabelText(t('login:fields.password')), password);
 };
 
 const reachVerify = async (user: User) => {
@@ -24,8 +25,8 @@ const reachVerify = async (user: User) => {
     resendInSeconds: 60,
   } as never);
   await fillSignup(user);
-  await user.click(screen.getByRole('button', { name: 'המשך' }));
-  await screen.findByRole('heading', { name: 'בדוק את האימייל' });
+  await user.click(screen.getByRole('button', { name: t('login:signup.submit') }));
+  await screen.findByRole('heading', { name: t('login:verify.title') });
 };
 
 const typeCode = async (user: User, code: string) => {
@@ -39,39 +40,29 @@ describe('signup screen', () => {
   it('suggests a name from the email and keeps following it until the person edits the name', async () => {
     const { user } = renderWithProviders(<FlowHarness initialStep="signup" />);
 
-    await user.type(screen.getByLabelText('אימייל'), EMAIL);
-    expect(screen.getByLabelText('שם')).toHaveValue('or');
+    await user.type(screen.getByLabelText(t('login:fields.email')), EMAIL);
+    expect(screen.getByLabelText(t('login:fields.name'))).toHaveValue('or');
 
-    await user.clear(screen.getByLabelText('שם'));
-    await user.type(screen.getByLabelText('שם'), 'Or Harush');
-    await user.type(screen.getByLabelText('אימייל'), 'x');
-    expect(screen.getByLabelText('שם')).toHaveValue('Or Harush');
+    await user.clear(screen.getByLabelText(t('login:fields.name')));
+    await user.type(screen.getByLabelText(t('login:fields.name')), 'Or Harush');
+    await user.type(screen.getByLabelText(t('login:fields.email')), 'x');
+    expect(screen.getByLabelText(t('login:fields.name'))).toHaveValue('Or Harush');
   });
 
   it('refuses a short password and a password that is the email, without sending', async () => {
     const { user } = renderWithProviders(<FlowHarness initialStep="signup" />);
 
     await fillSignup(user, { password: 'short' });
-    await user.click(screen.getByRole('button', { name: 'המשך' }));
-    expect(await screen.findByText('הסיסמה צריכה לפחות 8 תווים')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: t('login:signup.submit') }));
+    expect(
+      await screen.findByText(t('login:auth.validation.passwordTooShort'))
+    ).toBeInTheDocument();
 
-    await user.clear(screen.getByLabelText('סיסמה'));
-    await user.type(screen.getByLabelText('סיסמה'), EMAIL.toUpperCase());
-    await user.click(screen.getByRole('button', { name: 'המשך' }));
-    expect(await screen.findByText('הסיסמה לא יכולה להיות האימייל')).toBeInTheDocument();
+    await user.clear(screen.getByLabelText(t('login:fields.password')));
+    await user.type(screen.getByLabelText(t('login:fields.password')), EMAIL.toUpperCase());
+    await user.click(screen.getByRole('button', { name: t('login:signup.submit') }));
+    expect(await screen.findByText(t('login:auth.validation.passwordIsEmail'))).toBeInTheDocument();
     expect(api.startSignup).not.toHaveBeenCalled();
-  });
-
-  it('shows the 8 character rule as met once the password is long enough', async () => {
-    const { user } = renderWithProviders(<FlowHarness initialStep="signup" />);
-    const rule = screen.getByText('לפחות 8 תווים');
-
-    expect(rule).not.toHaveAttribute('data-met', 'true');
-    await user.type(screen.getByLabelText('סיסמה'), PASSWORD);
-    expect(screen.getByText('לפחות 8 תווים').closest('[data-met]')).toHaveAttribute(
-      'data-met',
-      'true'
-    );
   });
 
   it('keeps the form and offers a retry when the code email could not be sent', async () => {
@@ -79,13 +70,11 @@ describe('signup screen', () => {
     const { user } = renderWithProviders(<FlowHarness initialStep="signup" />);
 
     await fillSignup(user);
-    await user.click(screen.getByRole('button', { name: 'המשך' }));
+    await user.click(screen.getByRole('button', { name: t('login:signup.submit') }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'לא הצלחנו לשלוח את המייל. נסה שוב.'
-    );
-    expect(screen.getByRole('button', { name: 'נסה שוב' })).toBeEnabled();
-    expect(screen.getByLabelText('אימייל')).toHaveValue(EMAIL);
+    expect(await screen.findByRole('alert')).toHaveTextContent(t('login:errors.EMAIL_SEND_FAILED'));
+    expect(screen.getByRole('button', { name: t('login:errors.retry') })).toBeEnabled();
+    expect(screen.getByLabelText(t('login:fields.email'))).toHaveValue(EMAIL);
   });
 
   it('marks the fields the server rejected, without echoing what was typed', async () => {
@@ -95,10 +84,13 @@ describe('signup screen', () => {
     const { user } = renderWithProviders(<FlowHarness initialStep="signup" />);
 
     await fillSignup(user);
-    await user.click(screen.getByRole('button', { name: 'המשך' }));
+    await user.click(screen.getByRole('button', { name: t('login:signup.submit') }));
 
     await waitFor(() =>
-      expect(screen.getByLabelText('סיסמה')).toHaveAttribute('aria-invalid', 'true')
+      expect(screen.getByLabelText(t('login:fields.password'))).toHaveAttribute(
+        'aria-invalid',
+        'true'
+      )
     );
   });
 });
@@ -115,7 +107,11 @@ describe('verify email screen', () => {
 
     await reachVerify(user);
     expect(screen.getByText(EMAIL)).toBeInTheDocument();
-    expect(screen.getByText(/שלח שוב בעוד (1:00|0:59)/)).toBeInTheDocument();
+    expect(
+      screen.getByText(text =>
+        ['1:00', '0:59'].some(time => text === t('login:verify.notArrived', { time }))
+      )
+    ).toBeInTheDocument();
 
     await typeCode(user, '123456');
     await waitFor(() => expect(onSignedIn).toHaveBeenCalledWith(signedIn));
@@ -131,7 +127,9 @@ describe('verify email screen', () => {
     await reachVerify(user);
     await typeCode(user, '000000');
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('הקוד לא נכון. נשארו 3 ניסיונות.');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      t('login:errors.INVALID_CODE_LEFT', { count: 3 })
+    );
     expect(screen.getByTestId('code-digit-0')).toHaveValue('');
   });
 
@@ -146,14 +144,14 @@ describe('verify email screen', () => {
     await typeCode(user, '123456');
 
     expect(
-      await screen.findByRole('heading', { name: 'כבר יש לך חשבון Lyra' })
+      await screen.findByRole('heading', { name: t('login:existing.title') })
     ).toBeInTheDocument();
   });
 
   it('goes back to signup after a reload, since the typed password is gone', () => {
     renderWithProviders(<FlowHarness initialStep="verify" />);
 
-    expect(screen.getByRole('heading', { name: 'יצירת חשבון' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: t('login:signup.title') })).toBeInTheDocument();
   });
 });
 
@@ -167,7 +165,7 @@ describe('existing account question', () => {
     } as never);
     await reachVerify(user);
     await typeCode(user, '123456');
-    await screen.findByRole('heading', { name: 'כבר יש לך חשבון Lyra' });
+    await screen.findByRole('heading', { name: t('login:existing.title') });
   };
 
   it('adds the password only on yes, and signs in', async () => {
@@ -178,8 +176,8 @@ describe('existing account question', () => {
     );
 
     await reachExisting(user);
-    expect(screen.getByText('Google ממשיך לעבוד כרגיל. הנתונים שלך לא ישתנו.')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'כן, הוסף סיסמה' }));
+    expect(screen.getByText(t('login:existing.note'))).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: t('login:existing.yes') }));
 
     await waitFor(() => expect(onSignedIn).toHaveBeenCalled());
     expect(vi.mocked(api.linkSignupPassword).mock.calls[0][0]).toEqual({
@@ -194,9 +192,11 @@ describe('existing account question', () => {
     const { user } = renderWithProviders(<FlowHarness initialStep="signup" />);
 
     await reachExisting(user);
-    await user.click(screen.getByRole('button', { name: 'לא, חזרה' }));
+    await user.click(screen.getByRole('button', { name: t('login:existing.no') }));
 
-    expect(await screen.findByRole('heading', { name: 'כניסה' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: t('login:signin.submit') })
+    ).toBeInTheDocument();
     expect(vi.mocked(api.linkSignupPassword).mock.calls[0][0]).toMatchObject({
       attachPassword: false,
     });

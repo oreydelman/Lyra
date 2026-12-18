@@ -27,11 +27,13 @@ describe('password hashing', () => {
     expect(a).not.toContain('same password');
   });
 
-  it('uses argon2id with the intended parameters', async () => {
+  // Raising the cost later is fine; dropping below OWASP's argon2id minimum is not.
+  it('uses argon2id at no less than the OWASP minimum cost', async () => {
     const hash = await hashPassword('anything at all');
 
-    expect(hash.startsWith('$argon2id$v=19$m=19456,t=2,p=1$')).toBe(true);
-    expect(PASSWORD_HASH_OPTIONS).toMatchObject({ memoryCost: 19456, timeCost: 2, parallelism: 1 });
+    expect(hash.startsWith('$argon2id$')).toBe(true);
+    expect(PASSWORD_HASH_OPTIONS.memoryCost).toBeGreaterThanOrEqual(19456);
+    expect(PASSWORD_HASH_OPTIONS.timeCost).toBeGreaterThanOrEqual(2);
   });
 
   it('treats a broken hash as a failed check instead of crashing', async () => {

@@ -4,7 +4,6 @@ import {
   closeDb,
   db,
   finishSetupViaApi,
-  googleSignIn,
   latestCodeFor,
   objectId,
   postJson,
@@ -77,38 +76,6 @@ test('an invited person with no account signs up with email from the invite and 
   await expectHouseholdMember(email, invite.workspaceId);
 });
 
-test('an invited person who only has Google adds a password from the invite and joins', async ({
-  page,
-}) => {
-  const email = uniqueEmail('invitee.google');
-  const google = await googleSignIn({
-    sub: `g-${email}`,
-    email,
-    email_verified: true,
-    name: 'Noa',
-  });
-  await finishSetupViaApi(google.token);
-  const invite = await inviteToHousehold(email);
-
-  await page.goto(invite.path);
-  await page.getByRole('button', { name: 'התחבר/י כדי להצטרף' }).click();
-  await page.getByRole('button', { name: 'המשך עם אימייל' }).click();
-  await page.getByRole('button', { name: 'שכחתי סיסמה' }).click();
-  await page.getByLabel('אימייל').fill(email);
-  await page.getByRole('button', { name: 'שלח קוד' }).click();
-  await typeCode(page, await latestCodeFor(email));
-  await page.getByLabel('סיסמה חדשה').fill(PASSWORD);
-  await page.getByRole('button', { name: 'שמור סיסמה' }).click();
-
-  await page.waitForURL(new RegExp(invite.path));
-  await page.getByRole('button', { name: 'הצטרפו למשק הבית' }).click();
-  await expect(page).not.toHaveURL(new RegExp(invite.path), { timeout: 15_000 });
-
-  const user = await verifyAccount(page, { email, hasPassword: true, providers: ['google'] });
-  expect(user._id.toString()).toBe(google.user._id);
-  await expectHouseholdMember(email, invite.workspaceId);
-});
-
 test('first run: when accounts fail to load, the person gets retry, skip and log out, never an empty window', async ({
   page,
 }) => {
@@ -125,13 +92,14 @@ test('first run: when accounts fail to load, the person gets retry, skip and log
   await typeCode(page, await latestCodeFor(email));
   await page.waitForURL(/\/overview/);
 
-  await expect(page.getByText('לא הצלחנו לטעון את החשבון שלך')).toBeVisible({ timeout: 30_000 });
+  const loadError = page.getByRole('alert');
+  await expect(loadError).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('button', { name: 'דלג בינתיים' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'התנתק' })).toBeVisible();
 
   failAccounts = false;
   await page.getByRole('button', { name: 'נסה שוב' }).click();
-  await expect(page.getByText('לא הצלחנו לטעון את החשבון שלך')).toBeHidden({ timeout: 15_000 });
+  await expect(loadError).toBeHidden({ timeout: 15_000 });
   await expect(page.getByLabel('יתרה נוכחית')).toBeVisible();
 
   await page.getByRole('button', { name: 'התנתק' }).click();

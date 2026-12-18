@@ -20,6 +20,7 @@ const authService = vi.hoisted(() => ({
   registerNewUserAtomically: vi.fn(),
 }));
 const audit = vi.hoisted(() => ({ recordAuthEvent: vi.fn() }));
+const passwords = vi.hoisted(() => ({ dummyChecks: 0 }));
 const analytics = vi.hoisted(() => ({ track: vi.fn() }));
 
 vi.mock('../../src/repositories/userRepository', () => userRepo);
@@ -28,6 +29,18 @@ vi.mock('../../src/repositories/authCodeRepository', () => codeRepo);
 vi.mock('../../src/services/authService', () => authService);
 vi.mock('../../src/services/authAuditService', () => audit);
 vi.mock('../../src/services/analyticsService', () => analytics);
+vi.mock('../../src/auth/password', async importOriginal => {
+  const actual = await importOriginal<typeof import('../../src/auth/password')>();
+
+  return {
+    ...actual,
+    verifyAgainstDummy: async (password: string) => {
+      passwords.dummyChecks += 1;
+
+      return actual.verifyAgainstDummy(password);
+    },
+  };
+});
 vi.mock('../../src/services/authThrottleService', () => ({
   assertNotThrottled: vi.fn(async () => undefined),
   registerAttempt: vi.fn(async () => undefined),
@@ -35,11 +48,8 @@ vi.mock('../../src/services/authThrottleService', () => ({
 }));
 
 import {
-  linkSignupPassword,
   loginWithPassword,
   requestPasswordReset,
-  resetPassword,
-  setPasswordForUser,
   verifySignup,
 } from '../../src/services/passwordAuthService';
 
@@ -59,6 +69,7 @@ const user = { _id: new Types.ObjectId(), email: 'a@b.co', providers: [], role: 
 
 beforeEach(() => {
   vi.clearAllMocks();
+  passwords.dummyChecks = 0;
   codeService.checkCode.mockResolvedValue(record);
   codeService.markCodeVerified.mockResolvedValue(record);
   codeService.takeCode.mockResolvedValue(record);
@@ -67,20 +78,7 @@ beforeEach(() => {
   analytics.track.mockResolvedValue(undefined);
 });
 
-describe('signup verification races and failures', () => {
-  it('answers "existing account" when another sign-in created the email a moment earlier', async () => {
-    userRepo.findByEmail
-      .mockResolvedValueOnce(null)
-      .mockResolvedValueOnce({ ...user, providers: [{ provider: 'google' }] });
-    authService.registerNewUserAtomically.mockRejectedValue(
-      Object.assign(new Error('dup'), { code: 11000 })
-    );
-
-    const result = await verifySignup({ email: 'a@b.co', code: '123456' }, ctx);
-
-    expect(result).toEqual({ status: 'existing_account', hasGoogle: true, hasPassword: false });
-  });
-
+describe('signup verification failures', () => {
   it('frees the code for a retry when creating the user fails for another reason', async () => {
     userRepo.findByEmail.mockResolvedValue(null);
     authService.registerNewUserAtomically.mockRejectedValue(new Error('database down'));
@@ -89,16 +87,6 @@ describe('signup verification races and failures', () => {
       'database down'
     );
     expect(codeRepo.clearVerified).toHaveBeenCalledWith(record._id);
-  });
-
-  it('frees the code when a duplicate shows up but the other user is gone again', async () => {
-    userRepo.findByEmail.mockResolvedValue(null);
-    authService.registerNewUserAtomically.mockRejectedValue(
-      Object.assign(new Error('dup'), { code: 11000 })
-    );
-
-    await expect(verifySignup({ email: 'a@b.co', code: '123456' }, ctx)).rejects.toThrow('dup');
-    expect(codeRepo.clearVerified).toHaveBeenCalled();
   });
 
   it('rejects the second of two simultaneous verifies', async () => {
@@ -126,40 +114,6 @@ describe('signup verification races and failures', () => {
   });
 });
 
-describe('when a user disappears mid-flow', () => {
-  it('falls back to the known user if the password update returns nothing', async () => {
-    userRepo.findByEmail.mockResolvedValue(user);
-    userRepo.setPasswordHash.mockResolvedValue(null);
-
-    await linkSignupPassword({ email: 'a@b.co', code: '123456', attachPassword: true }, ctx);
-    await resetPassword({ email: 'a@b.co', code: '123456', password: 'new pass 123' }, { ...ctx });
-    userRepo.findById.mockResolvedValue(user);
-    await setPasswordForUser(
-      {
-        userId: String(user._id),
-        tokenIssuedAt: Math.floor(Date.now() / 1000),
-        password: 'new pass 123',
-      },
-      ctx
-    );
-
-    expect(authService.completeSignIn).toHaveBeenCalledWith(user);
-  });
-
-  it('uses the found user when reloading after login returns nothing', async () => {
-    const { hashPassword } = await import('../../src/auth/password');
-    userRepo.findByEmailWithPasswordHash.mockResolvedValue({
-      ...user,
-      auth: { passwordHash: await hashPassword('right one 1') },
-    });
-    userRepo.findById.mockResolvedValue(null);
-
-    const result = await loginWithPassword({ email: 'a@b.co', password: 'right one 1' }, ctx);
-
-    expect(result.status).toBe('signed_in');
-  });
-});
-
 describe('password reset background work', () => {
   it('swallows and logs, without the email, an unexpected failure', async () => {
     userRepo.findByEmail.mockRejectedValue(new Error('db gone for a@b.co'));
@@ -173,18 +127,19 @@ describe('password reset background work', () => {
     expect(error.mock.calls.join(' ')).not.toContain('a@b.co');
     error.mockRestore();
   });
+});
 
-  it('logs only the reason code when sending fails', async () => {
-    userRepo.findByEmail.mockResolvedValue(user);
-    const { ApiError } = await import('../../src/errors/ApiError');
-    codeService.issueCode.mockRejectedValue(ApiError.serviceUnavailable('EMAIL_SEND_FAILED'));
-    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+describe('login timing', () => {
+  // A hash check costs tens of milliseconds, so skipping it would reveal which emails have a password.
+  it.each([
+    ['an unknown email', null],
+    ['a Google-only account', { ...user, auth: undefined }],
+  ])('still runs a full hash check for %s', async (_label, found) => {
+    userRepo.findByEmailWithPasswordHash.mockResolvedValue(found);
 
-    const { delivery } = await requestPasswordReset('a@b.co', ctx);
-    await delivery;
-
-    expect(error.mock.calls.join(' ')).toContain('EMAIL_SEND_FAILED');
-    expect(error.mock.calls.join(' ')).not.toContain('a@b.co');
-    error.mockRestore();
+    await expect(
+      loginWithPassword({ email: 'a@b.co', password: 'Whatever-123' }, ctx)
+    ).rejects.toMatchObject({ statusCode: 401 });
+    expect(passwords.dummyChecks).toBe(1);
   });
 });

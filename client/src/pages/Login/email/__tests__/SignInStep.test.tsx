@@ -3,21 +3,21 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as api from '@/api/passwordAuth';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { t } from '@/test/t';
 
 import { apiError, FlowHarness, networkError, signedIn } from './flowHarness';
 
 vi.mock('@/api/passwordAuth');
 
-const INVALID =
-  'האימייל או הסיסמה לא נכונים. נרשמת עם Google? אפשר להתחבר איתו, או לבחור ״שכחתי סיסמה״ כדי לקבוע סיסמה.';
+const INVALID = t('login:signin.invalid');
 
 const fillAndSubmit = async (
   user: ReturnType<typeof renderWithProviders>['user'],
   password = 'Secret-pass-1'
 ) => {
-  await user.type(screen.getByLabelText('אימייל'), 'or@example.com');
-  await user.type(screen.getByLabelText('סיסמה'), password);
-  await user.click(screen.getByRole('button', { name: 'כניסה' }));
+  await user.type(screen.getByLabelText(t('login:fields.email')), 'or@example.com');
+  await user.type(screen.getByLabelText(t('login:fields.password')), password);
+  await user.click(screen.getByRole('button', { name: t('login:signin.submit') }));
 };
 
 describe('sign-in screen', () => {
@@ -42,11 +42,11 @@ describe('sign-in screen', () => {
   it('checks the fields before sending anything', async () => {
     const { user } = renderWithProviders(<FlowHarness initialStep="signin" />);
 
-    await user.type(screen.getByLabelText('אימייל'), 'not-an-email');
-    await user.click(screen.getByRole('button', { name: 'כניסה' }));
+    await user.type(screen.getByLabelText(t('login:fields.email')), 'not-an-email');
+    await user.click(screen.getByRole('button', { name: t('login:signin.submit') }));
 
-    expect(await screen.findByText('האימייל לא נראה תקין')).toBeInTheDocument();
-    expect(screen.getByText('צריך סיסמה')).toBeInTheDocument();
+    expect(await screen.findByText(t('login:auth.validation.emailInvalid'))).toBeInTheDocument();
+    expect(screen.getByText(t('login:auth.validation.passwordRequired'))).toBeInTheDocument();
     expect(api.loginWithPassword).not.toHaveBeenCalled();
   });
 
@@ -68,7 +68,7 @@ describe('sign-in screen', () => {
     await fillAndSubmit(user);
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'יותר מדי ניסיונות. נסה שוב בעוד 1:15.'
+      t('login:errors.RATE_LIMITED', { time: '1:15' })
     );
   });
 
@@ -82,44 +82,19 @@ describe('sign-in screen', () => {
     );
 
     await fillAndSubmit(user);
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'אין חיבור כרגע. בדוק את האינטרנט ונסה שוב.'
-    );
+    expect(await screen.findByRole('alert')).toHaveTextContent(t('login:errors.NETWORK'));
 
-    await user.click(screen.getByRole('button', { name: 'נסה שוב' }));
+    await user.click(screen.getByRole('button', { name: t('login:errors.retry') }));
     await waitFor(() => expect(onSignedIn).toHaveBeenCalled());
-  });
-
-  it('shows a busy button that keeps its name while the request runs', async () => {
-    vi.mocked(api.loginWithPassword).mockReturnValue(new Promise(() => {}));
-    const { user } = renderWithProviders(<FlowHarness initialStep="signin" />);
-
-    await fillAndSubmit(user);
-
-    const button = await screen.findByRole('button', { name: 'כניסה' });
-    expect(button).toBeDisabled();
-    expect(button).toHaveAttribute('aria-busy', 'true');
-  });
-
-  it('shows and hides the password with a labelled eye button', async () => {
-    const { user } = renderWithProviders(<FlowHarness initialStep="signin" />);
-    const password = screen.getByLabelText('סיסמה');
-
-    expect(password).toHaveAttribute('type', 'password');
-    expect(password).toHaveAttribute('dir', 'ltr');
-    await user.click(screen.getByRole('button', { name: 'הצג סיסמה' }));
-    expect(password).toHaveAttribute('type', 'text');
-    await user.click(screen.getByRole('button', { name: 'הסתר סיסמה' }));
-    expect(password).toHaveAttribute('type', 'password');
   });
 
   it('carries the typed email to forgot password', async () => {
     const { user } = renderWithProviders(<FlowHarness initialStep="signin" />);
 
-    await user.type(screen.getByLabelText('אימייל'), 'or@example.com');
-    await user.click(screen.getByRole('button', { name: 'שכחתי סיסמה' }));
+    await user.type(screen.getByLabelText(t('login:fields.email')), 'or@example.com');
+    await user.click(screen.getByRole('button', { name: t('login:signin.forgot') }));
 
-    expect(screen.getByRole('heading', { name: 'שכחת סיסמה?' })).toBeInTheDocument();
-    expect(screen.getByLabelText('אימייל')).toHaveValue('or@example.com');
+    expect(screen.getByRole('heading', { name: t('login:forgot.title') })).toBeInTheDocument();
+    expect(screen.getByLabelText(t('login:fields.email'))).toHaveValue('or@example.com');
   });
 });

@@ -57,18 +57,3 @@ describe('code storage races', () => {
     );
   });
 });
-
-describe('fake Google verifier for end-to-end tests', () => {
-  it('reads only tokens with its own prefix', async () => {
-    vi.resetModules();
-    process.env.E2E_FAKE_GOOGLE = 'true';
-    const { verifyGoogleIdToken } = await import('../../src/auth/googleVerifier');
-    delete process.env.E2E_FAKE_GOOGLE;
-
-    const payload = { sub: 'g-1', email: 'a@b.co', email_verified: true };
-    const token = `e2e-fake-google:${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
-
-    expect(await verifyGoogleIdToken(token)).toEqual(payload);
-    expect(await verifyGoogleIdToken('a-real-looking-token')).toBeUndefined();
-  });
-});

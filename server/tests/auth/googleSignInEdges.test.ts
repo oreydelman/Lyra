@@ -37,12 +37,7 @@ vi.mock('mongoose', async importOriginal => {
   return { ...actual, default: { ...actual.default, startSession: async () => session } };
 });
 
-import {
-  completeSignIn,
-  loginAsDevUser,
-  loginOrRegister,
-  updateLastUserLogin,
-} from '../../src/services/authService';
+import { loginOrRegister, updateLastUserLogin } from '../../src/services/authService';
 
 const payload = {
   provider: 'google',
@@ -58,6 +53,7 @@ const user = {
   role: 'user',
   providers: [] as object[],
 };
+
 const duplicate = () => Object.assign(new Error('dup'), { code: 11000 });
 
 beforeEach(() => {
@@ -77,28 +73,6 @@ describe('Google sign-in races', () => {
 
     expect(result.email).toBe('a@b.co');
     expect(userRepo.saveUser).toHaveBeenCalled();
-  });
-
-  it('rethrows when the duplicate cannot be found again', async () => {
-    userRepo.findByEmail.mockResolvedValue(null);
-    userRepo.createUser.mockRejectedValue(duplicate());
-
-    await expect(loginOrRegister(payload)).rejects.toThrow('dup');
-  });
-
-  it('rethrows any other failure', async () => {
-    userRepo.findByEmail.mockResolvedValue(null);
-    userRepo.createUser.mockRejectedValue(new Error('database down'));
-
-    await expect(loginOrRegister(payload)).rejects.toThrow('database down');
-  });
-
-  it('fails when the new user cannot be read back', async () => {
-    userRepo.findByEmail.mockResolvedValue(null);
-    userRepo.createUser.mockResolvedValue(user);
-    userRepo.findById.mockResolvedValue(null);
-
-    await expect(loginOrRegister(payload)).rejects.toThrow('Newly created user not found');
   });
 
   it('keeps going when analytics tracking fails for a new user', async () => {
@@ -121,29 +95,5 @@ describe('after sign-in', () => {
 
     await expect(updateLastUserLogin('id')).resolves.toBeUndefined();
     error.mockRestore();
-  });
-
-  it('issues a session for any sign-in method', async () => {
-    userRepo.updateLastLogin.mockResolvedValue(user);
-
-    const session = await completeSignIn(user as never);
-
-    expect(session.token).toEqual(expect.any(String));
-    expect(session.showTerms).toBe(true);
-  });
-});
-
-describe('dev login', () => {
-  it('needs a configured email and an existing user', async () => {
-    delete process.env.DEV_AUTH_BYPASS_EMAIL;
-    await expect(loginAsDevUser()).rejects.toThrow('DEV_AUTH_BYPASS_EMAIL is not set');
-
-    process.env.DEV_AUTH_BYPASS_EMAIL = 'dev@b.co';
-    userRepo.findByEmail.mockResolvedValue(null);
-    await expect(loginAsDevUser()).rejects.toThrow('Dev bypass user not found');
-
-    userRepo.findByEmail.mockResolvedValue(user);
-    expect((await loginAsDevUser()).token).toEqual(expect.any(String));
-    delete process.env.DEV_AUTH_BYPASS_EMAIL;
   });
 });

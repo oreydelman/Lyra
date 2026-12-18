@@ -45,7 +45,9 @@ describe('protected boundary', () => {
     });
 
     it('accepts a valid token', async () => {
-      const res = await request(app).get('/api/auth/me').set('Authorization', bearer(signUserToken()));
+      const res = await request(app)
+        .get('/api/auth/me')
+        .set('Authorization', bearer(signUserToken()));
 
       expect(res.status).toBe(200);
     });

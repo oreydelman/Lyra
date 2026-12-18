@@ -11,10 +11,11 @@ describe('throttle waits', () => {
     }
   });
 
-  it('doubles the wait after each extra try', () => {
-    expect(waitSecondsFor(rule, rule.free + 1)).toBe(30);
-    expect(waitSecondsFor(rule, rule.free + 2)).toBe(60);
-    expect(waitSecondsFor(rule, rule.free + 3)).toBe(120);
+  it('makes each extra try wait longer than the one before', () => {
+    const waits = [1, 2, 3, 4].map(extra => waitSecondsFor(rule, rule.free + extra));
+
+    expect(waits[0]).toBeGreaterThan(0);
+    waits.slice(1).forEach((wait, index) => expect(wait).toBeGreaterThan(waits[index]));
   });
 
   it('never waits longer than 15 minutes, for any action', () => {

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import CodeInput from '@/components/features/auth/CodeInput';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { t } from '@/test/t';
 
 const Harness = ({
   onComplete,
@@ -28,10 +29,19 @@ describe('CodeInput', () => {
   it('has six labelled boxes that read left to right and offer one-time-code autofill', () => {
     renderWithProviders(<Harness />);
 
-    expect(screen.getByRole('group', { name: 'קוד אימות' })).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByRole('group', { name: t('login:fields.code') })).toHaveAttribute(
+      'dir',
+      'ltr'
+    );
     expect(screen.getAllByRole('textbox')).toHaveLength(6);
-    expect(screen.getByLabelText('ספרה 1 מתוך 6')).toHaveAttribute('autocomplete', 'one-time-code');
-    expect(screen.getByLabelText('ספרה 6 מתוך 6')).toHaveAttribute('autocomplete', 'off');
+    expect(screen.getByLabelText(t('login:verify.codeLabel', { index: 1 }))).toHaveAttribute(
+      'autocomplete',
+      'one-time-code'
+    );
+    expect(screen.getByLabelText(t('login:verify.codeLabel', { index: 6 }))).toHaveAttribute(
+      'autocomplete',
+      'off'
+    );
     expect(box(0)).toHaveAttribute('inputmode', 'numeric');
   });
 

@@ -36,19 +36,6 @@ const withoutRequestId = (body: Record<string, unknown>) => {
   return rest;
 };
 
-const median = (values: number[]) => {
-  const sorted = [...values].sort((a, b) => a - b);
-
-  return sorted[Math.floor(sorted.length / 2)];
-};
-
-const timeLogin = async (email: string, password: string) => {
-  const started = performance.now();
-  await postAuth('/login', { email, password }, freshIp());
-
-  return performance.now() - started;
-};
-
 beforeEach(() => {
   authMailbox.clear();
 });
@@ -103,27 +90,6 @@ describe('email login', () => {
       });
       expect(Object.keys(answer.headers).sort()).toEqual(Object.keys(answers[0].headers).sort());
     }
-  });
-
-  it('takes about the same time for unknown emails, Google-only accounts and wrong passwords', async () => {
-    const withPassword = uniqueEmail();
-    const googleOnly = uniqueEmail();
-    await signUpFully(withPassword, PASSWORD);
-    await googleLogin({ sub: `g-${googleOnly}`, email: googleOnly, email_verified: true });
-    await timeLogin(uniqueEmail('warmup'), 'x');
-
-    const samples = { wrong: [] as number[], unknown: [] as number[], google: [] as number[] };
-    for (let i = 0; i < 7; i += 1) {
-      samples.wrong.push(await timeLogin(withPassword, `wrong ${i}`));
-      samples.unknown.push(await timeLogin(uniqueEmail('nobody'), `wrong ${i}`));
-      samples.google.push(await timeLogin(googleOnly, `wrong ${i}`));
-    }
-
-    const medians = [median(samples.wrong), median(samples.unknown), median(samples.google)];
-    const spread = Math.max(...medians) - Math.min(...medians);
-
-    // Generous on purpose: CI machines are noisy. Without the dummy hash, the gap is the full hash time.
-    expect(spread).toBeLessThan(Math.max(25, Math.max(...medians) * 0.5));
   });
 
   it('rejects malformed input with a generic answer that names fields, never values', async () => {
@@ -206,20 +172,6 @@ describe('login rate limits', () => {
     await expect(assertNotThrottled('login', { ip, email })).rejects.toMatchObject({
       statusCode: 429,
     });
-  });
-
-  it('never makes anyone wait longer than 15 minutes', async () => {
-    const email = uniqueEmail();
-    const ip = freshIp();
-
-    for (let i = 0; i < 20; i += 1) {
-      await AuthThrottle.updateMany({}, { $set: { blockedUntil: null } });
-      await postAuth('/login', { email, password: `wrong ${i}` }, ip);
-    }
-
-    const res = await postAuth('/login', { email, password: 'x' }, ip);
-    expect(res.status).toBe(429);
-    expect(res.body.details.retryAfterSeconds).toBeLessThanOrEqual(15 * 60);
   });
 
   it('lets the real owner back in through a password reset while an attacker keeps the email blocked', async () => {

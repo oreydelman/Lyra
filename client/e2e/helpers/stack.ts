@@ -53,9 +53,6 @@ export const latestCodeFor = async (email: string) => {
   throw new Error('No code email arrived');
 };
 
-export const failNextEmail = (count = 1) =>
-  fetch(`${MAIL_URL}/__fail-next?count=${count}`, { method: 'POST' });
-
 export const uniqueEmail = (prefix = 'e2e') =>
   `${prefix}.${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}@example.com`;
 
@@ -143,21 +140,6 @@ export const openSignedIn = async (
     [token, JSON.stringify(user)] as const
   );
   await page.goto(path);
-};
-
-/** A real session token whose sign-in happened `ageSeconds` ago. */
-export const sessionTokenIssuedAgo = (user: { _id: string; role?: string }, ageSeconds: number) => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const jwt = requireFromServer('jsonwebtoken') as typeof import('jsonwebtoken');
-  const iat = Math.floor(Date.now() / 1000) - ageSeconds;
-
-  return jwt.sign({ userId: user._id, role: user.role ?? 'user', iat }, E2E_JWT_SECRET, {
-    algorithm: 'HS256',
-    expiresIn: '90d',
-    issuer: 'lyra-e2e',
-    audience: 'lyra-e2e',
-    subject: user._id,
-  });
 };
 
 export { postJson };

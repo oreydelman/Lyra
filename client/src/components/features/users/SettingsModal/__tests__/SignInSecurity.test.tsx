@@ -6,6 +6,7 @@ import SignInSecurityGroup from '@/components/features/users/SettingsModal/SignI
 import { apiError } from '@/pages/Login/email/__tests__/flowHarness';
 import { useAuth } from '@/providers/AuthProvider';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { t } from '@/test/t';
 
 vi.mock('@/api/passwordAuth');
 vi.mock('@/providers/AuthProvider', () => ({ useAuth: vi.fn() }));
@@ -29,44 +30,49 @@ const renderGroup = (user = googleUser) => {
 type User = ReturnType<typeof renderWithProviders>['user'];
 
 const fillPasswords = async (user: User, password = 'Settings-Pass-55', confirm = password) => {
-  await user.type(screen.getByLabelText('סיסמה חדשה'), password);
-  await user.type(screen.getByLabelText('אימות סיסמה'), confirm);
-  await user.click(screen.getByRole('button', { name: 'שמור סיסמה' }));
+  await user.type(screen.getByLabelText(t('login:fields.newPassword')), password);
+  await user.type(screen.getByLabelText(t('login:fields.confirmPassword')), confirm);
+  await user.click(screen.getByRole('button', { name: t('user:settingsModal.security.save') }));
 };
 
 describe('sign-in and security settings', () => {
   beforeEach(() => vi.resetAllMocks());
 
-  it('shows Google as connected and no password yet', () => {
-    renderGroup();
+  it.each([
+    ['Google only', googleUser, { google: true, helper: 'passwordNotSet', button: 'set' }],
+    [
+      'Google and a password',
+      { ...googleUser, hasPassword: true },
+      { google: true, helper: 'passwordSet', button: 'change' },
+    ],
+    [
+      'a password only',
+      { ...googleUser, providers: [], hasPassword: true },
+      { google: false, helper: 'passwordSet', button: 'change' },
+    ],
+  ] as const)('shows the rows for %s', (_label, account, expected) => {
+    renderGroup(account as typeof googleUser);
 
-    expect(screen.getByText('מחובר')).toBeInTheDocument();
+    expect(!!screen.queryByText(t('user:settingsModal.security.googleConnected'))).toBe(
+      expected.google
+    );
     expect(
-      screen.getByText('לא הוגדרה. אפשר להוסיף כדי להתחבר גם בלי Google.')
+      screen.getByText(t(`user:settingsModal.security.${expected.helper}`))
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'הגדר' })).toBeInTheDocument();
-  });
-
-  it('shows a set password with a change button', () => {
-    renderGroup({ ...googleUser, hasPassword: true });
-
-    expect(screen.getByText('הוגדרה. אפשר להתחבר גם בלי Google.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'שינוי' })).toBeInTheDocument();
-  });
-
-  it('hides the Google row for an account without Google', () => {
-    renderGroup({ ...googleUser, providers: [], hasPassword: true });
-
-    expect(screen.queryByText('מחובר')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: t(`user:settingsModal.security.${expected.button}`) })
+    ).toBeInTheDocument();
   });
 
   it('refuses mismatched passwords without sending', async () => {
     const { user } = renderGroup();
 
-    await user.click(screen.getByRole('button', { name: 'הגדר' }));
+    await user.click(screen.getByRole('button', { name: t('user:settingsModal.security.set') }));
     await fillPasswords(user, 'Settings-Pass-55', 'Settings-Pass-56');
 
-    expect(await screen.findByText('הסיסמאות לא תואמות')).toBeInTheDocument();
+    expect(
+      await screen.findByText(t('login:auth.validation.passwordsDontMatch'))
+    ).toBeInTheDocument();
     expect(api.setPassword).not.toHaveBeenCalled();
   });
 
@@ -76,16 +82,14 @@ describe('sign-in and security settings', () => {
     } as never);
     const { user } = renderGroup();
 
-    await user.click(screen.getByRole('button', { name: 'הגדר' }));
+    await user.click(screen.getByRole('button', { name: t('user:settingsModal.security.set') }));
     await fillPasswords(user);
 
     await waitFor(() =>
       expect(updateUser).toHaveBeenCalledWith(expect.objectContaining({ hasPassword: true }))
     );
     expect(vi.mocked(api.setPassword).mock.calls[0][0]).toEqual({ password: 'Settings-Pass-55' });
-    expect(
-      await screen.findByText('הסיסמה נשמרה. עכשיו אפשר להתחבר גם עם אימייל.')
-    ).toBeInTheDocument();
+    expect(await screen.findByText(t('user:settingsModal.security.saved'))).toBeInTheDocument();
   });
 
   it('asks for an emailed code when the sign-in is old, and sends it with the password', async () => {
@@ -98,17 +102,21 @@ describe('sign-in and security settings', () => {
     } as never);
     const { user } = renderGroup();
 
-    await user.click(screen.getByRole('button', { name: 'הגדר' }));
+    await user.click(screen.getByRole('button', { name: t('user:settingsModal.security.set') }));
     await fillPasswords(user);
 
     expect(
-      await screen.findByText(/כדי להגן על החשבון, שלחנו קוד אל maya@example.com/)
+      await screen.findByText(
+        t('user:settingsModal.security.codeNeeded', { email: 'maya@example.com' })
+      )
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'שמור סיסמה' })).toBeDisabled();
+    expect(
+      screen.getByRole('button', { name: t('user:settingsModal.security.save') })
+    ).toBeDisabled();
 
     await user.click(screen.getByTestId('code-digit-0'));
     await user.keyboard('246810');
-    await user.click(screen.getByRole('button', { name: 'שמור סיסמה' }));
+    await user.click(screen.getByRole('button', { name: t('user:settingsModal.security.save') }));
 
     await waitFor(() => expect(api.setPassword).toHaveBeenCalledTimes(2));
     expect(vi.mocked(api.setPassword).mock.calls[1][0]).toEqual({

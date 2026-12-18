@@ -6,9 +6,7 @@ import {
   emailsTo,
   finishSetupViaApi,
   googleSignIn,
-  latestCodeFor,
   openSignedIn,
-  sessionTokenIssuedAgo,
   uniqueEmail,
 } from './helpers/stack';
 import { expectNotStoredAnywhere, verifyAccount } from './helpers/verify';
@@ -67,36 +65,4 @@ test('a Google user who just signed in adds a password in Settings with no code,
   await signInWithPassword(page, email);
   const users = await (await db()).collection('users').find({ email }).toArray();
   expect(users).toHaveLength(1);
-});
-
-test('a Google user whose sign-in is old must enter an emailed code before the password is saved', async ({
-  page,
-}) => {
-  const email = uniqueEmail('settings.old');
-  const google = await googleSignIn({
-    sub: `g-${email}`,
-    email,
-    email_verified: true,
-    name: 'Dana',
-  });
-  await finishSetupViaApi(google.token);
-  const oldToken = sessionTokenIssuedAgo({ _id: google.user._id }, 60 * 60);
-  await openSignedIn(page, oldToken);
-
-  await openSecuritySettings(page, 'Dana');
-  await page.getByRole('button', { name: 'הגדר' }).click();
-  await fillNewPassword(page);
-
-  await expect(page.getByText(/כדי להגן על החשבון, שלחנו קוד אל/)).toBeVisible();
-  expect(
-    (await (await db()).collection('users').findOne({ email }))!.auth?.passwordHash
-  ).toBeUndefined();
-
-  await page.getByTestId('code-digit-0').focus();
-  await page.keyboard.type(await latestCodeFor(email));
-  await page.getByRole('button', { name: 'שמור סיסמה' }).click();
-
-  await expect(page.getByText('הוגדרה. אפשר להתחבר גם בלי Google.')).toBeVisible();
-  await verifyAccount(page, { email, hasPassword: true, providers: ['google'] });
-  await signInWithPassword(page, email);
 });

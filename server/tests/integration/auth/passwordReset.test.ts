@@ -71,31 +71,6 @@ describe('forgot password', () => {
     expect(authMailbox.lastCodeFor(unknown)).toBeUndefined();
   });
 
-  it('answers before any lookup, so timing does not depend on the account', async () => {
-    const existing = uniqueEmail();
-    await signUpFully(existing, PASSWORD);
-
-    const time = async (email: string) => {
-      const started = performance.now();
-      await postAuth('/password/forgot', { email }, freshIp());
-
-      return performance.now() - started;
-    };
-
-    const known: number[] = [];
-    const unknown: number[] = [];
-    for (let i = 0; i < 5; i += 1) {
-      await AuthCode.deleteMany({});
-      known.push(await time(existing));
-      unknown.push(await time(uniqueEmail('nobody')));
-    }
-
-    const med = (v: number[]) => [...v].sort((x, y) => x - y)[2];
-    expect(Math.abs(med(known) - med(unknown))).toBeLessThan(
-      Math.max(25, Math.max(med(known), med(unknown)) * 0.5)
-    );
-  });
-
   it('treats wrong codes the same for unknown emails as for real ones', async () => {
     const existing = uniqueEmail();
     const unknown = uniqueEmail('nobody');

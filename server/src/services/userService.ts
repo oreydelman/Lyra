@@ -14,6 +14,8 @@ import { IUser } from '../models/User';
 import { deleteNotificationIngestionsForUser } from '../notificationIngestion';
 import * as accountRepository from '../repositories/accountRepository';
 import * as analyticsEventRepository from '../repositories/analyticsEventRepository';
+import * as authAuditEventRepository from '../repositories/authAuditEventRepository';
+import { deleteCodesForEmail } from '../repositories/authCodeRepository';
 import { insertMany as createCategories } from '../repositories/categoryRepository';
 import * as dailyActivityRepository from '../repositories/dailyActivityRepository';
 import { deleteMany as deleteDebugSnapshots } from '../repositories/debugSnapshotRepository';
@@ -251,6 +253,8 @@ export const deleteUserCompletely = async (userId: string, feedback?: DeletionFe
     await shortcutCredentialRepository.deleteAllForUser(userId, session);
     await mcpCredentialRepository.deleteAllForUser(userId, session);
     await mcpAuditEventRepository.anonymizeByUser(userId, session);
+    await authAuditEventRepository.anonymizeByUser(userId, session);
+    await deleteCodesForEmail(user.email, session);
     await deleteDebugSnapshots({ userId }, session);
     await userActivityRepository.anonymizeByUser(userId, session);
     await analyticsEventRepository.anonymizeByUser(

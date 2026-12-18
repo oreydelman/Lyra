@@ -7,7 +7,7 @@ interface MyUILabelsProviderProps {
 }
 
 const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
-  const { t } = useTranslation(['sidebar', 'common']);
+  const { t } = useTranslation(['sidebar', 'common', 'login']);
 
   return (
     <MyUIProvider
@@ -24,6 +24,9 @@ const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
         errorTitle: t('common:errorBoundary.title'),
         errorDescription: t('common:errorBoundary.subtitle'),
         reload: t('common:errorBoundary.reload'),
+        // Shared schemas emit translation keys; auth keys live in the login namespace.
+        fieldError: (message: string) =>
+          message.startsWith('auth.') ? t(message, { ns: 'login' }) : message,
       }}
     >
       {children}

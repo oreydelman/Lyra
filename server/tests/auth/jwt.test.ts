@@ -12,6 +12,7 @@ describe('verifyAndExtractBearerToken', () => {
     expect(verifyAndExtractBearerToken(bearer(signUserToken()))).toEqual({
       userId: 'user-1',
       role: 'user',
+      issuedAt: expect.any(Number),
     });
   });
 

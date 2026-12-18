@@ -12,5 +12,102 @@
   "inapp_open_hint": "Tap \"⋮\" above and choose \"Open in browser\"",
   "inapp_copy": "Copy link",
   "inapp_copied": "Link copied",
-  "or": "or"
+  "or": "or",
+  "continueWithEmail": "Continue with email",
+  "noBankNote": "No bank connection. Your data stays yours.",
+  "back": "Back",
+  "fields": {
+    "email": "Email",
+    "name": "Name",
+    "password": "Password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "code": "Verification code"
+  },
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "passwordRule": "At least 8 characters",
+  "signup": {
+    "title": "Create an account",
+    "subtitle": "A few seconds and you're in. No bank connection.",
+    "nameHint": "Taken from your email. You can change it.",
+    "codeNote": "We'll send a 6-digit code to your email to verify it",
+    "submit": "Continue",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "verify": {
+    "title": "Check your email",
+    "sentTo": "We sent a 6-digit code to",
+    "changeEmail": "Change email",
+    "validFor": "The code is valid for 10 minutes",
+    "notArrived": "Didn't get it? Check spam, or resend in {{time}}",
+    "resend": "Didn't get it? Check spam, or",
+    "resendLink": "send again",
+    "autoCheck": "The code is checked as soon as you enter the sixth digit",
+    "submit": "Confirm",
+    "codeLabel": "Digit {{index}} of 6"
+  },
+  "existing": {
+    "verified": "Email verified",
+    "title": "You already have a Lyra account",
+    "subtitleGoogle": "You signed up with Google before. Want to use the password you chose to sign in without Google too?",
+    "subtitlePassword": "You already have an account with this email. Want to replace its password with the one you just chose?",
+    "note": "Google keeps working as usual. Your data won't change.",
+    "yes": "Yes, add password",
+    "no": "No, go back"
+  },
+  "signin": {
+    "title": "Sign in",
+    "subtitle": "Good to see you again.",
+    "forgot": "Forgot password",
+    "submit": "Sign in",
+    "noAccount": "No account?",
+    "signUp": "Sign up",
+    "or": "or",
+    "google": "sign in with Google",
+    "invalid": "The email or password is wrong. Signed up with Google? Sign in with it, or choose \"Forgot password\" to set a password."
+  },
+  "forgot": {
+    "title": "Forgot your password?",
+    "subtitle": "We'll email you a code so you can choose a new password. If you signed up with Google, this is also how you add a password.",
+    "submit": "Send code"
+  },
+  "reset": {
+    "title": "Choose a new password",
+    "sentTo": "We sent a code to",
+    "sentIfExists": "If an account exists with this email, we sent it a code.",
+    "submit": "Save password",
+    "done": "Password saved. You're signed in."
+  },
+  "errors": {
+    "INVALID_CODE": "The code is wrong or has expired.",
+    "INVALID_CODE_LEFT": "The code is wrong. {{count}} tries left.",
+    "TOO_MANY_ATTEMPTS": "Too many tries with this code. Send a new one.",
+    "RATE_LIMITED": "Too many tries. Try again in {{time}}.",
+    "EMAIL_SEND_FAILED": "We couldn't send the email. Try again.",
+    "NETWORK": "No connection right now. Check your internet and try again.",
+    "GENERIC": "Something went wrong. Try again.",
+    "GOOGLE_EMAIL_NOT_VERIFIED": "Google didn't confirm this email, so we didn't connect it to the existing account. Sign in with your email and password.",
+    "retry": "Try again"
+  },
+  "auth": {
+    "validation": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "This email doesn't look right",
+      "passwordRequired": "Password is required",
+      "passwordTooShort": "The password needs at least 8 characters",
+      "passwordTooLong": "The password is too long",
+      "passwordIsEmail": "The password can't be your email",
+      "passwordsDontMatch": "The passwords don't match",
+      "nameRequired": "Name is required",
+      "nameTooLong": "The name is too long",
+      "codeRequired": "Code is required",
+      "codeInvalid": "The code is 6 digits"
+    }
+  },
+  "time": {
+    "seconds": "{{count}} seconds",
+    "minutes": "{{count}} minutes"
+  }
 }

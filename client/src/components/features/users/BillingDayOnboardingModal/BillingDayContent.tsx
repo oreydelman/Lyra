@@ -1,4 +1,4 @@
-import { Button, Grid, Typography } from '@mui/material';
+import { Alert, Button, CircularProgress, Grid, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,11 +10,12 @@ import DayGrid from './DayGrid';
 interface BillingDayContentProps {
   onNext: (billingDay: number) => void;
   isSubmitting?: boolean;
+  errorMessage?: string;
 }
 
 const QUICK_PICK_DAYS = [2, 10, 15, 20];
 
-const BillingDayContent = ({ onNext, isSubmitting = false }: BillingDayContentProps) => {
+const BillingDayContent = ({ onNext, isSubmitting = false, errorMessage }: BillingDayContentProps) => {
   const { t } = useTranslation('user');
   const [selectedDay, setSelectedDay] = useState(2);
   const [showDayGrid, setShowDayGrid] = useState(false);
@@ -98,15 +99,28 @@ const BillingDayContent = ({ onNext, isSubmitting = false }: BillingDayContentPr
         <DayGrid selectedDay={selectedDay} onSelectDay={setSelectedDay} />
       )}
 
+      {errorMessage && (
+        <Alert severity="error" role="alert">
+          {errorMessage}
+        </Alert>
+      )}
+
       <Button
         variant="contained"
         color="primary"
         fullWidth
         onClick={advanceStep}
         disabled={isSubmitting}
+        aria-busy={isSubmitting}
         sx={{ mt: 1 }}
       >
-        {t('onboardingModal.confirm')}
+        {isSubmitting ? (
+          <CircularProgress size={22} color="inherit" />
+        ) : errorMessage ? (
+          t('onboarding.retry')
+        ) : (
+          t('onboardingModal.confirm')
+        )}
       </Button>
     </Column>
   );

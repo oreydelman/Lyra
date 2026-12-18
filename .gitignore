@@ -13,3 +13,8 @@ tmp/
 
 # promo video project (Remotion)
 video/
+
+# test output
+coverage/
+test-results/
+playwright-report/

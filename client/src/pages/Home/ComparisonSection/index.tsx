@@ -1,7 +1,7 @@
+import { Column } from '@oreydelman/myui/layout';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 import ComparisonTable from '@/pages/Home/ComparisonSection/ComparisonTable';
 import Header from '@/pages/Home/ComparisonSection/Header';
 

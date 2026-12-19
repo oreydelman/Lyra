@@ -6,13 +6,12 @@ import {
   NetSalaryFormValues,
   ServiceType,
 } from '@lyra/shared';
+import { RHFSelect, TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useEffect } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import RHFSelect from '@/components/shared/inputs/RHFSelect';
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
 import CheckboxField from '@/pages/Calculators/components/CheckboxField';
 import FieldGrid from '@/pages/Calculators/components/FieldGrid';
 import ChildrenFields from '@/pages/Calculators/NetSalary/ChildrenFields';

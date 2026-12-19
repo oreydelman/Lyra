@@ -1,9 +1,9 @@
 import { MenuItem, Select, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import ReactCountryFlag from 'react-country-flag';
 import { useTranslation } from 'react-i18next';
 
 import SettingsRow from '@/components/features/users/SettingsModal/SettingsRow';
-import Row from '@/components/shared/layout/containers/Row';
 import { LANGUAGES } from '@/constants/languages';
 
 const LanguageSetting = () => {

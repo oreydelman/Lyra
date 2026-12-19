@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { getEventDotStyle } from '@/pages/Overview/MoneyCalendar/styles';
 import { CalendarEventDto } from '@/types/TransactionCalendar';
 import { isIncomeEvent } from '@/utils/entities/calendar';

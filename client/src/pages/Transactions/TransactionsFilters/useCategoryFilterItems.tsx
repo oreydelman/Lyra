@@ -1,10 +1,10 @@
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
 import { buildGroupedItems } from '@/components/shared/inputs/MultiSelectChip/buildGroupedItems';
 import { MultiSelectChipItem } from '@/components/shared/inputs/MultiSelectChip/MultiSelectChipList';
-import Row from '@/components/shared/layout/containers/Row';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { CategoryDto } from '@/types/Category';

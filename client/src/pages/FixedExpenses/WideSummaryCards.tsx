@@ -1,9 +1,8 @@
 import { Box, Card, Divider, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import DonutLegendRow from '@/pages/FixedExpenses/DonutLegendRow';
 import { FixedExpensesSummaryProps } from '@/pages/FixedExpenses/FixedExpensesSummary';

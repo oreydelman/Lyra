@@ -1,10 +1,10 @@
 import { getLatestRates, NetSalaryBreakdown, NetSalaryFormValues } from '@lyra/shared';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import AdvancedSection from '@/pages/Calculators/components/AdvancedSection';
 import BreakdownRow from '@/pages/Calculators/components/BreakdownRow';
 import CalculatorCard from '@/pages/Calculators/components/CalculatorCard';

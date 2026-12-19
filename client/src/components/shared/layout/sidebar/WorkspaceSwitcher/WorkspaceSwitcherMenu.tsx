@@ -1,10 +1,9 @@
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import { Box, ButtonBase, Divider, Typography, useTheme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import WorkspaceSwitcherRow from '@/components/shared/layout/sidebar/WorkspaceSwitcher/WorkspaceSwitcherRow';
 import { WorkspaceListItemDto } from '@/types/Workspace';
 

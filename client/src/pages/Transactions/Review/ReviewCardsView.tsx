@@ -1,4 +1,4 @@
-import Column from '@/components/shared/layout/containers/Column';
+import { Column } from '@oreydelman/myui/layout';
 
 import ReviewCard from './ReviewCard';
 import { ReviewViewProps } from './reviewTypes';

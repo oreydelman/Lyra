@@ -1,8 +1,7 @@
 import { alpha, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 const PILL_KEYS = ['pillCoffee', 'pillFood', 'pillFuel', 'pillGrocery'] as const;
 const PILL_EMOJIS: Record<(typeof PILL_KEYS)[number], string> = {

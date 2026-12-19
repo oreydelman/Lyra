@@ -1,9 +1,8 @@
 import { Box } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import ClarityCards from '@/pages/Home/DashboardClaritySection/ClarityCards';
 import DashboardCard from '@/pages/Home/DashboardClaritySection/DashboardCard';
 import Header from '@/pages/Home/DashboardClaritySection/Header';

@@ -1,10 +1,10 @@
 import ArrowDropDownSharpIcon from '@mui/icons-material/ArrowDropDownSharp';
 import ArrowDropUpSharpIcon from '@mui/icons-material/ArrowDropUpSharp';
 import { Box, Collapse, Grid, IconButton, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import AccountSection from '@/pages/Transactions/components/TransactionForm/AccountSection';
 import PaymentSection from '@/pages/Transactions/components/TransactionForm/PaymentSection';
 import RecurrenceSelect from '@/pages/Transactions/components/TransactionForm/RecurrenceSelect';

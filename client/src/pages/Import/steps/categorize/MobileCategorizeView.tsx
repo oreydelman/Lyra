@@ -1,10 +1,9 @@
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { Box, Button } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useCategories } from '@/hooks/entities/useCategories';
 import BulkAssignPrompt from '@/pages/Import/steps/categorize/BulkAssignPrompt';
 import BulkRenamePrompt from '@/pages/Import/steps/categorize/BulkRenamePrompt';

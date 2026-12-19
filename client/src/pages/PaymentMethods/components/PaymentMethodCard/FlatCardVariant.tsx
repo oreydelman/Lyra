@@ -1,9 +1,8 @@
 import { Card, Chip, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { MenuTriggerButton } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import FlatCardTypeIcon from '@/pages/PaymentMethods/components/PaymentMethodCard/FlatCardTypeIcon';
 import PrimaryBadge from '@/pages/PaymentMethods/components/PaymentMethodCard/PrimaryBadge';
 import { getCardStyle } from '@/pages/PaymentMethods/components/PaymentMethodCard/styles';

@@ -1,5 +1,6 @@
+import { RHFSelect } from '@oreydelman/myui/inputs';
+
 import AccountMenuItem from '@/components/features/accounts/AccountMenuItem';
-import RHFSelect from '@/components/shared/inputs/RHFSelect';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 
@@ -20,7 +21,7 @@ const AccountSelect = ({ name = 'account', label = '' }: AccountSelectProps) => 
       options={accounts.map(account => ({
         label: account.name,
         value: account._id,
-        design: <AccountMenuItem account={account} />,
+        content: <AccountMenuItem account={account} />,
       }))}
       sx={{
         '& .MuiSelect-select, & .MuiSelect-select .MuiTypography-root': {

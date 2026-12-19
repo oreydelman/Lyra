@@ -1,10 +1,9 @@
 import { CategoryTrendMonth } from '@lyra/shared';
 import { Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import TrendBadge from '@/components/features/categoryTrends/TrendBadge';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { formatMonthTitle } from '@/utils/entities/categoryTrends';
 

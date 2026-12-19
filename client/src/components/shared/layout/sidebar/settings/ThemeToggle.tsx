@@ -1,12 +1,12 @@
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import { IconButton, ToggleButton, ToggleButtonGroup, useTheme } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useSidebar } from '@oreydelman/myui/shell';
 import { useAppTheme } from '@oreydelman/myui/theme';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 
 const ThemeToggle = () => {
   const { t } = useTranslation('sidebar');

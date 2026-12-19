@@ -1,4 +1,5 @@
-import Row from '@/components/shared/layout/containers/Row';
+import { Row } from '@oreydelman/myui/layout';
+
 import TransactionDetailsToggle from '@/pages/Transactions/TransactionsFilters/TransactionDetailsToggle';
 import TransactionFiltersButton from '@/pages/Transactions/TransactionsFilters/TransactionFiltersButton';
 import TransactionSearchInput from '@/pages/Transactions/TransactionsFilters/TransactionSearchInput';

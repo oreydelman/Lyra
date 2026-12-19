@@ -1,9 +1,8 @@
 import { Paper, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import AwaitingApprovalChip from '@/components/features/bills/AwaitingApprovalChip';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import SwipeableCard from '@/components/shared/ui/SwipeableCard';
 import RecurrenceBadge from '@/pages/Transactions/components/RecurrenceBadge';

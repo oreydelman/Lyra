@@ -1,7 +1,7 @@
 import type { NetSalaryBreakdown, NetSalaryInput } from '@lyra/shared';
+import { ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import BreakdownCard from '@/pages/Calculators/NetSalary/BreakdownCard';
 import { buildNetSalarySummaryText } from '@/pages/Calculators/NetSalary/buildNetSalarySummaryText';
 import NetSummaryCard from '@/pages/Calculators/NetSalary/NetSummaryCard';

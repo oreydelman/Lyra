@@ -1,10 +1,10 @@
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import { Grid, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import EntityEmpty from '@/components/entities/EntityEmpty';
 import EntityError from '@/components/entities/EntityError';
-import Column from '@/components/shared/layout/containers/Column';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
 import PaymentMethodCard from '@/pages/PaymentMethods/components/PaymentMethodCard';
 import PaymentMethodsSkeleton from '@/pages/PaymentMethods/components/PaymentMethodsSkeleton';

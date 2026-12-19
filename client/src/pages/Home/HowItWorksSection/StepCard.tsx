@@ -1,6 +1,6 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 import MockupFrame from '@/pages/Home/HowItWorksSection/MockupFrame';
 import { HowItWorksStep } from '@/pages/Home/HowItWorksSection/types';
 

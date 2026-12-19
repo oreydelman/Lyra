@@ -1,6 +1,6 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { bodyTextSx, getProseStyle, headingSx } from '@/pages/PublicCalculators/styles';
 
 interface ProseSectionProps {

@@ -1,10 +1,10 @@
 import CloseIcon from '@mui/icons-material/Close';
 import { alpha, IconButton, Theme, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { ROUTES } from '@/constants/Routes';
 import { useReviewCount } from '@/hooks/entities/useTransactionReview';
 import { useAuth } from '@/providers/AuthProvider';

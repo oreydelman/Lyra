@@ -5,14 +5,13 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import TrendingDownIcon from '@mui/icons-material/TrendingDown';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { alpha, Card, Divider, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import BalanceHeadline from '@/components/features/overview/BalanceHeadline';
 import IncomeUsageMeter from '@/components/features/overview/IncomeUsageMeter';
 import OverviewMetric from '@/components/features/overview/OverviewMetric';
 import ProjectedBalanceBreakdown from '@/components/features/overview/ProjectedBalanceBreakdown';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { CLARITY_FIGURES } from '@/pages/Home/DashboardClaritySection/constants';
 import PhoneCalendarBlock from '@/pages/Home/DashboardClaritySection/PhoneCalendarBlock';
 

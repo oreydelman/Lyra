@@ -1,7 +1,7 @@
 import { Divider, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 import CalendarEventRow from '@/pages/Overview/MoneyCalendar/CalendarEventRow';
 import { DatedCalendarEvent } from '@/types/TransactionCalendar';
 

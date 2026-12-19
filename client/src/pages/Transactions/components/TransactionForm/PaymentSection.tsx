@@ -1,10 +1,10 @@
 import { Grid } from '@mui/material';
+import { RHFGroupedSelect } from '@oreydelman/myui/inputs';
 import { useEffect, useRef } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import { buildPaymentMethodGroups } from '@/components/features/paymentMethods/buildPaymentMethodGroups';
-import RHFGroupedSelect from '@/components/shared/inputs/RHFGroupedSelect';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
 

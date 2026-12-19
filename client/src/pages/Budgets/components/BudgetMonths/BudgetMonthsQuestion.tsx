@@ -1,10 +1,10 @@
 import { BudgetFormValues, BudgetMonthsMode } from '@lyra/shared';
 import { FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { ChangeEvent } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import BudgetMonthGrid from '@/pages/Budgets/components/BudgetMonths/BudgetMonthGrid';
 import BudgetMonthsSummary from '@/pages/Budgets/components/BudgetMonths/BudgetMonthsSummary';
 import { useExistingBudgetMonths } from '@/pages/Budgets/components/useExistingBudgetMonths';

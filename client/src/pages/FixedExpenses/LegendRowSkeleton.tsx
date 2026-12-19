@@ -1,6 +1,6 @@
 import { Skeleton, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 
 const LegendRowSkeleton = () => (
   <Row justifyContent="space-between" alignItems="center" spacing={2} sx={{ py: 1 }}>

@@ -5,9 +5,9 @@ import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import RepeatIcon from '@mui/icons-material/Repeat';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { AdminUserSummaryDto } from '@/types/Admin';
 
 import UserActivityPillsSkeleton from './UserActivityPillsSkeleton';

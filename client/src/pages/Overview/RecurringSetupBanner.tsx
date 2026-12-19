@@ -1,11 +1,10 @@
 import CloseIcon from '@mui/icons-material/Close';
 import { alpha, IconButton, Theme, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useRecurringSetupBanner } from '@/hooks/business/useRecurringSetupBanner';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useTransactions } from '@/hooks/entities/useTransactions';

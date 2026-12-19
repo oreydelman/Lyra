@@ -1,9 +1,8 @@
 import { Link, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 interface LegalMetaProps extends PropsWithChildren {
   email: string;

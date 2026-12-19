@@ -1,11 +1,10 @@
 import AddIcon from '@mui/icons-material/Add';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import { ButtonBase, Divider, Link, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { ROUTES } from '@/constants/Routes';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { VARIABLE_CHIP_CONFIG, VARIABLE_CHIP_KEYS, VariableChipKey } from '@/pages/OnBoarding/contants';

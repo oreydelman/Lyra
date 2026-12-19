@@ -1,8 +1,7 @@
 import { Box, Skeleton } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs, { Dayjs } from 'dayjs';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import MoneyCalendarCard from '@/pages/Overview/MoneyCalendar/MoneyCalendarCard';
 import {
   CALENDAR_HEADER_HEIGHT,

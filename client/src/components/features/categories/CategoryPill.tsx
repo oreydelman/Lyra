@@ -1,12 +1,12 @@
 import { ButtonBase, Typography } from '@mui/material';
 import { StackProps } from '@mui/material/Stack/Stack';
+import { Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
 import CategoryIconFrame, {
   CategoryIconFrameSize,
 } from '@/components/features/categories/CategoryIconFrame';
 import { getCategoryPillStyle } from '@/components/features/categories/styles';
-import Row from '@/components/shared/layout/containers/Row';
 
 interface CategoryPillProps extends Omit<StackProps, 'children' | 'color' | 'dir'> {
   name: string;

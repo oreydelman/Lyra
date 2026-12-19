@@ -1,10 +1,9 @@
 import { Autocomplete, Chip, CircularProgress, InputLabel, TextField, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useMemo, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useInstrumentSearch } from '@/hooks/entities/useInvestments';
 import FundBadge from '@/pages/Investments/FundBadge';
 import {

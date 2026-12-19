@@ -8,9 +8,9 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { DebugSnapshotDto } from '@/types/AdminDebug';
 

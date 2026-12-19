@@ -1,9 +1,9 @@
 import NorthEastIcon from '@mui/icons-material/NorthEast';
 import SouthEastIcon from '@mui/icons-material/SouthEast';
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { getProfitPillStyle } from '@/pages/Investments/styles';
 import { formatPercent } from '@/utils/investmentFormat';
 

@@ -1,11 +1,11 @@
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import { Button, IconButton } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { ActionMenu, type ActionMenuItem } from '@oreydelman/myui/ui';
 import { MouseEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { useLinkedGoal } from '@/pages/Transactions/useLinkedGoal';
 import { ExpandedTransactionDto } from '@/types/Transaction';
 

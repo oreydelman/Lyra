@@ -1,6 +1,6 @@
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { MonthlyReportSummary } from '@/hooks/monthlyReport/useMonthlyReportPopup';
 
 import MonthlyReportNetCell from './MonthlyReportNetCell';

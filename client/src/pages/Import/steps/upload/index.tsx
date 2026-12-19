@@ -1,10 +1,10 @@
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { Alert } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import api from '@/api/axios';
-import Column from '@/components/shared/layout/containers/Column';
 import { API_ROUTES } from '@/constants/Routes';
 import { ALLOWED_EXTENSIONS, MAX_FILE_SIZE } from '@/pages/Import/constants/upload';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';

@@ -1,7 +1,7 @@
 import { Card, CardContent, Grid, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { useSortedBudgetCategories } from '@/hooks/business/useSortedBudgetCategories';
 import { useIsMobile } from '@/hooks/common/useIsMobile';
 import { useBudgets } from '@/hooks/entities/useBudgets';

@@ -1,9 +1,8 @@
 import { LinearProgress, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { useCurrencyFormatter } from '@/hooks/business/useCurrencyFormatter';
 import { CategorySummary } from '@/hooks/monthlyReport/useMonthlyReportPopup';

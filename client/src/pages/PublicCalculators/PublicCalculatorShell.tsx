@@ -1,8 +1,7 @@
 import { Divider } from '@mui/material';
+import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import Footer from '@/components/shared/layout/Footer';
 import LandingNavbar from '@/pages/Home/LandingNavbar';
 

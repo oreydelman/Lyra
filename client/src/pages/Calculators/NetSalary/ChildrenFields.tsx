@@ -7,12 +7,11 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 import CloseIcon from '@mui/icons-material/Close';
 import { Button, IconButton } from '@mui/material';
+import { RHFSelect } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import RHFSelect from '@/components/shared/inputs/RHFSelect';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 const CHILD_AGE_BRACKETS = Object.keys(getLatestRates().creditPoints.child) as ChildAgeBracket[];
 const DEFAULT_NEW_CHILD_BRACKET: ChildAgeBracket = 'age6to17';

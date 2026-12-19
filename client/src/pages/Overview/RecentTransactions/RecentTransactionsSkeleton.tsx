@@ -1,8 +1,7 @@
 import { Skeleton, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import RecentTransactionsCard from '@/pages/Overview/RecentTransactions/RecentTransactionsCard';
 
 interface RecentTransactionsSkeletonProps {

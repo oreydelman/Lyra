@@ -1,10 +1,10 @@
 import AddIcon from '@mui/icons-material/Add';
 import { Button } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { usePageHeader, usePrimaryAction } from '@oreydelman/myui/shell';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useOpen } from '@/hooks/common/useOpen';

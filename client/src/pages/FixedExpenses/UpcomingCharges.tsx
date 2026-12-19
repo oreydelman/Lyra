@@ -1,9 +1,9 @@
 import { Button, Card, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
-import Column from '@/components/shared/layout/containers/Column';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import ChargeList from '@/pages/FixedExpenses/ChargeList';
 import { getChargeListStyle } from '@/pages/FixedExpenses/styles';

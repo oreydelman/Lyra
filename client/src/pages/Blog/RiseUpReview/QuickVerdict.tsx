@@ -1,8 +1,7 @@
 import { Typography, useTheme } from '@mui/material';
+import { Column, ResponsiveRow } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import ResponsiveRow from '@/components/shared/layout/containers/ResponsiveRow';
 
 const STAT_KEYS = ['price', 'bank', 'alternative'] as const;
 

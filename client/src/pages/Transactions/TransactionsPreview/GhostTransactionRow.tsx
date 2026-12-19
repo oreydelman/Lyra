@@ -1,12 +1,11 @@
 import CheckIcon from '@mui/icons-material/Check';
 import LaunchIcon from '@mui/icons-material/Launch';
 import { alpha,Chip, IconButton, TableCell, TableRow, Tooltip, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { ElementType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import type { GhostContributionDto } from '@/types/Goal';

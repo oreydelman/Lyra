@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 interface HeaderProps {
   isInView: boolean;

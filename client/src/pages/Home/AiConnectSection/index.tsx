@@ -1,8 +1,8 @@
 import { Box } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 import ChatMockup from '@/pages/Home/AiConnectSection/ChatMockup';
 import ConnectSteps from '@/pages/Home/AiConnectSection/ConnectSteps';
 import Header from '@/pages/Home/AiConnectSection/Header';

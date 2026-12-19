@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const McpConsentCard = ({ children }: { children: ReactNode }) => (
   <Column alignItems="center" justifyContent="center" sx={{ minHeight: '100%', p: 2 }}>

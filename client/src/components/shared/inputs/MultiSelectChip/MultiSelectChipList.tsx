@@ -1,8 +1,6 @@
 import { Divider, List, ListItemButton, ListSubheader, Typography } from '@mui/material';
+import { Column, getScrollbarStyle } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
-
-import Column from '@/components/shared/layout/containers/Column';
-import { getCustomScrollbarStyles } from '@/components/shared/layout/containers/scrollbarStyles';
 
 import { getOptionStyle } from './styles';
 
@@ -34,7 +32,7 @@ const MultiSelectChipList = ({ items, selectedIds, onToggle }: MultiSelectChipLi
     <List
       dense
       disablePadding
-      sx={theme => ({ overflowY: 'auto', flex: 1, ...getCustomScrollbarStyles(theme) })}
+      sx={theme => ({ overflowY: 'auto', flex: 1, ...getScrollbarStyle(theme) })}
     >
       {items.map(item => {
         if (item.isDivider) {

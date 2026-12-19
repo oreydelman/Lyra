@@ -1,7 +1,7 @@
 import { Button, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { formatGoalAmount, formatLocalizedMonth } from '@/pages/Goals/utils/goalFormatters';
 import type { GoalDto, GoalProjectionDto } from '@/types/Goal';
 

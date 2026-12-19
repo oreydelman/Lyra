@@ -1,7 +1,7 @@
 import { Button, DialogActions, DialogContent, Typography } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import { useDeleteInvestmentPurchase } from '@/hooks/entities/useInvestmentMutations';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
@@ -32,7 +32,7 @@ const DeletePurchaseDialog = ({
   };
 
   return (
-    <LyraDialog isOpen={isOpen} closeDialog={closeDialog} title={t('delete.title')} forceDialog>
+    <AppDialog isOpen={isOpen} closeDialog={closeDialog} title={t('delete.title')} forceDialog>
       <DialogContent sx={{ pt: 1 }}>
         <Typography>{t('delete.body')}</Typography>
       </DialogContent>
@@ -49,7 +49,7 @@ const DeletePurchaseDialog = ({
           {tCommon('buttons.delete')}
         </Button>
       </DialogActions>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

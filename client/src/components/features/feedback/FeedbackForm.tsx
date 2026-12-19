@@ -2,13 +2,13 @@ import BugReportOutlinedIcon from '@mui/icons-material/BugReportOutlined';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import { Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
 import TypeToggleField, {
   ToggleTypeOption,
 } from '@/components/shared/inputs/TypeToggleField';
-import Column from '@/components/shared/layout/containers/Column';
 
 interface FeedbackFormProps {
   variant?: 'manual' | 'popup';

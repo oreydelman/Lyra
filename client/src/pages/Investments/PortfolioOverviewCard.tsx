@@ -1,8 +1,8 @@
 import { Divider } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
-import Column from '@/components/shared/layout/containers/Column';
 import AllocationDonut from '@/pages/Investments/AllocationDonut';
 import PortfolioSummaryCard from '@/pages/Investments/PortfolioSummaryCard';
 import { getOverviewCardStyle, getOverviewSidePanelStyle } from '@/pages/Investments/styles';

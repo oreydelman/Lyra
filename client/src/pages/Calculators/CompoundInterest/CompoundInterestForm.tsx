@@ -1,9 +1,9 @@
 import { MAX_COMPOUND_YEARS } from '@lyra/shared';
 import { Card, CardContent, Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
 import { getCalculatorFormCardStyle } from '@/pages/Calculators/styles';
 
 const PERCENT_STEP = { htmlInput: { step: 0.1, min: 0, inputMode: 'decimal' as const } };

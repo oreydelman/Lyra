@@ -14,11 +14,9 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
+import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import CategorizeTabBar from '@/pages/Import/steps/categorize/CategorizeTabBar';
 import TransactionRow from '@/pages/Import/steps/categorize/TransactionRow';
 import { WizardRow } from '@/pages/Import/types/importWizard';

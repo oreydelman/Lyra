@@ -1,12 +1,11 @@
 import { Box, Card, CardActionArea, CardContent, Chip, LinearProgress, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import {
   monthsBetweenUtc,

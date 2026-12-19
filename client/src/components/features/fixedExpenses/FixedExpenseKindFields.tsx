@@ -1,11 +1,11 @@
 import { FIXED_EXPENSE_KINDS, FixedExpenseDetailsDTO } from '@lyra/shared';
+import { RHFToggleGroup } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import BillTypePicker from '@/components/features/fixedExpenses/BillTypePicker';
 import SubscriptionProviderPicker from '@/components/features/fixedExpenses/SubscriptionProviderPicker';
-import RHFToggleGroup from '@/components/shared/inputs/RHFToggleGroup';
-import Column from '@/components/shared/layout/containers/Column';
 
 interface FixedExpenseKindFieldsProps {
   isNewExpense?: boolean;

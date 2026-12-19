@@ -1,12 +1,11 @@
 import AddIcon from '@mui/icons-material/Add';
 import { Collapse, Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { AttachmentsController } from '@/pages/Transactions/components/Attachments/attachmentItems';
 import AttachmentsSection from '@/pages/Transactions/components/Attachments/AttachmentsSection';
 

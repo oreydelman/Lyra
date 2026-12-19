@@ -1,11 +1,10 @@
 import { Typography } from '@mui/material';
+import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import NotificationListSkeleton from '@/components/features/notifications/NotificationListSkeleton';
 import NotificationMessage from '@/components/features/notifications/NotificationMessage';
 import NotificationSection from '@/components/features/notifications/NotificationSection';
-import Column from '@/components/shared/layout/containers/Column';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import { NotificationDto } from '@/types/Notification';
 
 interface NotificationPanelProps {

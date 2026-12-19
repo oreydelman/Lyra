@@ -1,6 +1,6 @@
+import { RHFToggleGroup } from '@oreydelman/myui/inputs';
 import { useTranslation } from 'react-i18next';
 
-import RHFToggleGroup from '@/components/shared/inputs/RHFToggleGroup';
 
 const FREQUENCY_VALUES = ['None', 'Monthly', 'Bimonthly', 'Yearly'] as const;
 

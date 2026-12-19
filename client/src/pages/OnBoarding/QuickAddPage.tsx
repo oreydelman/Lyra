@@ -1,10 +1,10 @@
 import { Grid } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { PulseIcon } from '@oreydelman/myui/ui';
 import { useState } from 'react';
 
 import lyraIcon from '@/assets/lyraIconNoBg.webp';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useOpen } from '@/hooks/common/useOpen';
 
 import AddTransactionButtons from './AddTransactionButtons';

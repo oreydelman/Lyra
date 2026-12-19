@@ -1,8 +1,7 @@
 import { Box, Skeleton, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 const StatCardSkeleton = ({ label }: { label: string }) => (
   <Box

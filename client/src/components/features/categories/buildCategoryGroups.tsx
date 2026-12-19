@@ -1,10 +1,10 @@
 import CategoryIcon from '@mui/icons-material/Category';
 import { Typography } from '@mui/material';
+import { type SelectOptionGroup } from '@oreydelman/myui/inputs';
+import { Row } from '@oreydelman/myui/layout';
 import { TFunction } from 'i18next';
 import { ElementType } from 'react';
 
-import { SelectOptionGroup } from '@/components/shared/inputs/RHFGroupedSelect';
-import Row from '@/components/shared/layout/containers/Row';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { CategoryDto } from '@/types/Category';
 import { getCategoryDisplayName } from '@/utils/entities/category';
@@ -16,7 +16,7 @@ const buildOption = (category: CategoryDto, displayName: string) => {
   return {
     label: displayName,
     value: category._id,
-    design: (
+    content: (
       <Row spacing={1} alignItems="center" sx={{ minWidth: 0, overflow: 'hidden' }}>
         <IconComponent sx={{ fontSize: '1.3rem', color: category.color, flexShrink: 0 }} />
         <Typography sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>
@@ -58,19 +58,19 @@ export const buildCategoryGroups = (
 
   if (frequent.length > 0) {
     groups.push({
-      groupLabel: tCategories('groups.frequent'),
+      label: tCategories('groups.frequent'),
       options: frequent.map(x => buildOption(x.category, x.displayName)),
     });
   }
 
   groups.push({
-    groupLabel: frequent.length > 0 ? tCategories('groups.all') : '',
+    label: frequent.length > 0 ? tCategories('groups.all') : '',
     options: rest.map(x => buildOption(x.category, x.displayName)),
   });
 
   if (savings.length > 0) {
     groups.push({
-      groupLabel: tCategories('groups.savings'),
+      label: tCategories('groups.savings'),
       options: savings.map(x => buildOption(x.category, x.displayName)),
     });
   }

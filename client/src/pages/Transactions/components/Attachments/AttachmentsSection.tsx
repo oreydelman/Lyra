@@ -1,9 +1,9 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import FeedbackDialog from '@/components/features/feedback/FeedbackDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useIsSharedHousehold } from '@/hooks/entities/useIsSharedHousehold';
 import AttachmentCard from '@/pages/Transactions/components/Attachments/AttachmentCard';

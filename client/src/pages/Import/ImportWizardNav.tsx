@@ -1,9 +1,8 @@
 import { Button, CircularProgress, Divider, Tooltip } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { ROUTES } from '@/constants/Routes';
 import { TOTAL_STEPS } from '@/pages/Import/constants/import';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';

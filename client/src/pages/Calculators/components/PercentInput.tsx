@@ -1,4 +1,4 @@
-import TextInput from '@/components/shared/inputs/TextInput';
+import { TextInput } from '@oreydelman/myui/inputs';
 
 interface PercentInputProps {
   name: string;

@@ -1,7 +1,7 @@
 import { Button } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { RecentActivityDto } from '@/types/Admin';
 
 import ActivityTimelineEntry from './ActivityTimelineEntry';

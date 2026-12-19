@@ -1,4 +1,5 @@
-import Column from '@/components/shared/layout/containers/Column';
+import { Column } from '@oreydelman/myui/layout';
+
 import PortfolioOverviewSkeleton from '@/pages/Investments/PortfolioOverviewSkeleton';
 import PurchasesSkeleton from '@/pages/Investments/PurchasesSkeleton';
 

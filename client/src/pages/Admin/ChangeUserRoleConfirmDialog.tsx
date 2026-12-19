@@ -1,9 +1,7 @@
 import { USER_ROLES } from '@lyra/shared';
-import { Button, DialogActions, DialogContent, Typography } from '@mui/material';
+import { type BaseDialogProps, ConfirmDialog } from '@oreydelman/myui/dialogs';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Row from '@/components/shared/layout/containers/Row';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { AdminUserDto } from '@/types/Admin';
 
@@ -26,45 +24,26 @@ const ChangeUserRoleConfirmDialog = ({
 
   const changeRole = useChangeUserRole({
     userId: user.id,
-    onSuccess: () => {
-      alertSuccess(t(`userPreview.confirm.${action}Success`, { name: user.name }));
-      closeDialog();
-    },
+    onSuccess: () =>
+      alertSuccess(t(`userPreview.confirm.${action}Success`, { name: user.name })),
     onError: () => alertError(t('userPreview.confirm.error')),
   });
 
   const submitRoleChange = () =>
-    changeRole.mutate({ role: isRemoving ? USER_ROLES.USER : USER_ROLES.ADMIN });
+    changeRole.mutateAsync({ role: isRemoving ? USER_ROLES.USER : USER_ROLES.ADMIN });
 
   return (
-    <LyraDialog
+    <ConfirmDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t(`userPreview.confirm.${action}Title`, { name: user.name })}
-      maxWidth="xs"
-      forceDialog
-    >
-      <DialogContent>
-        <Typography variant="body2" color="text.secondary">
-          {t(`userPreview.confirm.${action}Body`)}
-        </Typography>
-      </DialogContent>
-      <DialogActions>
-        <Row spacing={1} sx={{ px: 2, pb: 1 }}>
-          <Button variant="outlined" onClick={closeDialog} disabled={changeRole.isPending}>
-            {t('userPreview.confirm.cancel')}
-          </Button>
-          <Button
-            variant="contained"
-            color={isRemoving ? 'error' : 'primary'}
-            onClick={submitRoleChange}
-            disabled={changeRole.isPending}
-          >
-            {t(`userPreview.confirm.${action}Button`)}
-          </Button>
-        </Row>
-      </DialogActions>
-    </LyraDialog>
+      description={t(`userPreview.confirm.${action}Body`)}
+      confirmLabel={t(`userPreview.confirm.${action}Button`)}
+      cancelLabel={t('userPreview.confirm.cancel')}
+      confirmColor={isRemoving ? 'error' : 'primary'}
+      onConfirm={submitRoleChange}
+      isPending={changeRole.isPending}
+    />
   );
 };
 

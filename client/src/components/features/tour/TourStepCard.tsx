@@ -1,9 +1,8 @@
 import { Button, Paper, SxProps, Theme, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import { getStepTextStyle } from '@/components/features/tour/styles';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 export interface TourStepCardProps {
   title: string;

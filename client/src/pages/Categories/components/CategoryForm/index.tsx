@@ -1,8 +1,8 @@
 import { Box } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
 import CategoryPreview from '@/pages/Categories/components/CategoryForm/CategoryPreview';
 import CategoryTypeToggle from '@/pages/Categories/components/CategoryForm/CategoryTypeToggle';
 

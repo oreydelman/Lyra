@@ -1,7 +1,7 @@
 import CheckIcon from '@mui/icons-material/Check';
 import { ButtonBase } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 import {
   getExistingBudgetDotStyle,
   getMonthCellStyle,

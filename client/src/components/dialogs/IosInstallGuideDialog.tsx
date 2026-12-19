@@ -13,11 +13,10 @@ import {
   IconButton,
   Typography,
 } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import lyraIcon from '@/assets/lyraIcon.webp';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useIosInstallGuide } from '@/hooks/installation/useIosInstallGuide';
 
 const ICON_BG = '#0c0d2c';

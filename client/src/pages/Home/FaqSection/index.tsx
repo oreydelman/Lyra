@@ -1,8 +1,8 @@
+import { Column } from '@oreydelman/myui/layout';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { ROUTES } from '@/constants/Routes';
 import FaqAccordion from '@/pages/Home/FaqSection/FaqAccordion';
 import FaqJsonLd from '@/pages/Home/FaqSection/FaqJsonLd';

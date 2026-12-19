@@ -1,10 +1,9 @@
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { Button, CircularProgress, Typography } from '@mui/material';
+import { Column, ResponsiveRow } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
-import ResponsiveRow from '@/components/shared/layout/containers/ResponsiveRow';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
 import BalanceBreakdownTable from './BalanceBreakdownTable';

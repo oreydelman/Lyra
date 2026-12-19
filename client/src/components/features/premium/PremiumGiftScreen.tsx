@@ -1,5 +1,6 @@
 import { Box, Button, Dialog, Typography, useMediaQuery } from '@mui/material';
 import { ThemeProvider, useTheme } from '@mui/material/styles';
+import { Column } from '@oreydelman/myui/layout';
 import { createAppTheme, defaultBrand } from '@oreydelman/myui/theme';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +13,6 @@ import {
   getScreenStyle,
   getStartButtonStyle,
 } from '@/components/features/premium/styles';
-import Column from '@/components/shared/layout/containers/Column';
 import { useConfetti } from '@/hooks/premium/useConfetti';
 import { useGiftFont } from '@/hooks/premium/useGiftFont';
 

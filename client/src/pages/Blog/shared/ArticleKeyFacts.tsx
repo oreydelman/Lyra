@@ -1,7 +1,6 @@
 import { Typography, useTheme } from '@mui/material';
+import { Column, ResponsiveRow } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
-import ResponsiveRow from '@/components/shared/layout/containers/ResponsiveRow';
 
 interface ArticleKeyFactsProps {
   facts: string[];

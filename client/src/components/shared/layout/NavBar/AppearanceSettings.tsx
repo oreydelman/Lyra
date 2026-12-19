@@ -1,4 +1,5 @@
-import Row from '@/components/shared/layout/containers/Row';
+import { Row } from '@oreydelman/myui/layout';
+
 import ThemeToggleButton from '@/components/shared/layout/NavBar/ThemeToggleButton';
 import LanguageSelect from '@/components/shared/ui/LanguageSelect';
 

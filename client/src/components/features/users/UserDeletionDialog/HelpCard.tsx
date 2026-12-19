@@ -1,8 +1,7 @@
 import { Button, FormControlLabel, Switch, TextField, Typography, useTheme } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import Column from '@/components/shared/layout/containers/Column';
 
 import { getHelpCardStyle } from './styles';
 import { DeletionReason } from './types';

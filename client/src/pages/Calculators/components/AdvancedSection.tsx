@@ -1,8 +1,8 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { ButtonBase, Collapse, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { ReactNode, useState } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 interface AdvancedSectionProps {
   label: string;

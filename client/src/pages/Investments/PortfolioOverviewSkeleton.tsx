@@ -1,4 +1,5 @@
-import Column from '@/components/shared/layout/containers/Column';
+import { Column } from '@oreydelman/myui/layout';
+
 import ChartPanelSkeleton from '@/pages/Investments/ChartPanelSkeleton';
 import { getOverviewCardStyle, getOverviewSidePanelStyle } from '@/pages/Investments/styles';
 import SummaryPanelSkeleton from '@/pages/Investments/SummaryPanelSkeleton';

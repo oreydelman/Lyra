@@ -1,6 +1,6 @@
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { FundColor, OTHER_FUND_COLOR } from '@/theme/investmentColors';
 
 interface ChartLegendProps {

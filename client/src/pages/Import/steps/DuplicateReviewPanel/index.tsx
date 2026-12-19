@@ -1,10 +1,9 @@
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { Button, Paper, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
 import { getAccountDisplayName } from '@/utils/entities/account';

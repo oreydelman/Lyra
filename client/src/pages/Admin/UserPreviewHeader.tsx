@@ -2,10 +2,9 @@ import { USER_ROLES } from '@lyra/shared';
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
 import { Avatar, Chip, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { AdminUserDto } from '@/types/Admin';
 
 import { formatDate, formatRelative, getInitials } from './userDisplay';

@@ -1,12 +1,11 @@
 import { CreateGoalDTO } from '@lyra/shared';
 import { Box, Grid, Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import GoalDeadlinePicker from '@/pages/Goals/components/form/GoalDeadlinePicker';
 import GoalFormPreview from '@/pages/Goals/components/form/GoalFormPreview';
 import GoalStyleTrigger from '@/pages/Goals/components/form/GoalStyleTrigger';

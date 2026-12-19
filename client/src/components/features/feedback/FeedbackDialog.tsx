@@ -1,11 +1,10 @@
 import { CreateFeedbackCommand } from '@lyra/shared';
 import { Button, DialogActions, DialogContent } from '@mui/material';
+import { AppDialog, type BaseDialogProps, FormDialog } from '@oreydelman/myui/dialogs';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 
-import FormDialog from '@/components/dialogs/FormDialog';
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import { API_ROUTES } from '@/constants/Routes';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import { useAuth } from '@/providers/AuthProvider';
@@ -63,7 +62,7 @@ const FeedbackDialog = ({ isOpen, closeDialog, variant = 'manual' }: FeedbackDia
   if (variant === 'popup') {
     return (
       <FormProvider {...methods}>
-        <LyraDialog isOpen={isOpen} closeDialog={closeDialog} title={t('feedback.title')}>
+        <AppDialog isOpen={isOpen} closeDialog={closeDialog} title={t('feedback.title')}>
           <form onSubmit={methods.handleSubmit(handlePopupSubmit)} noValidate>
             <DialogContent sx={{ pt: 1 }}>
               <FeedbackForm variant="popup" />
@@ -77,7 +76,7 @@ const FeedbackDialog = ({ isOpen, closeDialog, variant = 'manual' }: FeedbackDia
               </Button>
             </DialogActions>
           </form>
-        </LyraDialog>
+        </AppDialog>
       </FormProvider>
     );
   }

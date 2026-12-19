@@ -1,4 +1,5 @@
-import Column from '@/components/shared/layout/containers/Column';
+import { Column } from '@oreydelman/myui/layout';
+
 import { useSortedBudgetCategories } from '@/hooks/business/useSortedBudgetCategories';
 import { useBudgets } from '@/hooks/entities/useBudgets';
 import { useCategories } from '@/hooks/entities/useCategories';

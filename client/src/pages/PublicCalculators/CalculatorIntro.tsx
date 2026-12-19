@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { bodyTextSx, getH1Style, getProseStyle } from '@/pages/PublicCalculators/styles';
 
 interface CalculatorIntroProps {

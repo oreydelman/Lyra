@@ -1,8 +1,8 @@
 import { Box, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
-import Column from '@/components/shared/layout/containers/Column';
 import GroupCard from '@/pages/FixedExpenses/GroupCard';
 import { getGroupGridStyle } from '@/pages/FixedExpenses/styles';
 import { FixedExpenseGroup } from '@/utils/entities/fixedExpenseGroups';

@@ -1,8 +1,8 @@
 import { Button, DialogActions, DialogContent, Typography } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 
 interface RecurringEditChoiceDialogProps extends BaseDialogProps {
   editSingleOccurrence: () => void;
@@ -18,7 +18,7 @@ const EditRecurringTransactionDialog = ({
   const { t } = useTranslation('transactions');
 
   return (
-    <LyraDialog isOpen={isOpen} closeDialog={closeDialog} title={t('editRecurring.title')}>
+    <AppDialog isOpen={isOpen} closeDialog={closeDialog} title={t('editRecurring.title')}>
       <DialogContent>
         <Column spacing={1}>
           <Button
@@ -44,7 +44,7 @@ const EditRecurringTransactionDialog = ({
         </Column>
       </DialogContent>
       <DialogActions />
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

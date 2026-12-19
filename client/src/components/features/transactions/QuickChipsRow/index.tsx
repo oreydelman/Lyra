@@ -1,11 +1,11 @@
 import type { QuickChipDto } from '@lyra/shared';
 import { TransactionFormValues } from '@lyra/shared';
 import TrackChangesIcon from '@mui/icons-material/TrackChanges';
+import { Row } from '@oreydelman/myui/layout';
 import { useCallback, useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import QuickChip from '@/components/shared/ui/QuickChip';
 import { useCategories } from '@/hooks/entities/useCategories';
 

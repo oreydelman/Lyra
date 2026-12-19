@@ -2,11 +2,11 @@ import { TransactionFormValues } from '@lyra/shared';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Grid } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { Row } from '@oreydelman/myui/layout';
 import dayjs, { Dayjs } from 'dayjs';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { useIsMobile } from '@/hooks/common/useIsMobile';
 
 const ScheduleSection = () => {

@@ -1,10 +1,10 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
 import MultiSelectChipList, {
   MultiSelectChipItem,
 } from '@/components/shared/inputs/MultiSelectChip/MultiSelectChipList';
-import Column from '@/components/shared/layout/containers/Column';
 import { getFilterColumnStyle } from '@/pages/Transactions/TransactionsFilters/styles';
 
 interface FilterColumnProps {

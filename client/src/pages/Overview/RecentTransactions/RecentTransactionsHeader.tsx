@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { ViewAllLink } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { ROUTES } from '@/constants/Routes';
 
 interface RecentTransactionsHeaderProps {

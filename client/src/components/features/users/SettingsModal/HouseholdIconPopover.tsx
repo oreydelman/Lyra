@@ -1,8 +1,8 @@
 import { Grid, IconButton, Popover } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { Column } from '@oreydelman/myui/layout';
 import { Controller, useFormContext } from 'react-hook-form';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { householdIconMap } from '@/constants/householdIconMap';
 import { householdIcons } from '@/constants/HouseholdIcons';
 

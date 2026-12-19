@@ -1,8 +1,7 @@
 import { calculateNetSalaryFromForm, NET_SALARY_DEFAULTS, NetSalaryFormValues } from '@lyra/shared';
+import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
-import Column from '@/components/shared/layout/containers/Column';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import NetSalaryResults from '@/pages/Calculators/NetSalary/NetSalaryResults';
 import PensionCard from '@/pages/Calculators/NetSalary/PensionCard';
 import SalaryCard from '@/pages/Calculators/NetSalary/SalaryCard';

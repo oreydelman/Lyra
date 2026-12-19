@@ -1,10 +1,10 @@
 import DownloadIcon from '@mui/icons-material/Download';
 import { Button, DialogActions, DialogContent, Typography } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import AttachmentPreviewContent from '@/pages/Transactions/components/Attachments/AttachmentPreviewContent';
 import AttachmentPreviewNav from '@/pages/Transactions/components/Attachments/AttachmentPreviewNav';
 import AttachmentPreviewSkeleton from '@/pages/Transactions/components/Attachments/AttachmentPreviewSkeleton';
@@ -74,7 +74,7 @@ const AttachmentPreviewDialog = ({
   };
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={attachments.length > 1 ? '' : (selected?.name ?? '')}
@@ -108,7 +108,7 @@ const AttachmentPreviewDialog = ({
           {t('attachments.preview.download')}
         </Button>
       </DialogActions>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

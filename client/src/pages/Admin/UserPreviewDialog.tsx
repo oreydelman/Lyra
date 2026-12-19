@@ -1,11 +1,10 @@
 import { USER_ROLES } from '@lyra/shared';
 import { Button, DialogActions, DialogContent, Typography } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { AdminUserDto } from '@/types/Admin';
@@ -46,7 +45,7 @@ const UserPreviewDialog = ({ isOpen, closeDialog, user }: UserPreviewDialogProps
 
   return (
     <>
-      <LyraDialog
+      <AppDialog
         isOpen={isOpen}
         closeDialog={closeDialog}
         title={t('userPreview.title')}
@@ -87,7 +86,7 @@ const UserPreviewDialog = ({ isOpen, closeDialog, user }: UserPreviewDialogProps
             </Button>
           </Row>
         </DialogActions>
-      </LyraDialog>
+      </AppDialog>
 
       <ChangeUserRoleConfirmDialog
         isOpen={isConfirmOpen}

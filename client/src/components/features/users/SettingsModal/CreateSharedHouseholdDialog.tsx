@@ -1,13 +1,12 @@
 import { Button, DialogActions, DialogContent } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { isAxiosError } from 'axios';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import HouseholdPreview from '@/components/features/users/SettingsModal/HouseholdPreview';
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { DEFAULT_HOUSEHOLD_ICON } from '@/constants/HouseholdIcons';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
@@ -134,7 +133,7 @@ const CreateSharedHouseholdDialog = ({
     : t('sharedHousehold.create.submit');
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={title}
@@ -174,7 +173,7 @@ const CreateSharedHouseholdDialog = ({
           </DialogActions>
         </form>
       </FormProvider>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

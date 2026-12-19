@@ -1,10 +1,9 @@
 import { Chip, LinearProgress, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
 import BudgetChangeBadge from '@/components/features/budgets/BudgetChangeBadge';
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { BudgetCategoryItem } from '@/utils/entities/budget';
 

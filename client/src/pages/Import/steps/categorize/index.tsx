@@ -1,9 +1,8 @@
 import { LinearProgress, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';

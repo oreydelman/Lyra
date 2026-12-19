@@ -5,13 +5,12 @@ import {
   TransactionFormSchema,
   TransactionFormValues,
 } from '@lyra/shared';
+import { type BaseDialogProps, FormDialog } from '@oreydelman/myui/dialogs';
 import { useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import FormDialog from '@/components/dialogs/FormDialog';
-import { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { ApiResponse } from '@/hooks/common/useFetch';

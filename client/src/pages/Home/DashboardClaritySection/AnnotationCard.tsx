@@ -1,8 +1,7 @@
 import { Box, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { type ReactNode } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { type AnnotationColor } from '@/pages/Home/DashboardClaritySection/constants';
 import {
   getAnnotationAccent,

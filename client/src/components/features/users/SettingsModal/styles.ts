@@ -3,6 +3,9 @@ import { alpha, SxProps, Theme } from '@mui/material';
 export const getSettingsPaperStyle = (): SxProps<Theme> => ({
   '& .MuiDialog-paper': {
     borderRadius: 3,
+    // The tabs and panels run edge to edge, without AppDialog's paper padding.
+    py: 0,
+    px: 0,
     // A fixed height keeps the dialog still while moving between tabs of different lengths.
     height: 'min(680px, calc(100% - 32px))',
     maxHeight: 'none',

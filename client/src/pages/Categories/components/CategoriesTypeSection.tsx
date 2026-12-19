@@ -1,9 +1,8 @@
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { Grid, Typography } from '@mui/material';
+import { Row, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import CategoryCard from '@/pages/Categories/components/CategoryCard';
 import { CategoryDto } from '@/types/Category';
 

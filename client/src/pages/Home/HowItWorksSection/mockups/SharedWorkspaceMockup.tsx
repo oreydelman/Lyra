@@ -2,10 +2,9 @@ import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
 import ShareRoundedIcon from '@mui/icons-material/ShareRounded';
 import { alpha, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 const SharedWorkspaceMockup = () => {
   const { t } = useTranslation('home');

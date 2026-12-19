@@ -1,7 +1,6 @@
 import { Skeleton } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import PurchaseCardSkeleton from '@/pages/Investments/PurchaseCardSkeleton';
 import { getPurchaseStripStyle } from '@/pages/Investments/styles';
 

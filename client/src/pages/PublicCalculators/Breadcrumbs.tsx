@@ -1,7 +1,7 @@
 import { Link, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { BreadcrumbItem } from '@/pages/PublicCalculators/buildCalculatorSchemas';
 import { getProseStyle } from '@/pages/PublicCalculators/styles';
 

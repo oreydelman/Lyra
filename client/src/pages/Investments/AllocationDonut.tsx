@@ -1,8 +1,7 @@
 import { Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import DonutRing, { DonutSegment } from '@/pages/Investments/DonutRing';
 import { FundColor, OTHER_FUND_COLOR } from '@/theme/investmentColors';

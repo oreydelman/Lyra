@@ -1,8 +1,8 @@
 import { Divider, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { MonthlyReportSummary } from '@/hooks/monthlyReport/useMonthlyReportPopup';
 import { getLargestCategoryAmount } from '@/utils/entities/monthlyReport';
 

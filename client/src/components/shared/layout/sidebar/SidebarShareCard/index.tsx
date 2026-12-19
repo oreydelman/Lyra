@@ -2,11 +2,11 @@ import LinkIcon from '@mui/icons-material/Link';
 import TelegramIcon from '@mui/icons-material/Telegram';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { alpha, Box, IconButton, Typography, useTheme } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useSidebar } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 
 import api from '@/api/axios';
-import Row from '@/components/shared/layout/containers/Row';
 import { LYRA_PUBLIC_URL } from '@/constants/app';
 import { API_ROUTES } from '@/constants/Routes';
 import { useAuth } from '@/providers/AuthProvider';

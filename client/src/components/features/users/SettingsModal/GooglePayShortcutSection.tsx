@@ -1,6 +1,7 @@
 import DownloadIcon from '@mui/icons-material/Download';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { Box, Button, CircularProgress, Divider, Paper, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { Fragment, ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,8 +11,6 @@ import {
   getShortcutConnectionState,
   revokeShortcut,
 } from '@/api/shortcut';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { MACRODROID_PLAY_STORE_URL } from '@/constants/app';
 
 import GoogleWalletLogo from './GoogleWalletLogo';

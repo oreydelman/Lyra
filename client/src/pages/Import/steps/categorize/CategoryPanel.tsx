@@ -1,8 +1,7 @@
 import { Paper, Typography } from '@mui/material';
+import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import CategoryCard from '@/pages/Import/steps/categorize/CategoryCard';
 import { WizardRow } from '@/pages/Import/types/importWizard';

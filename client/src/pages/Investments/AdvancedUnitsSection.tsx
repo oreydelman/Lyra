@@ -1,12 +1,11 @@
 import ArrowDropDownSharpIcon from '@mui/icons-material/ArrowDropDownSharp';
 import ArrowDropUpSharpIcon from '@mui/icons-material/ArrowDropUpSharp';
 import { Collapse, IconButton, Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 interface AdvancedUnitsSectionProps {
   hasInitialValue: boolean;

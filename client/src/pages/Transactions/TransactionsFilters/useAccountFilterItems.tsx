@@ -1,9 +1,9 @@
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import { MultiSelectChipItem } from '@/components/shared/inputs/MultiSelectChip/MultiSelectChipList';
-import Row from '@/components/shared/layout/containers/Row';
 import { bankAccountIconMap } from '@/constants/BankAccountIcons';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { getAccountDisplayName } from '@/utils/entities/account';

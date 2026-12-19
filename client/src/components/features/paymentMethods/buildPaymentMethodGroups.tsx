@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
+import { type SelectOptionGroup } from '@oreydelman/myui/inputs';
 import i18n, { TFunction } from 'i18next';
 
-import { SelectOptionGroup } from '@/components/shared/inputs/RHFGroupedSelect';
 import { PaymentMethodDto } from '@/types/PaymentMethod';
 import { getPaymentMethodDisplayName, PAYMENT_TYPE_GROUPS } from '@/utils/entities/paymentMethod';
 
@@ -16,7 +16,7 @@ export const buildPaymentMethodGroups = (
   t: TFunction
 ): SelectOptionGroup[] =>
   PAYMENT_TYPE_GROUPS.map(group => ({
-    groupLabel: t(group.labelKey),
+    label: t(group.labelKey),
     options: paymentMethods
       .filter(pm => group.types.includes(pm.type))
       .map(pm => {
@@ -25,7 +25,7 @@ export const buildPaymentMethodGroups = (
         return {
           label,
           value: pm._id,
-          design: (
+          content: (
             <Typography
               sx={{
                 overflow: 'hidden',

@@ -1,11 +1,10 @@
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { alpha, Box, IconButton, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import StepCard from '@/pages/Home/HowItWorksSection/StepCard';
 import { HowItWorksStep } from '@/pages/Home/HowItWorksSection/types';
 

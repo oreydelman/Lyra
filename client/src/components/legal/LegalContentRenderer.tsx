@@ -1,11 +1,11 @@
 import { Divider, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import LegalBulletList from '@/components/legal/LegalBulletList';
 import LegalHeader from '@/components/legal/LegalHeader';
 import LegalMeta from '@/components/legal/LegalMeta';
 import LegalSection from '@/components/legal/LegalSection';
-import Column from '@/components/shared/layout/containers/Column';
 
 interface LegalContentRendererProps {
   type: 'termsOfService' | 'privacyPolicy' | 'accessibility';

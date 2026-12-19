@@ -1,3 +1,4 @@
+import { Column } from '@oreydelman/myui/layout';
 import { LoadingScreen } from '@oreydelman/myui/ui';
 import { Analytics } from '@vercel/analytics/react';
 import { Suspense } from 'react';
@@ -5,7 +6,6 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import lyraIcon from '@/assets/lyraIconNoBg.webp';
 import AuthenticatedLayout from '@/components/shared/layout/AuthenticatedLayout';
-import Column from '@/components/shared/layout/containers/Column';
 import PublicLayout from '@/components/shared/layout/PublicLayout';
 import { ROUTES } from '@/constants/Routes';
 import { useMinLoadingDuration } from '@/hooks/common/useMinLoadingDuration';

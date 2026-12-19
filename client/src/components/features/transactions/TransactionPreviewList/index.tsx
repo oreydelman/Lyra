@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import TransactionPreviewItem from '@/components/features/transactions/TransactionPreviewList/TransactionPreviewItem';
-import Column from '@/components/shared/layout/containers/Column';
 import { TransactionDto } from '@/types/Transaction';
 
 interface TransactionPreviewListProps {

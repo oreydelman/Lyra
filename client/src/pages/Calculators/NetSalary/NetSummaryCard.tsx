@@ -1,9 +1,8 @@
 import { calculateShareOfGross, NetSalaryBreakdown } from '@lyra/shared';
 import { Card, CardContent, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import CopyCalculationButton from '@/pages/Calculators/NetSalary/CopyCalculationButton';
 import SalaryDistributionBar from '@/pages/Calculators/NetSalary/SalaryDistributionBar';

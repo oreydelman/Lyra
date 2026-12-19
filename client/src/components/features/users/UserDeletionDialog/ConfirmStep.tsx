@@ -1,9 +1,8 @@
 import { Button, DialogActions, DialogContent, TextField, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 interface ConfirmStepProps {
   onBack: () => void;

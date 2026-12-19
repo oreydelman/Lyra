@@ -1,7 +1,7 @@
 import { Divider, Popover } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { Controller, useFormContext } from 'react-hook-form';
 
-import Column from '@/components/shared/layout/containers/Column';
 import ColorGridPicker from '@/pages/Categories/components/CategoryForm/ColorGridPicker';
 import IconGridPicker from '@/pages/Categories/components/CategoryForm/IconGridPicker';
 

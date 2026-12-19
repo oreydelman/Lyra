@@ -1,8 +1,8 @@
 import { alpha, IconButton, useTheme } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
 import ExpandPickerButton from '@/components/features/categories/ExpandPickerButton';
 import { getSwatchStyle } from '@/components/features/categories/styles';
-import Row from '@/components/shared/layout/containers/Row';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { categoryIcons } from '@/constants/CategoryIcons';
 import IconGridPicker from '@/pages/Categories/components/CategoryForm/IconGridPicker';

@@ -1,19 +1,17 @@
-import { Box, Link, Typography, useTheme } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import HeroCtaButton from '@/pages/Home/HeroSection/HeroContent/HeroCtaButton';
+import HowItWorksLink from '@/pages/Home/HeroSection/HeroContent/HowItWorksLink';
 import {
   getContentStyle,
   getCtaRowStyle,
   getHeadlineAccentStyle,
   getHeadlineStyle,
-  getHowItWorksLinkStyle,
   getSublineStyle,
   getTrustLineStyle,
 } from '@/pages/Home/HeroSection/styles';
-
-const HOW_IT_WORKS_ANCHOR = '#how-it-works';
 
 // No entrance animation: the text is the LCP and must be readable in the prerendered HTML.
 const HeroContent = () => {
@@ -33,9 +31,7 @@ const HeroContent = () => {
       </Typography>
       <Row sx={getCtaRowStyle}>
         <HeroCtaButton />
-        <Link href={HOW_IT_WORKS_ANCHOR} underline="always" sx={getHowItWorksLinkStyle}>
-          {t('landing.hero.ctaSecondary')}
-        </Link>
+        <HowItWorksLink />
       </Row>
       <Typography sx={getTrustLineStyle}>{t('landing.hero.trustLine')}</Typography>
     </Column>

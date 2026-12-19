@@ -85,6 +85,11 @@ export const getCardSurfaceStyle =
       ].join(', '),
       transform: isFront ? 'perspective(900px) rotateX(2.5deg)' : undefined,
       transformOrigin: 'center bottom',
+      transition: 'transform 200ms ease',
+      '@media (hover: hover)': isFront
+        ? undefined
+        : { '&:hover': { transform: 'translateY(-8px)' } },
+      '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
       cursor: isClickable ? 'pointer' : 'default',
       '&::before': {
         content: '""',

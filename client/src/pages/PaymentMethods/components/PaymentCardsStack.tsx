@@ -1,10 +1,8 @@
-import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import TileMenuButton from '@/components/shared/management/TileMenuButton';
 import CardStack, { CardStackItem } from '@/pages/PaymentMethods/components/CardStack';
 import LyraCardMark from '@/pages/PaymentMethods/components/LyraCardMark';
-import CardNetworkIcon from '@/pages/PaymentMethods/components/PaymentMethodCard/CardNetworkIcon';
 import PaymentMethodCardMenu from '@/pages/PaymentMethods/components/PaymentMethodCard/PaymentMethodCardMenu';
 import { PaymentMethodDto } from '@/types/PaymentMethod';
 import { getPaymentMethodDisplayName } from '@/utils/entities/paymentMethod';
@@ -41,12 +39,9 @@ const PaymentCardsStack = ({ cards, editPaymentMethod }: PaymentCardsStackProps)
     tone: card.isPrimary ? 'primary' : 'neutral',
     onClick: () => editPaymentMethod(card),
     action: (
-      <Row alignItems="center" spacing={0.5}>
-        <CardNetworkIcon name={card.name} />
-        <TileMenuButton
-          renderMenu={menu => <PaymentMethodCardMenu paymentMethod={card} {...menu} />}
-        />
-      </Row>
+      <TileMenuButton
+        renderMenu={menu => <PaymentMethodCardMenu paymentMethod={card} {...menu} />}
+      />
     ),
   }));
 

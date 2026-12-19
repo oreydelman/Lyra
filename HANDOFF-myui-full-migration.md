@@ -20,6 +20,18 @@ Goal (from Or): move every Lyra component that belongs in MyUI to MyUI. Check ea
 - `e3ed0f1`: `PageLayout` (17 pages) now comes from MyUI. The two are identical (1600 max width, same padding). The unused `PageHeader` is deleted. tsc shows only the 4 errors already on main; eslint is clean.
   - Screenshot-verified: all 48 scenes (`shots.mjs` + `confirm.mjs`) are pixel-identical to the #48 build. The pages behind the dialogs (accounts, categories, payment methods, overview, budgets, fixed expenses, goals, net salary) all use `PageLayout`.
 
+## Session 2 (2026-12-19): sure components only (Or: skip anything not certain; existing ones must look the same)
+- MyUI PR oreydelman/MyUI#3 (branch `feat/lyra-parity-chips-pickers`) brings `MetricChip`, `QuickPickChip` and `MonthSelector` to Lyra's look and sets the version to 0.17.0. `npm run check` passes.
+  - **Merge + tag `v0.17.0` was blocked by the permission classifier.** Or must allow or do it.
+- Lyra commit: TrendChip → `MetricChip` (BudgetChangeBadge, TrendBadge; `getTrendIcon` added to trendColor.ts), QuickChip → `QuickPickChip` (QuickChipsRow), MonthDateSelector → `MonthSelector` (useNavBarMonth). Lyra's copies are deleted.
+  - Verified with the local 0.17.0 dist: `parity.mjs` (budgets, month-grid, tx-chips; it has budget and quick-chip mocks) plus the 48 earlier scenes. All 60 are pixel-identical.
+  - **Still to do:** after the tag, bump `client/package.json` + root lockfile to v0.17.0 (SHA of main after #3), run `npx npm@10 ci`, then push and open the Lyra PR.
+- Skipped as not certain (Or's rule):
+  - `MultiSelectChipList`: needs a new MyUI list, and Lyra already shows two list looks (filters 36px vs chip menus 40px).
+  - `IconPickerDialog`: Lyra's is a raw MUI Dialog; MyUI's is AppDialog-based, so swapping changes the look.
+  - `DayDateSelector`: about 150 diff lines, not compared yet.
+  - The "needs a decision" list.
+
 ## Inventory: Lyra components vs MyUI
 
 ### Has a MyUI equivalent, but MyUI must change first (Lyra is the baseline)

@@ -45,14 +45,16 @@ export const UpdateRecurringTemplateSchema = BaseRecurringTemplateSchema.partial
 
 export type UpdateRecurringTemplateDTO = z.infer<typeof UpdateRecurringTemplateSchema>;
 
+// The month the row stands for, which differs from its date once the row was moved to another month.
 export const DeactivateFromSchema = z.object({
   fromDate: z.string().min(1),
+  occurrenceDate: z.string().min(1).optional(),
 });
 
 export type DeactivateFromDTO = z.infer<typeof DeactivateFromSchema>;
 
 export const SplitRecurringTemplateSchema = BaseRecurringTemplateSchema.partial()
-  .extend({ fromDate: z.string().min(1) })
+  .extend({ fromDate: z.string().min(1), occurrenceDate: z.string().min(1).optional() })
   .superRefine((data, ctx) => {
     if (data.startDate && data.endDate && new Date(data.endDate) <= new Date(data.startDate)) {
       ctx.addIssue({ path: ['endDate'], code: 'custom', message: 'validation.endDateAfterStart' });

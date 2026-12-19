@@ -143,3 +143,9 @@ export const deleteMany = (filter: object, session?: ClientSession) =>
 
 export const countByUser = async (userId: string): Promise<number> =>
   RecurringTemplate.countDocuments({ userId: new Types.ObjectId(userId) });
+
+export const addSkippedMonth = async (id: string, workspaceId: string, month: string) =>
+  RecurringTemplate.updateOne(
+    { _id: id, workspaceId: new Types.ObjectId(workspaceId) },
+    { $addToSet: { skippedMonths: month } }
+  ).exec();

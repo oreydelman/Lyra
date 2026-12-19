@@ -39,10 +39,12 @@ export const mapToUpdatePayload = (data: TransactionFormValues): UpdateTransacti
 
 export const mapToTemplateChangesPayload = (
   data: TransactionFormValues,
-  fromDate: string
+  fromDate: string,
+  occurrenceMonth?: string
 ): SplitRecurringTemplateDTO => {
   const base = {
     fromDate,
+    occurrenceDate: occurrenceMonth ? `${occurrenceMonth}-01` : undefined,
     amount: Number(data.amount),
     type: data.type,
     belongToPreviousMonth: data.belongToPreviousMonth,

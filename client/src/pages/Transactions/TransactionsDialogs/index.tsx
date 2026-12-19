@@ -18,6 +18,10 @@ interface TransactionDialogsProps {
   closeCreateDialog: () => void;
 }
 
+// A moved row's date can sit in another month than the occurrence it stands for.
+const occurrenceDateOf = (tx: ExpandedTransactionDto) =>
+  tx.occurrenceMonth ? `${tx.occurrenceMonth}-01` : undefined;
+
 const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: TransactionDialogsProps) => {
   const { t } = useTranslation('transactions');
   const {
@@ -120,7 +124,7 @@ const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: Transacti
               triggerDelete(tx, {
                 method: 'POST',
                 url: API_ROUTES.RECURRING_TEMPLATES_DEACTIVATE_FROM(tx.templateId),
-                data: { fromDate: tx.date },
+                data: { fromDate: tx.date, occurrenceDate: occurrenceDateOf(tx) },
               });
             }
           }}

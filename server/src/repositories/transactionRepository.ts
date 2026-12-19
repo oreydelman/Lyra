@@ -237,16 +237,54 @@ export const findAllByWorkspace = async (workspaceId: string) =>
     .lean<ITransaction[]>()
     .exec();
 
+export interface TemplateRowsFrom {
+  date: Date;
+  occurrenceMonth?: string;
+}
+
+// Rows know which occurrence they stand for, so a moved row follows its occurrence rather than its
+// date. Older rows have no occurrence month and are told apart by date alone.
+export const templateRowsFromFilter = (
+  templateId: string,
+  workspaceId: string,
+  { date, occurrenceMonth }: TemplateRowsFrom
+) => ({
+  templateId: new Types.ObjectId(templateId),
+  workspaceId: new Types.ObjectId(workspaceId),
+  ...(occurrenceMonth
+    ? {
+        $or: [
+          { occurrenceMonth: { $gte: occurrenceMonth } },
+          { occurrenceMonth: { $exists: false }, date: { $gte: date } },
+        ],
+      }
+    : { date: { $gte: date } }),
+});
+
 export const deleteByTemplateIdFromDate = (
   templateId: string,
-  fromDate: Date,
-  workspaceId: string
-) =>
-  Transaction.deleteMany({
-    templateId: new Types.ObjectId(templateId),
+  workspaceId: string,
+  from: TemplateRowsFrom
+) => Transaction.deleteMany(templateRowsFromFilter(templateId, workspaceId, from));
+
+// Which occurrences already have a row, whatever date that row was moved to.
+export const findOccurrenceMonths = async (
+  workspaceId: string,
+  templateIds: string[],
+  fromMonth: string,
+  toMonth: string
+) => {
+  const rows = await Transaction.find({
     workspaceId: new Types.ObjectId(workspaceId),
-    date: { $gte: fromDate },
-  });
+    templateId: { $in: templateIds.map(id => new Types.ObjectId(id)) },
+    occurrenceMonth: { $gte: fromMonth, $lte: toMonth },
+  })
+    .select('templateId occurrenceMonth')
+    .lean<Pick<ITransaction, 'templateId' | 'occurrenceMonth'>[]>()
+    .exec();
+
+  return new Set(rows.map(row => `${row.templateId}|${row.occurrenceMonth}`));
+};
 
 export const findOneByTemplateAndMonth = (
   templateId: string,
@@ -257,10 +295,15 @@ export const findOneByTemplateAndMonth = (
   const monthStart = dayjs.utc().year(year).month(month).startOf('month').toDate();
   const monthEnd = dayjs.utc().year(year).month(month).endOf('month').toDate();
 
+  const occurrenceMonth = dayjs.utc(monthStart).format('YYYY-MM');
+
   return Transaction.findOne({
     templateId: new Types.ObjectId(templateId),
     workspaceId: new Types.ObjectId(workspaceId),
-    date: { $gte: monthStart, $lte: monthEnd },
+    $or: [
+      { occurrenceMonth },
+      { occurrenceMonth: { $exists: false }, date: { $gte: monthStart, $lte: monthEnd } },
+    ],
   });
 };
 

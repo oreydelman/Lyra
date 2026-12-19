@@ -42,7 +42,12 @@ Goal (from Or): move every Lyra component that belongs in MyUI to MyUI. Check ea
   - The account skeleton isn't screenshot-verified. Its disabled buttons now use the budget card's look: an outlined bin and a 4px gap.
   - **Still to do:** bump to v0.18.0, run `npx npm@10 ci`, push, open the PR (base `refactor/myui-full-migration` until #50 merges).
 - Lyra's theme sets `MuiDatePicker` defaults that hide the day grid (meant for month pickers). Any MUI `DatePicker` in Lyra shows no days. MyUI's `DaySelector` now avoids this with `DesktopDatePicker`.
-- Next: the raw-MUI cleanup list below. Nothing is done yet.
+- Next: the raw-MUI cleanup list below. Nothing is committed yet. Notes from a first look:
+  - `CalendarDayCell`: `Stack` → MyUI `Column` is exact (Column forwards refs and renders the same Stack), so the "Stack instead of Column" comment is out of date. Not done because no scene shows the money calendar yet: the overview with the current mocks is the onboarding empty state, so it needs recurring-template and balance mocks.
+  - `ScrollableColumn` adds `pr: { md: 1 }` and always scrolls. DuplicateReviewPanel (desktop) would need `sx={{ pr: 0 }}` to keep its look.
+  - HelpModal's wrapper scrolls only on phones, and making it always scroll could change the desktop dialog. Check before swapping.
+  - The Transactions `FilterSectionList` is a MUI `List`: add `getScrollbarStyle` rather than making it a Column.
+  - Each item needs its own scene: the Import wizard steps need file-upload mocks.
 
 ## Inventory: Lyra components vs MyUI
 

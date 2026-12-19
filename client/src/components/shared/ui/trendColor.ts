@@ -1,3 +1,6 @@
+import { SvgIconComponent } from '@mui/icons-material';
+import TrendingDownIcon from '@mui/icons-material/TrendingDown';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { Theme } from '@mui/material';
 
 export type TrendDirection = 'up' | 'down' | 'neutral';
@@ -9,4 +12,12 @@ export const getTrendColor = (direction: TrendDirection, theme: Theme) => {
   }
 
   return direction === 'down' ? theme.palette.success.main : theme.palette.text.secondary;
+};
+
+export const getTrendIcon = (direction: TrendDirection): SvgIconComponent | undefined => {
+  if (direction === 'neutral') {
+    return undefined;
+  }
+
+  return direction === 'up' ? TrendingUpIcon : TrendingDownIcon;
 };

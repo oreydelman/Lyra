@@ -1,10 +1,9 @@
 import InsightsIcon from '@mui/icons-material/Insights';
 import { Card, CardContent, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Column, PageLayout, Row } from '@oreydelman/myui/layout';
 import { EmptyState } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
-import PageLayout from '@/components/shared/layout/page/PageLayout';
 import CategoryPills from '@/pages/CategoryTrends/CategoryPills';
 import CategoryTrendsEmpty from '@/pages/CategoryTrends/CategoryTrendsEmpty';
 import CategoryTrendsError from '@/pages/CategoryTrends/CategoryTrendsError';

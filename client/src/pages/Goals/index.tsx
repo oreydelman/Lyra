@@ -1,9 +1,9 @@
 import type { GoalStatusValue } from '@lyra/shared';
+import { PageLayout } from '@oreydelman/myui/layout';
 import { usePageHeader, usePrimaryAction } from '@oreydelman/myui/shell';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PageLayout from '@/components/shared/layout/page/PageLayout';
 import { useOpen } from '@/hooks/common/useOpen';
 import CreateGoalDialog from '@/pages/Goals/components/dialogs/CreateGoalDialog';
 import GoalsHeader from '@/pages/Goals/GoalsHeader';

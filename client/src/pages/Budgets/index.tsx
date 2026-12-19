@@ -1,8 +1,8 @@
+import { PageLayout } from '@oreydelman/myui/layout';
 import { usePrimaryAction } from '@oreydelman/myui/shell';
 import dayjs, { Dayjs } from 'dayjs';
 import { useState } from 'react';
 
-import PageLayout from '@/components/shared/layout/page/PageLayout';
 import { useOpen } from '@/hooks/common/useOpen';
 import BudgetDialogManager from '@/pages/Budgets/BudgetDialogManager';
 import BudgetHeader from '@/pages/Budgets/BudgetHeader';

@@ -1,8 +1,7 @@
 import { Paper, useMediaQuery, useTheme } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Column, PageLayout } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 
-import PageLayout from '@/components/shared/layout/page/PageLayout';
 import ChatHeader from '@/pages/Chat/ChatHeader';
 import ChatInput from '@/pages/Chat/ChatInput';
 import { ChatMessage } from '@/types/Chat';

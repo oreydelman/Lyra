@@ -1,5 +1,6 @@
+import { Column } from '@oreydelman/myui/layout';
+
 import SharedHouseholdCard from '@/components/features/users/SettingsModal/SharedHouseholdCard';
-import Column from '@/components/shared/layout/containers/Column';
 import { WorkspaceListItemDto } from '@/types/Workspace';
 
 interface SharedHouseholdListProps {

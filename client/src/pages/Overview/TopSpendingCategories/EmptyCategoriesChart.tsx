@@ -1,9 +1,9 @@
 import CategoryIcon from '@mui/icons-material/Category';
 import { Card, Grid, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import EntityEmpty from '@/components/entities/EntityEmpty';
-import Column from '@/components/shared/layout/containers/Column';
 import { DASHBOARD_CARD_PADDING } from '@/pages/Overview/styles';
 
 const EmptyCategoriesChart = () => {

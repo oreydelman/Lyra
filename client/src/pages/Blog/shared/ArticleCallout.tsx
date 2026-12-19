@@ -1,6 +1,6 @@
 import { alpha, Typography, useTheme } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const BRAND_PURPLE = '#a78bfa';
 

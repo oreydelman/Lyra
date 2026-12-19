@@ -1,7 +1,7 @@
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
 import { Divider, Typography, useTheme } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 import {
   getQuoteIconStyle,
   getTestimonialCardStyle,

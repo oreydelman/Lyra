@@ -1,6 +1,6 @@
+import { ScrollableColumn } from '@oreydelman/myui/layout';
 import { useEffect, useRef } from 'react';
 
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import ChatLoadingSkeleton from '@/pages/Chat/components/ChatLoadingSkeleton';
 import ChatMessageBubble from '@/pages/Chat/components/ChatMessageBubble';
 import { ChatMessage } from '@/types/Chat';

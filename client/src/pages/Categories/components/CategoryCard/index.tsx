@@ -1,11 +1,10 @@
 import CategoryIcon from '@mui/icons-material/Category';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { Box, Card, CardContent, Grid, IconButton, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { ElementType } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';

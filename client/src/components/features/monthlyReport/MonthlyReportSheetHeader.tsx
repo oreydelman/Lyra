@@ -1,15 +1,15 @@
 import CloseIcon from '@mui/icons-material/Close';
 import { IconButton, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 
 interface MonthlyReportSheetHeaderProps {
   title: string;
   closeSheet: () => void;
 }
 
-// The bottom sheet variant of LyraDialog has no title bar of its own.
+// The bottom sheet variant of AppDialog has no title bar of its own.
 const MonthlyReportSheetHeader = ({ title, closeSheet }: MonthlyReportSheetHeaderProps) => {
   const { t } = useTranslation('common');
 

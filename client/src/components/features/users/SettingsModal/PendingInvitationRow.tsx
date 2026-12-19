@@ -1,10 +1,9 @@
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { IconButton, Tooltip, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { useApiMutation } from '@/hooks/useApiMutation';

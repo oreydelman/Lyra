@@ -1,10 +1,9 @@
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { IconButton, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 interface AttachmentPreviewNavProps {
   name: string;

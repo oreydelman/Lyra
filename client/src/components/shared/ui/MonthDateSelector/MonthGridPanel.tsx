@@ -2,10 +2,10 @@ import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
+import { Row } from '@oreydelman/myui/layout';
 import { Dayjs } from 'dayjs';
 import { useEffect, useState } from 'react';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { useMonthLabels } from '@/hooks/common/useMonthsLabels';
 
 interface MonthGridPanelProps {

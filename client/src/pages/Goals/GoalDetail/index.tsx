@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import Column from '@/components/shared/layout/containers/Column';
 import PageLayout from '@/components/shared/layout/page/PageLayout';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useUpdateGoal } from '@/hooks/entities/useGoalMutations';

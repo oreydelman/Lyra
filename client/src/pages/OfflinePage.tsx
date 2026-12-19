@@ -1,8 +1,8 @@
 import WifiOffIcon from '@mui/icons-material/WifiOff';
 import { Box, Button, CssBaseline,Typography } from '@mui/material';
 import { keyframes } from '@mui/system';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const pulse = keyframes`
   0%, 100% {

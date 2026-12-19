@@ -1,8 +1,8 @@
 import type { CompoundInterestResult } from '@lyra/shared';
 import { Card, CardContent, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { useIsMounted } from '@/hooks/common/useIsMounted';
 import BreakdownRow from '@/pages/Calculators/components/BreakdownRow';
 import HeadlineFigure from '@/pages/Calculators/components/HeadlineFigure';

@@ -1,5 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import LyraMark from '@/components/features/premium/LyraMark';
@@ -17,7 +18,6 @@ import {
   getVipChipStyle,
   getWordmarkStyle,
 } from '@/components/features/premium/styles';
-import Row from '@/components/shared/layout/containers/Row';
 import { useCardTilt } from '@/hooks/premium/useCardTilt';
 
 interface PremiumGiftCardProps {

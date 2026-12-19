@@ -1,5 +1,6 @@
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import { Button, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,8 +10,6 @@ import ConnectedAppsEmptyState from '@/components/features/users/SettingsModal/C
 import ConnectedAppsSkeleton from '@/components/features/users/SettingsModal/ConnectedAppsSkeleton';
 import GenerateTokenDialog from '@/components/features/users/SettingsModal/GenerateTokenDialog';
 import RevokeConnectionDialog from '@/components/features/users/SettingsModal/RevokeConnectionDialog';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useMcpConnections } from '@/hooks/entities/useMcpConnections';
 import { McpConnection } from '@/types/McpConnection';

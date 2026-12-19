@@ -7,12 +7,12 @@ import {
   UpdateTransactionDTO,
 } from '@lyra/shared';
 import { Button, CircularProgress, DialogActions, DialogContent } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { ApiResponse } from '@/hooks/common/useFetch';
@@ -165,7 +165,7 @@ const EditTransactionDialog = ({
   return (
     <>
       <FormProvider {...methods}>
-        <LyraDialog
+        <AppDialog
           isOpen={isOpen}
           closeDialog={() => {
             methods.reset();
@@ -196,7 +196,7 @@ const EditTransactionDialog = ({
               </Button>
             </DialogActions>
           </form>
-        </LyraDialog>
+        </AppDialog>
       </FormProvider>
       {pendingData && (
         <EditRecurringTransactionDialog

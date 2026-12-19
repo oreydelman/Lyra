@@ -1,10 +1,10 @@
 import { ButtonBase, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { ReactNode } from 'react';
 
 import { getNotificationRowStyle } from '@/components/features/notifications/styles';
-import Column from '@/components/shared/layout/containers/Column';
 
 dayjs.extend(relativeTime);
 

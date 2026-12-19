@@ -1,8 +1,8 @@
 import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
 import { Chip } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
 import AdvancedSection from '@/pages/Calculators/components/AdvancedSection';
 import CalculatorCard from '@/pages/Calculators/components/CalculatorCard';
 import FieldGrid from '@/pages/Calculators/components/FieldGrid';

@@ -1,8 +1,8 @@
 import { Button, DialogContent, Typography } from '@mui/material';
+import { AppDialog } from '@oreydelman/myui/dialogs';
 import { Trans, useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import LyraDialog from '@/components/dialogs/LyraDialog';
 import { ROUTES } from '@/constants/Routes';
 
 interface RequireSetupDialogProps {
@@ -15,7 +15,7 @@ const RequireSetupDialog = ({ isCreateDialogOpen, closeCreateDialog }: RequireSe
   const navigate = useNavigate();
 
   return (
-    <LyraDialog
+    <AppDialog
       title={t('setupDialog.title')}
       isOpen={isCreateDialogOpen}
       closeDialog={closeCreateDialog}
@@ -53,7 +53,7 @@ const RequireSetupDialog = ({ isCreateDialogOpen, closeCreateDialog }: RequireSe
           />
         </Typography>
       </DialogContent>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

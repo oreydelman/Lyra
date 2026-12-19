@@ -2,15 +2,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CreateCategoryDTO, CreateCategorySchema, PRESET_COLORS } from '@lyra/shared';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { Box, Button, Drawer, IconButton, Typography, useTheme } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import QuickColorPicker from '@/components/features/categories/QuickColorPicker';
 import QuickIconPicker from '@/components/features/categories/QuickIconPicker';
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { ApiResponse } from '@/hooks/common/useFetch';

@@ -1,10 +1,10 @@
 import { Collapse } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useSidebar } from '@oreydelman/myui/shell';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import CreateSharedHouseholdDialog from '@/components/features/users/SettingsModal/CreateSharedHouseholdDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useSetActiveWorkspace } from '@/components/shared/layout/sidebar/WorkspaceSwitcher/hooks/useSetActiveWorkspace';
 import WorkspaceMonogramBadge from '@/components/shared/layout/sidebar/WorkspaceSwitcher/WorkspaceMonogramBadge';
 import WorkspaceSwitcherClosed from '@/components/shared/layout/sidebar/WorkspaceSwitcher/WorkspaceSwitcherClosed';

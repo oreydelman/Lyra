@@ -1,11 +1,11 @@
 import SendIcon from '@mui/icons-material/Send';
 import { Alert, IconButton, InputAdornment, Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { isAxiosError } from 'axios';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { ApiResponse } from '@/hooks/common/useFetch';

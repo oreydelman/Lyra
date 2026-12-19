@@ -1,7 +1,7 @@
+import { Column } from '@oreydelman/myui/layout';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 import DesktopGrid from '@/pages/Home/TestimonialsSection/DesktopGrid';
 import Header from '@/pages/Home/TestimonialsSection/Header';
 import MobileMarquee from '@/pages/Home/TestimonialsSection/MobileMarquee';

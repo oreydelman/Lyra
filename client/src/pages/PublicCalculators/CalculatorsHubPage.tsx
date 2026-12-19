@@ -1,11 +1,10 @@
 import { getLatestRates } from '@lyra/shared';
 import { Typography } from '@mui/material';
+import { Column, ResponsiveRow } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import JsonLd from '@/components/seo/JsonLd';
 import PageSeo from '@/components/seo/PageSeo';
-import Column from '@/components/shared/layout/containers/Column';
-import ResponsiveRow from '@/components/shared/layout/containers/ResponsiveRow';
 import { ROUTES } from '@/constants/Routes';
 import { SITE_URL } from '@/constants/Site';
 import Breadcrumbs from '@/pages/PublicCalculators/Breadcrumbs';

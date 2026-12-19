@@ -1,6 +1,6 @@
 import { Divider, Paper, Skeleton } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const TotalCellSkeleton = () => (
   <Column flex={1} sx={{ px: 1.5 }}>

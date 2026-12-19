@@ -1,11 +1,10 @@
 import type { HistoryRangeValue } from '@lyra/shared';
 import AddIcon from '@mui/icons-material/Add';
 import { Button, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useInvestmentHistory } from '@/hooks/entities/useInvestments';
 import ChartLegend from '@/pages/Investments/ChartLegend';

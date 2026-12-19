@@ -1,7 +1,6 @@
 import { Skeleton } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import TrendTransactionsSkeleton from '@/pages/CategoryTrends/TrendTransactionsSkeleton';
 
 const PILL_WIDTHS = [96, 120, 84, 110, 90];

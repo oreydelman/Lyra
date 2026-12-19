@@ -1,6 +1,7 @@
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import { Button, ButtonBase, Divider, Paper, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CreateSharedHouseholdDialog from '@/components/features/users/SettingsModal/CreateSharedHouseholdDialog';
@@ -9,8 +10,6 @@ import HouseholdMembersList from '@/components/features/users/SettingsModal/Hous
 import InvitePartnerForm from '@/components/features/users/SettingsModal/InvitePartnerForm';
 import LeaveWorkspaceDialog from '@/components/features/users/SettingsModal/LeaveWorkspaceDialog';
 import PendingInvitationsList from '@/components/features/users/SettingsModal/PendingInvitationsList';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useAuth } from '@/providers/AuthProvider';
 import { WorkspaceListItemDto } from '@/types/Workspace';

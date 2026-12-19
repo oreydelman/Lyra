@@ -1,8 +1,8 @@
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import { ButtonBase, CircularProgress, Typography, useTheme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 import WorkspaceMonogramBadge from '@/components/shared/layout/sidebar/WorkspaceSwitcher/WorkspaceMonogramBadge';
 import { WorkspaceListItemDto } from '@/types/Workspace';
 

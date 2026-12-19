@@ -1,7 +1,7 @@
 import { Box, Card, CardContent } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const ShortcutAuthCard = ({ children }: { children: ReactNode }) => (
   <Box display="flex" justifyContent="center" alignItems="center" height="100%" sx={{ p: 2 }}>

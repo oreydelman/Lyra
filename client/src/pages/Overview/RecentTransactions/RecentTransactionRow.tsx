@@ -1,10 +1,9 @@
 import CategoryIcon from '@mui/icons-material/Category';
 import { ButtonBase, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import TransactionSubtitle from '@/components/features/transactions/TransactionSubtitle';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { FIT_ROW_ATTRIBUTE } from '@/hooks/common/useFittingRowCount';

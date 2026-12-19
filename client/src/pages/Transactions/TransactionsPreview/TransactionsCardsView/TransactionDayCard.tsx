@@ -1,4 +1,5 @@
-import Column from '@/components/shared/layout/containers/Column';
+import { Column } from '@oreydelman/myui/layout';
+
 import DayHeaderContent from '@/pages/Transactions/TransactionsPreview/DayHeaderContent';
 import { getDayCardStyle } from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/styles';
 import TransactionCard from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionCard';

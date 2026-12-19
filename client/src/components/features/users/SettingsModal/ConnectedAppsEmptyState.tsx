@@ -1,8 +1,8 @@
 import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const ConnectedAppsEmptyState = () => {
   const { t } = useTranslation('mcp');

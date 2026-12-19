@@ -1,14 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ApproveBillDTO, ApproveBillSchema } from '@lyra/shared';
 import { Button, CircularProgress, DialogActions, DialogContent, Typography } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { isAxiosError } from 'axios';
 import dayjs from 'dayjs';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import AmountInput from '@/components/shared/inputs/AmountInput';
-import Column from '@/components/shared/layout/containers/Column';
 import { useBillTitle } from '@/hooks/business/useBillTitle';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useApproveBill } from '@/hooks/entities/useBills';
@@ -56,7 +56,7 @@ const BillApprovalDialog = ({ isOpen, closeDialog, bill }: BillApprovalDialogPro
 
   return (
     <FormProvider {...methods}>
-      <LyraDialog isOpen={isOpen} closeDialog={closeDialog} title={title}>
+      <AppDialog isOpen={isOpen} closeDialog={closeDialog} title={title}>
         <form onSubmit={methods.handleSubmit(submitApproval)} noValidate>
           <DialogContent sx={{ pt: 1, px: { xs: 0, md: 3 } }}>
             <Column spacing={2}>
@@ -87,7 +87,7 @@ const BillApprovalDialog = ({ isOpen, closeDialog, bill }: BillApprovalDialogPro
             </Button>
           </DialogActions>
         </form>
-      </LyraDialog>
+      </AppDialog>
     </FormProvider>
   );
 };

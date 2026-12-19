@@ -1,7 +1,7 @@
 import { TableCell, TableRow, Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
 import dayjs from 'dayjs';
 
-import TextInput from '@/components/shared/inputs/TextInput';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { CategoryDto } from '@/types/Category';
 import { ReviewTransactionDto } from '@/types/Transaction';

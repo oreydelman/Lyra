@@ -1,8 +1,8 @@
 import { Button, DialogActions, DialogContent, Link, Typography } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useCancelFixedExpense } from '@/hooks/entities/useFixedExpenses';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { FixedExpenseDto } from '@/types/FixedExpense';
@@ -33,7 +33,7 @@ const CancelFixedExpenseDialog = ({
   };
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t('cancel.title', { name: item.name })}
@@ -62,7 +62,7 @@ const CancelFixedExpenseDialog = ({
           {t('cancel.confirm')}
         </Button>
       </DialogActions>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

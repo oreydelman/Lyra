@@ -8,10 +8,10 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
-import Row from '@/components/shared/layout/containers/Row';
 import { CategoryDto } from '@/types/Category';
 
 interface CategoryBottomSheetProps {

@@ -1,9 +1,9 @@
 import type { IsraelTaxRates } from '@lyra/shared';
 import { toPercent } from '@lyra/shared';
 import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { getProseStyle, headingSx } from '@/pages/PublicCalculators/styles';
 import { formatCurrency } from '@/utils/currency';
 

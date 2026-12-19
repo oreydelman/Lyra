@@ -1,11 +1,11 @@
 import { CreateGoalDTO } from '@lyra/shared';
 import { Button, DialogActions, DialogContent } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useCreateGoal } from '@/hooks/entities/useGoalMutations';
 import {
   extractApiErrorCode,
@@ -50,7 +50,7 @@ const CreateGoalDialog = ({ isOpen, closeDialog }: BaseDialogProps) => {
   };
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeAndReset}
       title={t('dialog.createTitle')}
@@ -73,7 +73,7 @@ const CreateGoalDialog = ({ isOpen, closeDialog }: BaseDialogProps) => {
           </DialogActions>
         </form>
       </FormProvider>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

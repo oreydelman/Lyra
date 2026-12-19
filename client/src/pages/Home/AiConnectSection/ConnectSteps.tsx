@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import ConnectStep from '@/pages/Home/AiConnectSection/ConnectStep';
 
 const MCP_SERVER_URL = 'https://api.lyra-il.com/mcp';

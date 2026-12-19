@@ -5,11 +5,11 @@ import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
 import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
 import TuneIcon from '@mui/icons-material/Tune';
 import { DialogContent, Divider, Tab, Tabs } from '@mui/material';
-import { ScrollableColumn } from '@oreydelman/myui/layout';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import SettingsTabButton from '@/components/features/users/SettingsModal/SettingsTabButton';
 import SettingsTabContent from '@/components/features/users/SettingsModal/SettingsTabContent';
 import {
@@ -21,8 +21,6 @@ import { SettingsTabKey } from '@/components/features/users/SettingsModal/types'
 import UserDeletionDialog, {
   DeletionFeedbackPayload,
 } from '@/components/features/users/UserDeletionDialog';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { API_ROUTES } from '@/constants/Routes';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useOpen } from '@/hooks/common/useOpen';
@@ -102,7 +100,7 @@ const SettingsModal = ({ isOpen, closeDialog, initialTab = 'general' }: Settings
 
   return (
     <>
-      <LyraDialog
+      <AppDialog
         isOpen={isOpen}
         closeDialog={closeDialog}
         title={t('settingsModal.title')}
@@ -154,7 +152,7 @@ const SettingsModal = ({ isOpen, closeDialog, initialTab = 'general' }: Settings
             </Row>
           )}
         </DialogContent>
-      </LyraDialog>
+      </AppDialog>
 
       {isDeletionDialogOpen && (
         <UserDeletionDialog

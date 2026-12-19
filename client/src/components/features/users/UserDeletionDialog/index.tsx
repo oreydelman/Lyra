@@ -1,8 +1,8 @@
 import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import { useAuth } from '@/providers/AuthProvider';
 
 import ConfirmStep from './ConfirmStep';
@@ -82,7 +82,7 @@ const UserDeletionDialog = ({
   };
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={resetAndClose}
       title={t('deleteDialog.title')}
@@ -132,7 +132,7 @@ const UserDeletionDialog = ({
           onAnimationDone={onDeletionComplete}
         />
       )}
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

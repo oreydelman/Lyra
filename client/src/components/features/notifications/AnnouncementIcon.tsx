@@ -1,12 +1,12 @@
 import { AnnouncementId } from '@lyra/shared';
 import { Box } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
 import {
   ANNOUNCEMENT_ART,
   ANNOUNCEMENT_ICONS,
 } from '@/components/features/notifications/announcementIcons';
 import { getAnnouncementIconStyle } from '@/components/features/notifications/styles';
-import Row from '@/components/shared/layout/containers/Row';
 
 const AnnouncementIcon = ({ announcementId }: { announcementId: AnnouncementId }) => {
   const art = ANNOUNCEMENT_ART[announcementId];

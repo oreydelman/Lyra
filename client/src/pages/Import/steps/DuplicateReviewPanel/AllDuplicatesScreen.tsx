@@ -1,9 +1,9 @@
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import { Button, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { ROUTES } from '@/constants/Routes';
 
 interface AllDuplicatesScreenProps {

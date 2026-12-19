@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { ComponentType } from 'react';
 
 import { NOTIFICATION_ITEMS } from '@/components/features/notifications/notificationItems';
-import Column from '@/components/shared/layout/containers/Column';
 import { NotificationDto } from '@/types/Notification';
 
 // The item map is keyed by type, so each component gets its own kind of notification; TypeScript

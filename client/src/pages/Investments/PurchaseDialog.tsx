@@ -1,12 +1,12 @@
 import { Button, DialogActions, DialogContent } from '@mui/material';
+import { RHFDatePicker } from '@oreydelman/myui/date';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import AmountInput from '@/components/shared/inputs/AmountInput';
-import { RHFDatePicker } from '@/components/shared/inputs/RHFDatePicker';
-import Column from '@/components/shared/layout/containers/Column';
 import { useOpen } from '@/hooks/common/useOpen';
 import {
   useCreateInvestmentPurchase,
@@ -82,7 +82,7 @@ const PurchaseDialog = ({ isOpen, closeDialog, purchase }: PurchaseDialogProps) 
   };
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={isEditing ? t('dialog.editTitle') : t('dialog.addTitle')}
@@ -93,7 +93,7 @@ const PurchaseDialog = ({ isOpen, closeDialog, purchase }: PurchaseDialogProps) 
           <DialogContent sx={{ pt: 1, px: { xs: 0, sm: 2 } }}>
             <Column spacing={2}>
               <FundSearchField />
-              <RHFDatePicker<PurchaseFormValues>
+              <RHFDatePicker
                 name="date"
                 label={t('dialog.date')}
                 maxDate={dayjs()}
@@ -125,7 +125,7 @@ const PurchaseDialog = ({ isOpen, closeDialog, purchase }: PurchaseDialogProps) 
           onDeleted={closeBothDialogs}
         />
       )}
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

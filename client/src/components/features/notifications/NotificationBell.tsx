@@ -1,9 +1,9 @@
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import { IconButton, Popover, useTheme } from '@mui/material';
+import { AppDialog } from '@oreydelman/myui/dialogs';
 import { MouseEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog from '@/components/dialogs/LyraDialog';
 import BellBadges from '@/components/features/notifications/BellBadges';
 import { countUnseenAnnouncements } from '@/components/features/notifications/countUnseenAnnouncements';
 import NotificationPanel from '@/components/features/notifications/NotificationPanel';
@@ -55,9 +55,9 @@ const NotificationBell = () => {
         <BellBadges newFeatureCount={newFeatureCount} actionCount={actions.length} />
       </IconButton>
       {isSmallScreen ? (
-        <LyraDialog isOpen={isOpen} closeDialog={closePanel} title={t('title')}>
+        <AppDialog isOpen={isOpen} closeDialog={closePanel} title={t('title')}>
           {panel}
-        </LyraDialog>
+        </AppDialog>
       ) : (
         <Popover
           open={isOpen}

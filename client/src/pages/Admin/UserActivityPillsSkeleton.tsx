@@ -1,6 +1,5 @@
 import { Skeleton } from '@mui/material';
-
-import Row from '@/components/shared/layout/containers/Row';
+import { Row } from '@oreydelman/myui/layout';
 
 import { getUserPillStyle } from './userPillStyle';
 

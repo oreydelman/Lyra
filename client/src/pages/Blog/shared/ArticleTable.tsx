@@ -9,9 +9,9 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { ArticleTableContent } from '@/pages/Blog/shared/types';
 
 const NUMBER_TOKEN = /(₪[\d,.]+\+?|\d+(?:\.\d+)?%)/g;

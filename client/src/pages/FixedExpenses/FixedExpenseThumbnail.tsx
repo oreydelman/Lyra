@@ -1,5 +1,6 @@
+import { Row } from '@oreydelman/myui/layout';
+
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
-import Row from '@/components/shared/layout/containers/Row';
 import { FixedExpenseDto } from '@/types/FixedExpense';
 
 interface FixedExpenseThumbnailProps {

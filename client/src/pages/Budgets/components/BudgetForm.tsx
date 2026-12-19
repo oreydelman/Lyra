@@ -1,8 +1,8 @@
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CategoriesSelect from '@/components/features/categories/CategoriesSelect';
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
 import { useCategories } from '@/hooks/entities/useCategories';
 import BudgetMonthsQuestion from '@/pages/Budgets/components/BudgetMonths/BudgetMonthsQuestion';
 

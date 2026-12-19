@@ -1,11 +1,11 @@
 import { ButtonBase, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useRef, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import HouseholdIconFrame from '@/components/features/users/SettingsModal/HouseholdIconFrame';
 import HouseholdIconPopover from '@/components/features/users/SettingsModal/HouseholdIconPopover';
-import Column from '@/components/shared/layout/containers/Column';
 
 const HouseholdPreview = () => {
   const { t } = useTranslation('user');

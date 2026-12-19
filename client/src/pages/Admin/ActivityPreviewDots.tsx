@@ -1,6 +1,6 @@
 import { SxProps, Theme } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { RecentActivityDto } from '@/types/Admin';
 
 import ActivityEventDot from './ActivityEventDot';

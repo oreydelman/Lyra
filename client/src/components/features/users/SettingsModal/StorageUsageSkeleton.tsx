@@ -1,6 +1,6 @@
 import { Skeleton } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const StorageUsageSkeleton = () => (
   <Column spacing={0.75} py={1}>

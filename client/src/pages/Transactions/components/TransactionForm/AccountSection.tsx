@@ -1,11 +1,11 @@
 import { TransactionFormValues } from '@lyra/shared';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import { Box, Grid } from '@mui/material';
+import { ResponsiveRow } from '@oreydelman/myui/layout';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import AccountSelect from '@/components/features/accounts/AccountSelect';
-import ResponsiveRow from '@/components/shared/layout/containers/ResponsiveRow';
 import { useIsMobile } from '@/hooks/common/useIsMobile';
 
 interface AccountsSectionProps {

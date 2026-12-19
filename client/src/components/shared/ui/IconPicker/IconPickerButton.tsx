@@ -1,9 +1,9 @@
 import CategoryIcon from '@mui/icons-material/Category';
 import { Box, InputAdornment, InputLabel, TextField } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-import Column from '@/components/shared/layout/containers/Column';
 import IconPickerDialog from '@/components/shared/ui/IconPicker/IconPickerDialog';
 import { bankAccountIconMap } from '@/constants/BankAccountIcons';
 

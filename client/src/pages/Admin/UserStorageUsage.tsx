@@ -1,8 +1,8 @@
 import { PREMIUM_STORAGE_LIMIT_BYTES } from '@lyra/shared';
 import { LinearProgress, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { formatFileSize } from '@/utils/attachments';
 
 interface UserStorageUsageProps {

@@ -1,7 +1,7 @@
 import { Divider } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 import ChargeRow from '@/pages/FixedExpenses/ChargeRow';
 import { FixedExpenseDto } from '@/types/FixedExpense';
 

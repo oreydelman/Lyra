@@ -1,15 +1,14 @@
 import { FixedExpenseDetailsDTO, listSubscriptionProviders, SubscriptionProviderId } from '@lyra/shared';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import { Chip, InputAdornment, Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import OptionChip from '@/components/features/fixedExpenses/OptionChip';
 import ProviderInitial from '@/components/features/fixedExpenses/ProviderInitial';
 import { getChipRowStyle } from '@/components/features/fixedExpenses/styles';
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { getProviderCancelUrl, getProviderName } from '@/utils/entities/fixedExpense';
 
 type ProviderFormValues = FixedExpenseDetailsDTO & { name?: string };

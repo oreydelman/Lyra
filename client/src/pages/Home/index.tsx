@@ -1,4 +1,5 @@
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
+import { ScrollableColumn } from '@oreydelman/myui/layout';
+
 import Footer from '@/components/shared/layout/Footer';
 import AiConnectSection from '@/pages/Home/AiConnectSection';
 import BottomCtaSection from '@/pages/Home/BottomCtaSection';

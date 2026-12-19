@@ -1,8 +1,8 @@
 import { Box, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { motion } from 'framer-motion';
 import { Trans, useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const ACCENT_PURPLE = '#a78bfa';
 

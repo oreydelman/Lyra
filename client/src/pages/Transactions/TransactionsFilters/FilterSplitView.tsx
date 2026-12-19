@@ -1,6 +1,6 @@
+import { Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 
-import Row from '@/components/shared/layout/containers/Row';
 import FilterColumn from '@/pages/Transactions/TransactionsFilters/FilterColumn';
 import FilterSectionList from '@/pages/Transactions/TransactionsFilters/FilterSectionList';
 import { getFilterSplitViewStyle } from '@/pages/Transactions/TransactionsFilters/styles';

@@ -2,13 +2,13 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Box, Card, CardContent, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { Button } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
 import { Trans, useTranslation } from 'react-i18next';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 
 import login from '@/assets/login.webp';
 import loginMobile from '@/assets/loginMobile.webp';
-import Column from '@/components/shared/layout/containers/Column';
 import LanguageSelect from '@/components/shared/ui/LanguageSelect';
 import { ROUTES } from '@/constants/Routes';
 import InAppBrowserNotice from '@/pages/Login/InAppBrowserNotice';

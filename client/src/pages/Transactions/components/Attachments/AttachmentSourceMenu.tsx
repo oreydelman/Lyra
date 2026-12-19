@@ -2,10 +2,10 @@ import AddIcon from '@mui/icons-material/Add';
 import CameraAltOutlinedIcon from '@mui/icons-material/CameraAltOutlined';
 import FolderOpenOutlinedIcon from '@mui/icons-material/FolderOpenOutlined';
 import { ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { ChangeEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { useHasTouchCamera } from '@/hooks/common/useHasTouchCamera';
 import { ATTACHMENT_ACCEPT } from '@/utils/attachments';
 

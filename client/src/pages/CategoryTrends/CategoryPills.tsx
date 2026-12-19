@@ -1,6 +1,6 @@
+import { Row } from '@oreydelman/myui/layout';
 import { useEffect, useRef } from 'react';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { useDragScroll } from '@/hooks/common/useDragScroll';
 import TrendCategoryPill from '@/pages/CategoryTrends/TrendCategoryPill';
 import { TrendPill } from '@/pages/CategoryTrends/useCategoryTrendsPage';

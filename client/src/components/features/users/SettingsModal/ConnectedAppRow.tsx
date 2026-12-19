@@ -1,14 +1,13 @@
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 import { Button, Chip, Paper, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import {
   formatConnectionDate,
   formatLastUsed,
 } from '@/components/features/users/SettingsModal/connectedAppDates';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { McpConnection } from '@/types/McpConnection';
 
 interface ConnectedAppRowProps {

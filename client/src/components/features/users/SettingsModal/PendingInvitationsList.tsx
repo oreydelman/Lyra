@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import PendingInvitationRow from '@/components/features/users/SettingsModal/PendingInvitationRow';
-import Column from '@/components/shared/layout/containers/Column';
 import { PendingInvitationView } from '@/types/Workspace';
 
 interface PendingInvitationsListProps {

@@ -1,8 +1,7 @@
 import { Box, Card, Divider, Skeleton, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import DonutSkeleton from '@/pages/FixedExpenses/DonutSkeleton';
 import LegendRowSkeleton from '@/pages/FixedExpenses/LegendRowSkeleton';
 import {

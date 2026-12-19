@@ -1,11 +1,10 @@
 import PersonRemoveOutlinedIcon from '@mui/icons-material/PersonRemoveOutlined';
 import { Chip, IconButton, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import RemoveMemberDialog from '@/components/features/users/SettingsModal/RemoveMemberDialog';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useAuth } from '@/providers/AuthProvider';
 import { WorkspaceMemberView } from '@/types/Workspace';
 

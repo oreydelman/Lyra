@@ -1,7 +1,6 @@
 import { Skeleton } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { CHART_HEIGHT } from '@/pages/Investments/chartModel';
 import PortfolioChartSkeleton from '@/pages/Investments/PortfolioChartSkeleton';

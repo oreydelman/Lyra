@@ -1,5 +1,6 @@
 import DownloadIcon from '@mui/icons-material/Download';
 import { Button, IconButton, MenuItem, Select, Switch } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -10,7 +11,6 @@ import LanguageSetting from '@/components/features/users/SettingsModal/LanguageS
 import PremiumSettingsGroup from '@/components/features/users/SettingsModal/PremiumSettingsGroup';
 import SettingsGroup from '@/components/features/users/SettingsModal/SettingsGroup';
 import SettingsRow from '@/components/features/users/SettingsModal/SettingsRow';
-import Column from '@/components/shared/layout/containers/Column';
 import { CURRENCIES } from '@/constants/currencies';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';

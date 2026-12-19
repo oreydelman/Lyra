@@ -1,7 +1,6 @@
 import { Skeleton, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { getGroupCardStyle, GROUP_ICON_SIZE } from '@/pages/FixedExpenses/styles';
 
 const GroupCardSkeleton = () => (

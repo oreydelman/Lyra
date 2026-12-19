@@ -1,9 +1,8 @@
 import { Button, Grid, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import Column from '@/components/shared/layout/containers/Column';
 
 import DayGrid from './DayGrid';
 

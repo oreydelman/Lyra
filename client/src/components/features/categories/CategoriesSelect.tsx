@@ -1,12 +1,11 @@
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import CategoryIcon from '@mui/icons-material/Category';
 import { Divider, MenuItem, Typography } from '@mui/material';
+import { RHFGroupedSelect, RHFSelect } from '@oreydelman/myui/inputs';
+import { Row } from '@oreydelman/myui/layout';
 import { ElementType } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RHFGroupedSelect from '@/components/shared/inputs/RHFGroupedSelect';
-import RHFSelect from '@/components/shared/inputs/RHFSelect';
-import Row from '@/components/shared/layout/containers/Row';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
@@ -52,8 +51,9 @@ const CategoriesSelect = ({
         label={t('fields.category')}
         required
         groups={groups}
-        extraItems={extraItems}
-      />
+      >
+        {extraItems}
+      </RHFGroupedSelect>
     );
   }
 
@@ -71,7 +71,7 @@ const CategoriesSelect = ({
         return {
           label: category.name,
           value: category._id,
-          design: (
+          content: (
             <Row spacing={1} alignItems={'center'} sx={{ minWidth: 0, overflow: 'hidden' }}>
               <IconComponent sx={{ fontSize: '1.3rem', color: category.color, flexShrink: 0 }} />
               <Typography
@@ -83,8 +83,8 @@ const CategoriesSelect = ({
           ),
         };
       })}
-      extraItems={
-        openCreateNewCategory && [
+    >
+      {openCreateNewCategory && [
           <Divider key="create-divider" />,
           <MenuItem key="create-new" onClick={openCreateNewCategory} sx={{ color: 'primary.main' }}>
             <Row spacing={1} alignItems="center">
@@ -92,9 +92,8 @@ const CategoriesSelect = ({
               <Typography fontWeight={600}>{tCategories('actions.createNew')}</Typography>
             </Row>
           </MenuItem>,
-        ]
-      }
-    />
+        ]}
+    </RHFSelect>
   );
 };
 

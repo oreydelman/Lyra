@@ -10,13 +10,12 @@ import {
   useTheme,
 } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { downloadWorkspaceData } from '@/api/users';
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import WorkspaceMonogramBadge from '@/components/shared/layout/sidebar/WorkspaceSwitcher/WorkspaceMonogramBadge';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { WorkspaceListItemDto } from '@/types/Workspace';
@@ -73,7 +72,7 @@ const ExportPickerDialog = ({ isOpen, closeDialog, workspaces }: ExportPickerDia
   const isBusy = pendingId !== null;
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t('settingsModal.exportPicker.title')}
@@ -182,7 +181,7 @@ const ExportPickerDialog = ({ isOpen, closeDialog, workspaces }: ExportPickerDia
           </Button>
         </Row>
       </DialogActions>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

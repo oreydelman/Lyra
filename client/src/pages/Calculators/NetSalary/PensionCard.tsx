@@ -1,11 +1,10 @@
 import { getLatestRates, SeveranceTrack, toPercent } from '@lyra/shared';
 import SavingsOutlinedIcon from '@mui/icons-material/SavingsOutlined';
 import { Typography } from '@mui/material';
+import { RHFSelect, TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import RHFSelect from '@/components/shared/inputs/RHFSelect';
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
 import AdvancedSection from '@/pages/Calculators/components/AdvancedSection';
 import CalculatorCard from '@/pages/Calculators/components/CalculatorCard';
 import FieldGrid from '@/pages/Calculators/components/FieldGrid';

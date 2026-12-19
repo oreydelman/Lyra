@@ -1,10 +1,9 @@
 import { Alert, Button, Link } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { ROUTES } from '@/constants/Routes';
 import { AcceptInvitationErrorCode,useAcceptInvitation } from '@/pages/Invitation/hooks/useAcceptInvitation';
 import { useDeclineInvitation } from '@/pages/Invitation/hooks/useDeclineInvitation';

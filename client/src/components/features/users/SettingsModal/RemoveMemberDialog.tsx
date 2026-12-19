@@ -1,9 +1,7 @@
-import { Button, DialogActions, DialogContent, Typography } from '@mui/material';
+import { type BaseDialogProps, ConfirmDialog } from '@oreydelman/myui/dialogs';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import { useRemoveMember } from '@/components/features/users/SettingsModal/hooks/useRemoveMember';
-import Row from '@/components/shared/layout/containers/Row';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
 interface RemoveMemberDialogProps extends BaseDialogProps {
@@ -25,42 +23,21 @@ const RemoveMemberDialog = ({
   const remove = useRemoveMember({
     workspaceId,
     userId: memberUserId,
-    onSuccess: () => {
-      alertSuccess(t('sharedHousehold.remove.success'));
-      closeDialog();
-    },
+    onSuccess: () => alertSuccess(t('sharedHousehold.remove.success')),
     onError: () => alertError(t('sharedHousehold.remove.error')),
   });
 
   return (
-    <LyraDialog
+    <ConfirmDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t('sharedHousehold.remove.confirmTitle', { name: memberName })}
-      maxWidth="xs"
-      forceDialog
-    >
-      <DialogContent>
-        <Typography variant="body2" color="text.secondary">
-          {t('sharedHousehold.remove.confirmBody')}
-        </Typography>
-      </DialogContent>
-      <DialogActions>
-        <Row spacing={1} sx={{ px: 2, pb: 1 }}>
-          <Button variant="outlined" onClick={closeDialog} disabled={remove.isPending}>
-            {t('sharedHousehold.remove.cancel')}
-          </Button>
-          <Button
-            variant="contained"
-            color="error"
-            onClick={() => remove.mutate()}
-            disabled={remove.isPending}
-          >
-            {t('sharedHousehold.remove.confirm')}
-          </Button>
-        </Row>
-      </DialogActions>
-    </LyraDialog>
+      description={t('sharedHousehold.remove.confirmBody')}
+      confirmLabel={t('sharedHousehold.remove.confirm')}
+      cancelLabel={t('sharedHousehold.remove.cancel')}
+      onConfirm={() => remove.mutateAsync()}
+      isPending={remove.isPending}
+    />
   );
 };
 

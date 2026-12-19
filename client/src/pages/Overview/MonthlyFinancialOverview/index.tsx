@@ -11,6 +11,7 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { usePageHeader } from '@oreydelman/myui/shell';
 import dayjs from 'dayjs';
 import { ChangeEvent } from 'react';
@@ -21,8 +22,6 @@ import BalanceHeadline from '@/components/features/overview/BalanceHeadline';
 import IncomeUsageMeter from '@/components/features/overview/IncomeUsageMeter';
 import OverviewMetric from '@/components/features/overview/OverviewMetric';
 import ProjectedBalanceBreakdown from '@/components/features/overview/ProjectedBalanceBreakdown';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { useFetch } from '@/hooks/common/useFetch';

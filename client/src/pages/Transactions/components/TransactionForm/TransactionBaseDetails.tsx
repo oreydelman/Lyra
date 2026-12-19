@@ -1,9 +1,9 @@
 import { TransactionFormValues } from '@lyra/shared';
 import { Grid } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
 
 const TransactionBaseDetails = () => {
   const { t } = useTranslation('transactions');

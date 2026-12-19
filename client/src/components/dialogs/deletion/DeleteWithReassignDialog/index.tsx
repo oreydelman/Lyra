@@ -1,11 +1,11 @@
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { Button, CircularProgress, DialogActions, DialogContent } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import DeleteDialogContent from '@/components/dialogs/deletion/DeleteWithReassignDialog/DeleteDialogContent';
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { API_ROUTES } from '@/constants/Routes';
 import { useFetch } from '@/hooks/common/useFetch';
 import { TransactionDto } from '@/types/Transaction';
@@ -81,7 +81,7 @@ const DeleteWithReassignDialog = ({
   };
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t('deleteDialog.title', { name: itemName })}
@@ -118,7 +118,7 @@ const DeleteWithReassignDialog = ({
           {t('deleteDialog.confirm')}
         </Button>
       </DialogActions>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

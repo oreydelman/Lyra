@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import FaqAccordion from '@/pages/Home/FaqSection/FaqAccordion';
 import { FaqItem } from '@/pages/PublicCalculators/buildCalculatorSchemas';
 import { getProseStyle, headingSx } from '@/pages/PublicCalculators/styles';

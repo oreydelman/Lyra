@@ -1,9 +1,9 @@
 import { Divider } from '@mui/material';
+import { ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import LegalContentRenderer from '@/components/legal/LegalContentRenderer';
 import JsonLd from '@/components/seo/JsonLd';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import Footer from '@/components/shared/layout/Footer';
 import { ROUTES } from '@/constants/Routes';
 import LandingNavbar from '@/pages/Home/LandingNavbar';

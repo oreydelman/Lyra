@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import logo from '@/assets/lyraIcon.webp';
-import Column from '@/components/shared/layout/containers/Column';
 
 const ComingSoonPage = () => {
   const { t } = useTranslation('common');

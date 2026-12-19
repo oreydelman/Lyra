@@ -1,9 +1,9 @@
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import LegalModal, { LegalType } from '@/components/legal/LegalModal';
-import Row from '@/components/shared/layout/containers/Row';
 import { ROUTES } from '@/constants/Routes';
 import { useAuth } from '@/providers/AuthProvider';
 

@@ -1,10 +1,9 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { alpha, Chip, Collapse, Paper, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { WizardRow } from '@/pages/Import/types/importWizard';
 import { CategoryDto } from '@/types/Category';
 

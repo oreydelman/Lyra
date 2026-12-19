@@ -1,9 +1,8 @@
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { Paper, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { UNKNOWN_CARD_KEY, WizardRow } from '@/pages/Import/types/importWizard';
 
 interface CardBreakdownProps {

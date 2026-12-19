@@ -1,9 +1,8 @@
 import { TableCell, TableRow, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 
 import AwaitingApprovalChip from '@/components/features/bills/AwaitingApprovalChip';
 import CategoryPill from '@/components/features/categories/CategoryPill';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import RecurrenceBadge from '@/pages/Transactions/components/RecurrenceBadge';
 import TransactionAttachmentIcon from '@/pages/Transactions/TransactionsPreview/TransactionAttachmentIcon';

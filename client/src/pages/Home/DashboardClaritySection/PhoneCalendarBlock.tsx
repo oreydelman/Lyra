@@ -1,8 +1,8 @@
 import { Card, Divider } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { buildDemoCalendarDays, DEMO_SELECTED_DAY } from '@/pages/Home/DashboardClaritySection/constants';
 import CalendarDayDetails from '@/pages/Overview/MoneyCalendar/CalendarDayDetails';
 import MoneyCalendarGrid from '@/pages/Overview/MoneyCalendar/MoneyCalendarGrid';

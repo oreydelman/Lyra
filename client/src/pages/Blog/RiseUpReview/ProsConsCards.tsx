@@ -1,9 +1,7 @@
 import { alpha, Box, Typography, useTheme } from '@mui/material';
+import { Column, ResponsiveRow, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import ResponsiveRow from '@/components/shared/layout/containers/ResponsiveRow';
-import Row from '@/components/shared/layout/containers/Row';
 
 interface ConPoint {
   lead: string;

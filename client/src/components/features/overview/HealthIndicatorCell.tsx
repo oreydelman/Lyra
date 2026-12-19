@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { HealthTile } from '@/types/HealthTile';
 
 interface HealthIndicatorCellProps {

@@ -2,12 +2,11 @@ import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import { Divider, Grid, Paper, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { bankAccountIconMap } from '@/constants/BankAccountIcons';
 import { paymentMethodTypeIconMap } from '@/constants/PaymentMethodIcons';
 import { queryKeys } from '@/constants/queryKeys';

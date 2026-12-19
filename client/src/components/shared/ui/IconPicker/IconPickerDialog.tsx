@@ -10,11 +10,11 @@ import {
   TextField,
   useTheme,
 } from '@mui/material';
+import { type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { ChangeEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import IconOption from '@/components/shared/ui/IconPicker/IconOption';
 
 const iconsPerPage = 30;

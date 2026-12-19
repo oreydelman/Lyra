@@ -1,11 +1,9 @@
 import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
 import { alpha, Box, Divider, Typography, useTheme } from '@mui/material';
+import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import PageSeo from '@/components/seo/PageSeo';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import Footer from '@/components/shared/layout/Footer';
 import { ROUTES } from '@/constants/Routes';
 import LandingNavbar from '@/pages/Home/LandingNavbar';

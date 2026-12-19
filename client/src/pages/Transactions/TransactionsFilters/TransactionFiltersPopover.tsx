@@ -1,8 +1,7 @@
 import { Button, Divider, Popover, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilterColumn from '@/pages/Transactions/TransactionsFilters/FilterColumn';

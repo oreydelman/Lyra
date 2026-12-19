@@ -1,10 +1,9 @@
 import AddIcon from '@mui/icons-material/Add';
 import { alpha, Box, Button, ButtonBase, Theme, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { RECURRING_CHIP_CONFIG, RECURRING_CHIP_KEYS, RecurringChipKey } from '@/pages/OnBoarding/contants';
 import { QuickAddPreset } from '@/pages/OnBoarding/types';

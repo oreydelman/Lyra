@@ -1,11 +1,10 @@
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { ButtonBase, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CoinIcon from '@/components/features/fixedExpenses/CoinIcon';
 import FixedExpenseIcon from '@/components/features/fixedExpenses/FixedExpenseIcon';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { getGroupCardStyle, GROUP_ICON_SIZE } from '@/pages/FixedExpenses/styles';
 import { FixedExpenseGroup } from '@/utils/entities/fixedExpenseGroups';

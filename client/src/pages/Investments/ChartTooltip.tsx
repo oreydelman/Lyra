@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import type { ChartPurchase } from '@/pages/Investments/chartModel';
 import type { InvestmentHistoryPointDto } from '@/types/Investment';

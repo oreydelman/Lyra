@@ -1,8 +1,8 @@
+import { Column } from '@oreydelman/myui/layout';
 import { useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import Header from '@/pages/Home/HowItWorksSection/Header';
 import FixedExpensesMockup from '@/pages/Home/HowItWorksSection/mockups/FixedExpensesMockup';
 import LogicalMonthMockup from '@/pages/Home/HowItWorksSection/mockups/LogicalMonthMockup';

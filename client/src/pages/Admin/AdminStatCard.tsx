@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 interface BadgeConfig {
   text: string;

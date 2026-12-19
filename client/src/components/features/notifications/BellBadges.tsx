@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
 import { getBellBadgesStyle, getBellBadgeStyle } from '@/components/features/notifications/styles';
-import Row from '@/components/shared/layout/containers/Row';
 
 const MAX_BADGE_COUNT = 9;
 

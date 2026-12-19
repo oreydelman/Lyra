@@ -4,9 +4,9 @@ import {
   CompoundInterestFormValues,
   toCompoundInterestInput,
 } from '@lyra/shared';
+import { Column } from '@oreydelman/myui/layout';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
-import Column from '@/components/shared/layout/containers/Column';
 import CompoundInterestForm from '@/pages/Calculators/CompoundInterest/CompoundInterestForm';
 import CompoundInterestResults from '@/pages/Calculators/CompoundInterest/CompoundInterestResults';
 import { getCalculatorLayoutStyle } from '@/pages/Calculators/styles';

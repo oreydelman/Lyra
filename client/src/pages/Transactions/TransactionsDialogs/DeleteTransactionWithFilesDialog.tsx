@@ -1,8 +1,8 @@
 import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
 import { Button, DialogActions, DialogContent, Typography } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 
 interface DeleteTransactionWithFilesDialogProps extends BaseDialogProps {
   fileCount: number;
@@ -19,7 +19,7 @@ const DeleteTransactionWithFilesDialog = ({
   const { t: tCommon } = useTranslation('common');
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t('deleteWithFiles.title')}
@@ -39,7 +39,7 @@ const DeleteTransactionWithFilesDialog = ({
           {t('deleteWithFiles.confirm')}
         </Button>
       </DialogActions>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

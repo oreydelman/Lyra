@@ -1,9 +1,9 @@
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import RestoreIcon from '@mui/icons-material/Restore';
 import { Button } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { DebugRunResultDto, DebugSnapshotDto } from '@/types/AdminDebug';
 

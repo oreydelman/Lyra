@@ -1,7 +1,6 @@
 import { Card, Skeleton, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import DonutSkeleton from '@/pages/FixedExpenses/DonutSkeleton';
 import { DONUT_SIZE, getCardStyle } from '@/pages/FixedExpenses/styles';
 

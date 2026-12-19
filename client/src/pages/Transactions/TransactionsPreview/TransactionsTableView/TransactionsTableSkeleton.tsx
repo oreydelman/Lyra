@@ -1,7 +1,6 @@
 import { Skeleton, Table, TableBody, TableCell, TableContainer, TableRow } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { getTableStyle } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 import TransactionTableHeaders from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionTableHeaders';
 

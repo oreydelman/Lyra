@@ -1,7 +1,7 @@
 import { Box, Card, Divider, Skeleton, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { Fragment } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import ChargeRowSkeleton from '@/pages/FixedExpenses/ChargeRowSkeleton';
 import CompactSummarySkeleton from '@/pages/FixedExpenses/CompactSummarySkeleton';

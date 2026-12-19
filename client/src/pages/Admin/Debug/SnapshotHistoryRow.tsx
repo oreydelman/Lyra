@@ -1,7 +1,7 @@
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { Button, IconButton, TableCell, TableRow } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { DebugSnapshotDto } from '@/types/AdminDebug';
 
 import { formatRelativeTime } from './formatRelativeTime';

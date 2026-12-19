@@ -1,11 +1,11 @@
 import SearchIcon from '@mui/icons-material/Search';
 import { IconButton, InputAdornment } from '@mui/material';
 import { ClearIcon } from '@mui/x-date-pickers';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
 import { getSearchInputStyle } from '@/pages/Transactions/TransactionsFilters/styles';
 import { TransactionPageFormValues } from '@/types/Transaction';
 

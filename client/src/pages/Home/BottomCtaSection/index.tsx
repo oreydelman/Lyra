@@ -1,9 +1,9 @@
 import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import FeatureCards from '@/pages/Home/BottomCtaSection/FeatureCards';
 import CtaButton from '@/pages/Home/HeroSection/HeroContent/CtaButton';
 

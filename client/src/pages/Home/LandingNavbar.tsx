@@ -1,9 +1,9 @@
 import { Button, Link } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { BrandLogo } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 
 import lyraIcon from '@/assets/lyraIcon.webp';
-import Row from '@/components/shared/layout/containers/Row';
 import AppearanceSettings from '@/components/shared/layout/NavBar/AppearanceSettings';
 import NavBarContainer from '@/components/shared/layout/NavBar/NavBarContainer';
 import { ROUTES } from '@/constants/Routes';

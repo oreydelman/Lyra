@@ -8,13 +8,13 @@ import {
   RadioGroup,
   Typography,
 } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useDeleteGoal } from '@/hooks/entities/useGoalMutations';
 import { extractApiErrorCode } from '@/pages/Goals/components/dialogs/goalDialogShared';
 import { useSnackbar } from '@/providers/SnackbarProvider';
@@ -92,7 +92,7 @@ const DeleteGoalDialog = ({
   const options = buildOptions(t);
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeAndReset}
       title={t('delete.step1Title', { name: goal.name })}
@@ -151,7 +151,7 @@ const DeleteGoalDialog = ({
           </Button>
         )}
       </DialogActions>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

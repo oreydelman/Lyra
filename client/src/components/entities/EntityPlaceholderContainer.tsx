@@ -1,6 +1,6 @@
+import { Column } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 interface PlaceholderContainerProps {
   children: ReactNode;

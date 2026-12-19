@@ -2,13 +2,11 @@ import AddIcon from '@mui/icons-material/Add';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import UploadIcon from '@mui/icons-material/Upload';
 import { Box, Button, Card, Typography } from '@mui/material';
+import { Column, ResponsiveRow, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import ImportPrivacyNote from '@/components/features/transactions/ImportPrivacyNote';
-import Column from '@/components/shared/layout/containers/Column';
-import ResponsiveRow from '@/components/shared/layout/containers/ResponsiveRow';
-import Row from '@/components/shared/layout/containers/Row';
 import { ROUTES } from '@/constants/Routes';
 
 interface TransactionsEmptyStateProps {

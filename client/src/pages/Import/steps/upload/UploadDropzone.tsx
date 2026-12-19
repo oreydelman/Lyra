@@ -1,11 +1,10 @@
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { alpha, Button, Chip, Paper, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ImportPrivacyNote from '@/components/features/transactions/ImportPrivacyNote';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { FileFormat } from '@/pages/Import/types/importWizard';
 

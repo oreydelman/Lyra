@@ -1,4 +1,5 @@
 import { Button } from '@mui/material';
+import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CreateSharedHouseholdDialog from '@/components/features/users/SettingsModal/CreateSharedHouseholdDialog';
@@ -6,9 +7,6 @@ import SharedHouseholdEmptyState from '@/components/features/users/SettingsModal
 import SharedHouseholdList from '@/components/features/users/SettingsModal/SharedHouseholdList';
 import SharedHouseholdLoadError from '@/components/features/users/SettingsModal/SharedHouseholdLoadError';
 import SharedHouseholdSkeleton from '@/components/features/users/SettingsModal/SharedHouseholdSkeleton';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { useFetch } from '@/hooks/common/useFetch';

@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { getBreakdownLeaderStyle } from '@/pages/Calculators/styles';
 

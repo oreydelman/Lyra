@@ -3,13 +3,12 @@ import EditIcon from '@mui/icons-material/Edit';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Box, Card, CardContent, Collapse, IconButton, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import BudgetProgressRow from '@/components/features/budgets/BudgetProgressRow';
 import TransactionPreviewList from '@/components/features/transactions/TransactionPreviewList';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useDeleteBudget } from '@/hooks/entities/useBudgetMutations';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { useSnackbar } from '@/providers/SnackbarProvider';

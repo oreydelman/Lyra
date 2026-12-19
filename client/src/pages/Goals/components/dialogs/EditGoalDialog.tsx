@@ -1,10 +1,10 @@
 import { CreateGoalDTO, UpdateGoalDTO } from '@lyra/shared';
 import { Button, DialogActions, DialogContent } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useUpdateGoal } from '@/hooks/entities/useGoalMutations';
 import {
   extractApiErrorCode,
@@ -75,7 +75,7 @@ const EditGoalDialog = ({ isOpen, closeDialog, goal, currentValue }: EditGoalDia
   };
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t('dialog.editTitle')}
@@ -98,7 +98,7 @@ const EditGoalDialog = ({ isOpen, closeDialog, goal, currentValue }: EditGoalDia
           </DialogActions>
         </form>
       </FormProvider>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

@@ -1,8 +1,7 @@
 import { Card, CardContent, Grid, Skeleton, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { DASHBOARD_CARD_PADDING } from '@/pages/Overview/styles';
 
 const BAR_WIDTHS = ['85%', '55%', '40%', '28%', '18%'];

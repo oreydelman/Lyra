@@ -1,19 +1,12 @@
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
-import {
-  Button,
-  CircularProgress,
-  DialogActions,
-  DialogContent,
-  Typography,
-} from '@mui/material';
+import { Button, Typography } from '@mui/material';
+import { type BaseDialogProps, ConfirmDialog } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { downloadWorkspaceData } from '@/api/users';
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import { useLeaveWorkspace } from '@/components/features/users/SettingsModal/hooks/useLeaveWorkspace';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
 interface LeaveWorkspaceDialogProps extends BaseDialogProps {
@@ -33,14 +26,12 @@ const LeaveWorkspaceDialog = ({
 
   const leave = useLeaveWorkspace({
     workspaceId,
-    onSuccess: result => {
+    onSuccess: result =>
       alertSuccess(
         result.deleted
           ? t('sharedHousehold.leave.successDeleted')
           : t('sharedHousehold.leave.success')
-      );
-      closeDialog();
-    },
+      ),
     onError: () => alertError(t('sharedHousehold.leave.error')),
   });
 
@@ -57,53 +48,32 @@ const LeaveWorkspaceDialog = ({
     }
   };
 
-  const isBusy = leave.isPending || isDownloading;
-
+  // The body and the export button sit 2.5 apart, wider than ConfirmDialog's description gap.
   return (
-    <LyraDialog
+    <ConfirmDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t('sharedHousehold.leave.confirmTitle', { household: workspaceName })}
-      maxWidth="xs"
-      forceDialog
+      confirmLabel={t('sharedHousehold.leave.confirm')}
+      cancelLabel={t('sharedHousehold.leave.cancel')}
+      onConfirm={() => leave.mutateAsync()}
+      isPending={leave.isPending || isDownloading}
     >
-      <DialogContent>
-        <Column spacing={2.5}>
-          <Typography variant="body2" color="text.secondary">
-            {t('sharedHousehold.leave.confirmBody')}
-          </Typography>
-          <Button
-            variant="outlined"
-            fullWidth
-            startIcon={<DownloadRoundedIcon />}
-            onClick={downloadData}
-            disabled={isBusy}
-          >
-            {t('sharedHousehold.leave.exportButton')}
-          </Button>
-        </Column>
-      </DialogContent>
-      <DialogActions>
-        <Row spacing={1} sx={{ px: 2, pb: 1 }}>
-          <Button variant="outlined" onClick={closeDialog} disabled={isBusy}>
-            {t('sharedHousehold.leave.cancel')}
-          </Button>
-          <Button
-            variant="contained"
-            color="error"
-            onClick={() => leave.mutate()}
-            disabled={isBusy}
-            startIcon={
-              leave.isPending ? (
-                <CircularProgress size={16} color="inherit" />
-              ) : undefined
-            }
-          >
-            {t('sharedHousehold.leave.confirm')}
-          </Button>
-        </Row>
-      </DialogActions>
-    </LyraDialog>
+      <Column spacing={2.5}>
+        <Typography variant="body2" color="text.secondary">
+          {t('sharedHousehold.leave.confirmBody')}
+        </Typography>
+        <Button
+          variant="outlined"
+          fullWidth
+          startIcon={<DownloadRoundedIcon />}
+          onClick={downloadData}
+          disabled={leave.isPending || isDownloading}
+        >
+          {t('sharedHousehold.leave.exportButton')}
+        </Button>
+      </Column>
+    </ConfirmDialog>
   );
 };
 

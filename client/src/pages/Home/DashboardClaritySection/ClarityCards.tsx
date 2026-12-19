@@ -1,6 +1,6 @@
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import AnnotationCard from '@/pages/Home/DashboardClaritySection/AnnotationCard';
 import { CLARITY_CARDS } from '@/pages/Home/DashboardClaritySection/constants';
 import FormulaAnswer from '@/pages/Home/DashboardClaritySection/FormulaAnswer';

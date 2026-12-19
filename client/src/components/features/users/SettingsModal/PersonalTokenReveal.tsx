@@ -1,9 +1,8 @@
 import { Alert, Button, DialogActions, DialogContent } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CopyableValue from '@/components/features/users/SettingsModal/CopyableValue';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { CreatedPersonalToken } from '@/types/McpConnection';
 
 interface PersonalTokenRevealProps {

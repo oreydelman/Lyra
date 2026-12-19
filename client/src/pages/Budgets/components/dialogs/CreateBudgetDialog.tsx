@@ -1,11 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { BudgetFormSchema } from '@lyra/shared';
 import { BudgetFormValues } from '@lyra/shared';
+import { type BaseDialogProps, FormDialog } from '@oreydelman/myui/dialogs';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import FormDialog from '@/components/dialogs/FormDialog';
-import { BaseDialogProps } from '@/components/dialogs/LyraDialog';
 import { useCreateBudgetForMonths } from '@/hooks/entities/useBudgetMutations';
 import BudgetForm from '@/pages/Budgets/components/BudgetForm';
 import { useSelectedBudgetMonths } from '@/pages/Budgets/components/useSelectedBudgetMonths';

@@ -1,9 +1,9 @@
 import CheckIcon from '@mui/icons-material/Check';
 import { IconButton } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
 import ExpandPickerButton from '@/components/features/categories/ExpandPickerButton';
 import { getSwatchStyle } from '@/components/features/categories/styles';
-import Row from '@/components/shared/layout/containers/Row';
 import ColorGridPicker from '@/pages/Categories/components/CategoryForm/ColorGridPicker';
 import { getContrastColor } from '@/utils/color';
 

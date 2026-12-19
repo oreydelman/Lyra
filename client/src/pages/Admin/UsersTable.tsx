@@ -12,11 +12,10 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { AdminUserDto } from '@/types/Admin';
 
 import { LAZY_AVATAR_SLOT_PROPS } from './avatarImageProps';

@@ -1,8 +1,7 @@
 import type { NetSalaryBreakdown } from '@lyra/shared';
 import { Box } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import {
   buildDistributionSegments,
   toThemeColorPath,

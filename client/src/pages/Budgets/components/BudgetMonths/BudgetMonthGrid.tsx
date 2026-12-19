@@ -1,8 +1,8 @@
 import { BudgetFormValues } from '@lyra/shared';
+import { Column } from '@oreydelman/myui/layout';
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { useMonthLabels } from '@/hooks/common/useMonthsLabels';
 import BudgetMonthCell from '@/pages/Budgets/components/BudgetMonths/BudgetMonthCell';
 import { getMonthGridStyle } from '@/pages/Budgets/components/BudgetMonths/styles';

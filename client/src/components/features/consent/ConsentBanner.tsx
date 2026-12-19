@@ -1,10 +1,9 @@
 import CookieIcon from '@mui/icons-material/Cookie';
 import { Box, Button, Link, Paper, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { Trans, useTranslation } from 'react-i18next';
 
 import LegalModal from '@/components/legal/LegalModal';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { useOpen } from '@/hooks/common/useOpen';

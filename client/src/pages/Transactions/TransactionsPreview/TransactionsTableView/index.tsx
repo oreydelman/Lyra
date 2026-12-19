@@ -1,10 +1,10 @@
 import { Table, TableContainer, TablePagination } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { UndoSnackbar } from '@oreydelman/myui/ui';
 import { ChangeEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useGhosts } from '@/hooks/entities/useGoals';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';

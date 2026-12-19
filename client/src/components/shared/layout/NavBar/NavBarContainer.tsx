@@ -1,8 +1,8 @@
 import { useTheme } from '@mui/material';
 import { StackProps } from '@mui/material/Stack/Stack';
+import { Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { navBarSx } from '@/components/shared/layout/NavBar/styles';
 
 interface NavBarProps extends StackProps {

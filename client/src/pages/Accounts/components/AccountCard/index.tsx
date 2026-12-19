@@ -1,11 +1,10 @@
 import { Card, CardContent, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { MenuTriggerButton } from '@oreydelman/myui/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AccountIcon from '@/components/features/accounts/AccountIcon';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import AccountCardMenu from '@/pages/Accounts/components/AccountCard/AccountCardMenu';
 import AccountDetails from '@/pages/Accounts/components/AccountCard/AccountDetails';
 import { AccountDto } from '@/types/Account';

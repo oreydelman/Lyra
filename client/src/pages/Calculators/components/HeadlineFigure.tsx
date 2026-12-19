@@ -1,6 +1,6 @@
 import { Card, CardContent, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
-import Column from '@/components/shared/layout/containers/Column';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 
 interface HeadlineFigureProps {

@@ -1,7 +1,7 @@
 import { Box, CssBaseline, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 
 import lyraIcon from '@/assets/lyraIcon.webp';
-import Column from '@/components/shared/layout/containers/Column';
 
 const HEBREW_MESSAGE =
   'האפליקציה מושבתת זמנית עקב תקלת תשתית של AWS באזור המזרח התיכון. הנתונים שלך בטוחים ואנחנו עובדים על חזרה לפעילות בהקדם האפשרי. תודה על הסבלנות.';

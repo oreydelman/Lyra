@@ -1,9 +1,9 @@
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import { Alert, Button } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import Column from '@/components/shared/layout/containers/Column';
 import { ROUTES } from '@/constants/Routes';
 import InvitationActionablePersonHeader from '@/pages/Invitation/InvitationActionablePersonHeader';
 import InvitationFooterStrip from '@/pages/Invitation/InvitationFooterStrip';

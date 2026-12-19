@@ -1,8 +1,8 @@
 import { getLatestRates, NetSalaryBreakdown, toPercent } from '@lyra/shared';
 import { Card, CardContent, Divider, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 import BreakdownRow from '@/pages/Calculators/components/BreakdownRow';
 import { getBreakdownCardStyle } from '@/pages/Calculators/styles';
 

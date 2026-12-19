@@ -1,10 +1,9 @@
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { Box, Button } from '@mui/material';
 import Typography from '@mui/material/Typography';
+import { Column, ResponsiveRow } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import ResponsiveRow from '@/components/shared/layout/containers/ResponsiveRow';
 
 interface DangerZoneProps {
   openDeletionDialog: () => void;

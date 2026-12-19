@@ -1,8 +1,8 @@
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { Dayjs } from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { CALENDAR_HEADER_HEIGHT } from '@/pages/Overview/MoneyCalendar/styles';
 

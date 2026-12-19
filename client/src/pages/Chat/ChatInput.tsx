@@ -1,10 +1,10 @@
 import SendIcon from '@mui/icons-material/Send';
 import { IconButton, TextField } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { KeyboardEvent,useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import api from '@/api/axios';
-import Row from '@/components/shared/layout/containers/Row';
 import { API_ROUTES } from '@/constants/Routes';
 import { useIsMobile } from '@/hooks/common/useIsMobile';
 import { ChatMessage } from '@/types/Chat';

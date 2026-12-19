@@ -1,8 +1,6 @@
 import { SvgIconComponent } from '@mui/icons-material';
 import { Paper, Typography } from '@mui/material';
-
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
+import { Column, Row } from '@oreydelman/myui/layout';
 
 import { getEntityCardStyle, getEntityIconTileStyle } from './styles';
 

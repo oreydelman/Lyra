@@ -1,9 +1,8 @@
 import { Paper, Typography } from '@mui/material';
+import { TextInput } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { CategoryDto } from '@/types/Category';
 import { ReviewTransactionDto } from '@/types/Transaction';

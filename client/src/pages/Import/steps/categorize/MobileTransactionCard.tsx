@@ -1,9 +1,8 @@
 import { alpha, Card, Checkbox, Chip, Typography, useTheme } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import InlineNameEditor from '@/pages/Import/steps/categorize/InlineNameEditor';
 import useInlineRename from '@/pages/Import/steps/categorize/useInlineRename';

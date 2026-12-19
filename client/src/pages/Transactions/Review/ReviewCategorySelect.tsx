@@ -1,10 +1,10 @@
 import CategoryIcon from '@mui/icons-material/Category';
 import { Typography } from '@mui/material';
+import { RHFSelect } from '@oreydelman/myui/inputs';
+import { Row } from '@oreydelman/myui/layout';
 import { ElementType } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RHFSelect from '@/components/shared/inputs/RHFSelect';
-import Row from '@/components/shared/layout/containers/Row';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { CategoryDto } from '@/types/Category';
 
@@ -28,7 +28,7 @@ const ReviewCategorySelect = ({ name, categories }: ReviewCategorySelectProps) =
         return {
           label: category.name,
           value: category._id,
-          design: (
+          content: (
             <Row spacing={1} alignItems="center" sx={{ minWidth: 0, overflow: 'hidden' }}>
               <IconComponent sx={{ fontSize: '1.3rem', color: category.color, flexShrink: 0 }} />
               <Typography

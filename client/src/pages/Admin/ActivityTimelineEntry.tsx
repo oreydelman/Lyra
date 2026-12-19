@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { AnalyticsEventType } from '@/types/Admin';
 
 import ActivityEventDot from './ActivityEventDot';

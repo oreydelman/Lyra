@@ -1,10 +1,9 @@
 import { Divider } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useTransactionCalendar } from '@/hooks/entities/useTransactionCalendar';
 import CalendarDayDetails from '@/pages/Overview/MoneyCalendar/CalendarDayDetails';

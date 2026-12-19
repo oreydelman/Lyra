@@ -1,8 +1,8 @@
 import { Breakpoint, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 
 interface PageHeaderProps {
   entityName?: string;

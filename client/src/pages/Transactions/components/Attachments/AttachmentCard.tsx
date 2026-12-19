@@ -3,10 +3,9 @@ import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { CircularProgress, IconButton, Paper, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { AttachmentItem } from '@/pages/Transactions/components/Attachments/attachmentItems';
 import { formatFileSize } from '@/utils/attachments';
 

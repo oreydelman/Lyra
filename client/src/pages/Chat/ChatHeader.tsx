@@ -1,8 +1,8 @@
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import { Avatar, Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 
 const ChatHeader = () => {
   const { t } = useTranslation('chat');

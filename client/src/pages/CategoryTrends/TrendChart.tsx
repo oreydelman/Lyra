@@ -1,4 +1,5 @@
 import { useTheme } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import {
   ComposedChart,
@@ -10,7 +11,6 @@ import {
   YAxis,
 } from 'recharts';
 
-import Column from '@/components/shared/layout/containers/Column';
 import TrendDot from '@/pages/CategoryTrends/TrendDot';
 import TrendTooltip from '@/pages/CategoryTrends/TrendTooltip';
 import { TrendChartRow } from '@/utils/entities/categoryTrends';

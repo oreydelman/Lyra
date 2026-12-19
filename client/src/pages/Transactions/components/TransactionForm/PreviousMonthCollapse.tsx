@@ -1,9 +1,9 @@
 import { TransactionFormValues } from '@lyra/shared';
 import { Checkbox, Collapse, FormControlLabel } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
 
 const PreviousMonthCollapse = () => {

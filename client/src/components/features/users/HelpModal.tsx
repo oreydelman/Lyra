@@ -11,10 +11,10 @@ import {
   Divider,
   Typography,
 } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { isMobileDevice } from '@/utils/device';
 
@@ -40,7 +40,7 @@ const HelpModal = ({ isOpen, closeDialog }: BaseDialogProps) => {
   };
 
   return (
-    <LyraDialog
+    <AppDialog
       isOpen={isOpen}
       closeDialog={closeDialog}
       title={t('helpModal.title')}
@@ -94,7 +94,7 @@ const HelpModal = ({ isOpen, closeDialog }: BaseDialogProps) => {
           </Column>
         </DialogContent>
       </Box>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

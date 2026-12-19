@@ -1,10 +1,8 @@
 import { Button, Typography } from '@mui/material';
+import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import TransactionPreviewList from '@/components/features/transactions/TransactionPreviewList';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
-import ScrollableColumn from '@/components/shared/layout/containers/ScrollableColumn';
 import { useCategoryTransactions } from '@/hooks/entities/useCategoryTransactions';
 import CategoryTrendsError from '@/pages/CategoryTrends/CategoryTrendsError';
 import SortToggle from '@/pages/CategoryTrends/SortToggle';

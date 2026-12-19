@@ -1,8 +1,7 @@
 import { Chip, Typography } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { MonthlyReportSummary } from '@/hooks/monthlyReport/useMonthlyReportPopup';
 import { getNetAmount, getNetStatus, NetStatus } from '@/utils/entities/monthlyReport';

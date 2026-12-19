@@ -1,6 +1,6 @@
 import { Typography } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 
-import Row from '@/components/shared/layout/containers/Row';
 
 interface ValueBreakdownBarProps {
   invested: number;

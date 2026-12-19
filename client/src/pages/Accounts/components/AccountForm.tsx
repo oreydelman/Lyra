@@ -1,10 +1,8 @@
 import { Box, Grid } from '@mui/material';
+import { RHFSelect, TextInput } from '@oreydelman/myui/inputs';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import RHFSelect from '@/components/shared/inputs/RHFSelect';
-import TextInput from '@/components/shared/inputs/TextInput';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 import { CURRENCIES } from '@/constants/currencies';
 import AccountIconPicker from '@/pages/Accounts/components/AccountIconPicker';
 

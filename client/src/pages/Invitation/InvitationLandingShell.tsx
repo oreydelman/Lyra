@@ -1,10 +1,9 @@
 import { Box, Paper, Typography, useTheme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
 import lyraIcon from '@/assets/lyraIcon.webp';
-import Column from '@/components/shared/layout/containers/Column';
-import Row from '@/components/shared/layout/containers/Row';
 
 interface InvitationLandingShellProps {
   children: ReactNode;

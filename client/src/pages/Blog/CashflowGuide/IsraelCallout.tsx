@@ -1,7 +1,7 @@
 import { alpha, Box, Typography, useTheme } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import Column from '@/components/shared/layout/containers/Column';
 
 const BRAND_PURPLE = '#a78bfa';
 

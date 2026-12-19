@@ -1,11 +1,10 @@
 import { TYPES_REQUIRING_NAME } from '@lyra/shared';
 import { PaymentMethodType } from '@lyra/shared';
 import { Grid } from '@mui/material';
+import { RHFGroupedSelect, TextInput } from '@oreydelman/myui/inputs';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import RHFGroupedSelect from '@/components/shared/inputs/RHFGroupedSelect';
-import TextInput from '@/components/shared/inputs/TextInput';
 import { PAYMENT_TYPE_GROUPS, PAYMENT_TYPE_LOCALE_KEY } from '@/utils/entities/paymentMethod';
 
 const PaymentMethodForm = () => {
@@ -19,7 +18,7 @@ const PaymentMethodForm = () => {
     : `${t('paymentMethods:fields.name')} (${t('common:fields.optional')})`;
 
   const typeGroups = PAYMENT_TYPE_GROUPS.map(group => ({
-    groupLabel: t(group.labelKey),
+    label: t(group.labelKey),
     options: group.types.map(type => ({
       value: type,
       label: t(`paymentMethods:types.${PAYMENT_TYPE_LOCALE_KEY[type]}`),

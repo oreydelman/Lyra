@@ -1,9 +1,9 @@
 import { Button, DialogActions, DialogContent } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import LyraDialog, { BaseDialogProps } from '@/components/dialogs/LyraDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import { ROUTES } from '@/constants/Routes';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useMonthLabels } from '@/hooks/common/useMonthsLabels';
@@ -34,7 +34,7 @@ const MonthlyReportDialog = ({ isOpen, closeDialog, month, summary }: MonthlyRep
   };
 
   return (
-    <LyraDialog maxWidth="sm" isOpen={isOpen} closeDialog={closeDialog} title={title}>
+    <AppDialog maxWidth="sm" isOpen={isOpen} closeDialog={closeDialog} title={title}>
       <DialogContent sx={{ pt: 1, px: { xs: 0, md: 3 }, overflowY: { xs: 'visible', md: 'auto' } }}>
         {isSmallScreen && <MonthlyReportSheetHeader title={title} closeSheet={closeDialog} />}
         <Column spacing={{ xs: 2, md: 3 }}>
@@ -48,7 +48,7 @@ const MonthlyReportDialog = ({ isOpen, closeDialog, month, summary }: MonthlyRep
           {t('monthlyReport.viewTransactions', { month: monthLabel })}
         </Button>
       </DialogActions>
-    </LyraDialog>
+    </AppDialog>
   );
 };
 

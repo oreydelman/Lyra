@@ -1,10 +1,10 @@
 import FeedbackOutlinedIcon from '@mui/icons-material/FeedbackOutlined';
 import { Divider } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { SidebarFooterButton, useSidebar } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 
 import FeedbackDialog from '@/components/features/feedback/FeedbackDialog';
-import Column from '@/components/shared/layout/containers/Column';
 import ThemeToggle from '@/components/shared/layout/sidebar/settings/ThemeToggle';
 import UserMenu from '@/components/shared/layout/sidebar/settings/UserMenu';
 import LanguageSelect from '@/components/shared/ui/LanguageSelect';

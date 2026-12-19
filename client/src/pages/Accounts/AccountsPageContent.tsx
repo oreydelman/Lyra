@@ -1,52 +1,47 @@
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
-import { Grid } from '@mui/material';
+import { EmptyState } from '@oreydelman/myui/ui';
+import { useTranslation } from 'react-i18next';
 
-import EntityEmpty from '@/components/entities/EntityEmpty';
 import EntityError from '@/components/entities/EntityError';
 import { useAccounts } from '@/hooks/entities/useAccounts';
-import AccountCard from '@/pages/Accounts/components/AccountCard';
-import AccountCardSkeleton from '@/pages/Accounts/components/AccountCardsSkeleton/AccountCardSkeleton';
+import AccountsGrid from '@/pages/Accounts/components/AccountsGrid';
+import AccountsSkeleton from '@/pages/Accounts/components/AccountsSkeleton';
 import { AccountDto } from '@/types/Account';
 
 interface AccountContentPageProps {
   selectAccount: (account: AccountDto) => void;
+  openCreateDialog: () => void;
 }
 
-const AccountsPageContent = ({ selectAccount }: AccountContentPageProps) => {
+const AccountsPageContent = ({ selectAccount, openCreateDialog }: AccountContentPageProps) => {
+  const { t } = useTranslation('accounts');
   const { accounts, isLoading, error, refetch } = useAccounts();
 
   if (error) {
-    return <EntityError entityName={'accounts'} refetch={refetch} />;
+    return <EntityError entityName="accounts" refetch={refetch} />;
   }
 
   if (isLoading) {
-    return (
-      <Grid container spacing={3}>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <AccountCardSkeleton />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <AccountCardSkeleton />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <AccountCardSkeleton />
-        </Grid>
-      </Grid>
-    );
+    return <AccountsSkeleton />;
   }
 
   if (!accounts.length) {
-    return <EntityEmpty entityName={'accounts'} icon={AccountBalanceWalletIcon} />;
+    return (
+      <EmptyState
+        icon={AccountBalanceWalletIcon}
+        title={t('empty.title')}
+        description={t('empty.subtitle')}
+        action={{ label: t('actions.create'), onClick: openCreateDialog }}
+      />
+    );
   }
 
   return (
-    <Grid container spacing={3}>
-      {accounts?.map(account => (
-        <Grid key={account._id} size={{ xs: 12, sm: 6, md: 6, lg: 4 }}>
-          <AccountCard account={account} selectAccount={selectAccount} />
-        </Grid>
-      ))}
-    </Grid>
+    <AccountsGrid
+      accounts={accounts}
+      selectAccount={selectAccount}
+      openCreateDialog={openCreateDialog}
+    />
   );
 };
 

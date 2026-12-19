@@ -40,6 +40,7 @@ interface BarClickPayload {
 }
 
 const ROW_HEIGHT = 44;
+const MAX_BAR_THICKNESS = 28;
 
 const TopCategoriesChart = ({
   chartData,
@@ -147,6 +148,7 @@ const TopCategoriesChart = ({
                 />
                 <Bar
                   dataKey="amount"
+                  maxBarSize={MAX_BAR_THICKNESS}
                   fill={theme.palette.primary.main}
                   radius={[0, 6, 6, 0]}
                   activeBar={false}

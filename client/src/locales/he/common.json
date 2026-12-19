@@ -13,7 +13,8 @@
   "actions": {
     "search": "חפש...",
     "swipeToDelete": "החלק למחיקה",
-    "setPrimary": "הגדר כראשי"
+    "setPrimary": "הגדר כראשי",
+    "more": "אפשרויות"
   },
   "validation": {
     "required": "השדה {{field}} הוא שדה חובה",

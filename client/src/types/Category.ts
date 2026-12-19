@@ -10,3 +10,5 @@ export interface CategoryDto {
   usageCount?: number;
   isFrequent?: boolean;
 }
+
+export type CreatableCategoryType = Extract<CategoryType, 'Expense' | 'Income'>;

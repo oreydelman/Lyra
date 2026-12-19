@@ -39,5 +39,7 @@
     "updateError": "Failed to update account",
     "deleteSuccess": "Account deleted successfully",
     "deleteError": "Failed to delete account"
-  }
+  },
+  "newAccount": "New account",
+  "singleAccountHint": "This is where your balance starts from. You can add more accounts, like savings or a dollar account."
 }

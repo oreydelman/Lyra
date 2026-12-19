@@ -32,6 +32,16 @@ Goal (from Or): move every Lyra component that belongs in MyUI to MyUI. Check ea
   - `DayDateSelector`: about 150 diff lines, not compared yet.
   - The "needs a decision" list.
 
+## CHECKPOINT (end of session 3, 2026-12-20): start here
+- Released: MyUI v0.16.0, v0.17.0, v0.18.0. Lyra #48 and #50 are merged into main.
+- Open: Lyra PR oreydelman/Lyra#52 (branch `refactor/myui-day-swipe-actions`, rebased on main after #51, which deleted the account skeleton). It holds the day selector, swipe-to-delete and edit/delete buttons, plus the bump to MyUI v0.18.0.
+  - Before merging: delete this file in that PR, or in the next one.
+- Open: MyUI PR oreydelman/MyUI#4 (web `SegmentedToggle` icons). Or: keep it, don't use it in Lyra yet.
+- Next work: the raw-MUI cleanup (list and notes below). It's about 35 spots, and each needs its own before/after screenshot scene. Some may need a MyUI change first to keep Lyra's look.
+- Screenshot harness: `C:/Users/orhar/AppData/Local/Temp/claude/s/237835555416/scratchpad/dlg/`. That folder is temporary, so copy the scripts somewhere durable if you need them.
+  - Scripts: shots.mjs, confirm.mjs, parity.mjs, swipe.mjs.
+  - Build: `cd client; VITE_API_URL=http://lyra.test VITE_GOOGLE_CLIENT_ID=mock npx vite build --mode shots --outDir <dir> --emptyOutDir`. Run a scene with `node <script>.mjs <build> <outdir> [scene]`.
+
 ## Session 3 (2026-12-20)
 - MyUI v0.17.0 is released. Lyra PR oreydelman/Lyra#50 (branch `refactor/myui-full-migration`: PageLayout, trend badges, quick chips, month selector, bump to v0.17.0) is open.
 - MyUI PR oreydelman/MyUI#4 (web `SegmentedToggle` icon / iconOnly) is open. Or: don't use it in Lyra yet.

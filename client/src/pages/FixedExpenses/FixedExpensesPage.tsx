@@ -1,5 +1,5 @@
 import { FixedExpenseKind } from '@lyra/shared';
-import { Column } from '@oreydelman/myui/layout';
+import { Column, PageLayout } from '@oreydelman/myui/layout';
 import { usePrimaryAction } from '@oreydelman/myui/shell';
 import { ActionFab } from '@oreydelman/myui/ui';
 import { useCallback, useState } from 'react';
@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
-import PageLayout from '@/components/shared/layout/page/PageLayout';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useFixedExpenses, useUpdateFixedExpenseDetails } from '@/hooks/entities/useFixedExpenses';
 import CancelFixedExpenseDialog from '@/pages/FixedExpenses/CancelFixedExpenseDialog';

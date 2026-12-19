@@ -1,4 +1,5 @@
-import PageLayout from '@/components/shared/layout/page/PageLayout';
+import { PageLayout } from '@oreydelman/myui/layout';
+
 import { useHasAnyTransaction } from '@/hooks/business/useHasAnyTransaction';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';

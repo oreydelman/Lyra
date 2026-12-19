@@ -1,8 +1,8 @@
+import { PageLayout } from '@oreydelman/myui/layout';
 import { usePageHeader } from '@oreydelman/myui/shell';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PageLayout from '@/components/shared/layout/page/PageLayout';
 import { useReviewList } from '@/hooks/entities/useTransactionReview';
 
 import ReviewEmptyState from './ReviewEmptyState';

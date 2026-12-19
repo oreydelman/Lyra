@@ -1,8 +1,6 @@
 import { Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Column, PageLayout } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
-
-import PageLayout from '@/components/shared/layout/page/PageLayout';
 
 interface ManagementPageProps {
   title: string;

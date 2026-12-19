@@ -32,6 +32,18 @@ Goal (from Or): move every Lyra component that belongs in MyUI to MyUI. Check ea
   - `DayDateSelector`: about 150 diff lines, not compared yet.
   - The "needs a decision" list.
 
+## Session 3 (2026-12-20)
+- MyUI v0.17.0 is released. Lyra PR oreydelman/Lyra#50 (branch `refactor/myui-full-migration`: PageLayout, trend badges, quick chips, month selector, bump to v0.17.0) is open.
+- MyUI PR oreydelman/MyUI#4 (web `SegmentedToggle` icon / iconOnly) is open. Or: don't use it in Lyra yet.
+- MyUI PR oreydelman/MyUI#5 (branch `fix/day-selector-menu`, version 0.18.0) adds `EditDeleteButtons`, gives `SwipeToDelete` Lyra's red and text, and makes `DaySelector` a menu on every screen with Lyra's look.
+  - **Still to do:** merge #5, tag `v0.18.0` (the permission classifier asks Or for merges and tags), then bump Lyra.
+- Lyra branch `refactor/myui-day-swipe-actions` (stacked on #50), commit f76bdd21: DayDateSelector → `DaySelector`, SwipeableCard → `SwipeToDelete` (pass `className="swipeable-wrapper"`, which Lyra's card styles target), EditAndDeleteButtons → `EditDeleteButtons` (BudgetCard, AccountCardSkeleton).
+  - 72 scenes are pixel-identical. Swipe scene: `swipe.mjs`. Day scenes: `day` / `day-open` in `parity.mjs`.
+  - The account skeleton isn't screenshot-verified. Its disabled buttons now use the budget card's look: an outlined bin and a 4px gap.
+  - **Still to do:** bump to v0.18.0, run `npx npm@10 ci`, push, open the PR (base `refactor/myui-full-migration` until #50 merges).
+- Lyra's theme sets `MuiDatePicker` defaults that hide the day grid (meant for month pickers). Any MUI `DatePicker` in Lyra shows no days. MyUI's `DaySelector` now avoids this with `DesktopDatePicker`.
+- Next: the raw-MUI cleanup list below. Nothing is done yet.
+
 ## Inventory: Lyra components vs MyUI
 
 ### Has a MyUI equivalent, but MyUI must change first (Lyra is the baseline)

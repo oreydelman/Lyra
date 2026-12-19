@@ -9,6 +9,7 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
@@ -19,7 +20,11 @@ import { useTrendDeltaLabel } from '@/hooks/business/useTrendDeltaLabel';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { DASHBOARD_CARD_PADDING } from '@/pages/Overview/styles';
 import BarValueLabel from '@/pages/Overview/TopSpendingCategories/BarValueLabel';
+import CategoriesDonut from '@/pages/Overview/TopSpendingCategories/CategoriesDonut';
 import CategoryAxisTick from '@/pages/Overview/TopSpendingCategories/CategoryAxisTick';
+import ChartTypeSwitch, {
+  CategoriesChartType,
+} from '@/pages/Overview/TopSpendingCategories/ChartTypeSwitch';
 
 interface TopCategoriesContentProps {
   chartData: {
@@ -50,6 +55,7 @@ const TopCategoriesChart = ({
   viewAllUrl,
 }: TopCategoriesContentProps) => {
   const theme = useTheme();
+  const [chartType, setChartType] = useState<CategoriesChartType>('bar');
   const { t } = useTranslation('overview');
   const getCategoryName = useCategoryName();
   const getDeltaLabel = useTrendDeltaLabel();
@@ -117,9 +123,12 @@ const TopCategoriesChart = ({
             <Typography variant="h5" color="text.primary" sx={{ minWidth: 0 }}>
               {t('topSpendingCategories.title')}
             </Typography>
-            {viewAllUrl && (
-              <ViewAllLink to={viewAllUrl} label={t('topSpendingCategories.viewAll')} />
-            )}
+            <Row alignItems="center" columnGap={1.5}>
+              <ChartTypeSwitch value={chartType} onChange={setChartType} />
+              {viewAllUrl && (
+                <ViewAllLink to={viewAllUrl} label={t('topSpendingCategories.viewAll')} />
+              )}
+            </Row>
           </Row>
           <Box
             sx={{
@@ -130,40 +139,44 @@ const TopCategoriesChart = ({
               '& *:focus:not(:focus-visible)': { outline: 'none' },
             }}
           >
-            <ResponsiveContainer width="100%" height={'100%'} style={{ direction: 'ltr' }}>
-              <BarChart
-                layout="vertical"
-                data={dataset}
-                margin={{ top: 0, right: 64, bottom: 0, left: 0 }}
-                barCategoryGap="30%"
-              >
-                <XAxis type="number" hide />
-                <YAxis
-                  type="category"
-                  dataKey="name"
-                  width={84}
-                  tick={
-                    <CategoryAxisTick
-                      colors={dataset.map(entry => entry.color)}
-                      captions={captions}
-                    />
-                  }
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Bar
-                  dataKey="amount"
-                  maxBarSize={MAX_BAR_THICKNESS}
-                  fill={theme.palette.primary.main}
-                  radius={[0, 6, 6, 0]}
-                  activeBar={false}
-                  onClick={onBarClick ? handleBarClick : undefined}
-                  style={onBarClick ? { cursor: 'pointer' } : undefined}
+            {chartType === 'donut' ? (
+              <CategoriesDonut data={dataset} />
+            ) : (
+              <ResponsiveContainer width="100%" height={'100%'} style={{ direction: 'ltr' }}>
+                <BarChart
+                  layout="vertical"
+                  data={dataset}
+                  margin={{ top: 0, right: 64, bottom: 0, left: 0 }}
+                  barCategoryGap="30%"
                 >
-                  <LabelList dataKey="amount" content={<BarValueLabel />} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+                  <XAxis type="number" hide />
+                  <YAxis
+                    type="category"
+                    dataKey="name"
+                    width={84}
+                    tick={
+                      <CategoryAxisTick
+                        colors={dataset.map(entry => entry.color)}
+                        captions={captions}
+                      />
+                    }
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Bar
+                    dataKey="amount"
+                    maxBarSize={MAX_BAR_THICKNESS}
+                    fill={theme.palette.primary.main}
+                    radius={[0, 6, 6, 0]}
+                    activeBar={false}
+                    onClick={onBarClick ? handleBarClick : undefined}
+                    style={onBarClick ? { cursor: 'pointer' } : undefined}
+                  >
+                    <LabelList dataKey="amount" content={<BarValueLabel />} />
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            )}
           </Box>
           {isLoading && (
             <Fade in={isLoading}>

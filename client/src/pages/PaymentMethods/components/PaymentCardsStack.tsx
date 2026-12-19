@@ -38,7 +38,7 @@ const PaymentCardsStack = ({ cards, editPaymentMethod }: PaymentCardsStackProps)
     title: getPaymentMethodDisplayName(card, t),
     badge: card.isPrimary ? t('details.primary') : undefined,
     caption: describeCaption(card),
-    tone: card.type === 'Debit' ? 'neutral' : 'primary',
+    tone: card.isPrimary ? 'primary' : 'neutral',
     onClick: () => editPaymentMethod(card),
     action: (
       <Row alignItems="center" spacing={0.5}>

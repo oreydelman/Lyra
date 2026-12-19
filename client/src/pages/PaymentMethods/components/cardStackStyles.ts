@@ -7,8 +7,10 @@ const CARD_HEIGHT_PERCENT = 100 / CARD_ASPECT_RATIO;
 
 export const CARD_HEADER_HEIGHT = 28;
 
+export type CardTone = 'primary' | 'neutral';
+
 interface CardSurfaceOptions {
-  tone: 'primary' | 'neutral';
+  tone: CardTone;
   isFront: boolean;
   zIndex: number;
   isClickable: boolean;
@@ -51,9 +53,14 @@ export const getCardChipGlyphStyle = () => (theme: Theme) => ({
 export const getCardSurfaceStyle =
   ({ tone, isFront, zIndex, isClickable }: CardSurfaceOptions): SxProps<Theme> =>
   theme => {
-    const base = tone === 'primary' ? theme.palette.primary.main : theme.palette.grey[700];
-    const borderBase = tone === 'primary' ? theme.palette.primary.light : theme.palette.grey[400];
-    const glow = tone === 'primary' ? alpha(theme.palette.primary.main, 0.14) : 'transparent';
+    const isPrimary = tone === 'primary';
+    const slate = theme.palette.grey[900];
+    // The main card only hints at the theme purple; every other card stays a plain slate.
+    const background = isPrimary
+      ? `linear-gradient(140deg, ${theme.palette.grey[800]} 0%, ${darken(theme.palette.primary.main, 0.78)} 60%, ${slate} 100%)`
+      : `linear-gradient(140deg, ${theme.palette.grey[800]} 0%, ${slate} 100%)`;
+    const borderBase = isPrimary ? theme.palette.primary.light : theme.palette.grey[500];
+    const glow = isPrimary ? alpha(theme.palette.primary.main, 0.05) : 'transparent';
     const shadow = alpha(theme.palette.common.black, 0.4);
 
     return {
@@ -66,9 +73,9 @@ export const getCardSurfaceStyle =
       px: 1.75,
       pt: 1,
       color: theme.palette.common.white,
-      background: `linear-gradient(140deg, ${darken(base, 0.55)} 0%, ${darken(base, 0.8)} 55%, ${darken(base, 0.65)} 100%)`,
+      background,
       border: '1px solid',
-      borderColor: alpha(borderBase, 0.32),
+      borderColor: alpha(borderBase, isPrimary ? 0.3 : 0.22),
       borderRadius: '16px',
       boxShadow: [
         `0 -6px 14px ${shadow}`,

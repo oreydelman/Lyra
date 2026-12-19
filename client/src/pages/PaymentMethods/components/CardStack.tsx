@@ -5,6 +5,7 @@ import { KeyboardEvent, ReactNode } from 'react';
 
 import {
   CARD_HEADER_HEIGHT,
+  CardTone,
   getCardActionStyle,
   getCardCaptionStyle,
   getCardChipGlyphStyle,
@@ -19,7 +20,7 @@ export interface CardStackItem {
   badge?: string;
   caption?: ReactNode;
   action?: ReactNode;
-  tone?: 'primary' | 'neutral';
+  tone?: CardTone;
   onClick?: () => void;
 }
 

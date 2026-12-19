@@ -6,34 +6,22 @@ import PageLayout from '@/components/shared/layout/page/PageLayout';
 
 interface ManagementPageProps {
   title: string;
-  subtitle: string;
-  isSubtitleDesktopOnly?: boolean;
   children: ReactNode;
 }
 
-const ManagementPage = ({
-  title,
-  subtitle,
-  isSubtitleDesktopOnly = false,
-  children,
-}: ManagementPageProps) => (
+// The top bar already shows the title on desktop, so only phones get it in the page.
+const ManagementPage = ({ title, children }: ManagementPageProps) => (
   <PageLayout hasNaturalHeight>
-    <Column spacing={{ xs: 2.5, md: 3.5 }} sx={{ width: '100%', maxWidth: 880, pt: 0.5 }}>
-      <Column spacing={0.5}>
-        <Typography
-          component="h1"
-          sx={{ fontSize: { xs: '1.5rem', md: '1.75rem' }, fontWeight: 700 }}
-        >
-          {title}
-        </Typography>
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          sx={{ display: { xs: isSubtitleDesktopOnly ? 'none' : 'block', md: 'block' } }}
-        >
-          {subtitle}
-        </Typography>
-      </Column>
+    <Column
+      spacing={{ xs: 2.5, md: 3.5 }}
+      sx={{ width: '100%', maxWidth: 880, mx: 'auto', pt: 0.5 }}
+    >
+      <Typography
+        component="h1"
+        sx={{ display: { xs: 'block', md: 'none' }, fontSize: '1.5rem', fontWeight: 700 }}
+      >
+        {title}
+      </Typography>
       {children}
     </Column>
   </PageLayout>

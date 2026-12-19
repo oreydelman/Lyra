@@ -41,6 +41,5 @@
     "deleteError": "Failed to delete account"
   },
   "newAccount": "New account",
-  "singleAccountHint": "This is where your balance starts from. You can add more accounts, like savings or a dollar account.",
-  "subtitle": "The accounts your balance starts from"
+  "singleAccountHint": "This is where your balance starts from. You can add more accounts, like savings or a dollar account."
 }

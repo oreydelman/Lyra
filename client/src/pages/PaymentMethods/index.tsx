@@ -19,7 +19,7 @@ const PaymentMethodsPage = () => {
   const closeEditDialog = () => setSelectedPaymentMethod(undefined);
 
   return (
-    <ManagementPage title={t('pageTitle')} subtitle={t('subtitle')}>
+    <ManagementPage title={t('pageTitle')}>
       <PaymentMethodsPageContent
         selectPaymentMethod={setSelectedPaymentMethod}
         openCreateDialog={openCreateDialog}

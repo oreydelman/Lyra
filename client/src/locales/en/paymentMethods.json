@@ -55,7 +55,6 @@
     "deleteError": "Failed to delete payment method"
   },
   "billingDayLabel": "Billing day {{day}}",
-  "subtitle": "The cards and accounts you pay with",
   "addInGroup": {
     "cards": "New card",
     "banking": "Transfer or checks",

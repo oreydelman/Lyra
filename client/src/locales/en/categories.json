@@ -89,7 +89,6 @@
     "Expense": "No expense categories yet. Add the first one to organize your spending.",
     "Income": "No income categories yet. Add the first one to organize your income."
   },
-  "subtitle": "The categories you sort transactions into",
   "sections": {
     "Expense": "Expenses",
     "Income": "Income"

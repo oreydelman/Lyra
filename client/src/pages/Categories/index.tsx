@@ -19,7 +19,7 @@ const Categories = () => {
   const closeEditDialog = () => setSelectedCategory(undefined);
 
   return (
-    <ManagementPage title={t('pageTitle')} subtitle={t('subtitle')}>
+    <ManagementPage title={t('pageTitle')}>
       <CategoriesPageContent
         selectCategory={setSelectedCategory}
         openCreateDialog={setCreateType}

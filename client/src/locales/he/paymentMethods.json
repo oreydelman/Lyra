@@ -55,7 +55,6 @@
     "deleteError": "מחיקת אמצעי התשלום נכשלה"
   },
   "billingDayLabel": "יום חיוב {{day}}",
-  "subtitle": "הכרטיסים והחשבונות שאיתם אתה משלם",
   "addInGroup": {
     "cards": "כרטיס חדש",
     "banking": "העברה או שיקים",

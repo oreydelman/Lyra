@@ -19,7 +19,7 @@ const Accounts = () => {
   const closeEditDialog = () => setSelectedAccount(undefined);
 
   return (
-    <ManagementPage title={t('pageTitle')} subtitle={t('subtitle')} isSubtitleDesktopOnly>
+    <ManagementPage title={t('pageTitle')}>
       <AccountsPageContent selectAccount={setSelectedAccount} openCreateDialog={openCreateDialog} />
       <AccountsDialogManager
         isCreateOpen={isCreateDialogOpen}

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import { API_ROUTES } from '@/constants/Routes';
-import { usePendingDelete } from '@/hooks/common/usePendingDelete';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useCategories } from '@/hooks/entities/useCategories';
 import EditTransactionDialog from '@/pages/Transactions/components/EditTransactionDialog';
@@ -21,11 +20,15 @@ interface TransactionDialogsProps {
 
 const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: TransactionDialogsProps) => {
   const { t } = useTranslation('transactions');
-  const { selectedTransaction, setSelectedTransaction, transactionAction, setTransactionAction } =
-    useTransactionPageData();
+  const {
+    selectedTransaction,
+    setSelectedTransaction,
+    transactionAction,
+    setTransactionAction,
+    pendingDelete: { pendingDelete, triggerDelete, undoDelete, onExpire },
+  } = useTransactionPageData();
   const { accounts } = useAccounts();
   const { categories } = useCategories();
-  const { pendingDelete, triggerDelete, undoDelete, onExpire } = usePendingDelete();
 
   const hasSelectedTransaction = !!selectedTransaction;
   const isEditOpen = hasSelectedTransaction && transactionAction === 'edit';

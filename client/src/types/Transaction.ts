@@ -31,6 +31,7 @@ export interface TransactionDto {
   frequency?: RecurringFrequency;
   templateId?: string;
   isVirtual?: boolean;
+  isPendingDelete?: boolean;
   isAwaitingApproval?: boolean;
   belongToPreviousMonth?: boolean;
   attachments?: AttachmentDto[];

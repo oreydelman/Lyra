@@ -250,7 +250,7 @@
     "deleteSuccess": "Transaction deleted successfully",
     "deleteError": "Failed to delete transaction",
     "transactionDeleted": "Transaction deleted",
-    "cannotDeleteVirtual": "This occurrence hasn't happened yet. To stop the series, edit the recurring transaction and choose \"This and future transactions\". Otherwise, wait until it occurs."
+    "cannotDeleteVirtual": "This payment hasn't happened yet, so it can't be deleted. Once it happens, delete it and choose \"This and future transactions\" to stop the series."
   },
   "deleteRecurring": {
     "title": "Delete Recurring Transaction",

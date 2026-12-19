@@ -32,7 +32,10 @@ const TransactionTableRow = ({ transaction, columns }: TransactionTableRowProps)
   const showPaymentMethod = hasMultiplePaymentMethods && !!row.paymentMethodName;
 
   return (
-    <TableRow onClick={row.editTransaction} sx={getRowStyle(row.needsReview, isTodayTransaction)}>
+    <TableRow
+      onClick={row.clickRow}
+      sx={getRowStyle(row.needsReview, isTodayTransaction, row.isPendingDelete)}
+    >
       <TableCell>
         <Row alignItems="center" spacing={1.5} minWidth={0}>
           <TransactionCategoryIcon Icon={row.Icon} color={row.iconColor} />
@@ -100,8 +103,11 @@ const TransactionTableRow = ({ transaction, columns }: TransactionTableRowProps)
       <TableCell>
         <TransactionRowActions
           transaction={transaction}
+          isPendingDelete={row.isPendingDelete}
+          canUndoDelete={row.canUndoDelete}
           onEdit={row.editTransaction}
           onDelete={row.deleteTransaction}
+          onUndoDelete={row.undoDelete}
         />
       </TableCell>
     </TableRow>

@@ -1,4 +1,5 @@
 import { Paper, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 import AwaitingApprovalChip from '@/components/features/bills/AwaitingApprovalChip';
 import Column from '@/components/shared/layout/containers/Column';
@@ -26,12 +27,16 @@ interface TransactionCardProps {
 }
 
 const TransactionCard = ({ transaction, columns }: TransactionCardProps) => {
+  const { t } = useTranslation('transactions');
   const row = useTransactionRow(transaction);
   const isTodayTransaction = isToday(getTransactionDisplayDate(transaction));
 
   return (
     <SwipeableCard onDelete={row.deleteTransaction} minHeight={CARD_HEIGHT}>
-      <Paper onClick={row.editTransaction} sx={getCardStyle(row.needsReview, isTodayTransaction)}>
+      <Paper
+        onClick={row.clickRow}
+        sx={getCardStyle(row.needsReview, isTodayTransaction, row.isPendingDelete)}
+      >
         <TransactionCategoryIcon Icon={row.Icon} color={row.iconColor} />
         <Column flex={1} minWidth={0}>
           <Row alignItems="center" spacing={1} minWidth={0}>
@@ -57,6 +62,11 @@ const TransactionCard = ({ transaction, columns }: TransactionCardProps) => {
           color={row.amountColor}
           sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
         />
+        {row.canUndoDelete && (
+          <Typography className="undo-label" variant="body2" fontWeight={600} color="primary">
+            {t('common:buttons.undo')}
+          </Typography>
+        )}
       </Paper>
     </SwipeableCard>
   );

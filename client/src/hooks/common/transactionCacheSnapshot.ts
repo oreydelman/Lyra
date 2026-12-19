@@ -6,43 +6,82 @@ import { ExpandedTransactionDto, TransactionDto } from '@/types/Transaction';
 
 type TransactionsResponse = ApiResponse<{ data: TransactionDto[]; pagination?: PaginationMeta }>;
 
-type CacheSnapshot = [readonly unknown[], TransactionsResponse | undefined][];
+type TransactionsPage = { data: TransactionDto[] };
 
-export const removeTransactionFromCache = (queryClient: QueryClient, transactionId: string) => {
+// The phone list keeps its pages next to their params instead of wrapping them in an ApiResponse.
+type InfiniteTransactions = { pages: TransactionsPage[]; pageParams: unknown[] };
+
+type CachedList = TransactionsResponse | InfiniteTransactions | undefined;
+
+type CacheSnapshot = [readonly unknown[], CachedList][];
+
+// The transactions page shows the row grayed out until the delete lands; every other list drops it.
+export const markTransactionPendingDelete = (queryClient: QueryClient, transactionId: string) => {
   const snapshot: CacheSnapshot = [];
-  const queries = queryClient.getQueriesData<TransactionsResponse>({
+  const queries = queryClient.getQueriesData<CachedList>({
     queryKey: queryKeys.allTransactions(),
   });
 
-  for (const [key, response] of queries) {
-    snapshot.push([key, response ? structuredClone(response) : undefined]);
+  for (const [key, cached] of queries) {
+    snapshot.push([key, cached ? structuredClone(cached) : undefined]);
 
-    if (Array.isArray(response?.data?.data)) {
-      queryClient.setQueryData(key, withoutTransaction(response, transactionId));
+    const update = isTransactionsPageKey(key) ? markRows : removeRows;
+
+    if (isInfiniteList(cached)) {
+      queryClient.setQueryData(key, updateInfiniteList(cached, update, transactionId));
+    } else if (isPagedList(cached)) {
+      queryClient.setQueryData(key, updatePagedList(cached, update, transactionId));
     }
   }
 
-  return () => snapshot.forEach(([key, response]) => queryClient.setQueryData(key, response));
+  return () => snapshot.forEach(([key, cached]) => queryClient.setQueryData(key, cached));
 };
 
-const withoutTransaction = (
+// Keys are ['transactions', filters] for the table and ['transactions', 'infinite', filters] for the phone list.
+const isTransactionsPageKey = (key: readonly unknown[]) =>
+  key[1] === 'infinite' || (typeof key[1] === 'object' && key[1] !== null);
+
+const isInfiniteList = (cached: CachedList): cached is InfiniteTransactions =>
+  Array.isArray((cached as InfiniteTransactions | undefined)?.pages);
+
+const isPagedList = (cached: CachedList): cached is TransactionsResponse =>
+  Array.isArray((cached as TransactionsResponse | undefined)?.data?.data);
+
+const isRow = (row: TransactionDto, transactionId: string) =>
+  row._id === transactionId || (row as ExpandedTransactionDto).originalId === transactionId;
+
+const markRows = (rows: TransactionDto[], transactionId: string) =>
+  rows.map(row => (isRow(row, transactionId) ? { ...row, isPendingDelete: true } : row));
+
+const removeRows = (rows: TransactionDto[], transactionId: string) =>
+  rows.filter(row => !isRow(row, transactionId));
+
+const updatePagedList = (
   response: TransactionsResponse,
+  update: (rows: TransactionDto[], transactionId: string) => TransactionDto[],
   transactionId: string
 ): TransactionsResponse => {
-  const { data: transactions, pagination } = response.data;
+  const { data: rows, pagination } = response.data;
+  const updated = update(rows, transactionId);
+  const removedCount = rows.length - updated.length;
 
   return {
     ...response,
     data: {
       ...response.data,
-      data: transactions.filter(
-        transaction =>
-          transaction._id !== transactionId &&
-          (transaction as ExpandedTransactionDto).originalId !== transactionId
-      ),
+      data: updated,
       pagination: pagination
-        ? { ...pagination, total: Math.max(0, pagination.total - 1) }
+        ? { ...pagination, total: Math.max(0, pagination.total - removedCount) }
         : undefined,
     },
   };
 };
+
+const updateInfiniteList = (
+  cached: InfiniteTransactions,
+  update: (rows: TransactionDto[], transactionId: string) => TransactionDto[],
+  transactionId: string
+): InfiniteTransactions => ({
+  ...cached,
+  pages: cached.pages.map(page => ({ ...page, data: update(page.data, transactionId) })),
+});

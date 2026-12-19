@@ -4,6 +4,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
 
 import { useDebouncedValue } from '@/hooks/common/useDebouncedValue';
+import { usePendingDelete } from '@/hooks/common/usePendingDelete';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
@@ -73,6 +74,7 @@ interface SelectedTransactionContextValue {
   setTransactionAction: (action?: TransactionAction) => void;
   isDetailsShown: boolean;
   toggleDetails: () => void;
+  pendingDelete: ReturnType<typeof usePendingDelete>;
 }
 
 const SelectedTransactionContext = createContext<SelectedTransactionContextValue | undefined>(
@@ -101,6 +103,7 @@ export const TransactionPageDataProvider = ({ children }: { children: ReactNode 
   const [selectedTransaction, setSelectedTransaction] = useState<ExpandedTransactionDto>();
   const [transactionAction, setTransactionAction] = useState<TransactionAction>();
   const { isDetailsShown, toggleDetails } = useTransactionDetailsPreference();
+  const pendingDelete = usePendingDelete();
 
   useEffect(() => {
     if (categories.length === 0 || selectedCategoryIds.length === 0) {
@@ -202,6 +205,7 @@ export const TransactionPageDataProvider = ({ children }: { children: ReactNode 
         setTransactionAction,
         isDetailsShown,
         toggleDetails,
+        pendingDelete,
       }}
     >
       {children}

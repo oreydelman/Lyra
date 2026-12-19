@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import api from '@/api/axios';
 import { queryKeys } from '@/constants/queryKeys';
-import { removeTransactionFromCache } from '@/hooks/common/transactionCacheSnapshot';
+import { markTransactionPendingDelete } from '@/hooks/common/transactionCacheSnapshot';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
 // Plain data rather than a callback, so a closing page can send the very same request.
@@ -27,6 +27,7 @@ export const useDeleteSender = (pendingRef: RefObject<PendingDelete | null>) => 
   const sendingCountRef = useRef(0);
   // Deleted rows the cached lists have not been refetched without yet.
   const hiddenIdsRef = useRef(new Set<string>());
+  const inFlightRef = useRef(new Set<Promise<void>>());
 
   // The server still holds every unsent delete, so refetching now would bring those rows back.
   const refreshWhenAllSent = useCallback(async () => {
@@ -45,12 +46,12 @@ export const useDeleteSender = (pendingRef: RefObject<PendingDelete | null>) => 
     // The restored snapshot predates the newer deletes, so their rows need hiding again.
     hiddenIdsRef.current.delete(failed.transactionId);
     const stillDeletedIds = [...hiddenIdsRef.current, pendingRef.current?.transactionId];
-    stillDeletedIds.forEach(id => id && removeTransactionFromCache(queryClient, id));
+    stillDeletedIds.forEach(id => id && markTransactionPendingDelete(queryClient, id));
 
     alertError(t('messages.deleteError'));
   };
 
-  const sendDelete = async (pending: PendingDelete) => {
+  const deleteAndRefresh = async (pending: PendingDelete) => {
     sendingCountRef.current += 1;
     hiddenIdsRef.current.add(pending.transactionId);
 
@@ -67,6 +68,14 @@ export const useDeleteSender = (pendingRef: RefObject<PendingDelete | null>) => 
     await refreshWhenAllSent();
   };
 
+  const sendDelete = (pending: PendingDelete) => {
+    const sending = deleteAndRefresh(pending).finally(() => inFlightRef.current.delete(sending));
+
+    inFlightRef.current.add(sending);
+
+    return sending;
+  };
+
   // Stable identity, so an effect can send on unmount without re-running on every render.
   const sendDeleteRef = useRef(sendDelete);
 
@@ -75,11 +84,16 @@ export const useDeleteSender = (pendingRef: RefObject<PendingDelete | null>) => 
   });
 
   const sendLatestDelete = useCallback(
-    (pending: PendingDelete) => void sendDeleteRef.current(pending),
+    (pending: PendingDelete) => sendDeleteRef.current(pending),
     []
   );
 
-  return { sendDelete: sendLatestDelete, refreshWhenAllSent };
+  const waitForSent = useCallback(
+    async () => void (await Promise.all([...inFlightRef.current])),
+    []
+  );
+
+  return { sendDelete: sendLatestDelete, refreshWhenAllSent, waitForSent };
 };
 
 const invalidateAfterDelete = (queryClient: QueryClient) =>
@@ -89,4 +103,6 @@ const invalidateAfterDelete = (queryClient: QueryClient) =>
     queryClient.invalidateQueries({ queryKey: queryKeys.quickChips() }),
     queryClient.invalidateQueries({ queryKey: queryKeys.categories() }),
     queryClient.invalidateQueries({ queryKey: queryKeys.accounts() }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.allGoals() }),
+    queryClient.invalidateQueries({ queryKey: queryKeys.storageUsage() }),
   ]);

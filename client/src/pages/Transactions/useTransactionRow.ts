@@ -17,7 +17,11 @@ export const useTransactionRow = (transaction: ExpandedTransactionDto) => {
   const { t: tAccounts } = useTranslation('accounts');
   const { t: tPaymentMethods } = useTranslation('paymentMethods');
   const getCategoryName = useCategoryName();
-  const { setSelectedTransaction, setTransactionAction } = useTransactionPageData();
+  const {
+    setSelectedTransaction,
+    setTransactionAction,
+    pendingDelete: { pendingDelete, undoDelete },
+  } = useTransactionPageData();
   const { alertError } = useSnackbar();
   const isTransfer = transaction.type === 'Transfer';
   const categoryIcon = transaction.category?.icon;
@@ -31,7 +35,23 @@ export const useTransactionRow = (transaction: ExpandedTransactionDto) => {
     setTransactionAction('edit');
   };
 
+  const isPendingDelete = !!transaction.isPendingDelete;
+  // A row whose delete was already sent stays grayed out until the list refreshes, but cannot be undone.
+  const canUndoDelete = pendingDelete?.transactionId === (transaction.originalId ?? transaction._id);
+
+  const clickRow = () => {
+    if (!isPendingDelete) {
+      editTransaction();
+    } else if (canUndoDelete) {
+      undoDelete();
+    }
+  };
+
   const deleteTransaction = () => {
+    if (isPendingDelete) {
+      return;
+    }
+
     if (transaction.isVirtual) {
       alertError(t('messages.cannotDeleteVirtual'));
       return;
@@ -53,6 +73,10 @@ export const useTransactionRow = (transaction: ExpandedTransactionDto) => {
     paymentMethodName: getPaymentMethodDisplayName(transaction.paymentMethod, tPaymentMethods),
     amountColor: isTransfer ? 'text.primary' : getTransactionAmountColor(transaction),
     needsReview: isTransactionNeedsReview(transaction),
+    isPendingDelete,
+    canUndoDelete,
+    clickRow,
+    undoDelete,
     editTransaction,
     deleteTransaction,
   };

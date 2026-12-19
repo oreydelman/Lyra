@@ -55,16 +55,14 @@ export const getStageRowStyle: SxProps<Theme> = {
   pr: { xs: 0, md: scaled(STAGE.phoneInlineEndOffset) },
 };
 
-export const getAnchorStyle = (isClickable: boolean): SxProps<Theme> => ({
+export const getAnchorStyle: SxProps<Theme> = {
   position: 'relative',
   flexShrink: 0,
   width: scaled(PHONE.width),
   height: scaled(PHONE.height),
   perspective: { xs: '700px', md: '1200px' },
   perspectiveOrigin: '50% 30%',
-  cursor: isClickable ? 'pointer' : 'default',
-  WebkitTapHighlightColor: 'transparent',
-});
+};
 
 const GLOW_CENTER_SHARE = 0.35;
 

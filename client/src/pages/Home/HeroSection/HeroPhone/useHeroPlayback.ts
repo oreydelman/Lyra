@@ -15,7 +15,7 @@ import {
 import { getFlightPath } from '@/pages/Home/HeroSection/HeroPhone/phoneGeometry';
 import {
   isCompactViewport,
-  observeWhenVisible,
+  observeEachEntrance,
   prefersReducedMotion,
   waitForPageLoad,
 } from '@/pages/Home/HeroSection/HeroPhone/playbackEnvironment';
@@ -124,20 +124,23 @@ const useHeroPlayback = ({ sectionRef, isRtl }: HeroPlaybackOptions): HeroPlayba
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const isArmed = playback.mode === 'armed';
+  const isAnimated = playback.mode !== 'static';
+  const playRef = useRef(play);
+  playRef.current = play;
 
+  // `play` is read through a ref: a language switch changes it, and observing again would restart the story.
   useEffect(() => {
     const section = sectionRef.current;
 
-    if (!isArmed || !section) {
+    if (!isAnimated || !section) {
       return;
     }
 
     let isCancelled = false;
-    const stopObserving = observeWhenVisible(section, VISIBLE_SHARE_TO_START, () => {
+    const stopObserving = observeEachEntrance(section, VISIBLE_SHARE_TO_START, () => {
       void waitForPageLoad().then(() => {
         if (!isCancelled) {
-          play();
+          playRef.current();
         }
       });
     });
@@ -146,7 +149,7 @@ const useHeroPlayback = ({ sectionRef, isRtl }: HeroPlaybackOptions): HeroPlayba
       isCancelled = true;
       stopObserving();
     };
-  }, [isArmed, play, sectionRef]);
+  }, [isAnimated, sectionRef]);
 
   useEffect(() => stopLoop, [stopLoop]);
 
@@ -161,7 +164,7 @@ const useHeroPlayback = ({ sectionRef, isRtl }: HeroPlaybackOptions): HeroPlayba
   return {
     binders,
     landedCount: playback.landedCount,
-    isAnimated: playback.mode !== 'static',
+    isAnimated,
     isFinished: playback.mode === 'static' || playback.mode === 'finished',
     replay,
   };

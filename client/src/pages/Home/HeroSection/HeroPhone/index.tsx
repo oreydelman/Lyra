@@ -1,7 +1,7 @@
 import { Box, useTheme } from '@mui/material';
+import { useIsSmallScreen, useTilt } from '@oreydelman/myui/hooks';
 import { Row } from '@oreydelman/myui/layout';
-import { motion } from 'framer-motion';
-import { type RefObject, useRef } from 'react';
+import { type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import DemoCaption from '@/pages/Home/HeroSection/HeroPhone/DemoCaption';
@@ -20,7 +20,6 @@ import {
   getVisualStyle,
 } from '@/pages/Home/HeroSection/HeroPhone/styles';
 import useHeroPlayback from '@/pages/Home/HeroSection/HeroPhone/useHeroPlayback';
-import useMouseParallax from '@/pages/Home/HeroSection/HeroPhone/useMouseParallax';
 
 interface HeroPhoneProps {
   sectionRef: RefObject<HTMLElement | null>;
@@ -28,15 +27,15 @@ interface HeroPhoneProps {
 
 const PRESERVE_3D = { position: 'absolute', inset: 0, transformStyle: 'preserve-3d' } as const;
 
-// Layers, outside in: perspective anchor → scale rig → pointer parallax → resting tilt →
+// Layers, outside in: perspective anchor → scale rig → hover tilt → resting tilt →
 // landing bump. The flying cards share the bump layer so they live in the phone's 3D space.
 const HeroPhone = ({ sectionRef }: HeroPhoneProps) => {
   const theme = useTheme();
   const { i18n } = useTranslation('home');
   const isRtl = i18n.dir() === 'rtl';
-  const anchorRef = useRef<HTMLDivElement>(null);
   const { binders, landedCount, isAnimated, isFinished, replay } = useHeroPlayback({ sectionRef, isRtl });
-  const parallax = useMouseParallax(anchorRef);
+  // Touch is left to the page so the hero still scrolls; phones get no tilt at all.
+  const hoverTiltRef = useTilt({ hoverScope: 'element', isDraggable: false, isDisabled: useIsSmallScreen() });
 
   return (
     <Box sx={getVisualStyle}>
@@ -44,9 +43,9 @@ const HeroPhone = ({ sectionRef }: HeroPhoneProps) => {
       <Box ref={binders.bindNode('sceneRedGlow')} aria-hidden="true" sx={getRedGlowStyle(theme)} />
       <Box sx={getStageStyle}>
         <Row sx={getStageRowStyle}>
-          <Box ref={anchorRef} sx={getAnchorStyle(isAnimated)} onClick={replay}>
+          <Box sx={getAnchorStyle}>
             <Box sx={getRigStyle}>
-              <motion.div style={{ ...PRESERVE_3D, rotateX: parallax.rotateX, rotateY: parallax.rotateY }}>
+              <Box ref={hoverTiltRef} sx={PRESERVE_3D}>
                 <Box sx={getTiltStyle(isRtl)}>
                   <Box ref={binders.bindNode('bumpLayer')} sx={getFillLayerStyle}>
                     <PhoneBody>
@@ -55,7 +54,7 @@ const HeroPhone = ({ sectionRef }: HeroPhoneProps) => {
                     <FlyingNotifications binders={binders} isRtl={isRtl} />
                   </Box>
                 </Box>
-              </motion.div>
+              </Box>
             </Box>
           </Box>
         </Row>

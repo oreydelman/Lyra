@@ -1,5 +1,5 @@
 import lyraIcon from '@/assets/lyraIconNoBg.webp';
 
-const LyraCardMark = () => <img src={lyraIcon} alt="" width={40} height={40} />;
+const LyraCardMark = () => <img src={lyraIcon} alt="" width={30} height={30} />;
 
 export default LyraCardMark;

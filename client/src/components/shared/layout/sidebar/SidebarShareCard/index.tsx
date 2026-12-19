@@ -9,6 +9,7 @@ import api from '@/api/axios';
 import Row from '@/components/shared/layout/containers/Row';
 import { LYRA_PUBLIC_URL } from '@/constants/app';
 import { API_ROUTES } from '@/constants/Routes';
+import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { ShareMethod } from '@/types/Admin';
@@ -22,6 +23,7 @@ const SidebarShareCard = () => {
   const { expanded } = useSidebar();
   const { user } = useAuth();
   const { alertSuccess } = useSnackbar();
+  const isSmallScreen = useIsSmallScreen();
 
   if (!expanded) {
     return null;
@@ -58,20 +60,17 @@ const SidebarShareCard = () => {
   };
 
   const getButtonStyle = (color: string, isNeutral = false) => ({
-    flex: 1,
+    flex: isSmallScreen ? 'none' : 1,
+    width: isSmallScreen ? 34 : undefined,
     borderRadius: '8px',
-    padding: '8px 0',
-    backgroundColor: isNeutral
-      ? alpha(theme.palette.text.secondary, 0.08)
-      : alpha(color, 0.12),
+    padding: isSmallScreen ? '6px 0' : '8px 0',
+    backgroundColor: isNeutral ? alpha(theme.palette.text.secondary, 0.08) : alpha(color, 0.12),
     border: isNeutral
       ? `0.5px solid ${alpha(theme.palette.text.secondary, 0.15)}`
       : `0.5px solid ${alpha(color, 0.25)}`,
     color: isNeutral ? theme.palette.text.secondary : color,
     '&:hover': {
-      backgroundColor: isNeutral
-        ? alpha(theme.palette.text.secondary, 0.14)
-        : alpha(color, 0.2),
+      backgroundColor: isNeutral ? alpha(theme.palette.text.secondary, 0.14) : alpha(color, 0.2),
     },
   });
 
@@ -79,7 +78,11 @@ const SidebarShareCard = () => {
     <Box
       sx={{
         margin: '8px 12px 0',
-        padding: '10px',
+        padding: isSmallScreen ? '6px 10px' : '10px',
+        display: isSmallScreen ? 'flex' : undefined,
+        alignItems: isSmallScreen ? 'center' : undefined,
+        justifyContent: isSmallScreen ? 'space-between' : undefined,
+        gap: 1,
         borderRadius: '12px',
         backgroundColor: 'action.selected',
       }}
@@ -89,7 +92,7 @@ const SidebarShareCard = () => {
         sx={{
           fontWeight: 600,
           display: 'block',
-          marginBottom: '8px',
+          marginBottom: isSmallScreen ? 0 : '8px',
           color: 'text.primary',
         }}
       >

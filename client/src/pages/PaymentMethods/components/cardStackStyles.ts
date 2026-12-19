@@ -43,11 +43,42 @@ export const getCardActionStyle = () => (theme: Theme) => ({
 });
 
 export const getCardChipGlyphStyle = () => (theme: Theme) => ({
-  width: 40,
-  height: 30,
+  width: 32,
+  height: 24,
   borderRadius: '6px',
   background: `linear-gradient(135deg, ${lighten(theme.palette.warning.light, 0.5)}, ${darken(theme.palette.warning.main, 0.15)})`,
   boxShadow: `inset 0 0 0 1px ${alpha(theme.palette.common.black, 0.25)}`,
+});
+
+export const getCardContactlessStyle = () => (theme: Theme) => ({
+  fontSize: 22,
+  color: alpha(theme.palette.common.white, 0.75),
+});
+
+export const getCardFaceStyle = () => ({
+  position: 'absolute',
+  insetInline: 16,
+  insetBlockStart: 40,
+  insetBlockEnd: 12,
+  justifyContent: 'space-between',
+});
+
+export const getCardDotGroupStyle = () => ({ display: 'flex', gap: '4px' });
+
+export const getCardDotStyle = () => (theme: Theme) => ({
+  width: 5,
+  height: 5,
+  borderRadius: '50%',
+  backgroundColor: alpha(theme.palette.common.white, 0.8),
+});
+
+export const getCardDigitsStyle = () => (theme: Theme) => ({
+  fontSize: '0.95rem',
+  fontWeight: 600,
+  letterSpacing: 2,
+  lineHeight: 1,
+  color: alpha(theme.palette.common.white, 0.9),
+  textShadow: `0 1px 1px ${alpha(theme.palette.common.black, 0.5)}`,
 });
 
 export const getCardSurfaceStyle =

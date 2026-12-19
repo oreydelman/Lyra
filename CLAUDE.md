@@ -111,6 +111,12 @@ Never wrap service calls in try/catch inside controllers — global error middle
 ---
 
 
+## Model Changes (MongoDB)
+
+Never add, rename or remove a field or index on a model without flagging it first and getting a yes. Say in plain words what the field is, why it is needed, what old documents will do without it (backfill or fallback), and what the option without it would cost. Do not decide it as part of a bug fix.
+
+---
+
 ## Event Collections (MongoDB)
 
 Every model that stores events must be classified as one of:

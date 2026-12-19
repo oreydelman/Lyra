@@ -40,6 +40,7 @@ interface BarClickPayload {
 }
 
 const ROW_HEIGHT = 44;
+const MAX_BAR_THICKNESS = 28;
 
 const TopCategoriesChart = ({
   chartData,
@@ -141,12 +142,18 @@ const TopCategoriesChart = ({
                   type="category"
                   dataKey="name"
                   width={84}
-                  tick={<CategoryAxisTick colors={dataset.map(entry => entry.color)} captions={captions} />}
+                  tick={
+                    <CategoryAxisTick
+                      colors={dataset.map(entry => entry.color)}
+                      captions={captions}
+                    />
+                  }
                   axisLine={false}
                   tickLine={false}
                 />
                 <Bar
                   dataKey="amount"
+                  maxBarSize={MAX_BAR_THICKNESS}
                   fill={theme.palette.primary.main}
                   radius={[0, 6, 6, 0]}
                   activeBar={false}

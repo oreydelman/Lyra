@@ -1,15 +1,11 @@
 export const COMPACT_VIEWPORT_QUERY = '(max-width: 899.95px)';
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 const VISIBILITY_THRESHOLDS = Array.from({ length: 21 }, (_, index) => index / 20);
 
 export const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY).matches;
 
 export const isCompactViewport = () => window.matchMedia(COMPACT_VIEWPORT_QUERY).matches;
-
-export const canFollowPointer = () =>
-  window.matchMedia(FINE_POINTER_QUERY).matches && !prefersReducedMotion();
 
 const waitForTwoFrames = (resolve: () => void) => {
   requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
@@ -36,14 +32,23 @@ const getVisibleShare = (entry: IntersectionObserverEntry) => {
   return reachableHeight > 0 ? visibleHeight / reachableHeight : 0;
 };
 
-export const observeWhenVisible = (element: Element, share: number, onVisible: () => void) => {
+// Calls `onEnter` the first time the element is visible enough, and again each time it comes back
+// after leaving the screen completely, so a small scroll does not restart it.
+export const observeEachEntrance = (element: Element, share: number, onEnter: () => void) => {
+  let isAway = true;
   const observer = new IntersectionObserver(
     entries => {
-      const isVisibleEnough = entries.some(entry => getVisibleShare(entry) >= share);
+      const entry = entries[entries.length - 1];
 
-      if (isVisibleEnough) {
-        observer.disconnect();
-        onVisible();
+      if (!entry.isIntersecting) {
+        isAway = true;
+
+        return;
+      }
+
+      if (isAway && getVisibleShare(entry) >= share) {
+        isAway = false;
+        onEnter();
       }
     },
     { threshold: VISIBILITY_THRESHOLDS },

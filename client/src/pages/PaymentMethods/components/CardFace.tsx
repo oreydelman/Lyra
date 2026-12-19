@@ -1,4 +1,3 @@
-import ContactlessOutlinedIcon from '@mui/icons-material/ContactlessOutlined';
 import { Box, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
@@ -7,8 +6,10 @@ import CardNumber from '@/pages/PaymentMethods/components/CardNumber';
 import {
   getCardChipGlyphStyle,
   getCardContactlessStyle,
+  getCardDetailStyle,
   getCardFaceStyle,
 } from '@/pages/PaymentMethods/components/cardStackStyles';
+import ContactlessMark from '@/pages/PaymentMethods/components/ContactlessMark';
 
 interface CardFaceProps {
   lastDigits?: string;
@@ -18,13 +19,13 @@ interface CardFaceProps {
 
 const CardFace = ({ lastDigits, detail, mark }: CardFaceProps) => (
   <Column sx={getCardFaceStyle()}>
-    <Row alignItems="center" spacing={1.25} dir="ltr" aria-hidden>
+    <Row alignItems="center" dir="ltr" aria-hidden sx={{ gap: '2.6cqw' }}>
       <Box sx={getCardChipGlyphStyle()} />
-      <ContactlessOutlinedIcon sx={getCardContactlessStyle()} />
+      <ContactlessMark sx={getCardContactlessStyle()} />
     </Row>
-    <CardNumber lastDigits={lastDigits} />
+    {lastDigits && <CardNumber lastDigits={lastDigits} />}
     <Row alignItems="flex-end" justifyContent="space-between">
-      <Typography variant="caption" noWrap sx={{ minWidth: 0, opacity: 0.8 }}>
+      <Typography component="span" sx={getCardDetailStyle()}>
         {detail}
       </Typography>
       {mark && (

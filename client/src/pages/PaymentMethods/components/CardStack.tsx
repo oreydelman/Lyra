@@ -83,8 +83,9 @@ const CardStack = ({ items, mark, sx }: CardStackProps) => (
             <CardFace lastDigits={item.lastDigits} detail={item.detail} mark={mark} />
           ) : (
             <Typography component="div" variant="caption" noWrap sx={getCardCaptionStyle()}>
-              <span dir="ltr">•••• {item.lastDigits ?? '••••'}</span>
-              {item.detail ? ` · ${item.detail}` : null}
+              {item.lastDigits && <span dir="ltr">•••• {item.lastDigits}</span>}
+              {item.lastDigits && item.detail ? ' · ' : null}
+              {item.detail}
             </Typography>
           )}
         </Box>

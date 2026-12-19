@@ -1,5 +1,6 @@
 {
   "pageTitle": "לוח בקרה פיננסי",
+
   "general": {
     "balance": "יתרה",
     "income": "הכנסות",
@@ -8,15 +9,18 @@
     "projectedBalance": "יתרה צפויה",
     "asOf": "נכון ל"
   },
+
   "projectedBreakdown": {
     "currentBalance": "יתרה נוכחית",
     "expectedIncome": "הכנסות צפויות",
     "expectedExpenses": "הוצאות צפויות",
     "projected": "יתרה צפויה"
   },
+
   "dateSelector": {
     "placeholder": "בחירת חודש"
   },
+
   "accountSelector": {
     "placeholder": "בחירת חשבון"
   },
@@ -35,18 +39,9 @@
       "subscription": "מנוי"
     },
     "variableChips": {
-      "coffee": {
-        "label": "קפה",
-        "amount": "14"
-      },
-      "supermarket": {
-        "label": "סופר",
-        "amount": "247"
-      },
-      "fuel": {
-        "label": "דלק",
-        "amount": "280"
-      }
+      "coffee": { "label": "קפה", "amount": "14" },
+      "supermarket": { "label": "סופר", "amount": "247" },
+      "fuel": { "label": "דלק", "amount": "280" }
     }
   },
   "recurringBanner": {
@@ -55,10 +50,12 @@
     "bodyRest": " כמו משכורת ושכירות כדי ש-Lyra תציג יתרה ותחזית מדויקות יותר.",
     "dismiss": "סגור"
   },
+
   "incomeUsageMeter": {
     "netThisMonth": "יתרה נטו החודש",
     "percentSpent": "{{percent}}% מההכנסה נוצלה"
   },
+
   "financialStatusCard": {
     "title": "מצב פיננסי",
     "detail": "{{actual}}% הוצא · צפי {{expected}}% עד יום {{day}}",
@@ -68,6 +65,7 @@
       "critical": "קריטי"
     }
   },
+
   "retrospectiveOverview": {
     "title": "תוצאת החודש",
     "netSuffix": "נטו",
@@ -76,6 +74,7 @@
     "brokeEven": "נשארת באיזון החודש",
     "noIncome": "לא נרשמו הכנסות החודש"
   },
+
   "monthSummary": {
     "monthlyOutcome": "תוצאת החודש",
     "onBudget": "בתוך התקציב",
@@ -87,6 +86,7 @@
     "noOverspend": "אין חריגות",
     "withinBudget": "כל הקטגוריות נשארו במסגרת התקציב"
   },
+
   "chart": {
     "title": "הכנסות והוצאות ({{year}})",
     "legend": {
@@ -108,22 +108,22 @@
       "dec": "דצמ"
     }
   },
+
   "chartTabs": {
     "yearlySummary": "סיכום שנתי",
     "accountBalance": "יתרת חשבון"
   },
+
   "topSpendingCategories": {
     "title": "קטגוריות מובילות",
-    "viewAll": "הצג הכל",
-    "chartType": "סוג תרשים",
-    "barChart": "תרשים עמודות",
-    "donutChart": "תרשים טבעת"
+    "viewAll": "הצג הכל"
   },
   "budgetWatch": {
     "title": "תקציבים",
     "noBudgets": "עדיין לא הוגדרו תקציבים",
     "addBudgetCTA": "הגדר תקציב"
   },
+
   "calendar": {
     "stillToCome": "עוד צפוי",
     "upcoming": "בקרוב",

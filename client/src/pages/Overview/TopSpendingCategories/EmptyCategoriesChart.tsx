@@ -19,12 +19,7 @@ const EmptyCategoriesChart = () => {
           flex: 1,
         }}
       >
-        <Column
-          height={'100%'}
-          width={'100%'}
-          sx={{ p: DASHBOARD_CARD_PADDING }}
-          justifyContent={'center'}
-        >
+        <Column height={'100%'} width={'100%'} sx={{ p: DASHBOARD_CARD_PADDING }} justifyContent={'center'}>
           <Typography variant="h6" gutterBottom>
             {t('topSpendingCategories.title')}
           </Typography>

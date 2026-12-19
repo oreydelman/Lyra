@@ -1,5 +1,6 @@
 {
   "pageTitle": "Financial Dashboard",
+
   "general": {
     "balance": "Balance",
     "income": "Income",
@@ -8,15 +9,18 @@
     "projectedBalance": "Projected Balance",
     "asOf": "as of"
   },
+
   "projectedBreakdown": {
     "currentBalance": "Current balance",
     "expectedIncome": "Expected income",
     "expectedExpenses": "Expected expenses",
     "projected": "Projected balance"
   },
+
   "dateSelector": {
     "placeholder": "Select month"
   },
+
   "accountSelector": {
     "placeholder": "Select account"
   },
@@ -35,18 +39,9 @@
       "subscription": "Subscription"
     },
     "variableChips": {
-      "coffee": {
-        "label": "Coffee",
-        "amount": "14"
-      },
-      "supermarket": {
-        "label": "Grocery",
-        "amount": "247"
-      },
-      "fuel": {
-        "label": "Fuel",
-        "amount": "280"
-      }
+      "coffee": { "label": "Coffee", "amount": "14" },
+      "supermarket": { "label": "Grocery", "amount": "247" },
+      "fuel": { "label": "Fuel", "amount": "280" }
     }
   },
   "recurringBanner": {
@@ -59,6 +54,7 @@
     "netThisMonth": "Net this month",
     "percentSpent": "{{percent}}% of income spent"
   },
+
   "financialStatusCard": {
     "title": "Financial Status",
     "detail": "{{actual}}% spent · expected {{expected}}% by day {{day}}",
@@ -68,6 +64,7 @@
       "critical": "Overspending"
     }
   },
+
   "retrospectiveOverview": {
     "title": "Monthly result",
     "netSuffix": "net",
@@ -76,6 +73,7 @@
     "brokeEven": "You broke even this month",
     "noIncome": "No income recorded this month"
   },
+
   "monthSummary": {
     "monthlyOutcome": "Monthly Outcome",
     "onBudget": "On budget",
@@ -87,6 +85,7 @@
     "noOverspend": "No overspending",
     "withinBudget": "All categories stayed within budget"
   },
+
   "chart": {
     "title": "Income & Expenses ({{year}})",
     "legend": {
@@ -108,18 +107,17 @@
       "dec": "Dec"
     }
   },
+
   "topSpendingCategories": {
     "title": "Top categories",
-    "viewAll": "View all",
-    "chartType": "Chart type",
-    "barChart": "Bar chart",
-    "donutChart": "Donut chart"
+    "viewAll": "View all"
   },
   "budgetWatch": {
     "title": "Budgets",
     "noBudgets": "No budgets set yet",
     "addBudgetCTA": "Add Budget"
   },
+
   "calendar": {
     "stillToCome": "Still to come",
     "upcoming": "Upcoming",

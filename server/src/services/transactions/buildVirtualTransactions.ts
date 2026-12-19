@@ -12,7 +12,8 @@ export const buildVirtualTransactions = (
   templates: IRecurringTemplatePopulated[],
   realTransactions: ITransactionPopulated[],
   from: Date,
-  to: Date
+  to: Date,
+  occupiedOccurrences: ReadonlySet<string> = new Set()
 ): ITransactionPopulated[] => {
   const virtualTransactions: ITransactionPopulated[] = [];
   const fromMonth = dayjs.utc(from).startOf('month');
@@ -45,9 +46,15 @@ export const buildVirtualTransactions = (
       const year = current.year();
       const month = current.month();
       const templateIdStr = String(template._id);
+      const occurrenceMonth = current.format('YYYY-MM');
 
-      const realExists = realTransactions.some(tx => {
-        if (!tx.templateId) {
+      if (template.skippedMonths?.includes(occurrenceMonth)) {
+        current = current.add(1, 'month');
+        continue;
+      }
+
+      const realExists = occupiedOccurrences.has(`${templateIdStr}|${occurrenceMonth}`) || realTransactions.some(tx => {
+        if (!tx.templateId || tx.occurrenceMonth) {
           return false;
         }
 
@@ -86,6 +93,7 @@ export const buildVirtualTransactions = (
           toAccount: template.toAccount,
           userId: template.userId,
           templateId: new Types.ObjectId(templateIdStr),
+          occurrenceMonth,
           source: 'manual',
           isVirtual: true,
         };
@@ -106,3 +114,8 @@ export const clampedDate = (year: number, month: number, dayOfMonth: number): Da
 
   return d.date(day).toDate();
 };
+
+export const occurrenceMonthRange = (from: Date, to: Date) => ({
+  fromMonth: dayjs.utc(from).format('YYYY-MM'),
+  toMonth: dayjs.utc(to).subtract(1, 'ms').format('YYYY-MM'),
+});

@@ -4,6 +4,7 @@ import { createContext, ReactNode, useContext, useEffect, useState } from 'react
 import api from '@/api/axios';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
+import { flushPendingDeletes } from '@/hooks/common/pendingDeleteRegistry';
 import { useFetch } from '@/hooks/common/useFetch';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import { UserDto } from '@/types/User';
@@ -132,13 +133,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     await loginMutation.mutateAsync({ token: googleToken });
   };
 
-  const logout = () => {
+  const clearSession = () => {
     queryClient.clear();
     setUser(null);
     setToken(null);
     localStorage.removeItem('user');
     localStorage.removeItem('token');
   };
+
+  // A delete still in its undo window needs the token, so it is sent before the session is cleared.
+  const logout = () => void flushPendingDeletes().finally(clearSession);
 
   const updateUser = (updatedUser: UserDto) => {
     setUser(updatedUser);

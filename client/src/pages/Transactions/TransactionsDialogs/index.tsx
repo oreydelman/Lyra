@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import { API_ROUTES } from '@/constants/Routes';
-import { usePendingDelete } from '@/hooks/common/usePendingDelete';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useCategories } from '@/hooks/entities/useCategories';
 import EditTransactionDialog from '@/pages/Transactions/components/EditTransactionDialog';
@@ -19,13 +18,21 @@ interface TransactionDialogsProps {
   closeCreateDialog: () => void;
 }
 
+// A moved row's date can sit in another month than the occurrence it stands for.
+const occurrenceDateOf = (tx: ExpandedTransactionDto) =>
+  tx.occurrenceMonth ? `${tx.occurrenceMonth}-01` : undefined;
+
 const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: TransactionDialogsProps) => {
   const { t } = useTranslation('transactions');
-  const { selectedTransaction, setSelectedTransaction, transactionAction, setTransactionAction } =
-    useTransactionPageData();
+  const {
+    selectedTransaction,
+    setSelectedTransaction,
+    transactionAction,
+    setTransactionAction,
+    pendingDelete: { pendingDelete, triggerDelete, undoDelete, onExpire },
+  } = useTransactionPageData();
   const { accounts } = useAccounts();
   const { categories } = useCategories();
-  const { pendingDelete, triggerDelete, undoDelete, onExpire } = usePendingDelete();
 
   const hasSelectedTransaction = !!selectedTransaction;
   const isEditOpen = hasSelectedTransaction && transactionAction === 'edit';
@@ -117,7 +124,7 @@ const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: Transacti
               triggerDelete(tx, {
                 method: 'POST',
                 url: API_ROUTES.RECURRING_TEMPLATES_DEACTIVATE_FROM(tx.templateId),
-                data: { fromDate: tx.date },
+                data: { fromDate: tx.date, occurrenceDate: occurrenceDateOf(tx) },
               });
             }
           }}

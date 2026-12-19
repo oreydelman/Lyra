@@ -25,6 +25,7 @@ import {
 vi.mock('../../src/repositories/transactionRepository', () => ({
   findMany: vi.fn(),
   findAwaitingApproval: vi.fn(async () => []),
+  findOccurrenceMonths: vi.fn(async () => new Set<string>()),
 }));
 vi.mock('../../src/repositories/recurringTemplateRepository', () => ({
   findActiveForDateRangePopulated: vi.fn(),

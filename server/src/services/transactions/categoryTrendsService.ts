@@ -7,7 +7,7 @@ import * as recurringTemplateRepository from '../../repositories/recurringTempla
 import * as transactionRepository from '../../repositories/transactionRepository';
 import { GetCategoryTrendsQuery } from '../../schemas/transactionSchemas';
 import { buildCategoryTrends, getTrendsFetchWindow } from './buildCategoryTrends';
-import { buildVirtualTransactions } from './buildVirtualTransactions';
+import { buildVirtualTransactions, occurrenceMonthRange } from './buildVirtualTransactions';
 
 dayjs.extend(utc);
 
@@ -39,7 +39,14 @@ export const getCategoryTrends = async (
     budgetRepository.findInYearRange(workspaceId, from.getUTCFullYear(), to.getUTCFullYear()),
   ]);
 
-  const virtual = buildVirtualTransactions(templates, transactions, from, to);
+  const { fromMonth, toMonth } = occurrenceMonthRange(from, to);
+  const occupiedOccurrences = await transactionRepository.findOccurrenceMonths(
+    workspaceId,
+    templates.map(template => String(template._id)),
+    fromMonth,
+    toMonth
+  );
+  const virtual = buildVirtualTransactions(templates, transactions, from, to, occupiedOccurrences);
 
   const trends = buildCategoryTrends({
     transactions: [...transactions, ...virtual],

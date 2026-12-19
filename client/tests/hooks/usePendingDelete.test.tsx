@@ -3,6 +3,7 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { flushPendingDeletes } from '@/hooks/common/pendingDeleteRegistry';
 import { DeleteRequest } from '@/hooks/common/useDeleteSender';
 import { usePendingDelete } from '@/hooks/common/usePendingDelete';
 import { ExpandedTransactionDto } from '@/types/Transaction';
@@ -24,8 +25,9 @@ let queryClient: QueryClient;
 
 const rows = () =>
   queryClient
-    .getQueryData<{ data: { data: { _id: string }[] } }>(LIST_KEY)!
-    .data.data.map(row => row._id);
+    .getQueryData<{ data: { data: { _id: string; isPendingDelete?: boolean }[] } }>(LIST_KEY)!
+    .data.data.filter(row => !row.isPendingDelete)
+    .map(row => row._id);
 
 const renderPendingDelete = () =>
   renderHook(() => usePendingDelete(), {
@@ -98,7 +100,7 @@ describe('deleting several rows quickly', () => {
     expect([...sent].sort()).toEqual(['coffee', 'lunch', 'taxi']);
   });
 
-  it('hides each row at once, without waiting for the previous delete', async () => {
+  it('grays each row out at once, without waiting for the previous delete', async () => {
     await deleteThree(renderPendingDelete());
 
     expect(rows()).toEqual(['rent']);
@@ -170,5 +172,74 @@ describe('closing the page during the undo window', () => {
     expect(send.mock.calls[0][0]).toContain(request.url);
     expect(send.mock.calls[0][1]).toMatchObject({ method: request.method, keepalive: true });
     expect(send.mock.calls[0][1].body).toBe(request.data && JSON.stringify(request.data));
+  });
+});
+
+describe('the app going to the background during the undo window', () => {
+  const setVisibility = (state: 'hidden' | 'visible') =>
+    Object.defineProperty(document, 'visibilityState', { value: state, configurable: true });
+
+  afterEach(() => setVisibility('visible'));
+
+  it('sends the delete and ends the undo', async () => {
+    const send = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('fetch', send);
+    const hook = renderPendingDelete();
+
+    act(() => hook.result.current.triggerDelete(transaction('coffee'), deleteRequest('coffee')));
+    await wait(100);
+    setVisibility('hidden');
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    await wait(100);
+
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(hook.result.current.pendingDelete).toBeNull();
+  });
+
+  it('does nothing while the app stays visible', async () => {
+    const send = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('fetch', send);
+    const hook = renderPendingDelete();
+
+    act(() => hook.result.current.triggerDelete(transaction('coffee'), deleteRequest('coffee')));
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+
+    expect(send).not.toHaveBeenCalled();
+    expect(hook.result.current.pendingDelete).not.toBeNull();
+  });
+});
+
+describe('switching household or logging out during the undo window', () => {
+  it('sends the waiting delete first and finishes before returning', async () => {
+    const hook = renderPendingDelete();
+
+    act(() => hook.result.current.triggerDelete(transaction('coffee'), deleteRequest('coffee')));
+    await wait(100);
+    expect(sent).toEqual([]);
+
+    let isDone = false;
+    act(() => void flushPendingDeletes().then(() => (isDone = true)));
+    await wait(50);
+
+    expect(sent).toEqual(['coffee']);
+    expect(isDone).toBe(true);
+    expect(hook.result.current.pendingDelete).toBeNull();
+  });
+
+  it('also waits for a delete that is already on its way', async () => {
+    const hook = renderPendingDelete();
+    replies.set('coffee', { ms: 3000, outcome: 'ok' });
+
+    act(() => hook.result.current.triggerDelete(transaction('coffee'), deleteRequest('coffee')));
+    act(() => hook.result.current.triggerDelete(transaction('taxi'), deleteRequest('taxi')));
+
+    let isDone = false;
+    act(() => void flushPendingDeletes().then(() => (isDone = true)));
+    await wait(1000);
+    expect(isDone).toBe(false);
+
+    await wait(3000);
+    expect(isDone).toBe(true);
+    expect([...sent].sort()).toEqual(['coffee', 'taxi']);
   });
 });

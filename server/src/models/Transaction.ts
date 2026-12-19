@@ -36,6 +36,8 @@ export interface ITransaction {
   userId: Types.ObjectId;
   workspaceId?: Types.ObjectId;
   templateId?: Types.ObjectId;
+  // 'YYYY-MM' of the series occurrence this row stands for; its date can sit in another month.
+  occurrenceMonth?: string;
   importBatchId?: Types.ObjectId;
   importFingerprint?: string;
   source: TransactionSource;
@@ -81,6 +83,7 @@ const TransactionSchema: Schema = new Schema(
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     workspaceId: { type: Schema.Types.ObjectId, ref: 'Workspace' },
     templateId: { type: Schema.Types.ObjectId, ref: 'RecurringTemplate' },
+    occurrenceMonth: { type: String, match: /^\d{4}-\d{2}$/ },
     importBatchId: { type: Schema.Types.ObjectId },
     importFingerprint: { type: String },
 

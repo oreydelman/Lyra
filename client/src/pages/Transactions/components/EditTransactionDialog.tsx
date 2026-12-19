@@ -153,7 +153,7 @@ const EditTransactionDialog = ({
     }
 
     try {
-      await splitTemplate.mutateAsync(mapToTemplateChangesPayload(data, transaction.date));
+      await splitTemplate.mutateAsync(mapToTemplateChangesPayload(data, transaction.date, transaction.occurrenceMonth));
       alertSuccess(t('messages.updateSuccess'));
       methods.reset();
       closeDialog();

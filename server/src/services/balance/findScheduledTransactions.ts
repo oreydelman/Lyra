@@ -1,6 +1,9 @@
 import * as recurringTemplateRepository from '../../repositories/recurringTemplateRepository';
 import * as transactionRepository from '../../repositories/transactionRepository';
-import { buildVirtualTransactions } from '../transactions/buildVirtualTransactions';
+import {
+  buildVirtualTransactions,
+  occurrenceMonthRange,
+} from '../transactions/buildVirtualTransactions';
 
 interface ScheduledRange {
   from: Date;
@@ -20,9 +23,17 @@ export const findScheduledTransactions = async (
     recurringTemplateRepository.findActiveForDateRangePopulated(workspaceId, from, to),
   ]);
 
+  const { fromMonth, toMonth } = occurrenceMonthRange(from, to);
+  const occupiedOccurrences = await transactionRepository.findOccurrenceMonths(
+    workspaceId,
+    templates.map(template => String(template._id)),
+    fromMonth,
+    toMonth
+  );
+
   return [
     ...olderAwaitingBills,
     ...transactions,
-    ...buildVirtualTransactions(templates, transactions, from, to),
+    ...buildVirtualTransactions(templates, transactions, from, to, occupiedOccurrences),
   ];
 };

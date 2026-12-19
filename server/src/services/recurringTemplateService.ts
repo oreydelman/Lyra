@@ -19,6 +19,7 @@ import PaymentMethod from '../models/PaymentMethod';
 import { IRecurringTemplate } from '../models/RecurringTemplate';
 import { ITransaction } from '../models/Transaction';
 import * as recurringTemplateRepository from '../repositories/recurringTemplateRepository';
+import type { TemplateRowsFrom } from '../repositories/transactionRepository';
 import * as transactionRepository from '../repositories/transactionRepository';
 import { isCategoryCompatibleWithTransactionType } from '../utils/categoryCompatibility';
 import { fingerprintForTransaction } from '../utils/importFingerprint';
@@ -275,20 +276,21 @@ export const createWithTransactions = async (
   return { template, transactions };
 };
 
-const deleteTemplateTransactionsFromDate = async (
+const deleteTemplateTransactionsFrom = async (
   templateId: string,
-  fromDate: Date,
+  from: TemplateRowsFrom,
   workspaceId: string
 ) => {
-  const fileIds = await attachmentService.collectFileIdsForTransactions({
-    templateId: new Types.ObjectId(templateId),
-    workspaceId: new Types.ObjectId(workspaceId),
-    date: { $gte: fromDate },
-  });
+  const fileIds = await attachmentService.collectFileIdsForTransactions(
+    transactionRepository.templateRowsFromFilter(templateId, workspaceId, from)
+  );
 
-  await transactionRepository.deleteByTemplateIdFromDate(templateId, fromDate, workspaceId);
+  await transactionRepository.deleteByTemplateIdFromDate(templateId, workspaceId, from);
   await attachmentService.deleteFiles(fileIds);
 };
+
+const occurrenceMonthOf = (occurrenceDate?: string) =>
+  occurrenceDate ? dayjs.utc(occurrenceDate).format('YYYY-MM') : undefined;
 
 export const deactivateFrom = async (
   templateId: string,
@@ -305,7 +307,7 @@ export const deactivateFrom = async (
     throw ApiError.notFound('Recurring template not found');
   }
 
-  const fromPoint = dayjs.utc(dto.fromDate).startOf('month');
+  const fromPoint = dayjs.utc(dto.occurrenceDate ?? dto.fromDate).startOf('month');
   const startMonth = dayjs.utc(existing.startDate).startOf('month');
   const isDeletingFromStart = fromPoint.isSame(startMonth, 'month');
 
@@ -322,7 +324,11 @@ export const deactivateFrom = async (
 
   // The exact date, not the month start: a row moved into an earlier month must not take that
   // month's own occurrence down with it.
-  await deleteTemplateTransactionsFromDate(templateId, new Date(dto.fromDate), workspaceId);
+  await deleteTemplateTransactionsFrom(
+    templateId,
+    { date: new Date(dto.fromDate), occurrenceMonth: occurrenceMonthOf(dto.occurrenceDate) },
+    workspaceId
+  );
   await syncAllAccountsForWorkspace(workspaceId);
 
   const updated = await recurringTemplateRepository.findById(templateId, workspaceId);
@@ -346,8 +352,8 @@ export const splitTemplate = async (
     throw ApiError.notFound('Recurring template not found');
   }
 
-  const { fromDate, ...changes } = dto;
-  const splitPoint = dayjs.utc(fromDate).startOf('month');
+  const { fromDate, occurrenceDate, ...changes } = dto;
+  const splitPoint = dayjs.utc(occurrenceDate ?? fromDate).startOf('month');
   const endOfPrevMonth = splitPoint.subtract(1, 'day').toDate();
   const effectiveType = (changes.type ?? existing.type) as 'Income' | 'Expense' | 'Transfer';
 
@@ -394,6 +400,7 @@ export const splitTemplate = async (
     toAccount: changes.toAccountId ? new Types.ObjectId(changes.toAccountId) : existing.toAccount,
     isActive: true,
     lastGeneratedDate: null,
+    skippedMonths: carriedSkippedMonths(existing.skippedMonths, splitPoint),
     ...normalizeFixedExpenseDetails(effectiveType, {
       kind: changes.kind ?? existing.kind,
       providerId: changes.providerId ?? existing.providerId,
@@ -421,16 +428,16 @@ export const splitTemplate = async (
       workspaceId
     );
   } else {
-    await deleteTemplateTransactionsFromDate(
+    await deleteTemplateTransactionsFrom(
       templateId,
-      splitPoint.toDate(),
+      { date: splitPoint.toDate(), occurrenceMonth: occurrenceMonthOf(occurrenceDate) },
       workspaceId
     );
   }
 
   await materializeOccurrence(
     newTemplateId,
-    { occurrenceDate: fromDate, amount: isBill ? changes.amount : undefined },
+    { occurrenceDate: occurrenceDate ?? fromDate, amount: isBill ? changes.amount : undefined },
     workspaceId
   );
 
@@ -444,6 +451,10 @@ export const splitTemplate = async (
     newTemplate: { ...newTemplate.toObject(), amount: fromCents(newTemplate.amount) },
   };
 };
+
+// Deleted occurrences from the cut onwards now belong to the new series.
+const carriedSkippedMonths = (skippedMonths: string[] | undefined, splitPoint: dayjs.Dayjs) =>
+  (skippedMonths ?? []).filter(month => month >= splitPoint.format('YYYY-MM'));
 
 const toRecordedRowChanges = (
   templateId: string,
@@ -638,6 +649,7 @@ export const materializeOccurrence = async (
     userId: template.userId,
     workspaceId: new Types.ObjectId(workspaceId),
     templateId: new Types.ObjectId(templateId),
+    occurrenceMonth: existing?.occurrenceMonth ?? occurrence.format('YYYY-MM'),
     source: 'manual',
   });
 
@@ -750,6 +762,12 @@ export const generatePendingTransactions = async (
         break;
       }
 
+      if (template.skippedMonths?.includes(current.format('YYYY-MM'))) {
+        lastMonth = current;
+        current = current.add(1, 'month');
+        continue;
+      }
+
       const alreadyMaterialized = template.workspaceId
         ? await transactionRepository.findOneByTemplateAndMonth(
             template._id as string,
@@ -784,6 +802,7 @@ export const generatePendingTransactions = async (
         userId: template.userId,
         workspaceId: template.workspaceId,
         templateId: new Types.ObjectId(template._id as string),
+        occurrenceMonth: current.format('YYYY-MM'),
         source: 'manual',
       };
 

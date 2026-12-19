@@ -36,7 +36,7 @@ import { computeAccountBalance, getBalanceForecast, syncBalancesFor } from '../b
 import { confirmsAwaitingBill } from '../bills/billApproval';
 import { assertRefsBelongToWorkspace } from '../workspaceRefsService';
 import { buildCalendarDays, flattenEvents } from './buildCalendarDays';
-import { buildVirtualTransactions } from './buildVirtualTransactions';
+import { buildVirtualTransactions, occurrenceMonthRange } from './buildVirtualTransactions';
 import { invalidateQuickChipsCache } from './quickChipsService';
 import {
   assertBillKeepsItsType,
@@ -88,7 +88,20 @@ export const findAll = async (workspaceId: string, options: GetTransactionsOptio
       paymentMethodIds,
       resolvedAccountIds
     );
-    const virtualTransactions = buildVirtualTransactions(matchingTemplates, transactions, from, to);
+    const { fromMonth, toMonth } = occurrenceMonthRange(from, to);
+    const occupiedOccurrences = await transactionRepository.findOccurrenceMonths(
+      workspaceId,
+      matchingTemplates.map(template => String(template._id)),
+      fromMonth,
+      toMonth
+    );
+    const virtualTransactions = buildVirtualTransactions(
+      matchingTemplates,
+      transactions,
+      from,
+      to,
+      occupiedOccurrences
+    );
 
     transactions.push(...virtualTransactions);
   }
@@ -454,6 +467,25 @@ const assertTypeCanChange = async (
   await assertTransactionRefsBelongToWorkspace(workspaceId, merged, newType);
 };
 
+// A past occurrence is never generated again, but an upcoming one would reappear as a virtual row
+// and get generated when its day comes, so the series has to remember it was deleted.
+const skipDeletedOccurrence = async (deleted: ITransactionPopulated, workspaceId: string) => {
+  if (!deleted.templateId || !deleted.date) {
+    return;
+  }
+
+  const templateId = deleted.templateId.toString();
+  const template = await recurringTemplateRepository.findById(templateId, workspaceId);
+  const month = deleted.occurrenceMonth ?? dayjs.utc(deleted.date).format('YYYY-MM');
+  const isUpcoming =
+    !template?.lastGeneratedDate ||
+    month > dayjs.utc(template.lastGeneratedDate).format('YYYY-MM');
+
+  if (template && isUpcoming) {
+    await recurringTemplateRepository.addSkippedMonth(templateId, workspaceId, month);
+  }
+};
+
 export const deleteTransaction = async (id: string, workspaceId: string, userId: string) => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
     throw ApiError.badRequest('Invalid transaction ID');
@@ -472,6 +504,7 @@ export const deleteTransaction = async (id: string, workspaceId: string, userId:
   }
 
   await attachmentService.deleteFiles((existing.attachments ?? []).map(file => file.fileId));
+  await skipDeletedOccurrence(existing, workspaceId);
   invalidateQuickChipsCache(workspaceId);
   await syncBalancesFor(workspaceId, [
     existing.account?._id.toString(),

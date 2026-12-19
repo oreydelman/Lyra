@@ -20,7 +20,7 @@ const getCardBackground = (theme: Theme, needsReview: boolean, isToday: boolean)
 };
 
 export const getCardStyle =
-  (needsReview: boolean, isToday: boolean): SxProps<Theme> =>
+  (needsReview: boolean, isToday: boolean, isPendingDelete: boolean): SxProps<Theme> =>
   theme => ({
     minHeight: CARD_HEIGHT,
     px: 1.5,
@@ -28,7 +28,7 @@ export const getCardStyle =
     display: 'flex',
     alignItems: 'center',
     gap: 1.5,
-    cursor: 'pointer',
+    cursor: isPendingDelete ? 'default' : 'pointer',
     boxShadow: 'none',
     borderRadius: 0,
     border: 0,
@@ -36,6 +36,7 @@ export const getCardStyle =
     borderLeft: needsReview ? `3px solid ${theme.palette.primary.main}` : 0,
     backgroundColor: getCardBackground(theme, needsReview, isToday),
     '.swipeable-wrapper:last-of-type &': { borderBottom: 0 },
+    '& > :not(.undo-label)': { opacity: isPendingDelete ? 0.45 : 1 },
   });
 
 export const getSecondaryLineStyle = (): SxProps<Theme> => ({

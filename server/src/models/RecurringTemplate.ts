@@ -30,6 +30,8 @@ export interface IRecurringTemplate {
   toAccount?: Types.ObjectId;
   isActive: boolean;
   lastGeneratedDate?: Date | null;
+  // 'YYYY-MM' occurrences the user deleted, so neither the list nor the generator brings them back.
+  skippedMonths?: string[];
   // Absent on templates created before fixed expenses existed; read as 'regular'.
   kind?: FixedExpenseKind;
   providerId?: SubscriptionProviderId;
@@ -59,6 +61,7 @@ const RecurringTemplateSchema: Schema = new Schema(
     toAccount: { type: Schema.Types.ObjectId, ref: 'Account' },
     isActive: { type: Boolean, default: true },
     lastGeneratedDate: { type: Date, default: null },
+    skippedMonths: { type: [String], default: undefined },
     kind: { type: String, enum: FIXED_EXPENSE_KINDS },
     providerId: { type: String, enum: SUBSCRIPTION_PROVIDER_IDS },
     cancelUrl: { type: String, maxlength: 500, trim: true },

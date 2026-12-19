@@ -46,10 +46,12 @@ const getHoverBackground = (theme: Theme, needsReview: boolean, isToday: boolean
   return isToday ? TODAY_HOVER_BACKGROUND : theme.palette.action.hover;
 };
 
+const PENDING_DELETE_OPACITY = 0.45;
+
 export const getRowStyle =
-  (needsReview: boolean, isToday: boolean): SxProps<Theme> =>
+  (needsReview: boolean, isToday: boolean, isPendingDelete: boolean): SxProps<Theme> =>
   theme => ({
-    cursor: 'pointer',
+    cursor: isPendingDelete ? 'default' : 'pointer',
     backgroundColor: getRestingBackground(theme, needsReview, isToday),
     '& > td:first-of-type': {
       borderLeft: needsReview ? `3px solid ${theme.palette.primary.main}` : 0,
@@ -57,6 +59,10 @@ export const getRowStyle =
     '&:hover': {
       backgroundColor: getHoverBackground(theme, needsReview, isToday),
     },
+    // The actions cell stays at full strength so the undo button is easy to see and press.
+    '& > td:not(:last-of-type)': { opacity: isPendingDelete ? PENDING_DELETE_OPACITY : 1 },
+    '& .undo-on-hover': { opacity: 0 },
+    '&:hover .undo-on-hover, & .undo-on-hover:focus-visible': { opacity: 1 },
   });
 
 export const getDayCellStyle = (): SxProps<Theme> => theme => ({

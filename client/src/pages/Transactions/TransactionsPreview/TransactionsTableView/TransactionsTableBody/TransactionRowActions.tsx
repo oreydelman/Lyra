@@ -1,5 +1,5 @@
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import { IconButton } from '@mui/material';
+import { Button, IconButton } from '@mui/material';
 import { ActionMenu, type ActionMenuItem } from '@oreydelman/myui/ui';
 import { MouseEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,16 +11,22 @@ import { ExpandedTransactionDto } from '@/types/Transaction';
 
 interface TransactionRowActionsProps {
   transaction: ExpandedTransactionDto;
+  isPendingDelete: boolean;
+  canUndoDelete: boolean;
   onEdit: () => void;
   onDelete: () => void;
+  onUndoDelete: () => void;
 }
 
 const stopRowClick = (event: MouseEvent) => event.stopPropagation();
 
 const TransactionRowActions = ({
   transaction,
+  isPendingDelete,
+  canUndoDelete,
   onEdit,
   onDelete,
+  onUndoDelete,
 }: TransactionRowActionsProps) => {
   const { t } = useTranslation('transactions');
   const { t: tGoals } = useTranslation('goals');
@@ -43,6 +49,18 @@ const TransactionRowActions = ({
       : []),
     { label: t('rowActions.delete'), onClick: onDelete, color: 'error' },
   ];
+
+  if (isPendingDelete) {
+    return (
+      <Row alignItems="center" justifyContent="flex-end" onClick={stopRowClick}>
+        {canUndoDelete && (
+          <Button size="small" className="undo-on-hover" onClick={onUndoDelete}>
+            {t('common:buttons.undo')}
+          </Button>
+        )}
+      </Row>
+    );
+  }
 
   return (
     // The menu is portalled but its clicks still bubble here, so the row never opens by accident.

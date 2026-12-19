@@ -11,6 +11,7 @@ import WorkspaceSwitcherClosed from '@/components/shared/layout/sidebar/Workspac
 import WorkspaceSwitcherMenu from '@/components/shared/layout/sidebar/WorkspaceSwitcher/WorkspaceSwitcherMenu';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
+import { flushPendingDeletes } from '@/hooks/common/pendingDeleteRegistry';
 import { useFetch } from '@/hooks/common/useFetch';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useAuth } from '@/providers/AuthProvider';
@@ -82,12 +83,13 @@ const WorkspaceSwitcher = () => {
     );
   }
 
-  const selectWorkspace = (workspaceId: string) => {
+  const selectWorkspace = async (workspaceId: string) => {
     if (workspaceId === active.workspace._id || pendingWorkspaceId) {
       return;
     }
 
     setPendingWorkspaceId(workspaceId);
+    await flushPendingDeletes();
     setActive.mutate({ workspaceId });
   };
 

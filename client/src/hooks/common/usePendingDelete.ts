@@ -1,7 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { removeTransactionFromCache } from '@/hooks/common/transactionCacheSnapshot';
+import { registerPendingDeleteFlusher } from '@/hooks/common/pendingDeleteRegistry';
+import { markTransactionPendingDelete } from '@/hooks/common/transactionCacheSnapshot';
 import { DeleteRequest, PendingDelete, useDeleteSender } from '@/hooks/common/useDeleteSender';
 import { ExpandedTransactionDto } from '@/types/Transaction';
 
@@ -12,7 +13,7 @@ export const usePendingDelete = () => {
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRef = useRef<PendingDelete | null>(null);
-  const { sendDelete, refreshWhenAllSent } = useDeleteSender(pendingRef);
+  const { sendDelete, refreshWhenAllSent, waitForSent } = useDeleteSender(pendingRef);
 
   const takePending = useCallback(() => {
     const pending = pendingRef.current;
@@ -32,9 +33,18 @@ export const usePendingDelete = () => {
     setPendingDelete(null);
 
     if (pending) {
-      sendDelete(pending);
+      void sendDelete(pending);
     }
   }, [sendDelete, takePending]);
+
+  useEffect(
+    () =>
+      registerPendingDeleteFlusher(async () => {
+        commitPendingDelete();
+        await waitForSent();
+      }),
+    [commitPendingDelete, waitForSent]
+  );
 
   const triggerDelete = useCallback(
     (transaction: ExpandedTransactionDto, request: DeleteRequest) => {
@@ -44,7 +54,7 @@ export const usePendingDelete = () => {
       const pending: PendingDelete = {
         transactionId,
         request,
-        restoreCache: removeTransactionFromCache(queryClient, transactionId),
+        restoreCache: markTransactionPendingDelete(queryClient, transactionId),
       };
 
       pendingRef.current = pending;
@@ -74,17 +84,31 @@ export const usePendingDelete = () => {
       }
     };
 
+    // A phone often hides the app without ever closing the page, so hiding must send the delete too.
+    const flushWhenHidden = () => {
+      const pending = document.visibilityState === 'hidden' ? takePending() : null;
+
+      if (pending) {
+        setPendingDelete(null);
+        void sendOnUnload(pending.request).finally(refreshWhenAllSent);
+      }
+    };
+
     window.addEventListener('beforeunload', flushOnUnload);
+    window.addEventListener('pagehide', flushOnUnload);
+    document.addEventListener('visibilitychange', flushWhenHidden);
 
     return () => {
       window.removeEventListener('beforeunload', flushOnUnload);
+      window.removeEventListener('pagehide', flushOnUnload);
+      document.removeEventListener('visibilitychange', flushWhenHidden);
       const pending = takePending();
 
       if (pending) {
         sendDelete(pending);
       }
     };
-  }, [sendDelete, takePending]);
+  }, [refreshWhenAllSent, sendDelete, takePending]);
 
   return { pendingDelete, triggerDelete, undoDelete, onExpire: commitPendingDelete };
 };

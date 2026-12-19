@@ -3,12 +3,12 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { MetricChip } from '@oreydelman/myui/ui';
 import { KeyboardEvent, ReactNode } from 'react';
 
-import CardFace from '@/pages/PaymentMethods/components/CardFace';
 import {
   CARD_HEADER_HEIGHT,
   CardTone,
   getCardActionStyle,
   getCardCaptionStyle,
+  getCardChipGlyphStyle,
   getCardChipStyle,
   getCardStackStyle,
   getCardSurfaceStyle,
@@ -18,8 +18,7 @@ export interface CardStackItem {
   id: string;
   title: string;
   badge?: string;
-  lastDigits?: string;
-  detail?: ReactNode;
+  caption?: ReactNode;
   action?: ReactNode;
   tone?: CardTone;
   onClick?: () => void;
@@ -79,14 +78,27 @@ const CardStack = ({ items, mark, sx }: CardStackProps) => (
             </Row>
             <Box sx={getCardActionStyle()}>{item.action}</Box>
           </Row>
-          {isFront ? (
-            <CardFace lastDigits={item.lastDigits} detail={item.detail} mark={mark} />
-          ) : (
+          {item.caption && (
             <Typography component="div" variant="caption" noWrap sx={getCardCaptionStyle()}>
-              {item.lastDigits && <span dir="ltr">•••• {item.lastDigits}</span>}
-              {item.lastDigits && item.detail ? ' · ' : null}
-              {item.detail}
+              {item.caption}
             </Typography>
+          )}
+          {isFront && (
+            <Row
+              alignItems="center"
+              justifyContent="space-between"
+              sx={{ position: 'absolute', insetInline: 16, insetBlockEnd: 14 }}
+            >
+              <Box aria-hidden sx={getCardChipGlyphStyle()} />
+              {mark && (
+                <Box
+                  aria-hidden
+                  sx={{ color: 'primary.light', display: 'flex', alignItems: 'center' }}
+                >
+                  {mark}
+                </Box>
+              )}
+            </Row>
           )}
         </Box>
       );

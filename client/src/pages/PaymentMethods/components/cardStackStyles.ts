@@ -42,67 +42,12 @@ export const getCardActionStyle = () => (theme: Theme) => ({
   },
 });
 
-export const getCardChipGlyphStyle = () => (theme: Theme) => {
-  const line = alpha(theme.palette.common.black, 0.32);
-
-  return {
-    position: 'relative',
-    width: '13cqw',
-    height: '10cqw',
-    borderRadius: '1.6cqw',
-    background: `linear-gradient(135deg, ${lighten(theme.palette.warning.light, 0.55)}, ${theme.palette.warning.main} 55%, ${darken(theme.palette.warning.main, 0.2)})`,
-    boxShadow: `inset 0 0 0 1px ${alpha(theme.palette.common.black, 0.3)}`,
-    // Contact pads: two lines each way and a rounded plate in the middle, like a real chip.
-    backgroundImage: [
-      `linear-gradient(${line}, ${line})`,
-      `linear-gradient(${line}, ${line})`,
-      `linear-gradient(${line}, ${line})`,
-      `linear-gradient(${line}, ${line})`,
-    ].join(', '),
-    backgroundSize: '100% 1px, 100% 1px, 1px 100%, 1px 100%',
-    backgroundPosition: '0 33%, 0 67%, 33% 0, 67% 0',
-    backgroundRepeat: 'no-repeat',
-    '&::before': {
-      content: '""',
-      position: 'absolute',
-      inset: '24% 33%',
-      borderRadius: '30%',
-      border: `1px solid ${line}`,
-      background: `linear-gradient(135deg, ${lighten(theme.palette.warning.light, 0.7)}, ${theme.palette.warning.light})`,
-    },
-  };
-};
-
-export const getCardContactlessStyle = () => (theme: Theme) => ({
-  fontSize: '9cqw',
-  color: alpha(theme.palette.common.white, 0.85),
-});
-
-export const getCardFaceStyle = () => ({
-  position: 'absolute',
-  insetInline: '5cqw',
-  insetBlockStart: '17cqw',
-  insetBlockEnd: '4.5cqw',
-  justifyContent: 'space-between',
-});
-
-export const getCardNumberStyle = () => (theme: Theme) => ({
-  fontFamily: 'ui-monospace, "SF Mono", Consolas, "Courier New", monospace',
-  fontSize: '6.3cqw',
-  fontWeight: 600,
-  letterSpacing: '0.12em',
-  lineHeight: 1,
-  whiteSpace: 'nowrap',
-  color: lighten(theme.palette.grey[300], 0.1),
-  // Raised metallic print: a light edge below and a dark one above.
-  textShadow: `0 1px 0 ${alpha(theme.palette.common.white, 0.35)}, 0 -1px 0 ${alpha(theme.palette.common.black, 0.55)}`,
-});
-
-export const getCardDetailStyle = () => (theme: Theme) => ({
-  fontSize: '4.6cqw',
-  fontWeight: 500,
-  color: alpha(theme.palette.common.white, 0.8),
-  whiteSpace: 'nowrap',
+export const getCardChipGlyphStyle = () => (theme: Theme) => ({
+  width: 40,
+  height: 30,
+  borderRadius: '6px',
+  background: `linear-gradient(135deg, ${lighten(theme.palette.warning.light, 0.5)}, ${darken(theme.palette.warning.main, 0.15)})`,
+  boxShadow: `inset 0 0 0 1px ${alpha(theme.palette.common.black, 0.25)}`,
 });
 
 export const getCardSurfaceStyle =
@@ -120,7 +65,6 @@ export const getCardSurfaceStyle =
 
     return {
       position: 'relative',
-      containerType: 'inline-size',
       zIndex,
       width: '100%',
       aspectRatio: String(CARD_ASPECT_RATIO),

@@ -17,17 +17,27 @@ interface PaymentCardsStackProps {
 const PaymentCardsStack = ({ cards, editPaymentMethod }: PaymentCardsStackProps) => {
   const { t } = useTranslation('paymentMethods');
 
-  const describeDetail = (card: PaymentMethodDto) =>
-    card.type === 'Debit'
-      ? t('types.debit')
-      : card.billingDay && t('billingDayLabel', { day: card.billingDay });
+  const describeCaption = (card: PaymentMethodDto) => {
+    const digits = `•••• ${card.lastFourDigits ?? '0000'}`;
+
+    const detail =
+      card.type === 'Debit'
+        ? t('types.debit')
+        : card.billingDay && t('billingDayLabel', { day: card.billingDay });
+
+    return (
+      <>
+        <span dir="ltr">{digits}</span>
+        {detail ? ` · ${detail}` : null}
+      </>
+    );
+  };
 
   const items: CardStackItem[] = cards.map(card => ({
     id: card._id,
     title: getPaymentMethodDisplayName(card, t),
     badge: card.isPrimary ? t('details.primary') : undefined,
-    lastDigits: card.lastFourDigits,
-    detail: describeDetail(card),
+    caption: describeCaption(card),
     tone: card.isPrimary ? 'primary' : 'neutral',
     onClick: () => editPaymentMethod(card),
     action: (

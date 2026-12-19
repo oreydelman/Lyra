@@ -1,47 +1,51 @@
 {
   "landing": {
     "hero": {
-      "headline": "Your balance doesn’t tell the whole story.",
-      "subheadline": "Credit card charges are delayed, rent is paid on different dates, and upcoming expenses are easy to miss.\nLyra shows how much money you'll really have left after everything already planned to come out.",
-      "trustLine": "No bank connection. No ads. Your data stays yours.",
+      "headlineLead": "Your bank balance",
+      "headlineAccent": "is lying.",
+      "subheadline": "Your bank only shows what already went out. Lyra shows how much you'll really have left after every charge on the way.",
+      "trustLine": "Free. No bank connection. No ads.",
       "ctaPrimary": "Start Free",
       "ctaSecondary": "See how it works",
-      "trustBadges": {
-        "free": "Completely free",
-        "noBank": "No bank connection",
-        "setup": "Ready in 1 minute"
-      },
-      "privacy": "Your data is protected",
-      "privacyTooltip": "Your data is encrypted. We never connect to your bank. You import your own CSV files and we never share your information with third parties. If you choose to connect an AI assistant, it can read the household you pick, and you can revoke that access anytime.",
-      "frames": {
-        "billingCycle": {
-          "title": "Per-card billing cycle",
-          "caption": "Every card, with its own day",
-          "perMonth": "per month",
-          "card1Name": "Main card",
-          "card1Subtitle": "Visa primary",
-          "card2Name": "Secondary card",
-          "card2Subtitle": "Mastercard",
-          "bankName": "Bank account",
-          "bankSubtitle": "Checking"
-        },
-        "csvImport": {
-          "title": "Excel import",
-          "filename": "visa_cal_dec.xlsx",
-          "summary": "Found 88 transactions",
-          "caption": "Auto-categorized",
-          "tx1Name": "Shufersal",
-          "tx1Category": "Food",
-          "tx2Name": "Paz Gas",
-          "tx2Category": "Transport",
-          "tx3Name": "Netflix",
-          "tx3Category": "Entertainment"
-        },
-        "privacy": {
-          "title": "No bank password",
-          "bank": "Bank",
-          "file": "Excel file",
-          "caption": "Your password stays with you"
+      "phone": {
+        "balanceLabel": "Bank balance",
+        "lyraStrip": "Lyra · Expected balance",
+        "lyraStripEnd": "Lyra showed you this from the start",
+        "example": "Example",
+        "replay": "Play again",
+        "events": {
+          "salary": {
+            "name": "Salary",
+            "label": "Deposit"
+          },
+          "furniture": {
+            "name": "Furniture",
+            "label": "Purchase"
+          },
+          "visa": {
+            "name": "Visa",
+            "label": "Card charge"
+          },
+          "mastercard": {
+            "name": "Mastercard",
+            "label": "Card charge"
+          },
+          "rent": {
+            "name": "Rent",
+            "label": "Standing order"
+          },
+          "electricity": {
+            "name": "Electricity",
+            "label": "Standing order"
+          },
+          "loan": {
+            "name": "Loan",
+            "label": "Standing order"
+          },
+          "arnona": {
+            "name": "Property tax",
+            "label": "Standing order"
+          }
         }
       }
     },
@@ -318,8 +322,6 @@
     }
   },
   "ctaBottom": "Create Free Account",
-  "alreadyHaveAccount": "Already have an account?",
-  "signIn": "Sign in",
   "navLogin": "Log in",
   "bottomCta": {
     "title": "Want to start tracking,\nwithout committing to anything?",

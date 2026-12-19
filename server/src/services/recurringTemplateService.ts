@@ -311,11 +311,6 @@ export const deactivateFrom = async (
 
   if (isDeletingFromStart) {
     await recurringTemplateRepository.updateById(templateId, { isActive: false }, workspaceId);
-    await deleteTemplateTransactionsFromDate(
-      templateId,
-      existing.startDate,
-      workspaceId
-    );
   } else {
     const endOfPrevMonth = fromPoint.subtract(1, 'day').toDate();
     await recurringTemplateRepository.updateById(
@@ -323,13 +318,11 @@ export const deactivateFrom = async (
       { endDate: endOfPrevMonth },
       workspaceId
     );
-    await deleteTemplateTransactionsFromDate(
-      templateId,
-      fromPoint.toDate(),
-      workspaceId
-    );
   }
 
+  // The exact date, not the month start: a row moved into an earlier month must not take that
+  // month's own occurrence down with it.
+  await deleteTemplateTransactionsFromDate(templateId, new Date(dto.fromDate), workspaceId);
   await syncAllAccountsForWorkspace(workspaceId);
 
   const updated = await recurringTemplateRepository.findById(templateId, workspaceId);

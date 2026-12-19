@@ -81,11 +81,13 @@ export const getHeroCtaStyle = (theme: Theme): SxProps<Theme> => ({
 });
 
 export const getHowItWorksLinkStyle: SxProps<Theme> = {
-  fontSize: '1.05rem',
-  fontWeight: 600,
-  color: 'text.primary',
-  textUnderlineOffset: '6px',
-  textDecorationThickness: '1.5px',
+  fontSize: '0.95rem',
+  fontWeight: 500,
+  color: 'text.secondary',
+  textDecorationColor: 'currentColor',
+  textUnderlineOffset: '5px',
+  textDecorationThickness: '1px',
+  '&:hover': { color: 'text.primary' },
 };
 
 export const getTrustLineStyle: SxProps<Theme> = {

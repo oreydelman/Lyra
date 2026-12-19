@@ -55,16 +55,10 @@
     "deleteError": "מחיקת אמצעי התשלום נכשלה"
   },
   "billingDayLabel": "יום חיוב {{day}}",
-  "invitation": {
-    "title": "זה אמצעי התשלום היחיד שלך",
-    "description": "כל עסקה נרשמת על אמצעי תשלום. אפשר להוסיף כרטיס נוסף, העברה בנקאית, Bit, PayBox או מזומן.",
-    "emptyTitle": "עדיין אין אמצעי תשלום",
-    "emptyDescription": "אמצעי תשלום קובע על איזה כרטיס ובאיזה יום חיוב נרשמת כל עסקה"
-  },
   "subtitle": "הכרטיסים והחשבונות שאיתם אתה משלם",
   "addInGroup": {
     "cards": "כרטיס חדש",
-    "banking": "אמצעי בנקאי חדש",
-    "digitalAndCash": "דיגיטלי או מזומן חדש"
+    "banking": "העברה או שיקים",
+    "digitalAndCash": "Bit, PayBox או מזומן"
   }
 }

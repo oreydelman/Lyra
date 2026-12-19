@@ -94,4 +94,4 @@ export const groupPaymentMethods = (paymentMethods: PaymentMethodDto[]): Payment
     group,
     methods: sortPrimaryFirst(paymentMethods.filter(method => group.types.includes(method.type))),
     isCardsGroup: group.labelKey.includes('cards'),
-  })).filter(({ methods }) => methods.length > 0);
+  }));

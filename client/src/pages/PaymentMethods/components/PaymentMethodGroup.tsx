@@ -10,7 +10,6 @@ import { PaymentMethodDto } from '@/types/PaymentMethod';
 import { PaymentMethodGroupView } from '@/utils/entities/paymentMethod';
 
 type PaymentMethodGroupProps = PaymentMethodGroupView & {
-  hasAddTile: boolean;
   editPaymentMethod: (paymentMethod: PaymentMethodDto) => void;
   openCreateDialog: () => void;
 };
@@ -19,7 +18,6 @@ const PaymentMethodGroup = ({
   group,
   methods,
   isCardsGroup,
-  hasAddTile,
   editPaymentMethod,
   openCreateDialog,
 }: PaymentMethodGroupProps) => {
@@ -31,7 +29,7 @@ const PaymentMethodGroup = ({
       <Typography component="h2" variant="body2" fontWeight={600} color="text.secondary">
         {t(group.labelKey)}
       </Typography>
-      {isCardsGroup ? (
+      {!methods.length ? null : isCardsGroup ? (
         <PaymentCardsStack cards={methods} editPaymentMethod={editPaymentMethod} />
       ) : (
         <Box sx={getMethodListStyle()}>
@@ -44,14 +42,12 @@ const PaymentMethodGroup = ({
           ))}
         </Box>
       )}
-      {hasAddTile && (
-        <AddTile
-          variant="bar"
-          label={t(`addInGroup.${groupName}`)}
-          onClick={openCreateDialog}
-          sx={{ minHeight: 48 }}
-        />
-      )}
+      <AddTile
+        variant="bar"
+        label={t(`addInGroup.${groupName}`)}
+        onClick={openCreateDialog}
+        sx={{ minHeight: 48 }}
+      />
     </Column>
   );
 };

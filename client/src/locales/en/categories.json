@@ -99,5 +99,8 @@
     "Expense_other": "{{count}} expense categories",
     "Income_one": "{{count}} income category",
     "Income_other": "{{count}} income categories"
+  },
+  "preview": {
+    "newCategory": "New category"
   }
 }

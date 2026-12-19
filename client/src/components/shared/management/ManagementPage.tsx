@@ -14,7 +14,7 @@ const ManagementPage = ({ title, children }: ManagementPageProps) => (
   <PageLayout hasNaturalHeight>
     <Column
       spacing={{ xs: 2.5, md: 3.5 }}
-      sx={{ width: '100%', maxWidth: 880, mx: 'auto', pt: 0.5 }}
+      sx={{ width: '100%', maxWidth: 880, alignSelf: 'center', pt: 0.5 }}
     >
       <Typography
         component="h1"

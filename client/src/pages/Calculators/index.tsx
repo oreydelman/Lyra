@@ -1,10 +1,9 @@
 import { Tab, Tabs } from '@mui/material';
-import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
+import { Column, PageLayout, ScrollableColumn } from '@oreydelman/myui/layout';
 import { usePageHeader } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import PageLayout from '@/components/shared/layout/page/PageLayout';
 import { ROUTES } from '@/constants/Routes';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import OutdatedRatesNotice from '@/pages/Calculators/components/OutdatedRatesNotice';

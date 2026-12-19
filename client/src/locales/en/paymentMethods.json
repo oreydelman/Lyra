@@ -53,5 +53,18 @@
     "setPrimaryError": "Failed to set payment method as primary",
     "deleteSuccess": "Payment method deleted successfully",
     "deleteError": "Failed to delete payment method"
+  },
+  "billingDayLabel": "Billing day {{day}}",
+  "invitation": {
+    "title": "This is your only payment method",
+    "description": "Every transaction is recorded on a payment method. You can add another card, a bank transfer, Bit, PayBox or cash.",
+    "emptyTitle": "No payment methods yet",
+    "emptyDescription": "A payment method decides which card and billing day each transaction is recorded on"
+  },
+  "subtitle": "The cards and accounts you pay with",
+  "addInGroup": {
+    "cards": "New card",
+    "banking": "New banking method",
+    "digitalAndCash": "New digital or cash"
   }
 }

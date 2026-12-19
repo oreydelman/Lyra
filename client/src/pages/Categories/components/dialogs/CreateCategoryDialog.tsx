@@ -18,7 +18,12 @@ interface CreateCategoryDialogProps extends BaseDialogProps {
   categoryType?: 'Expense' | 'Income';
 }
 
-const CreateCategoryDialog = ({ isOpen, closeDialog, onCreated, categoryType }: CreateCategoryDialogProps) => {
+const CreateCategoryDialog = ({
+  isOpen,
+  closeDialog,
+  onCreated,
+  categoryType,
+}: CreateCategoryDialogProps) => {
   const { t } = useTranslation('categories');
   const { alertSuccess, alertError } = useSnackbar();
   const methods = useForm<CreateCategoryDTO>({

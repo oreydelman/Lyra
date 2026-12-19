@@ -1,12 +1,8 @@
-import AddIcon from '@mui/icons-material/Add';
-import { Button } from '@mui/material';
 import { usePageHeader, usePrimaryAction } from '@oreydelman/myui/shell';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Row from '@/components/shared/layout/containers/Row';
-import PageLayout from '@/components/shared/layout/page/PageLayout';
-import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
+import ManagementPage from '@/components/shared/management/ManagementPage';
 import { useOpen } from '@/hooks/common/useOpen';
 import PaymentMethodsDialogManager from '@/pages/PaymentMethods/PaymentMethodsDialogManager';
 import PaymentMethodsPageContent from '@/pages/PaymentMethods/PaymentMethodsPageContent';
@@ -15,37 +11,26 @@ import { PaymentMethodDto } from '@/types/PaymentMethod';
 const PaymentMethodsPage = () => {
   const { t } = useTranslation('paymentMethods');
   const [isCreateDialogOpen, openCreateDialog, closeCreateDialog] = useOpen();
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<PaymentMethodDto>();
 
   usePageHeader(t('pageTitle'));
   usePrimaryAction(openCreateDialog);
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<PaymentMethodDto>();
-  const isSmallScreen = useIsSmallScreen();
 
-  const handleSelectPaymentMethod = (paymentMethod: PaymentMethodDto) => {
-    setSelectedPaymentMethod(paymentMethod);
-  };
-
-  const handleCloseEdit = () => {
-    setSelectedPaymentMethod(undefined);
-  };
+  const closeEditDialog = () => setSelectedPaymentMethod(undefined);
 
   return (
-    <PageLayout>
-      {!isSmallScreen && (
-        <Row justifyContent="flex-end">
-          <Button variant="contained" startIcon={<AddIcon />} onClick={openCreateDialog}>
-            {t('actions.create')}
-          </Button>
-        </Row>
-      )}
-      <PaymentMethodsPageContent selectPaymentMethod={handleSelectPaymentMethod} />
+    <ManagementPage title={t('pageTitle')} subtitle={t('subtitle')}>
+      <PaymentMethodsPageContent
+        selectPaymentMethod={setSelectedPaymentMethod}
+        openCreateDialog={openCreateDialog}
+      />
       <PaymentMethodsDialogManager
         isCreateOpen={isCreateDialogOpen}
         selectedPaymentMethod={selectedPaymentMethod}
         onCloseCreate={closeCreateDialog}
-        onCloseEdit={handleCloseEdit}
+        onCloseEdit={closeEditDialog}
       />
-    </PageLayout>
+    </ManagementPage>
   );
 };
 

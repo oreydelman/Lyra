@@ -73,3 +73,25 @@ export const PAYMENT_TYPE_GROUPS: PaymentTypeGroup[] = [
     types: ['Bit', 'PayBox', 'PayPal', 'Cash'],
   },
 ];
+
+export const sortPrimaryFirst = (paymentMethods: PaymentMethodDto[]) =>
+  [...paymentMethods].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+
+const DISPLAY_GROUP_KEYS = ['cards', 'banking', 'digitalAndCash'];
+
+const DISPLAY_GROUPS = DISPLAY_GROUP_KEYS.map(key =>
+  PAYMENT_TYPE_GROUPS.find(group => group.labelKey.includes(key))
+).filter((group): group is PaymentTypeGroup => group != null);
+
+export interface PaymentMethodGroupView {
+  group: PaymentTypeGroup;
+  methods: PaymentMethodDto[];
+  isCardsGroup: boolean;
+}
+
+export const groupPaymentMethods = (paymentMethods: PaymentMethodDto[]): PaymentMethodGroupView[] =>
+  DISPLAY_GROUPS.map(group => ({
+    group,
+    methods: sortPrimaryFirst(paymentMethods.filter(method => group.types.includes(method.type))),
+    isCardsGroup: group.labelKey.includes('cards'),
+  })).filter(({ methods }) => methods.length > 0);

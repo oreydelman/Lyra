@@ -13,7 +13,8 @@
   "actions": {
     "search": "Search...",
     "swipeToDelete": "Swipe to delete",
-    "setPrimary": "Set as primary"
+    "setPrimary": "Set as primary",
+    "more": "Options"
   },
   "validation": {
     "required": "{{field}} is required",

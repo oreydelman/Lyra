@@ -10,8 +10,8 @@ interface ChartTypeSwitchProps {
   onChange: (value: CategoriesChartType) => void;
 }
 
-const ICON_SIZE = 14;
-const buttonSx = { p: 0.25, border: 0, borderRadius: 1, lineHeight: 0 };
+const ICON_SIZE = 20;
+const buttonSx = { p: 0.5, border: 0, borderRadius: 1, lineHeight: 0 };
 
 // Lyra-only (not MyUI): MyUI's SegmentedToggle is text-only and this is a tiny icon switch.
 const ChartTypeSwitch = ({ value, onChange }: ChartTypeSwitchProps) => {

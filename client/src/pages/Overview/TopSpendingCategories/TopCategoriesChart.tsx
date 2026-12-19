@@ -120,15 +120,15 @@ const TopCategoriesChart = ({
             columnGap={1}
             sx={{ mb: 2.5, flexShrink: 0 }}
           >
-            <Typography variant="h5" color="text.primary" sx={{ minWidth: 0 }}>
-              {t('topSpendingCategories.title')}
-            </Typography>
-            <Row alignItems="center" columnGap={1.5}>
+            <Row alignItems="center" columnGap={1.25} sx={{ minWidth: 0 }}>
+              <Typography variant="h5" color="text.primary" sx={{ minWidth: 0 }}>
+                {t('topSpendingCategories.title')}
+              </Typography>
               <ChartTypeSwitch value={chartType} onChange={setChartType} />
-              {viewAllUrl && (
-                <ViewAllLink to={viewAllUrl} label={t('topSpendingCategories.viewAll')} />
-              )}
             </Row>
+            {viewAllUrl && (
+              <ViewAllLink to={viewAllUrl} label={t('topSpendingCategories.viewAll')} />
+            )}
           </Row>
           <Box
             sx={{

@@ -7,6 +7,7 @@ const NAVBAR_ALLOWANCE_PX = 64;
 
 export const getHeroSectionStyle: SxProps<Theme> = {
   position: 'relative',
+  flexShrink: 0,
   overflow: 'hidden',
   minHeight: { md: `calc(100dvh - ${NAVBAR_ALLOWANCE_PX}px)` },
 };

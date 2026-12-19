@@ -1,10 +1,10 @@
 import { Paper, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
+import { SwipeToDelete } from '@oreydelman/myui/motion';
 import { useTranslation } from 'react-i18next';
 
 import AwaitingApprovalChip from '@/components/features/bills/AwaitingApprovalChip';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
-import SwipeableCard from '@/components/shared/ui/SwipeableCard';
 import RecurrenceBadge from '@/pages/Transactions/components/RecurrenceBadge';
 import TransactionAttachmentIcon from '@/pages/Transactions/TransactionsPreview/TransactionAttachmentIcon';
 import TransactionCategoryIcon from '@/pages/Transactions/TransactionsPreview/TransactionCategoryIcon';
@@ -31,7 +31,12 @@ const TransactionCard = ({ transaction, columns }: TransactionCardProps) => {
   const isTodayTransaction = isToday(getTransactionDisplayDate(transaction));
 
   return (
-    <SwipeableCard onDelete={row.deleteTransaction} minHeight={CARD_HEIGHT}>
+    <SwipeToDelete
+      className="swipeable-wrapper"
+      onDelete={row.deleteTransaction}
+      label={t('actions.swipeToDelete', { ns: 'common' })}
+      sx={{ minHeight: CARD_HEIGHT }}
+    >
       <Paper
         onClick={row.clickRow}
         sx={getCardStyle(row.needsReview, isTodayTransaction, row.isPendingDelete)}
@@ -67,7 +72,7 @@ const TransactionCard = ({ transaction, columns }: TransactionCardProps) => {
           </Typography>
         )}
       </Paper>
-    </SwipeableCard>
+    </SwipeToDelete>
   );
 };
 

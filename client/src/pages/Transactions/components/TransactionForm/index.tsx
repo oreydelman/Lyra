@@ -1,5 +1,6 @@
 import { TransactionFormValues } from '@lyra/shared';
 import { Divider, Grid, InputAdornment } from '@mui/material';
+import { DaySelector } from '@oreydelman/myui/date';
 import { TextInput } from '@oreydelman/myui/inputs';
 import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
@@ -8,7 +9,6 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import QuickChipsRow from '@/components/features/transactions/QuickChipsRow';
-import DayDateSelector from '@/components/shared/ui/DayDateSelector';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { AttachmentsController } from '@/pages/Transactions/components/Attachments/attachmentItems';
 import AttachmentsSection from '@/pages/Transactions/components/Attachments/AttachmentsSection';
@@ -154,7 +154,7 @@ const TransactionForm = ({
         <EstimatedAmountHint />
         {!isRecurring && (
           <Row justifyContent="center">
-            <DayDateSelector value={selectedDate} onChange={handleDateChange} />
+            <DaySelector value={selectedDate} onChange={handleDateChange} />
           </Row>
         )}
         {isRecurring && <RecurringDatePills />}
@@ -197,7 +197,7 @@ const TransactionForm = ({
   return (
     <Column spacing={2} height="auto" minHeight={'500px'}>
       <Row justifyContent={'center'}>
-        {!isRecurring && <DayDateSelector value={selectedDate} onChange={handleDateChange} />}
+        {!isRecurring && <DaySelector value={selectedDate} onChange={handleDateChange} />}
       </Row>
       {isRecurring && <RecurringDatePills />}
       <BillingCycleHint />

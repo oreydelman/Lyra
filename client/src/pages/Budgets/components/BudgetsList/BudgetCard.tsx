@@ -1,9 +1,8 @@
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import EditIcon from '@mui/icons-material/Edit';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Box, Card, CardContent, Collapse, IconButton, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
+import { EditDeleteButtons } from '@oreydelman/myui/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -48,8 +47,7 @@ const BudgetCard = ({
     ? computeBudgetUsagePercentChange(spent, budget.limit, prevSpent ?? 0, prevBudget.limit)
     : null;
 
-  const handleDelete = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const deleteThisBudget = () => {
     deleteBudget.mutate(
       { budgetId: budget._id, year: budget.year },
       {
@@ -91,26 +89,12 @@ const BudgetCard = ({
                 }}
                 usageChange={usageChange}
                 actions={
-                  <Row spacing={0.5}>
-                    <IconButton
-                      size="small"
-                      onClick={e => {
-                        e.stopPropagation();
-                        onEditBudget();
-                      }}
-                      title={t('editBudget')}
-                    >
-                      <EditIcon fontSize="small" />
-                    </IconButton>
-                    <IconButton
-                      size="small"
-                      onClick={handleDelete}
-                      title={t('deleteBudget')}
-                      color="error"
-                    >
-                      <DeleteOutlineIcon fontSize="small" />
-                    </IconButton>
-                  </Row>
+                  <EditDeleteButtons
+                    onEdit={onEditBudget}
+                    onDelete={deleteThisBudget}
+                    editLabel={t('editBudget')}
+                    deleteLabel={t('deleteBudget')}
+                  />
                 }
               />
             </Column>

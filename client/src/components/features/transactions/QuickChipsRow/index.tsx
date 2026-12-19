@@ -2,11 +2,11 @@ import type { QuickChipDto } from '@lyra/shared';
 import { TransactionFormValues } from '@lyra/shared';
 import TrackChangesIcon from '@mui/icons-material/TrackChanges';
 import { Row } from '@oreydelman/myui/layout';
+import { QuickPickChip } from '@oreydelman/myui/ui';
 import { useCallback, useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import QuickChip from '@/components/shared/ui/QuickChip';
 import { useCategories } from '@/hooks/entities/useCategories';
 
 import QuickChipsSkeleton from './QuickChipsSkeleton';
@@ -65,10 +65,10 @@ const QuickChipsRow = ({ activeChipId, setActiveChipId }: QuickChipsRowProps) =>
           const isSavings = savingsCategoryIds.has(chip.categoryId);
 
           return (
-            <QuickChip
+            <QuickPickChip
               key={chip.id}
               label={resolveLabel(chip)}
-              amount={chip.amount}
+              trailing={`₪${chip.amount.toLocaleString()}`}
               isActive={activeChipId === chip.id}
               onClick={() => applyChip(chip.id)}
               startAdornment={

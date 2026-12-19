@@ -1,8 +1,8 @@
 import { Row } from '@oreydelman/myui/layout';
-import { CardStack, CardStackItem } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
 import TileMenuButton from '@/components/shared/management/TileMenuButton';
+import CardStack, { CardStackItem } from '@/pages/PaymentMethods/components/CardStack';
 import LyraCardMark from '@/pages/PaymentMethods/components/LyraCardMark';
 import CardNetworkIcon from '@/pages/PaymentMethods/components/PaymentMethodCard/CardNetworkIcon';
 import PaymentMethodCardMenu from '@/pages/PaymentMethods/components/PaymentMethodCard/PaymentMethodCardMenu';

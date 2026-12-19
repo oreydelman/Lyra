@@ -2,6 +2,7 @@ import { CreateCategoryDTO } from '@lyra/shared';
 import { alpha, useTheme } from '@mui/material';
 import { useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import CategoryPill from '@/components/features/categories/CategoryPill';
 import { categoryIcons } from '@/constants/CategoryIcons';
@@ -9,6 +10,7 @@ import CategoryStylePopover from '@/pages/Categories/components/CategoryForm/Cat
 
 const CategoryPreview = () => {
   const theme = useTheme();
+  const { t } = useTranslation('categories');
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const { control } = useFormContext<CreateCategoryDTO>();
 
@@ -19,7 +21,7 @@ const CategoryPreview = () => {
   return (
     <>
       <CategoryPill
-        name={name?.trim() || 'New category'}
+        name={name?.trim() || t('preview.newCategory')}
         color={color}
         icon={icon}
         onClick={event => setAnchorEl(event.currentTarget)}

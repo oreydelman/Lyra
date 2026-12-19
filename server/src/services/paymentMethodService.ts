@@ -111,6 +111,9 @@ export const update = async (
   if (updatedDetails.billingDay !== undefined) {
     mapped.billingDay = updatedDetails.billingDay ?? null;
   }
+  if (updatedDetails.type !== undefined && updatedDetails.type !== 'Credit Card') {
+    mapped.billingDay = null;
+  }
   if (updatedDetails.lastFourDigits !== undefined) {
     mapped.lastFourDigits = updatedDetails.lastFourDigits;
   }

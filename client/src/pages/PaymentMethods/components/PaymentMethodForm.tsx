@@ -2,6 +2,7 @@ import { TYPES_REQUIRING_NAME } from '@lyra/shared';
 import { PaymentMethodType } from '@lyra/shared';
 import { Grid } from '@mui/material';
 import { RHFGroupedSelect, TextInput } from '@oreydelman/myui/inputs';
+import { useEffect } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -9,8 +10,19 @@ import { PAYMENT_TYPE_GROUPS, PAYMENT_TYPE_LOCALE_KEY } from '@/utils/entities/p
 
 const PaymentMethodForm = () => {
   const { t } = useTranslation(['paymentMethods', 'common']);
-  const { control } = useFormContext();
+  const { control, setValue } = useFormContext();
   const paymentType = useWatch({ control, name: 'type' }) as PaymentMethodType | undefined;
+
+  // A hidden field keeps its old value, and the schema rejects it for a type that cannot have it.
+  useEffect(() => {
+    if (paymentType !== 'Credit Card') {
+      setValue('billingDay', undefined);
+    }
+
+    if (paymentType !== 'Credit Card' && paymentType !== 'Debit') {
+      setValue('lastFourDigits', '');
+    }
+  }, [paymentType, setValue]);
 
   const nameRequiredForType = paymentType ? TYPES_REQUIRING_NAME.includes(paymentType) : false;
   const nameLabel = nameRequiredForType

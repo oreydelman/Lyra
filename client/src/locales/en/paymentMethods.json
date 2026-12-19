@@ -53,5 +53,11 @@
     "setPrimaryError": "Failed to set payment method as primary",
     "deleteSuccess": "Payment method deleted successfully",
     "deleteError": "Failed to delete payment method"
+  },
+  "billingDayLabel": "Billing day {{day}}",
+  "addInGroup": {
+    "cards": "New card",
+    "banking": "Transfer or checks",
+    "digitalAndCash": "Bit, PayBox or cash"
   }
 }

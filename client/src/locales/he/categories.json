@@ -84,5 +84,24 @@
     "subscriptions": "מנויים",
     "insurance": "ביטוח",
     "loan": "הלוואה"
+  },
+  "emptySection": {
+    "Expense": "עדיין אין קטגוריות הוצאה. הוסיפו את הראשונה כדי לארגן את ההוצאות שלכם.",
+    "Income": "עדיין אין קטגוריות הכנסה. הוסיפו את הראשונה כדי לארגן את ההכנסות שלכם."
+  },
+  "sections": {
+    "Expense": "הוצאות",
+    "Income": "הכנסות"
+  },
+  "count": {
+    "Expense_one": "קטגוריית הוצאה אחת",
+    "Expense_two": "{{count}} קטגוריות הוצאה",
+    "Expense_other": "{{count}} קטגוריות הוצאה",
+    "Income_one": "קטגוריית הכנסה אחת",
+    "Income_two": "{{count}} קטגוריות הכנסה",
+    "Income_other": "{{count}} קטגוריות הכנסה"
+  },
+  "preview": {
+    "newCategory": "קטגוריה חדשה"
   }
 }

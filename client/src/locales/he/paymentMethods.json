@@ -53,5 +53,11 @@
     "setPrimaryError": "לא ניתן להגדיר את אמצעי התשלום כברירת מחדל",
     "deleteSuccess": "אמצעי התשלום נמחק בהצלחה",
     "deleteError": "מחיקת אמצעי התשלום נכשלה"
+  },
+  "billingDayLabel": "יום חיוב {{day}}",
+  "addInGroup": {
+    "cards": "כרטיס חדש",
+    "banking": "העברה או שיקים",
+    "digitalAndCash": "Bit, PayBox או מזומן"
   }
 }

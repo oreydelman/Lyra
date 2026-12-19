@@ -15,14 +15,15 @@ import {
 
 // No entrance animation: the text is the LCP and must be readable in the prerendered HTML.
 const HeroContent = () => {
-  const { t } = useTranslation('home');
+  const { t, i18n } = useTranslation('home');
   const theme = useTheme();
+  const isSingleLine = i18n.dir() === 'rtl';
 
   return (
     <Column sx={getContentStyle}>
-      <Typography variant="h1" sx={getHeadlineStyle}>
+      <Typography variant="h1" sx={getHeadlineStyle(isSingleLine)}>
         {t('landing.hero.headlineLead')}{' '}
-        <Box component="span" sx={getHeadlineAccentStyle(theme)}>
+        <Box component="span" sx={getHeadlineAccentStyle(theme, isSingleLine)}>
           {t('landing.hero.headlineAccent')}
         </Box>
       </Typography>

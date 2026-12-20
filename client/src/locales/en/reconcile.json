@@ -18,10 +18,9 @@
   "confirm": {
     "label": "Balance in Lyra, {{account}}",
     "asOf": "As of today, {{date}}",
-    "question": "Does this match your bank?",
     "hint": "In your bank app, look at the current balance. Not \"available to withdraw\", because that includes your overdraft limit.",
     "yes": "Yes, it matches",
-    "no": "No, there's a difference"
+    "field": "Doesn't match? Type your bank balance here"
   },
   "matched": {
     "acceptedTitle": "Balance confirmed",
@@ -31,17 +30,13 @@
     "close": "Close"
   },
   "bank": {
-    "title": "What's the balance at the bank?",
-    "hint": "Type the current balance as it appears in your bank app.",
-    "field": "Current bank balance",
     "overdraft": "In overdraft? Add a minus sign.",
     "inLyra": "In Lyra",
     "inBank": "At the bank",
     "difference": "Difference",
     "lyraMore": "Lyra shows more than the bank, so expenses are probably missing. We'll find them next.",
     "bankMore": "The bank shows more than Lyra, so income or refunds are probably missing. You can still check your card statements.",
-    "next": "Next: card statements",
-    "skip": "Skip, I'll fix it myself"
+    "next": "Next: card statements"
   },
   "upload": {
     "title": "Upload this month's credit card statements",

@@ -21,7 +21,7 @@ const UploadStep = ({ flow }: UploadStepProps) => {
   return (
     <>
       <StepContent>
-        <BackButton goBack={() => flow.goTo('bankBalance')} />
+        <BackButton goBack={() => flow.goTo('confirm')} />
         <Typography variant="h5" fontWeight={700}>
           {t('upload.title')}
         </Typography>

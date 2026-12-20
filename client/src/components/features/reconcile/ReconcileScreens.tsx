@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 
 import StatusGate from '@/components/features/reconcile/StatusGate';
 import AddedStep from '@/components/features/reconcile/steps/AddedStep';
-import BankBalanceStep from '@/components/features/reconcile/steps/BankBalanceStep';
 import CategorizeRowsStep from '@/components/features/reconcile/steps/CategorizeRowsStep';
 import ConfirmBalanceStep from '@/components/features/reconcile/steps/ConfirmBalanceStep';
 import DifferenceStep from '@/components/features/reconcile/steps/DifferenceStep';
@@ -40,10 +39,6 @@ const ReconcileScreens = ({ account, closeDialog, onScreenChange }: ReconcileScr
           case 'matched':
             return (
               <MatchedStep account={account} balance={status.balance} closeDialog={closeDialog} />
-            );
-          case 'bankBalance':
-            return (
-              <BankBalanceStep balance={status.balance} flow={flow} closeDialog={closeDialog} />
             );
           case 'upload':
             return needsCard ? (

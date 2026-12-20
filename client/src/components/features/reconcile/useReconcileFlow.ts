@@ -23,7 +23,6 @@ import { useSnackbar } from '@/providers/SnackbarProvider';
 export type ReconcileScreen =
   | 'confirm'
   | 'matched'
-  | 'bankBalance'
   | 'upload'
   | 'results'
   | 'categorize'
@@ -148,24 +147,19 @@ export const useReconcileFlow = (accountId: string) => {
     onError: reportFailure,
   });
 
-  const confirmMatch = () => {
-    setValue('bankBalance', null);
-    track('answered_yes');
-    showMatched();
-  };
+  const submitBalance = (lyraBalance: number) => {
+    const bankBalance = getValues('bankBalance');
+    const isMatching = bankBalance === null || toCents(bankBalance) === toCents(lyraBalance);
 
-  const reportDifference = () => {
-    track('answered_no');
-    setScreen('bankBalance');
-  };
-
-  const submitBankBalance = (lyraBalance: number) => {
-    if (toCents(getValues('bankBalance') ?? 0) === toCents(lyraBalance)) {
+    if (isMatching) {
+      setValue('bankBalance', null);
+      track('answered_yes');
       showMatched();
 
       return;
     }
 
+    track('answered_no');
     unverify.mutate();
     setScreen('upload');
   };
@@ -174,7 +168,7 @@ export const useReconcileFlow = (accountId: string) => {
     verify.mutate(undefined, {
       onSuccess: () => {
         // After adding rows the check was already counted as finished.
-        if (screen === 'bankBalance') {
+        if (screen === 'confirm') {
           track('finished');
         }
 
@@ -212,9 +206,7 @@ export const useReconcileFlow = (accountId: string) => {
     selectedIds,
     toggleRow,
     outcome,
-    confirmMatch,
-    reportDifference,
-    submitBankBalance,
+    submitBalance,
     acceptDifference,
     compareFiles,
     changeCard: (cardId: string) => compare.mutate(cardId),

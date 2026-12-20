@@ -64,3 +64,36 @@ export const getToggleButtonStyles = (isSelected: boolean, color: string): SxPro
 export const getIconStyles = (): SxProps<Theme> => ({
   fontSize: 18,
 });
+
+// The field fits the typed number, so the ₪ sits right beside it and the pair stays centered;
+// the arrows keep to the far edge.
+const getAmountHuggingStyle = (amount: unknown) => ({
+  '& .MuiInputBase-root': { justifyContent: 'center', position: 'relative' },
+  '& .MuiInputBase-input': {
+    flex: '0 0 auto',
+    width: `${Math.max(String(amount ?? '').length, 1) + 0.5}ch`,
+    textAlign: 'center',
+    fontWeight: 700,
+    fontSize: '2.5rem',
+    lineHeight: 1.2,
+    py: 1,
+  },
+  '& .MuiInputAdornment-positionStart': { color: 'text.secondary' },
+  '& .MuiInputAdornment-positionEnd': { position: 'absolute', insetInlineEnd: 12 },
+});
+
+export const getAmountInputStyle = (amount: unknown): SxProps<Theme> => ({
+  '& .MuiFilledInput-root': { height: '72px' },
+  ...getAmountHuggingStyle(amount),
+});
+
+export const getMobileAmountInputStyle = (amount: unknown): SxProps<Theme> => ({
+  '& .MuiFilledInput-root': {
+    backgroundColor: 'transparent',
+    '&:hover': { backgroundColor: 'transparent' },
+    '&.Mui-focused': { backgroundColor: 'transparent' },
+    '&::before': { borderBottom: 'none' },
+    '&::after': { borderBottom: 'none' },
+  },
+  ...getAmountHuggingStyle(amount),
+});

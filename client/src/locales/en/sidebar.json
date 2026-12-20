@@ -44,6 +44,8 @@
     "closeMenu": "Close menu",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
-    "moreInfo": "More information"
+    "moreInfo": "More information",
+    "increase": "Increase",
+    "decrease": "Decrease"
   }
 }

@@ -24,45 +24,18 @@ import PaymentSection from '@/pages/Transactions/components/TransactionForm/Paym
 import PreviousMonthCheckboxRow from '@/pages/Transactions/components/TransactionForm/PreviousMonthCheckboxRow';
 import PreviousMonthCollapse from '@/pages/Transactions/components/TransactionForm/PreviousMonthCollapse';
 import RecurringDatePills from '@/pages/Transactions/components/TransactionForm/RecurringDatePills';
+import {
+  getAmountInputStyle,
+  getMobileAmountInputStyle,
+} from '@/pages/Transactions/components/TransactionForm/styles';
 import TransactionBaseDetails from '@/pages/Transactions/components/TransactionForm/TransactionBaseDetails';
 import TransactionTypeSelector from '@/pages/Transactions/components/TransactionForm/TransactionTypeSelector';
 import { useCategoryPerType } from '@/pages/Transactions/components/TransactionForm/useCategoryPerType';
-
-const amountInputSx = {
-  '& .MuiFilledInput-root': { height: '72px' },
-  '& .MuiFilledInput-input': {
-    py: 1,
-    textAlign: 'center',
-    fontWeight: 700,
-    fontSize: '2.5rem',
-    lineHeight: 1.2,
-  },
-  '& .MuiInputAdornment-root': {
-    color: 'text.secondary',
-  },
-};
 
 const blockNegativeAmountKeys = (event: React.KeyboardEvent<HTMLInputElement>) => {
   if (event.key === '-' || event.key === '+' || event.key === 'e' || event.key === 'E') {
     event.preventDefault();
   }
-};
-
-const mobileAmountSx = {
-  '& .MuiFilledInput-root': {
-    backgroundColor: 'transparent',
-    '&:hover': { backgroundColor: 'transparent' },
-    '&.Mui-focused': { backgroundColor: 'transparent' },
-    '&::before': { borderBottom: 'none' },
-    '&::after': { borderBottom: 'none' },
-  },
-  '& .MuiFilledInput-input': {
-    textAlign: 'center',
-    fontWeight: 700,
-    fontSize: '2.5rem',
-    lineHeight: 1.2,
-    py: 1,
-  },
 };
 
 const TransactionForm = ({
@@ -87,6 +60,7 @@ const TransactionForm = ({
   const recurrence = useWatch({ control, name: 'recurrence' });
   const transactionType = useWatch({ control, name: 'type' });
   const date = useWatch({ control, name: 'date' });
+  const amount = useWatch({ control, name: 'amount' });
   const isSmallScreen = useIsSmallScreen();
   useCategoryPerType();
   const [activeChipId, setActiveChipId] = useState<string | null>(null);
@@ -124,7 +98,7 @@ const TransactionForm = ({
           inputMode: 'decimal',
         },
       }}
-      sx={amountInputSx}
+      sx={getAmountInputStyle(amount)}
     />
   );
 
@@ -149,7 +123,7 @@ const TransactionForm = ({
             },
             htmlInput: { dir: 'ltr', min: 0, inputMode: 'decimal' },
           }}
-          sx={mobileAmountSx}
+          sx={getMobileAmountInputStyle(amount)}
         />
         <EstimatedAmountHint />
         {!isRecurring && (

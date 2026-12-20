@@ -19,6 +19,8 @@ const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
         collapseSidebar: t('a11y.collapseSidebar'),
         help: t('a11y.moreInfo'),
         expandSidebar: t('a11y.expandSidebar'),
+        increase: t('a11y.increase'),
+        decrease: t('a11y.decrease'),
         create: t('common:buttons.create'),
         update: t('common:buttons.update'),
         cancel: t('common:buttons.cancel'),

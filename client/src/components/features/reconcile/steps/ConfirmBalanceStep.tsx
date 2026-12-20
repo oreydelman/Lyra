@@ -2,7 +2,7 @@ import { toCents } from '@lyra/shared';
 import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
-import { Alert, Button, DialogActions, InputAdornment, Typography } from '@mui/material';
+import { Alert, alpha, Button, DialogActions, InputAdornment, Typography } from '@mui/material';
 import { TextInput } from '@oreydelman/myui/inputs';
 import { Column } from '@oreydelman/myui/layout';
 import { useWatch } from 'react-hook-form';
@@ -43,7 +43,18 @@ const ConfirmBalanceStep = ({ account, balance, flow }: ConfirmBalanceStepProps)
             {t('confirm.asOf', { date: formatLongDay(new Date(), i18n.language) })}
           </Typography>
         </Column>
-        <Alert severity="info" icon={<InfoOutlinedIcon />} sx={{ textAlign: 'start' }}>
+        <Alert
+          severity="info"
+          icon={<InfoOutlinedIcon />}
+          sx={theme => ({
+            alignItems: 'center',
+            textAlign: 'start',
+            color: 'text.primary',
+            bgcolor: alpha(theme.palette.primary.main, 0.12),
+            border: `1px solid ${alpha(theme.palette.primary.main, 0.4)}`,
+            '& .MuiAlert-icon': { color: 'primary.main' },
+          })}
+        >
           {t('confirm.hint')}
         </Alert>
         {/* Thousand separators are off because that mode strips the minus sign of an overdraft. */}

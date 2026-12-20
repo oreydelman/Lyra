@@ -38,6 +38,22 @@ const blockNegativeAmountKeys = (event: React.KeyboardEvent<HTMLInputElement>) =
   }
 };
 
+// Same limit as the shared amount schema (shared/schemas/common.ts).
+const MAX_AMOUNT = 999_999_999;
+
+// Rejects typing or pasting that would push the amount past MAX_AMOUNT.
+const blockAmountOverMax = (event: React.FormEvent<HTMLInputElement>) => {
+  const input = event.currentTarget;
+  const inserted = (event as unknown as { data?: string | null }).data ?? '';
+  const start = input.selectionStart ?? input.value.length;
+  const end = input.selectionEnd ?? start;
+  const next = (input.value.slice(0, start) + inserted + input.value.slice(end)).replace(/,/g, '');
+
+  if (next !== '' && Number(next) > MAX_AMOUNT) {
+    event.preventDefault();
+  }
+};
+
 const TransactionForm = ({
   disableTypeSelector = false,
   hideRecurrence = false,
@@ -87,6 +103,7 @@ const TransactionForm = ({
       label={t('fields.amount')}
       type="number"
       min={0}
+      max={MAX_AMOUNT}
       thousandSeparators
       placeholder={'0'}
       onKeyDown={blockNegativeAmountKeys}
@@ -97,6 +114,7 @@ const TransactionForm = ({
         htmlInput: {
           dir: 'ltr',
           min: 0,
+          onBeforeInput: blockAmountOverMax,
           inputMode: 'decimal',
         },
       }}
@@ -117,6 +135,7 @@ const TransactionForm = ({
           name="amount"
           type="number"
           min={0}
+          max={MAX_AMOUNT}
           thousandSeparators
           placeholder="0"
           hiddenLabel
@@ -125,7 +144,12 @@ const TransactionForm = ({
             input: {
               startAdornment: <InputAdornment position="start">₪</InputAdornment>,
             },
-            htmlInput: { dir: 'ltr', min: 0, inputMode: 'decimal' },
+            htmlInput: {
+              dir: 'ltr',
+              min: 0,
+              onBeforeInput: blockAmountOverMax,
+              inputMode: 'decimal',
+            },
           }}
           sx={getMobileAmountInputStyle(amount)}
         />

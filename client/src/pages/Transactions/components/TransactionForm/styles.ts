@@ -74,6 +74,12 @@ const getAmountTextWidth = (amount: unknown) => {
   return `${digits + narrowCharacters * 0.35 + 0.4}ch`;
 };
 
+// Millions and above (7+ whole digits) get a smaller font so the number still fits.
+const getAmountFontSize = (amount: unknown) =>
+  typeof amount === 'number' && Math.trunc(Math.abs(amount)).toString().length >= 7
+    ? '2rem'
+    : '2.5rem';
+
 // The field fits the typed number, so the ₪ sits right beside it and the pair stays centered;
 // the arrows keep to the far edge.
 const getAmountHuggingStyle = (amount: unknown) => ({
@@ -83,7 +89,7 @@ const getAmountHuggingStyle = (amount: unknown) => ({
     width: getAmountTextWidth(amount),
     textAlign: 'center',
     fontWeight: 700,
-    fontSize: '2.5rem',
+    fontSize: getAmountFontSize(amount),
     lineHeight: 1.2,
     py: 1,
   },

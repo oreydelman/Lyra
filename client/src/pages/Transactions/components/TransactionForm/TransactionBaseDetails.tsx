@@ -4,7 +4,6 @@ import { TextInput } from '@oreydelman/myui/inputs';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-
 const TransactionBaseDetails = () => {
   const { t } = useTranslation('transactions');
   const { control } = useFormContext<TransactionFormValues>();

@@ -44,7 +44,6 @@ const TransactionTableRow = ({ transaction, columns }: TransactionTableRowProps)
                 {row.title}
               </Typography>
               <RecurrenceBadge transaction={transaction} />
-              {transaction.isAwaitingApproval && <AwaitingApprovalChip transaction={transaction} />}
               {!!transaction.attachments?.length && (
                 <TransactionAttachmentIcon
                   transactionId={transaction.originalId ?? transaction._id}
@@ -56,12 +55,7 @@ const TransactionTableRow = ({ transaction, columns }: TransactionTableRowProps)
               <TransferRoute from={row.fromAccountName} to={row.toAccountName} />
             )}
             {showPaymentMethod && (
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                noWrap
-                sx={{ maxWidth: '100%' }}
-              >
+              <Typography variant="caption" color="text.secondary" noWrap sx={{ maxWidth: '100%' }}>
                 {row.paymentMethodName}
               </Typography>
             )}
@@ -69,13 +63,16 @@ const TransactionTableRow = ({ transaction, columns }: TransactionTableRowProps)
         </Row>
       </TableCell>
       <TableCell>
-        <CurrencyText
-          variant="body1"
-          fontWeight={700}
-          value={transaction.amount}
-          color={row.amountColor}
-          sx={{ whiteSpace: 'nowrap' }}
-        />
+        <Column alignItems="flex-start" spacing={0.5}>
+          <CurrencyText
+            variant="body1"
+            fontWeight={700}
+            value={transaction.amount}
+            color={row.amountColor}
+            sx={{ whiteSpace: 'nowrap' }}
+          />
+          {transaction.isAwaitingApproval && <AwaitingApprovalChip transaction={transaction} />}
+        </Column>
       </TableCell>
       <TableCell>
         <CategoryPill
@@ -96,9 +93,7 @@ const TransactionTableRow = ({ transaction, columns }: TransactionTableRowProps)
           )}
         </TableCell>
       )}
-      <TableCell>
-        {transaction.note && <TransactionNoteText note={transaction.note} />}
-      </TableCell>
+      <TableCell>{transaction.note && <TransactionNoteText note={transaction.note} />}</TableCell>
       <TableCell>
         <TransactionRowActions
           transaction={transaction}

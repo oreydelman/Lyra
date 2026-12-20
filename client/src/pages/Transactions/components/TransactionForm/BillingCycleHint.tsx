@@ -23,7 +23,9 @@ const BillingCycleHint = () => {
   const parsedDate = date && dayjs(date).isValid() ? dayjs(date) : null;
   const show = !!billingDay && !!parsedDate && parsedDate.date() < billingDay;
 
-  const prevMonth = show ? parsedDate!.subtract(1, 'month').locale(i18n.language).format('MMMM') : '';
+  const prevMonth = show
+    ? parsedDate!.subtract(1, 'month').locale(i18n.language).format('MMMM')
+    : '';
 
   return (
     <Collapse in={show} unmountOnExit>

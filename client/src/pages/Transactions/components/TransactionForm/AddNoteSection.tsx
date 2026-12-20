@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-
 const AddNoteSection = () => {
   const { t } = useTranslation('transactions');
   const { watch } = useFormContext();

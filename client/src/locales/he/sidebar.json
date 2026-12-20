@@ -43,6 +43,8 @@
     "closeMenu": "סגירת התפריט",
     "collapseSidebar": "כיווץ סרגל הצד",
     "expandSidebar": "הרחבת סרגל הצד",
-    "moreInfo": "מידע נוסף"
+    "moreInfo": "מידע נוסף",
+    "increase": "הגדלה",
+    "decrease": "הקטנה"
   }
 }

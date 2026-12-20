@@ -1,20 +1,25 @@
 import { TableCell, TableHead, TableRow } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
-import { COLUMN_WIDTHS } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
+import {
+  COLUMN_WIDTHS,
+  getAmountColumnWidth,
+} from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 
 interface TransactionTableHeadersProps {
   hasMultipleAccounts: boolean;
 }
 
 const TransactionTableHeaders = ({ hasMultipleAccounts }: TransactionTableHeadersProps) => {
-  const { t } = useTranslation('transactions');
+  const { t, i18n } = useTranslation('transactions');
 
   return (
     <TableHead>
       <TableRow>
         <TableCell sx={{ width: COLUMN_WIDTHS.transaction }}>{t('table.transaction')}</TableCell>
-        <TableCell sx={{ width: COLUMN_WIDTHS.amount }}>{t('table.amount')}</TableCell>
+        <TableCell sx={{ width: getAmountColumnWidth(i18n.language) }}>
+          {t('table.amount')}
+        </TableCell>
         <TableCell sx={{ width: COLUMN_WIDTHS.category }}>{t('table.category')}</TableCell>
         {hasMultipleAccounts && (
           <TableCell sx={{ width: COLUMN_WIDTHS.account }}>{t('table.account')}</TableCell>

@@ -64,3 +64,51 @@ export const getToggleButtonStyles = (isSelected: boolean, color: string): SxPro
 export const getIconStyles = (): SxProps<Theme> => ({
   fontSize: 18,
 });
+
+// Digits are 1ch wide in this font; commas and the decimal point are much narrower.
+const getAmountTextWidth = (amount: unknown) => {
+  const shown = typeof amount === 'number' ? amount.toLocaleString('en-US') : '';
+  const narrowCharacters = shown.replace(/\d/g, '').length;
+  const digits = Math.max(shown.length - narrowCharacters, 1);
+
+  return `${digits + narrowCharacters * 0.35 + 0.4}ch`;
+};
+
+// Millions and above (7+ whole digits) get a smaller font so the number still fits.
+const getAmountFontSize = (amount: unknown) =>
+  typeof amount === 'number' && Math.trunc(Math.abs(amount)).toString().length >= 7
+    ? '2rem'
+    : '2.5rem';
+
+// The field fits the typed number, so the ₪ sits right beside it and the pair stays centered;
+// the arrows keep to the far edge.
+const getAmountHuggingStyle = (amount: unknown) => ({
+  '& .MuiInputBase-root': { justifyContent: 'center', position: 'relative' },
+  '& .MuiInputBase-input': {
+    flex: '0 0 auto',
+    width: getAmountTextWidth(amount),
+    textAlign: 'center',
+    fontWeight: 700,
+    fontSize: getAmountFontSize(amount),
+    lineHeight: 1.2,
+    py: 1,
+  },
+  '& .MuiInputAdornment-positionStart': { color: 'text.secondary' },
+  '& .MuiInputAdornment-positionEnd': { position: 'absolute', insetInlineEnd: 12 },
+});
+
+export const getAmountInputStyle = (amount: unknown): SxProps<Theme> => ({
+  '& .MuiFilledInput-root': { height: '72px' },
+  ...getAmountHuggingStyle(amount),
+});
+
+export const getMobileAmountInputStyle = (amount: unknown): SxProps<Theme> => ({
+  '& .MuiFilledInput-root': {
+    backgroundColor: 'transparent',
+    '&:hover': { backgroundColor: 'transparent' },
+    '&.Mui-focused': { backgroundColor: 'transparent' },
+    '&::before': { borderBottom: 'none' },
+    '&::after': { borderBottom: 'none' },
+  },
+  ...getAmountHuggingStyle(amount),
+});

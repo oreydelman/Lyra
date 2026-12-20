@@ -1,7 +1,7 @@
 import { TransactionFormValues } from '@lyra/shared';
 import { Divider, Grid, InputAdornment } from '@mui/material';
 import { TextInput } from '@oreydelman/myui/inputs';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
@@ -24,23 +24,13 @@ import PaymentSection from '@/pages/Transactions/components/TransactionForm/Paym
 import PreviousMonthCheckboxRow from '@/pages/Transactions/components/TransactionForm/PreviousMonthCheckboxRow';
 import PreviousMonthCollapse from '@/pages/Transactions/components/TransactionForm/PreviousMonthCollapse';
 import RecurringDatePills from '@/pages/Transactions/components/TransactionForm/RecurringDatePills';
+import {
+  getAmountInputStyle,
+  getMobileAmountInputStyle,
+} from '@/pages/Transactions/components/TransactionForm/styles';
 import TransactionBaseDetails from '@/pages/Transactions/components/TransactionForm/TransactionBaseDetails';
 import TransactionTypeSelector from '@/pages/Transactions/components/TransactionForm/TransactionTypeSelector';
 import { useCategoryPerType } from '@/pages/Transactions/components/TransactionForm/useCategoryPerType';
-
-const amountInputSx = {
-  '& .MuiFilledInput-root': { height: '72px' },
-  '& .MuiFilledInput-input': {
-    py: 1,
-    textAlign: 'center',
-    fontWeight: 700,
-    fontSize: '2.5rem',
-    lineHeight: 1.2,
-  },
-  '& .MuiInputAdornment-root': {
-    color: 'text.secondary',
-  },
-};
 
 const blockNegativeAmountKeys = (event: React.KeyboardEvent<HTMLInputElement>) => {
   if (event.key === '-' || event.key === '+' || event.key === 'e' || event.key === 'E') {
@@ -48,21 +38,20 @@ const blockNegativeAmountKeys = (event: React.KeyboardEvent<HTMLInputElement>) =
   }
 };
 
-const mobileAmountSx = {
-  '& .MuiFilledInput-root': {
-    backgroundColor: 'transparent',
-    '&:hover': { backgroundColor: 'transparent' },
-    '&.Mui-focused': { backgroundColor: 'transparent' },
-    '&::before': { borderBottom: 'none' },
-    '&::after': { borderBottom: 'none' },
-  },
-  '& .MuiFilledInput-input': {
-    textAlign: 'center',
-    fontWeight: 700,
-    fontSize: '2.5rem',
-    lineHeight: 1.2,
-    py: 1,
-  },
+// Same limit as the shared amount schema (shared/schemas/common.ts).
+const MAX_AMOUNT = 999_999_999;
+
+// Rejects typing or pasting that would push the amount past MAX_AMOUNT.
+const blockAmountOverMax = (event: React.FormEvent<HTMLInputElement>) => {
+  const input = event.currentTarget;
+  const inserted = (event as unknown as { data?: string | null }).data ?? '';
+  const start = input.selectionStart ?? input.value.length;
+  const end = input.selectionEnd ?? start;
+  const next = (input.value.slice(0, start) + inserted + input.value.slice(end)).replace(/,/g, '');
+
+  if (next !== '' && Number(next) > MAX_AMOUNT) {
+    event.preventDefault();
+  }
 };
 
 const TransactionForm = ({
@@ -87,6 +76,7 @@ const TransactionForm = ({
   const recurrence = useWatch({ control, name: 'recurrence' });
   const transactionType = useWatch({ control, name: 'type' });
   const date = useWatch({ control, name: 'date' });
+  const amount = useWatch({ control, name: 'amount' });
   const isSmallScreen = useIsSmallScreen();
   useCategoryPerType();
   const [activeChipId, setActiveChipId] = useState<string | null>(null);
@@ -112,6 +102,9 @@ const TransactionForm = ({
       name="amount"
       label={t('fields.amount')}
       type="number"
+      min={0}
+      max={MAX_AMOUNT}
+      thousandSeparators
       placeholder={'0'}
       onKeyDown={blockNegativeAmountKeys}
       slotProps={{
@@ -121,10 +114,11 @@ const TransactionForm = ({
         htmlInput: {
           dir: 'ltr',
           min: 0,
+          onBeforeInput: blockAmountOverMax,
           inputMode: 'decimal',
         },
       }}
-      sx={amountInputSx}
+      sx={getAmountInputStyle(amount)}
     />
   );
 
@@ -140,6 +134,9 @@ const TransactionForm = ({
         <TextInput
           name="amount"
           type="number"
+          min={0}
+          max={MAX_AMOUNT}
+          thousandSeparators
           placeholder="0"
           hiddenLabel
           onKeyDown={blockNegativeAmountKeys}
@@ -147,9 +144,14 @@ const TransactionForm = ({
             input: {
               startAdornment: <InputAdornment position="start">₪</InputAdornment>,
             },
-            htmlInput: { dir: 'ltr', min: 0, inputMode: 'decimal' },
+            htmlInput: {
+              dir: 'ltr',
+              min: 0,
+              onBeforeInput: blockAmountOverMax,
+              inputMode: 'decimal',
+            },
           }}
-          sx={mobileAmountSx}
+          sx={getMobileAmountInputStyle(amount)}
         />
         <EstimatedAmountHint />
         {!isRecurring && (
@@ -195,7 +197,7 @@ const TransactionForm = ({
   }
 
   return (
-    <Column spacing={2} height="auto" minHeight={'500px'}>
+    <Column spacing={2} sx={{ flex: '1 1 auto', minHeight: 0 }}>
       <Row justifyContent={'center'}>
         {!isRecurring && <DayDateSelector value={selectedDate} onChange={handleDateChange} />}
       </Row>
@@ -207,35 +209,37 @@ const TransactionForm = ({
       )}
       {amountField}
       <EstimatedAmountHint />
-      <Grid container spacing={2}>
-        {!isTransfer && (
-          <>
-            <TransactionBaseDetails />
-            <ClassificationSection />
-            <Grid size={{ xs: 12 }}>
-              <Divider sx={{ my: 0.5 }} />
-            </Grid>
-            <AccountSection smSize={6} />
-            <PaymentSection smSize={6} />
-          </>
-        )}
-        {isTransfer && (
-          <>
-            <AccountSection />
-            <PaymentSection smSize={12} />
-          </>
-        )}
-      </Grid>
-      <PreviousMonthCheckboxRow />
-      {!hideRecurrence && <FrequencyToggle />}
-      {!hideRecurrence && <FixedExpenseSection />}
-      <TextInput
-        name="note"
-        label={t('fields.note')}
-        placeholder={t('fields.notePlaceholder')}
-        maxLength={200}
-      />
-      {attachmentsSection}
+      <ScrollableColumn spacing={2} sx={{ flex: '1 1 auto', minHeight: 0, pt: 1 }}>
+        <Grid container spacing={2}>
+          {!isTransfer && (
+            <>
+              <TransactionBaseDetails />
+              <ClassificationSection />
+              <Grid size={{ xs: 12 }}>
+                <Divider sx={{ my: 0.5 }} />
+              </Grid>
+              <AccountSection smSize={6} />
+              <PaymentSection smSize={6} />
+            </>
+          )}
+          {isTransfer && (
+            <>
+              <AccountSection />
+              <PaymentSection smSize={12} />
+            </>
+          )}
+        </Grid>
+        <PreviousMonthCheckboxRow />
+        {!hideRecurrence && <FrequencyToggle />}
+        {!hideRecurrence && <FixedExpenseSection />}
+        <TextInput
+          name="note"
+          label={t('fields.note')}
+          placeholder={t('fields.notePlaceholder')}
+          maxLength={200}
+        />
+        {attachmentsSection}
+      </ScrollableColumn>
     </Column>
   );
 };

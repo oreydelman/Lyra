@@ -2,7 +2,6 @@ import { Paper, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import AwaitingApprovalChip from '@/components/features/bills/AwaitingApprovalChip';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import SwipeableCard from '@/components/shared/ui/SwipeableCard';
 import RecurrenceBadge from '@/pages/Transactions/components/RecurrenceBadge';
@@ -43,7 +42,6 @@ const TransactionCard = ({ transaction, columns }: TransactionCardProps) => {
               {row.title}
             </Typography>
             <RecurrenceBadge transaction={transaction} />
-            {transaction.isAwaitingApproval && <AwaitingApprovalChip transaction={transaction} />}
             {transaction.note && <TransactionNoteIcon note={transaction.note} />}
             {!!transaction.attachments?.length && (
               <TransactionAttachmentIcon

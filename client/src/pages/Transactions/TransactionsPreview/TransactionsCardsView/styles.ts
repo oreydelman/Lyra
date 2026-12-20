@@ -2,11 +2,31 @@ import { alpha, SxProps, Theme } from '@mui/material';
 
 export const CARD_HEIGHT = 60;
 
-export const getDayCardStyle = (): SxProps<Theme> => ({
+export const getDayCardStyle = (followsApprovalGroup = false): SxProps<Theme> => ({
+  mt: followsApprovalGroup ? 0.75 : 0,
   border: '1px solid',
   borderColor: 'divider',
   borderRadius: '16px',
   overflow: 'hidden',
+});
+
+// A folder: the tab sits on the group's starting corner, so that corner is square.
+export const getApprovalGroupStyle = (): SxProps<Theme> => ({
+  border: '1.5px solid',
+  borderColor: 'warning.main',
+  borderRadius: '16px',
+  borderStartStartRadius: 0,
+  overflow: 'hidden',
+});
+
+export const getApprovalFolderTabStyle = (): SxProps<Theme> => ({
+  alignSelf: 'flex-start',
+  px: 1.5,
+  py: 0.25,
+  bgcolor: 'warning.main',
+  color: 'warning.contrastText',
+  borderStartStartRadius: '10px',
+  borderStartEndRadius: '10px',
 });
 
 const TODAY_BACKGROUND = 'rgba(56, 189, 248, 0.08)';

@@ -60,6 +60,12 @@ export const replaceBalances = async (workspaceId: string, changes: BalanceChang
   return matchedCount === changes.length;
 };
 
+export const clearLastVerifiedAt = (id: string, workspaceId: string) =>
+  Account.updateOne(
+    { _id: id, workspaceId: new Types.ObjectId(workspaceId) },
+    { $unset: { lastVerifiedAt: 1 } }
+  ).exec();
+
 export const findAnother = async (workspaceId: string, excludeId?: string) => {
   const query: Record<string, unknown> = { workspaceId: new Types.ObjectId(workspaceId) };
 

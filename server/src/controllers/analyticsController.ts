@@ -4,7 +4,11 @@ import { Request, Response } from 'express';
 import { ApiError } from '../errors/ApiError';
 import { ApiResponse } from '../http/ApiResponse';
 import { asyncHandler } from '../middlewares/asyncHandler';
-import { AnnouncementTourBody, ShareClickBody } from '../schemas/analyticsSchemas';
+import {
+  AnnouncementTourBody,
+  ReconcileStepBody,
+  ShareClickBody,
+} from '../schemas/analyticsSchemas';
 import * as analyticsService from '../services/analyticsService';
 
 export const trackShareClickController = asyncHandler(async (req: Request, res: Response) => {
@@ -80,6 +84,14 @@ export const trackAppCrashedController = asyncHandler(async (req: Request, res: 
 
   const { page, description } = req.validatedBody as AppCrashedDTO;
   await analyticsService.recordAppCrash(req.userId, page, description);
+
+  return ApiResponse.ok(res, { tracked: true });
+});
+
+export const trackReconcileStepController = asyncHandler(async (req: Request, res: Response) => {
+  const { step } = req.validatedBody as ReconcileStepBody;
+
+  await analyticsService.track(req.userId, `reconcile_${step}`);
 
   return ApiResponse.ok(res, { tracked: true });
 });

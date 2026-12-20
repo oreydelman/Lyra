@@ -80,6 +80,8 @@ export const queryKeys = {
 
   accounts: () => ['accounts'],
   account: (id: string) => ['accounts', id],
+  reconcileStatus: (accountId: string) => ['reconcileStatus', accountId],
+  linkedTransactionsCount: (accountId: string) => ['transactions', 'linkedCount', accountId],
   accountBalance: (accountId: string, asOf: string) => ['accountBalance', accountId, asOf],
 
   categories: () => ['categories'],

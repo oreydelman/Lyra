@@ -11,5 +11,6 @@ export interface AccountDto {
   isPrimary: boolean;
   checkpointBalance: number;
   checkpointDate?: Date;
+  lastVerifiedAt?: string;
   key?: DefaultAccountKey;
 }

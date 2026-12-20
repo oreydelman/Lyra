@@ -32,7 +32,13 @@ export type AnalyticsEventType =
   | 'announcement_tour_skipped'
   | 'import_failed'
   | 'first_transaction_started'
-  | 'app_crashed';
+  | 'app_crashed'
+  | 'reconcile_started'
+  | 'reconcile_answered_yes'
+  | 'reconcile_answered_no'
+  | 'reconcile_files_uploaded'
+  | 'reconcile_rows_added'
+  | 'reconcile_finished';
 
 export type ShareMethod = 'whatsapp' | 'telegram' | 'copy_link';
 

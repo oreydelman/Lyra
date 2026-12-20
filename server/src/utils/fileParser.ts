@@ -30,6 +30,7 @@ export interface ParsedRow {
   name: string;
   amount: number;
   card: string | null;
+  isInstallment?: boolean;
 }
 
 export interface ParseResult {
@@ -476,6 +477,14 @@ interface SheetExtraction {
   nameMissing: boolean;
 }
 
+const INSTALLMENT_NOTE = /תשלומים|תשלום\s*\d+|\d+\s*מתוך\s*\d+|installment/i;
+
+// The merchant's own name is skipped: a business can be called "payments".
+const hasInstallmentNote = (row: RawRow, nameIdx: number) =>
+  row.some(
+    (cell, index) => index !== nameIdx && typeof cell === 'string' && INSTALLMENT_NOTE.test(cell)
+  );
+
 const extractRowsFromSheet = (rawRows: RawRow[], header: DetectedHeader): SheetExtraction => {
   const { cols, nameMissing } = header;
   const rows: ParsedRow[] = [];
@@ -534,7 +543,10 @@ const extractRowsFromSheet = (rawRows: RawRow[], header: DetectedHeader): SheetE
     const name = rawName == null ? '' : String(rawName).trim();
     const card = cols.cardIdx === -1 ? null : normalizeCardValue(row[cols.cardIdx]);
 
-    rows.push({ date, name, amount, card });
+    const isInstallment =
+      cols.format === 'credit-card' && hasInstallmentNote(row, cols.nameIdx);
+
+    rows.push({ date, name, amount, card, ...(isInstallment && { isInstallment }) });
   }
 
   return { rows, failCount, nameMissing };

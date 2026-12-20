@@ -32,6 +32,12 @@ export const ANALYTICS_EVENT_TYPES = [
   'import_failed',
   'first_transaction_started',
   'app_crashed',
+  'reconcile_started',
+  'reconcile_answered_yes',
+  'reconcile_answered_no',
+  'reconcile_files_uploaded',
+  'reconcile_rows_added',
+  'reconcile_finished',
 ] as const;
 
 export type AnalyticsEventType = (typeof ANALYTICS_EVENT_TYPES)[number];

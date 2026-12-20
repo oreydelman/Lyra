@@ -8,10 +8,15 @@ import {
   trackFirstTransactionStartedController,
   trackImportFailedController,
   trackPwaInstallController,
+  trackReconcileStepController,
   trackShareClickController,
 } from '../controllers/analyticsController';
 import { validateBody } from '../middlewares/validate';
-import { AnnouncementTourSchema, ShareClickSchema } from '../schemas/analyticsSchemas';
+import {
+  AnnouncementTourSchema,
+  ReconcileStepSchema,
+  ShareClickSchema,
+} from '../schemas/analyticsSchemas';
 
 const router = express.Router();
 
@@ -31,5 +36,6 @@ router.post(
   trackFirstTransactionStartedController
 );
 router.post('/app-crashed', validateBody(AppCrashedSchema), trackAppCrashedController);
+router.post('/reconcile', validateBody(ReconcileStepSchema), trackReconcileStepController);
 
 export default router;

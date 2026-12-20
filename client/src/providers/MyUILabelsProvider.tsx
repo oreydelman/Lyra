@@ -7,7 +7,7 @@ interface MyUILabelsProviderProps {
 }
 
 const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
-  const { t } = useTranslation(['sidebar', 'common']);
+  const { t } = useTranslation(['sidebar', 'common', 'reconcile']);
 
   return (
     <MyUIProvider
@@ -36,6 +36,11 @@ const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
         errorTitle: t('common:errorBoundary.title'),
         errorDescription: t('common:errorBoundary.subtitle'),
         reload: t('common:errorBoundary.reload'),
+        retry: t('reconcile:ui.retry'),
+        loadError: t('reconcile:ui.loadError'),
+        chooseFiles: t('reconcile:upload.chooseFiles'),
+        dropFiles: t('reconcile:upload.dropFiles'),
+        dropFilesActive: t('reconcile:upload.dropFilesActive'),
       }}
     >
       {children}

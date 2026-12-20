@@ -79,7 +79,7 @@ IP address and user-agent are not captured anywhere else in the application.
 
 | Collection | Model | Contents |
 |------------|-------|----------|
-| `accounts` | `Account` | Bank/cash account names, balances (integer cents), institution, last-4 of account number, currency, checkpoint balance |
+| `accounts` | `Account` | Bank/cash account names, balances (integer cents), institution, last-4 of account number, currency, checkpoint balance, date of the last bank-balance check (`lastVerifiedAt`) |
 | `transactions` | `Transaction` | User-entered income, expense, and transfer records — name, note, amount (cents), date, category ref, payment-method ref, account refs |
 | `recurringTemplates` | `RecurringTemplate` | Templates that auto-generate recurring transactions |
 | `categories` | `Category` | User-defined and default categories — name, type (Income/Expense/Savings), color, icon |

@@ -22,6 +22,7 @@ export * from './types/defaultCategories';
 export * from './types/defaultPaymentMethods';
 export * from './types/FeedbackCommands';
 export * from './types/quickChips';
+export * from './types/Reconcile';
 export * from './types/Role';
 export * from './types/subscriptionProviders';
 export * from './utils/budgetMonths';

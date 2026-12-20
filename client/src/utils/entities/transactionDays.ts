@@ -34,7 +34,7 @@ export const groupTransactionsByDay = (
 
     return {
       dayKey,
-      transactions: dayTransactions,
+      transactions: putAwaitingApprovalFirst(dayTransactions),
       expenseTotal: summary?.expenseTotal ?? 0,
       transactionCount: summary?.transactionCount ?? dayTransactions.length,
       isContinued:
@@ -71,6 +71,10 @@ export const formatDayLabel = (dayKey: string, locale: string): string => {
 
   return `${weekday} · ${day}/${month}`;
 };
+
+// Sorting is stable, so each part keeps its newest-first order.
+const putAwaitingApprovalFirst = (transactions: ExpandedTransactionDto[]) =>
+  [...transactions].sort((a, b) => Number(!!b.isAwaitingApproval) - Number(!!a.isAwaitingApproval));
 
 const splitByDay = (transactions: ExpandedTransactionDto[]) => {
   const days = new Map<string, ExpandedTransactionDto[]>();

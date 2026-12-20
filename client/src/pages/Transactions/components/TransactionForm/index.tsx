@@ -1,7 +1,7 @@
 import { TransactionFormValues } from '@lyra/shared';
 import { Divider, Grid, InputAdornment } from '@mui/material';
 import { TextInput } from '@oreydelman/myui/inputs';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
@@ -195,7 +195,7 @@ const TransactionForm = ({
   }
 
   return (
-    <Column spacing={2} height="auto" minHeight={'500px'}>
+    <Column spacing={2} sx={{ flex: '1 1 auto', minHeight: 0 }}>
       <Row justifyContent={'center'}>
         {!isRecurring && <DayDateSelector value={selectedDate} onChange={handleDateChange} />}
       </Row>
@@ -207,35 +207,37 @@ const TransactionForm = ({
       )}
       {amountField}
       <EstimatedAmountHint />
-      <Grid container spacing={2}>
-        {!isTransfer && (
-          <>
-            <TransactionBaseDetails />
-            <ClassificationSection />
-            <Grid size={{ xs: 12 }}>
-              <Divider sx={{ my: 0.5 }} />
-            </Grid>
-            <AccountSection smSize={6} />
-            <PaymentSection smSize={6} />
-          </>
-        )}
-        {isTransfer && (
-          <>
-            <AccountSection />
-            <PaymentSection smSize={12} />
-          </>
-        )}
-      </Grid>
-      <PreviousMonthCheckboxRow />
-      {!hideRecurrence && <FrequencyToggle />}
-      {!hideRecurrence && <FixedExpenseSection />}
-      <TextInput
-        name="note"
-        label={t('fields.note')}
-        placeholder={t('fields.notePlaceholder')}
-        maxLength={200}
-      />
-      {attachmentsSection}
+      <ScrollableColumn spacing={2} sx={{ flex: '1 1 auto', minHeight: 0, pt: 1 }}>
+        <Grid container spacing={2}>
+          {!isTransfer && (
+            <>
+              <TransactionBaseDetails />
+              <ClassificationSection />
+              <Grid size={{ xs: 12 }}>
+                <Divider sx={{ my: 0.5 }} />
+              </Grid>
+              <AccountSection smSize={6} />
+              <PaymentSection smSize={6} />
+            </>
+          )}
+          {isTransfer && (
+            <>
+              <AccountSection />
+              <PaymentSection smSize={12} />
+            </>
+          )}
+        </Grid>
+        <PreviousMonthCheckboxRow />
+        {!hideRecurrence && <FrequencyToggle />}
+        {!hideRecurrence && <FixedExpenseSection />}
+        <TextInput
+          name="note"
+          label={t('fields.note')}
+          placeholder={t('fields.notePlaceholder')}
+          maxLength={200}
+        />
+        {attachmentsSection}
+      </ScrollableColumn>
     </Column>
   );
 };

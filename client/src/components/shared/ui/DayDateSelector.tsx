@@ -33,6 +33,7 @@ const DaySelectorMobile = ({ value, onChange }: DaySelectorMobileProps) => {
         px: 1,
         py: 0.25,
         width: 'fit-content',
+        '&:has([data-day-trigger]:hover)': { backgroundColor: 'action.hover' },
       }}
     >
       <IconButton onClick={handlePrevDay} size="small" color="primary">
@@ -41,18 +42,13 @@ const DaySelectorMobile = ({ value, onChange }: DaySelectorMobileProps) => {
 
       <Row
         alignItems="center"
-        spacing={0.5}
-        sx={{
-          borderRadius: '12px',
-          cursor: 'pointer',
-          '&:hover': { backgroundColor: 'action.selected' },
-        }}
+        spacing={0.75}
+        data-day-trigger
+        sx={{ cursor: 'pointer', alignSelf: 'stretch', px: 0.5 }}
         onClick={() => setOpen(true)}
         ref={anchorRef}
       >
-        <IconButton size="small">
-          <CalendarTodayIcon sx={{ fontSize: '13px' }} />
-        </IconButton>
+        <CalendarTodayIcon sx={{ fontSize: '13px', color: 'action.active' }} />
 
         <Typography variant="body1" fontWeight={600}>
           {value.format('DD/MM/YYYY')}

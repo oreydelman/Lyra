@@ -2,8 +2,7 @@ import { Chip } from '@mui/material';
 import { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { usePendingBills } from '@/hooks/entities/useBills';
-import { useBillApproval } from '@/providers/BillApprovalProvider';
+import { useOpenTransactionApproval } from '@/components/features/bills/useOpenTransactionApproval';
 import { TransactionDto } from '@/types/Transaction';
 
 interface AwaitingApprovalChipProps {
@@ -12,24 +11,11 @@ interface AwaitingApprovalChipProps {
 
 const AwaitingApprovalChip = ({ transaction }: AwaitingApprovalChipProps) => {
   const { t } = useTranslation('bills');
-  const openBillApproval = useBillApproval();
-  const { pendingBills } = usePendingBills();
+  const openTransactionApproval = useOpenTransactionApproval();
 
   const approveFromRow = (event: MouseEvent) => {
     event.stopPropagation();
-
-    const bill = pendingBills.find(pending => pending.transactionId === transaction._id);
-
-    openBillApproval(
-      bill ?? {
-        transactionId: transaction._id,
-        name: transaction.name,
-        billType: null,
-        amount: transaction.amount,
-        date: transaction.date ?? transaction.createdAt,
-        createdAt: transaction.createdAt,
-      }
-    );
+    openTransactionApproval(transaction);
   };
 
   return (

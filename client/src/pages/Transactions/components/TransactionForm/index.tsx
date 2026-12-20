@@ -86,6 +86,8 @@ const TransactionForm = ({
       name="amount"
       label={t('fields.amount')}
       type="number"
+      min={0}
+      thousandSeparators
       placeholder={'0'}
       onKeyDown={blockNegativeAmountKeys}
       slotProps={{
@@ -114,6 +116,8 @@ const TransactionForm = ({
         <TextInput
           name="amount"
           type="number"
+          min={0}
+          thousandSeparators
           placeholder="0"
           hiddenLabel
           onKeyDown={blockNegativeAmountKeys}

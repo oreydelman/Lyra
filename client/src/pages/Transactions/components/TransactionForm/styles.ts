@@ -65,13 +65,22 @@ export const getIconStyles = (): SxProps<Theme> => ({
   fontSize: 18,
 });
 
+// Digits are 1ch wide in this font; commas and the decimal point are much narrower.
+const getAmountTextWidth = (amount: unknown) => {
+  const shown = typeof amount === 'number' ? amount.toLocaleString('en-US') : '';
+  const narrowCharacters = shown.replace(/\d/g, '').length;
+  const digits = Math.max(shown.length - narrowCharacters, 1);
+
+  return `${digits + narrowCharacters * 0.35 + 0.4}ch`;
+};
+
 // The field fits the typed number, so the ₪ sits right beside it and the pair stays centered;
 // the arrows keep to the far edge.
 const getAmountHuggingStyle = (amount: unknown) => ({
   '& .MuiInputBase-root': { justifyContent: 'center', position: 'relative' },
   '& .MuiInputBase-input': {
     flex: '0 0 auto',
-    width: `${Math.max(String(amount ?? '').length, 1) + 0.5}ch`,
+    width: getAmountTextWidth(amount),
     textAlign: 'center',
     fontWeight: 700,
     fontSize: '2.5rem',

@@ -2,7 +2,6 @@ import { Grid } from '@mui/material';
 import { RHFSelect } from '@oreydelman/myui/inputs';
 import { useTranslation } from 'react-i18next';
 
-
 interface RecurrenceSelectProps {
   smSize?: number;
 }

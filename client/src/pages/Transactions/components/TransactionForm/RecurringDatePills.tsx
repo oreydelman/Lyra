@@ -9,7 +9,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-
 const pillSx = {
   border: '1px solid',
   borderColor: 'divider',
@@ -43,24 +42,26 @@ const RecurringDatePills = () => {
           const value = field.value ? dayjs(field.value) : null;
 
           return (
-            <Row
-              alignItems="center"
-              spacing={0.5}
-              ref={startRef}
-              sx={{
-                ...pillSx,
-                borderColor: fieldState.error ? 'error.main' : 'divider',
-              }}
-              onClick={() => setStartOpen(true)}
-            >
-              <CalendarTodayIcon sx={{ fontSize: 13, color: 'text.secondary' }} />
-              <Typography
-                variant="body2"
-                fontWeight={600}
-                color={value ? 'text.primary' : 'text.disabled'}
+            <>
+              <Row
+                alignItems="center"
+                spacing={0.5}
+                ref={startRef}
+                sx={{
+                  ...pillSx,
+                  borderColor: fieldState.error ? 'error.main' : 'divider',
+                }}
+                onClick={() => setStartOpen(true)}
               >
-                {value ? value.format('DD/MM/YYYY') : t('fields.startDate')}
-              </Typography>
+                <CalendarTodayIcon sx={{ fontSize: 13, color: 'text.secondary' }} />
+                <Typography
+                  variant="body2"
+                  fontWeight={600}
+                  color={value ? 'text.primary' : 'text.disabled'}
+                >
+                  {value ? value.format('DD/MM/YYYY') : t('fields.startDate')}
+                </Typography>
+              </Row>
               <DesktopDatePicker
                 value={value}
                 onChange={(date: Dayjs | null) => {
@@ -77,7 +78,7 @@ const RecurringDatePills = () => {
                   },
                 }}
               />
-            </Row>
+            </>
           );
         }}
       />
@@ -97,21 +98,23 @@ const RecurringDatePills = () => {
           const value = field.value ? dayjs(field.value) : null;
 
           return (
-            <Row
-              alignItems="center"
-              spacing={0.5}
-              ref={endRef}
-              sx={pillSx}
-              onClick={() => setEndOpen(true)}
-            >
-              <CalendarTodayIcon sx={{ fontSize: 13, color: 'text.secondary' }} />
-              <Typography
-                variant="body2"
-                fontWeight={600}
-                color={value ? 'text.primary' : 'text.disabled'}
+            <>
+              <Row
+                alignItems="center"
+                spacing={0.5}
+                ref={endRef}
+                sx={pillSx}
+                onClick={() => setEndOpen(true)}
               >
-                {value ? value.format('DD/MM/YYYY') : t('fields.endDate')}
-              </Typography>
+                <CalendarTodayIcon sx={{ fontSize: 13, color: 'text.secondary' }} />
+                <Typography
+                  variant="body2"
+                  fontWeight={600}
+                  color={value ? 'text.primary' : 'text.disabled'}
+                >
+                  {value ? value.format('DD/MM/YYYY') : t('fields.endDate')}
+                </Typography>
+              </Row>
               <DesktopDatePicker
                 value={value}
                 onChange={(date: Dayjs | null) => {
@@ -128,7 +131,7 @@ const RecurringDatePills = () => {
                   },
                 }}
               />
-            </Row>
+            </>
           );
         }}
       />

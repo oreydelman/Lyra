@@ -100,18 +100,22 @@ const toCents = (shekels: number) => Math.round(shekels * 100);
 
 const dateIn = (month: number, day: number) => new Date(Date.UTC(2026, month, day));
 
+const nothingToShowAgain = () => ({
+  'consent.termsAt': new Date(),
+  'consent.privacyAt': new Date(),
+  'consent.version': process.env.CURRENT_TERMS_VERSION ?? 'v1.0',
+  'consent.analytics': 'rejected',
+  'activity.onboarded': true,
+  'seen.feedbackSurveyAt': new Date(),
+  'seen.premiumGiftAt': new Date(),
+  'seen.monthlyReportMonth': '2026-11',
+});
+
 const createUser = async () => {
   const user = await User.create({
     email: EMAIL,
     name: 'Lyra Demo',
     providers: [{ provider: 'google', providerId: 'local-demo' }],
-    acceptedTermsAt: new Date(),
-    acceptedPrivacyAt: new Date(),
-    consentVersion: process.env.CURRENT_TERMS_VERSION ?? 'v1.0',
-    hasCompletedOnboarding: true,
-    analyticsConsent: 'rejected',
-    feedbackSurveySeenAt: new Date(),
-    lastMonthlyReportSeenMonth: '2026-11',
   });
   const userId = user._id.toString();
   const workspaceId = await createPersonalWorkspaceForNewUser(userId, user.displayCurrency);
@@ -120,6 +124,11 @@ const createUser = async () => {
   console.log(`  [user] created _id=${userId}`);
 
   return (await User.findById(userId))!;
+};
+
+const markEverythingSeen = async (userId: Types.ObjectId) => {
+  await User.updateOne({ _id: userId }, { $set: nothingToShowAgain() });
+  console.log(`  [user] consent and seen flags set _id=${userId}`);
 };
 
 const loadOwned = async (workspaceId: Types.ObjectId) => {
@@ -227,6 +236,9 @@ const seed = async () => {
   const user = (await User.findOne({ email: EMAIL })) ?? (await createUser());
   const userId = new Types.ObjectId(String(user._id));
   const workspaceId = user.activeWorkspaceId!;
+
+  await markEverythingSeen(userId);
+
   const owned = await loadOwned(workspaceId);
 
   await PaymentMethod.updateOne({ _id: owned.card._id }, { billingDay: CARD_BILLING_DAY });

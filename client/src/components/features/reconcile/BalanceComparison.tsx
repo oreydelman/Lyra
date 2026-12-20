@@ -41,7 +41,7 @@ const BalanceComparison = ({ lyraBalance, bankBalance }: BalanceComparisonProps)
           </Row>
           <Row justifyContent="space-between">
             <Typography fontWeight={700}>{t('bank.difference')}</Typography>
-            <CurrencyText value={Math.abs(difference)} fontWeight={700} color="warning.main" />
+            <CurrencyText value={difference} fontWeight={700} hasSign hasColor />
           </Row>
         </Column>
       </Card>

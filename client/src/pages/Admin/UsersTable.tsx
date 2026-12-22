@@ -12,7 +12,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Column, getScrollbarStyle, Row } from '@oreydelman/myui/layout';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -123,7 +123,7 @@ const UsersTable = () => {
         />
       </Row>
 
-      <TableContainer sx={{ maxHeight: 560 }}>
+      <TableContainer sx={[{ maxHeight: 560 }, getScrollbarStyle]}>
         <Table size="small" stickyHeader>
           <TableHead>
             <TableRow>

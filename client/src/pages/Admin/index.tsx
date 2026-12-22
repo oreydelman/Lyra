@@ -1,12 +1,13 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Box, Collapse, IconButton, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { Column, PageLayout, Row } from '@oreydelman/myui/layout';
+import { Column, Row } from '@oreydelman/myui/layout';
 import { usePageHeader } from '@oreydelman/myui/shell';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ActivityFeed from './ActivityFeed';
 import AdminDashboardSkeleton from './AdminDashboardSkeleton';
+import AdminPageLayout from './AdminPageLayout';
 import AdminStatCard from './AdminStatCard';
 import CopySnapshotButton from './CopySnapshotButton';
 import DownloadBackupButton from './DownloadBackupButton';
@@ -33,19 +34,19 @@ export const AdminDashboard = () => {
 
   if (isLoading || !data) {
     return (
-      <PageLayout hasNaturalHeight spacing={3}>
+      <AdminPageLayout>
         <AdminDashboardSkeleton />
-      </PageLayout>
+      </AdminPageLayout>
     );
   }
 
   if (isError) {
     return (
-      <PageLayout hasNaturalHeight spacing={3}>
+      <AdminPageLayout>
         <Column sx={{ alignItems: 'center', justifyContent: 'center', minHeight: 300 }}>
           <Typography color="error">Failed to load analytics</Typography>
         </Column>
-      </PageLayout>
+      </AdminPageLayout>
     );
   }
 
@@ -58,7 +59,7 @@ export const AdminDashboard = () => {
     data.totalUsers > 0 ? `${Math.round((data.activatedUsers / data.totalUsers) * 100)}%` : '0%';
 
   return (
-    <PageLayout hasNaturalHeight spacing={3}>
+    <AdminPageLayout>
       {isDesktop ? (
         <Column spacing={1}>
           <Typography variant="caption" sx={{ fontWeight: 700, letterSpacing: 1.5 }}>
@@ -294,7 +295,7 @@ export const AdminDashboard = () => {
           <ActivityFeed />
         </CollapsibleSection>
       )}
-    </PageLayout>
+    </AdminPageLayout>
   );
 };
 

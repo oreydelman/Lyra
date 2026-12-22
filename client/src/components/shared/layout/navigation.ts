@@ -66,16 +66,18 @@ export const buildNavigation = ({
 }: NavigationOptions): AppNavigation => {
   const items = buildItems(t, reviewCount);
   const manageItems = buildManageItems(t);
-  const adminItems = buildAdminItems(t);
+  const adminItems = [...buildAdminItems(t), items.chat];
 
-  const adminSidebarSections: NavSection[] = [
-    { id: 'assistant', items: [items.chat] },
-    { id: 'admin', title: t('admin'), icon: AdminPanelSettingsIcon, items: adminItems },
-  ];
+  const adminSidebarSection: NavSection = {
+    id: 'admin',
+    title: t('admin'),
+    icon: AdminPanelSettingsIcon,
+    items: adminItems,
+  };
   const adminDrawerSection: NavSection = {
     id: 'admin',
     title: t('admin'),
-    items: [items.chat, ...adminItems],
+    items: adminItems,
   };
 
   return {
@@ -84,7 +86,7 @@ export const buildNavigation = ({
       { id: 'plan', title: t('plan'), items: [items.budgets, items.goals] },
       { id: 'growth', title: t('growth'), items: [items.investments, items.calculators] },
       { id: 'manage', title: t('manage'), icon: ManageAccountsIcon, items: manageItems },
-      ...(isAdminUser ? adminSidebarSections : []),
+      ...(isAdminUser ? [adminSidebarSection] : []),
     ],
     drawer: [
       { id: 'main', items: [items.fixedExpenses, items.investments, items.calculators] },

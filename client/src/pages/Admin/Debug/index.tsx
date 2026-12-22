@@ -1,7 +1,8 @@
 import { Typography } from '@mui/material';
-import { Column, PageLayout } from '@oreydelman/myui/layout';
+import { Column } from '@oreydelman/myui/layout';
 import { usePageHeader } from '@oreydelman/myui/shell';
 
+import AdminPageLayout from '../AdminPageLayout';
 import BalanceBreakdownCard from './BalanceBreakdownCard';
 import RunCard from './RunCard';
 import SnapshotHistoryCard from './SnapshotHistoryCard';
@@ -14,7 +15,7 @@ export const AdminDebugPage = () => {
   const list = snapshots ?? [];
 
   return (
-    <PageLayout hasNaturalHeight spacing={3}>
+    <AdminPageLayout>
       <Column spacing={0.5}>
         <Typography variant="h5" sx={{ fontWeight: 700 }}>
           דיבוג
@@ -27,7 +28,7 @@ export const AdminDebugPage = () => {
       <RunCard snapshots={list} />
       <BalanceBreakdownCard />
       <SnapshotHistoryCard snapshots={list} isLoading={isLoading} />
-    </PageLayout>
+    </AdminPageLayout>
   );
 };
 

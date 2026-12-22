@@ -8,6 +8,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { getScrollbarStyle } from '@oreydelman/myui/layout';
 
 import BalanceBreakdownRow from './BalanceBreakdownRow';
 
@@ -25,7 +26,7 @@ const BalanceBreakdownTable = ({ entries }: BalanceBreakdownTableProps) => {
   }
 
   return (
-    <TableContainer sx={{ maxHeight: 480 }}>
+    <TableContainer sx={[{ maxHeight: 480 }, getScrollbarStyle]}>
       <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>

@@ -31,6 +31,7 @@ export const getDayCellStyle = (isSelected: boolean): SxProps<Theme> => theme =>
   width: { xs: 44, sm: 40 },
   height: { xs: 44, sm: 40 },
   borderRadius: '50%',
+  fontFamily: theme.typography.fontFamily,
   fontSize: '1rem',
   fontWeight: isSelected ? 700 : 400,
   color: isSelected ? theme.palette.primary.contrastText : theme.palette.text.primary,

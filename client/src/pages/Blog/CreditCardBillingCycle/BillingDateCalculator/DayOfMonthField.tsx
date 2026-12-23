@@ -62,7 +62,7 @@ const DayOfMonthField = ({ name, label }: DayOfMonthFieldProps) => {
         onClose={closeMenu}
         anchorOrigin={{ vertical: 'bottom', horizontal: startSide }}
         transformOrigin={{ vertical: 'top', horizontal: startSide }}
-        slotProps={{ paper: { sx: { mt: 0.5 }, role: 'dialog', 'aria-label': label } }}
+        slotProps={{ paper: { sx: { mt: 0.5, borderRadius: '12px' }, role: 'dialog', 'aria-label': label } }}
       >
         <DayOfMonthGrid selectedDay={field.value} onSelectDay={selectDay} />
       </Popover>

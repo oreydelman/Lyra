@@ -4,7 +4,7 @@ import * as accountRepository from '../repositories/accountRepository';
 import * as debugSnapshotRepository from '../repositories/debugSnapshotRepository';
 import * as recurringTemplateRepository from '../repositories/recurringTemplateRepository';
 import { findByEmail } from '../repositories/userRepository';
-import { syncAllAccountsForUser } from '../services/balanceService';
+import { syncAllAccountsForWorkspace } from '../services/balanceService';
 import { generatePendingTransactions } from '../services/recurringTemplateService';
 import { getActiveWorkspaceIdOrThrow } from '../services/workspaceService';
 
@@ -65,7 +65,7 @@ export const runForDebugUser = async (): Promise<DebugUserRunSummary> => {
   const snapshotId = snapshot._id.toString();
 
   const created = await generatePendingTransactions(userId);
-  await syncAllAccountsForUser(userId);
+  await syncAllAccountsForWorkspace(workspaceId);
 
   if (created.length > 0) {
     await debugSnapshotRepository.appendCreatedTxIds(

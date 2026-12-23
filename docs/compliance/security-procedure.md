@@ -29,7 +29,7 @@ The classification is reassessed at each annual review (§11) and whenever the a
 | End-user authentication | Google OAuth 2.0 (ID-token flow) | `services/authService.ts → loginWithGoogle`. Tokens are verified against Google using `google-auth-library`'s `OAuth2Client.verifyIdToken`. |
 | Session token | JWT (HS256), 90-day expiry, with `issuer` / `audience` claims | Issued in `authService.ts`; verified in `auth/jwt.ts` and `middlewares/authMiddleware.ts`. Stored client-side in `localStorage`. |
 | Authorization | Per-request middleware on every `/api/*` route except `/api/auth` and `/api/cron` | `app.ts` mounts `authMiddleware` at `app.use('/api', authMiddleware)`. Admin routes additionally pass through `requireAdmin`. |
-| Cron endpoint protection | Shared secret in `X-Cron-Secret` header | `middlewares/requireCronSecret.ts`; secret stored as `CRON_SECRET` env var; called by the external cron scheduler. |
+| Cron endpoint protection | Shared secret in `X-Cron-Secret` header | `middlewares/requireCronSecret.ts`; secret stored as `CRON_SECRET` env var; called by a scheduled Cloudflare Worker (`workers/cron`), which holds the same value as a Worker secret. |
 | Database admin access | Single MongoDB Atlas admin user (the controller) | No additional Atlas IAM users. MFA is enabled on the controller's Google account, which is the Atlas login. |
 | Application admin role | `user.role = "admin"` enforced via `requireAdmin` middleware | Only the controller's user record holds the admin role in production. |
 | Source-code access | Private GitHub repository, single contributor | The repo is not public. |

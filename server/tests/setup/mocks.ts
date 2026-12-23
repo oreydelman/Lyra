@@ -53,7 +53,6 @@ vi.mock('../../src/controllers/adminController', async importOriginal => ({
 vi.mock('../../src/controllers/cronController', async importOriginal => ({
   ...(await importOriginal<object>()),
   runRecurringTransactions: stubHandler,
-  runBalanceSync: stubHandler,
   runDebugForMe: stubHandler,
 }));
 

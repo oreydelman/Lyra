@@ -37,6 +37,16 @@ export const findMany = async (workspaceId: string, options: GetTransactionsOpti
     .exec();
 };
 
+// Accounts stay unpopulated: Mongoose lets an ObjectId answer `_id`, which is all a balance reads.
+export const findForBalances = async (workspaceId: string, from: Date) =>
+  Transaction.find({ workspaceId: new Types.ObjectId(workspaceId), date: { $gte: from } })
+    .select(
+      'type amount date belongToPreviousMonth isAwaitingApproval paymentMethod account fromAccount toAccount'
+    )
+    .populate('paymentMethod', 'type billingDay')
+    .lean<ITransactionPopulated[]>()
+    .exec();
+
 export const findAwaitingApproval = async (
   workspaceId: string,
   { accountId, before }: { accountId?: string; before?: Date } = {}

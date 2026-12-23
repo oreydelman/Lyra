@@ -2,7 +2,6 @@ import { Types } from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
 import { AnalyticsConsent, IUser } from '../models/User';
-import * as accountRepository from '../repositories/accountRepository';
 import * as budgetRepository from '../repositories/budgetRepository';
 import * as categoryRepository from '../repositories/categoryRepository';
 import * as goalRepository from '../repositories/goalRepository';
@@ -17,6 +16,7 @@ import {
   ANONYMOUS_SENTINEL,
   resolveCreatorNamesForWorkspace,
 } from './attributionService';
+import { findAccountsWithFreshBalances } from './balanceService';
 import { getActiveWorkspaceIdOrThrow } from './workspaceService';
 
 const EXPORT_VERSION = '1.0' as const;
@@ -84,7 +84,7 @@ export const buildExport = async (userId: string): Promise<UserExport> => {
     investmentPurchases,
   ] = await Promise.all([
     userRepository.findById(userId),
-    accountRepository.findMany(workspaceId),
+    findAccountsWithFreshBalances(workspaceId),
     categoryRepository.findMany(workspaceId),
     paymentMethodRepository.findMany(workspaceId),
     transactionRepository.findAllByWorkspace(workspaceId),
@@ -212,7 +212,7 @@ export const buildWorkspaceExport = async (
     budgets,
     goals,
   ] = await Promise.all([
-    accountRepository.findMany(workspaceId),
+    findAccountsWithFreshBalances(workspaceId),
     categoryRepository.findMany(workspaceId),
     paymentMethodRepository.findMany(workspaceId),
     transactionRepository.findAllByWorkspace(workspaceId),

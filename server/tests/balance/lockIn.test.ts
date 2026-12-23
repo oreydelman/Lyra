@@ -110,6 +110,7 @@ describe('balance numbers', () => {
       findTemplates
     );
     vi.spyOn(Account, 'findOne').mockResolvedValue({
+      _id: ACCOUNT_ID,
       name: 'Main',
       checkpointBalance: CHECKPOINT_BALANCE * 100,
       checkpointDate: CHECKPOINT,

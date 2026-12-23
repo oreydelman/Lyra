@@ -40,6 +40,7 @@ import * as workspaceRepository from '../repositories/workspaceRepository';
 import { isExcludedEmail } from '../utils/excludedEmails';
 import * as analyticsService from './analyticsService';
 import * as attachmentService from './attachmentService';
+import { markBalancesStale } from './balance/dailyRefresh';
 import * as emailService from './emailService';
 import { deleteWorkspaceCompletely, leaveSharedWorkspaceTx } from './workspaceLifecycleService';
 import { getActiveWorkspaceIdOrThrow } from './workspaceService';
@@ -130,6 +131,7 @@ export const completeOnboarding = async (userId: string, billingDay?: number) =>
         { billingDay },
         workspaceId
       );
+      markBalancesStale(workspaceId);
     }
   }
 

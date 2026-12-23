@@ -1,5 +1,4 @@
 import { findUserIdsWithActiveTemplates } from '../repositories/recurringTemplateRepository';
-import { syncAllAccountsForUser } from '../services/balanceService';
 import { generatePendingTransactions } from '../services/recurringTemplateService';
 
 export interface RecurringJobUserResult {
@@ -25,7 +24,6 @@ export const runRecurringTransactionsJob = async (): Promise<RecurringJobSummary
   for (const userId of userIds) {
     try {
       const created = await generatePendingTransactions(userId);
-      await syncAllAccountsForUser(userId);
       succeeded++;
 
       if (created.length > 0) {

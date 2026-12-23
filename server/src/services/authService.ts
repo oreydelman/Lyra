@@ -15,7 +15,6 @@ import {
 } from '../repositories/userRepository';
 import { recordLoginEvent } from './adminService';
 import * as analyticsService from './analyticsService';
-import { syncAllAccountsForUser } from './balanceService';
 import { createDefaultEntitiesForNewUser } from './userService';
 import { createPersonalWorkspaceForNewUser } from './workspaceService';
 
@@ -160,10 +159,6 @@ export const loginAsDevUser = async () => {
     throw ApiError.notFound(`Dev bypass user not found: ${email}`);
   }
 
-  syncAllAccountsForUser(user._id.toString()).catch(err =>
-    console.error('Failed to sync account balances on login:', err)
-  );
-
   const token = jwt.sign({ userId: user._id.toString(), role: user.role }, JWT_SECRET, {
     algorithm: 'HS256',
     expiresIn: '90d',
@@ -204,10 +199,6 @@ export const loginWithGoogle = async (googleToken: string) => {
   });
 
   await updateLastUserLogin(user._id);
-
-  syncAllAccountsForUser(user._id.toString()).catch(err =>
-    console.error('Failed to sync account balances on login:', err)
-  );
 
   const token = jwt.sign({ userId: user._id.toString(), role: user.role }, JWT_SECRET, {
     algorithm: 'HS256',

@@ -1,9 +1,9 @@
 import { ApiError } from '../errors/ApiError';
-import * as accountRepository from '../repositories/accountRepository';
 import * as categoryRepository from '../repositories/categoryRepository';
 import * as purchaseRepository from '../repositories/investmentPurchaseRepository';
 import * as paymentMethodRepository from '../repositories/paymentMethodRepository';
 import * as workspaceRepository from '../repositories/workspaceRepository';
+import { findAccountsWithoutSaving } from '../services/balanceService';
 import * as goalService from '../services/goalService';
 import {
   createInvestmentService,
@@ -44,7 +44,7 @@ export const findWorkspace = async (workspaceId: string) => {
 
 export const loadReferenceData = async (workspaceId: string) => {
   const [accounts, categories, paymentMethods] = await Promise.all([
-    accountRepository.findMany(workspaceId),
+    findAccountsWithoutSaving(workspaceId),
     categoryRepository.findMany(workspaceId),
     paymentMethodRepository.findMany(workspaceId),
   ]);

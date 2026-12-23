@@ -31,6 +31,35 @@ export const updateById = async (id: string, data: Partial<IAccount>, workspaceI
     .lean<IAccount>()
     .exec();
 
+interface BalanceChange {
+  accountId: string;
+  from: number;
+  to: number;
+}
+
+// Matching the old balance keeps a slow recalculation from undoing a newer balance saved meanwhile.
+// Returns whether every balance was replaced.
+export const replaceBalances = async (workspaceId: string, changes: BalanceChange[]) => {
+  if (changes.length === 0) {
+    return true;
+  }
+
+  const { matchedCount } = await Account.bulkWrite(
+    changes.map(({ accountId, from, to }) => ({
+      updateOne: {
+        filter: {
+          _id: accountId,
+          workspaceId: new Types.ObjectId(workspaceId),
+          balance: from,
+        },
+        update: { $set: { balance: to } },
+      },
+    }))
+  );
+
+  return matchedCount === changes.length;
+};
+
 export const findAnother = async (workspaceId: string, excludeId?: string) => {
   const query: Record<string, unknown> = { workspaceId: new Types.ObjectId(workspaceId) };
 

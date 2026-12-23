@@ -49,7 +49,7 @@ const PaymentMethodCardMenu = ({
   const deletePaymentMethod = useApiMutation<void, { id: string; replacementId?: string | null }>({
     method: 'delete',
     buildUrl: ({ id }) => `${API_ROUTES.PAYMENT_METHODS}/${id}`,
-    queryKeysToInvalidate: [queryKeys.paymentMethods()],
+    queryKeysToInvalidate: [queryKeys.paymentMethods(), queryKeys.accounts()],
     options: {
       onSuccess: () => {
         closeDeleteDialog();

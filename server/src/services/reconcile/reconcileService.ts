@@ -22,8 +22,8 @@ import {
   CompareStatementsDTO,
 } from '../../schemas/reconcileSchemas';
 import { ITransactionPopulated } from '../../types/Transaction';
-import { parseFile } from '../../utils/fileParser';
-import { computeAccountBalance, setBalanceCheckpoint, syncAccountBalance } from '../balanceService';
+import { parseFile, resolveImportMimetype } from '../../utils/fileParser';
+import { computeAccountBalance, moveCheckpointToNow, syncAccountBalance } from '../balanceService';
 import { buildFileTransaction } from '../fileTransaction';
 import { invalidateQuickChipsCache } from '../transactions/quickChipsService';
 import * as transactionService from '../transactions/transactionService';
@@ -81,8 +81,7 @@ export const getStatus = async (
 // so a later file from before it can't add money that is already counted.
 export const markVerified = async (workspaceId: string, accountId: string) => {
   await getAccountOrThrow(workspaceId, accountId);
-  const { finalBalance } = await computeAccountBalance(workspaceId, accountId);
-  await setBalanceCheckpoint(workspaceId, accountId, fromCents(finalBalance));
+  await moveCheckpointToNow(workspaceId, accountId);
   await accountRepository.updateById(accountId, { lastVerifiedAt: new Date() }, workspaceId);
 
   return getStatus(workspaceId, accountId);
@@ -96,7 +95,10 @@ export const clearVerification = async (workspaceId: string, accountId: string) 
 };
 
 export const parseStatement = (file: Express.Multer.File): ReconcileParsedFile => {
-  const { rows, format } = parseFile(file.buffer, file.mimetype);
+  const { rows, format } = parseFile(
+    file.buffer,
+    resolveImportMimetype(file.originalname, file.mimetype)
+  );
   const kind: ReconcileFileKind = format === 'credit-card' ? 'card' : 'bank';
 
   if (rows.length === 0) {

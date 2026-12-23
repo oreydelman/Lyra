@@ -15,7 +15,8 @@ import { Fragment } from 'react';
 import { ArticleTableContent } from '@/pages/Blog/shared/types';
 
 const NUMBER_TOKEN = /(₪[\d,.]+\+?|\d+(?:\.\d+)?%)/g;
-const MIN_TABLE_WIDTH = 560;
+const WIDE_TABLE_MIN_WIDTH = 560;
+const MAX_COLUMNS_ON_PHONE = 2;
 
 const keepNumbersTogether = (text: string) =>
   text.split(NUMBER_TOKEN).map((part, index) =>
@@ -34,6 +35,7 @@ interface ArticleTableProps {
 
 const ArticleTable = ({ table }: ArticleTableProps) => {
   const theme = useTheme();
+  const minWidth = table.columns.length > MAX_COLUMNS_ON_PHONE ? WIDE_TABLE_MIN_WIDTH : undefined;
   const hairline = `1px solid ${theme.palette.divider}`;
   const highlighted = new Set(table.highlightRows ?? []);
 
@@ -69,7 +71,7 @@ const ArticleTable = ({ table }: ArticleTableProps) => {
           backgroundColor: theme.palette.background.paper,
         }}
       >
-        <Table sx={{ minWidth: MIN_TABLE_WIDTH, '& tr:last-of-type td': { borderBottom: 'none' } }}>
+        <Table sx={{ minWidth, '& tr:last-of-type td': { borderBottom: 'none' } }}>
           <TableHead>
             <TableRow sx={{ backgroundColor: theme.palette.action.hover }}>
               {table.columns.map((column, index) => (

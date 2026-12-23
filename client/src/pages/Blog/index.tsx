@@ -33,8 +33,8 @@ const ARTICLES: Article[] = [
   {
     titleKey: 'articles.creditCardBillingCycle.title',
     descKey: 'articles.creditCardBillingCycle.description',
-    readMinutes: 8,
-    publishedDate: '24 בנובמבר 2026',
+    readMinutes: 3,
+    publishedDate: 'עודכן ב 24 בדצמבר 2026',
     href: ROUTES.BLOG_CREDIT_CARD_BILLING_CYCLE_URL,
     heroImage: '/credit-card-billing-cycle-hero.webp',
     heroAltKey: 'articles.creditCardBillingCycle.heroAlt',

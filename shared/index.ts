@@ -25,6 +25,8 @@ export * from './types/quickChips';
 export * from './types/Role';
 export * from './types/subscriptionProviders';
 export * from './utils/budgetMonths';
+export * from './utils/calculators/billingDate';
+export * from './utils/calculators/billingDateForm';
 export * from './utils/calculators/compoundInterest';
 export * from './utils/calculators/compoundInterestForm';
 export * from './utils/calculators/creditPoints';

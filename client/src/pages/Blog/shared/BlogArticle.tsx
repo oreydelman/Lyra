@@ -1,6 +1,7 @@
 import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
 import { Divider, Typography } from '@mui/material';
 import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import JsonLd from '@/components/seo/JsonLd';
@@ -29,17 +30,32 @@ interface BlogArticleProps {
   route: keyof typeof ROUTES;
   readingMinutes: number;
   publishedDate: string;
+  modifiedDate?: string;
+  introEmbed?: ReactNode;
+  sectionEmbeds?: Record<string, ReactNode>;
+  sectionSpacing?: number;
 }
 
-const BlogArticle = ({ namespace, route, readingMinutes, publishedDate }: BlogArticleProps) => {
-  const { t } = useTranslation(namespace);
+const BlogArticle = ({
+  namespace,
+  route,
+  readingMinutes,
+  publishedDate,
+  modifiedDate,
+  introEmbed,
+  sectionEmbeds = {},
+  sectionSpacing = 3,
+}: BlogArticleProps) => {
+  const { t, i18n } = useTranslation(namespace);
   const { t: tBlog } = useTranslation('blog');
 
   const canonical = `${SITE_URL}${ROUTES[route]}`;
   const content: ArticleContent = {
     title: t('title'),
     intro: t('intro', { returnObjects: true }) as unknown as ArticleContent['intro'],
-    keyFacts: t('keyFacts', { returnObjects: true }) as unknown as ArticleContent['keyFacts'],
+    keyFacts: i18n.exists(`${namespace}:keyFacts`)
+      ? (t('keyFacts', { returnObjects: true }) as unknown as ArticleContent['keyFacts'])
+      : undefined,
     sections: t('sections', { returnObjects: true }) as unknown as ArticleContent['sections'],
     cta: t('cta'),
     faq: t('faq', { returnObjects: true }) as unknown as ArticleContent['faq'],
@@ -51,6 +67,7 @@ const BlogArticle = ({ namespace, route, readingMinutes, publishedDate }: BlogAr
     description: seoDescription,
     canonical,
     publishedDate,
+    modifiedDate,
   });
   const breadcrumbSchema = buildBreadcrumbSchema({
     homeLabel: tBlog('breadcrumbs.home'),
@@ -78,43 +95,51 @@ const BlogArticle = ({ namespace, route, readingMinutes, publishedDate }: BlogAr
       >
         <Column
           component="article"
-          spacing={3}
+          spacing={sectionSpacing}
           sx={{ width: '100%', maxWidth: 760, textAlign: 'start' }}
         >
-          <Column spacing={1}>
-            <Typography
-              component="h1"
-              variant="h3"
-              sx={{
-                ...headingSx,
-                letterSpacing: 'normal',
-                fontSize: { xs: '1.6rem', sm: '2.25rem', md: '3rem' },
-              }}
-            >
-              {content.title}
-            </Typography>
-            <Row alignItems="center" spacing={0.75} sx={{ color: 'text.secondary' }}>
-              <AccessTimeRoundedIcon sx={{ fontSize: '1rem' }} />
-              <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>
-                {t('readingTime', { minutes: readingMinutes })}
+          <Column spacing={3}>
+            <Column spacing={1}>
+              <Typography
+                component="h1"
+                variant="h3"
+                sx={{
+                  ...headingSx,
+                  letterSpacing: 'normal',
+                  fontSize: { xs: '1.6rem', sm: '2.25rem', md: '3rem' },
+                }}
+              >
+                {content.title}
               </Typography>
-              <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>·</Typography>
-              <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>
-                {t('publishedDate')}
+              <Row alignItems="center" spacing={0.75} sx={{ color: 'text.secondary' }}>
+                <AccessTimeRoundedIcon sx={{ fontSize: '1rem' }} />
+                <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>
+                  {t('readingTime', { minutes: readingMinutes })}
+                </Typography>
+                <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>·</Typography>
+                <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>
+                  {t('publishedDate')}
+                </Typography>
+              </Row>
+            </Column>
+
+            {content.intro.map(paragraph => (
+              <Typography key={paragraph} variant="body1" sx={bodyTextSx}>
+                {paragraph}
               </Typography>
-            </Row>
+            ))}
+
+            {introEmbed}
+
+            {content.keyFacts && <ArticleKeyFacts facts={content.keyFacts} />}
           </Column>
 
-          {content.intro.map(paragraph => (
-            <Typography key={paragraph} variant="body1" sx={bodyTextSx}>
-              {paragraph}
-            </Typography>
-          ))}
-
-          <ArticleKeyFacts facts={content.keyFacts} />
-
           {content.sections.map(section => (
-            <ArticleSection key={section.id} section={section} />
+            <ArticleSection
+              key={section.id}
+              section={section}
+              embed={sectionEmbeds[section.id]}
+            />
           ))}
 
           <Column component="section" spacing={1.5}>

@@ -59,6 +59,23 @@ describe('credit card billing cycle article', () => {
     });
   });
 
+  it('keeps folded text in the page for search engines', () => {
+    const pageText = document.body.textContent ?? '';
+
+    article.sections
+      .flatMap(section => section.details ?? [])
+      .forEach(details => {
+        expect(pageText).toContain(details.title);
+        (details.bullets ?? []).forEach(bullet => expect(pageText).toContain(bullet));
+      });
+  });
+
+  it('describes each timeline in words', () => {
+    expect(
+      screen.getByRole('img', { name: 'למשל, במעבר מ 2 ל 15, תאריך ישן 2, תאריך חדש 15' })
+    ).toBeTruthy();
+  });
+
   it('warns about a charge before the salary and updates when the date changes', () => {
     expect(screen.getByText('האשראי יורד 8 ימים לפני המשכורת')).toBeTruthy();
     expect(screen.getByText('למשכורת ב 10 מתאים חיוב ב 15 לחודש')).toBeTruthy();

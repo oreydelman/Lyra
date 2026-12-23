@@ -31,7 +31,9 @@ interface BlogArticleProps {
   readingMinutes: number;
   publishedDate: string;
   modifiedDate?: string;
+  introEmbed?: ReactNode;
   sectionEmbeds?: Record<string, ReactNode>;
+  sectionSpacing?: number;
 }
 
 const BlogArticle = ({
@@ -40,7 +42,9 @@ const BlogArticle = ({
   readingMinutes,
   publishedDate,
   modifiedDate,
+  introEmbed,
   sectionEmbeds = {},
+  sectionSpacing = 3,
 }: BlogArticleProps) => {
   const { t, i18n } = useTranslation(namespace);
   const { t: tBlog } = useTranslation('blog');
@@ -91,7 +95,7 @@ const BlogArticle = ({
       >
         <Column
           component="article"
-          spacing={3}
+          spacing={sectionSpacing}
           sx={{ width: '100%', maxWidth: 760, textAlign: 'start' }}
         >
           <Column spacing={1}>
@@ -123,6 +127,8 @@ const BlogArticle = ({
               {paragraph}
             </Typography>
           ))}
+
+          {introEmbed}
 
           {content.keyFacts && <ArticleKeyFacts facts={content.keyFacts} />}
 

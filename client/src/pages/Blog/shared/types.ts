@@ -7,16 +7,24 @@ export interface ArticleTableContent {
   note?: string;
 }
 
-export interface ArticleSectionContent {
-  id: string;
-  title: string;
-  level?: 2 | 3;
-  variant?: 'callout';
+export interface ArticleBlocksContent {
   paragraphs?: string[];
   bullets?: string[];
   numbered?: string[];
   table?: ArticleTableContent;
   after?: string[];
+}
+
+export interface ArticleDetailsContent extends ArticleBlocksContent {
+  title: string;
+}
+
+export interface ArticleSectionContent extends ArticleBlocksContent {
+  id: string;
+  title: string;
+  level?: 2 | 3;
+  variant?: 'callout';
+  details?: ArticleDetailsContent[];
   linkRoute?: keyof typeof ROUTES;
   linkLabel?: string;
 }

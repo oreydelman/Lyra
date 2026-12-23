@@ -32,4 +32,7 @@ export const EVENT_BADGE_COLOR: Record<AnalyticsEventType, ChipProps['color']> =
   announcement_opened:    'info',
   announcement_tour_completed: 'success',
   announcement_tour_skipped:   'default',
+  import_failed:               'warning',
+  first_transaction_started:   'info',
+  app_crashed:                 'error',
 };

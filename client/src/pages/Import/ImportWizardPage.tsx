@@ -3,6 +3,7 @@ import { Column, PageLayout } from '@oreydelman/myui/layout';
 import { usePageHeader } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
 
+import { useFirstTransactionStartedTracking } from '@/hooks/analytics/useFirstTransactionStartedTracking';
 import { ImportWizardProvider, useImportWizard } from '@/pages/Import/ImportWizardContext';
 import ImportWizardNav from '@/pages/Import/ImportWizardNav';
 import CategorizeStep from '@/pages/Import/steps/categorize';
@@ -18,6 +19,7 @@ const ImportWizardContent = () => {
   const { activeStep, isReviewingDuplicates } = useImportWizard();
 
   usePageHeader(t('importWizard.pageTitle'));
+  useFirstTransactionStartedTracking('import_page', true);
 
   const stepLabels = [
     t('importWizard.steps.upload'),

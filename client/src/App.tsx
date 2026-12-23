@@ -9,6 +9,7 @@ import MaintenancePage from '@/pages/MaintenancePage';
 import OfflinePage from '@/pages/OfflinePage';
 import AppProviders from '@/providers/AppProviders';
 import AppRoutes from '@/routes/AppRoutes';
+import { reportAppCrash } from '@/utils/reportAppCrash';
 
 const isMaintenanceMode = import.meta.env.VITE_MAINTENANCE_MODE === 'true';
 
@@ -41,7 +42,7 @@ const App = () => {
 
   return (
     <AppProviders>
-      <ErrorBoundary fallback={renderCrashPage}>
+      <ErrorBoundary fallback={renderCrashPage} onError={reportAppCrash}>
         <AndroidInstallDialog />
         <IosInstallGuideDialog />
         <AppRoutes />

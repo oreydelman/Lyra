@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import api from '@/api/axios';
 import { API_ROUTES } from '@/constants/Routes';
+import { useImportFailureTracking } from '@/hooks/analytics/useImportFailureTracking';
 import { ALLOWED_EXTENSIONS, MAX_FILE_SIZE } from '@/pages/Import/constants/upload';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
 import UploadDropzone from '@/pages/Import/steps/upload/UploadDropzone';
@@ -18,6 +19,10 @@ import {
   WizardRow,
 } from '@/pages/Import/types/importWizard';
 import { resolveErrorKey } from '@/pages/Import/utils/import';
+import {
+  reasonForRejectedExtension,
+  reasonForServerMessage,
+} from '@/pages/Import/utils/importFailureReason';
 
 const UploadStep = () => {
   const { t } = useTranslation('transactions');
@@ -25,6 +30,7 @@ const UploadStep = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
+  const trackImportFailure = useImportFailureTracking();
 
   useEffect(() => {
     if (preview && preview.rowCount > 0) {
@@ -37,11 +43,13 @@ const UploadStep = () => {
 
     if (!ALLOWED_EXTENSIONS.includes(ext)) {
       setErrorKey('importWizard.upload.error.unsupported');
+      trackImportFailure(reasonForRejectedExtension(ext));
       return;
     }
 
     if (picked.size > MAX_FILE_SIZE) {
       setErrorKey('importWizard.upload.error.generic');
+      trackImportFailure('too_big');
       return;
     }
 
@@ -64,6 +72,7 @@ const UploadStep = () => {
 
       if (result.rowCount === 0) {
         setErrorKey('importWizard.upload.error.noData');
+        trackImportFailure('no_rows');
         return;
       }
 
@@ -93,6 +102,7 @@ const UploadStep = () => {
           ? (err as { response: { data: { error: string } } }).response.data.error
           : '';
       setErrorKey(resolveErrorKey(msg));
+      trackImportFailure(reasonForServerMessage(msg));
     } finally {
       setIsLoading(false);
     }

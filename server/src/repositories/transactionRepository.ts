@@ -129,6 +129,15 @@ export const countByWorkspace = async (workspaceId: string): Promise<number> =>
 
 // Still userId-scoped: feedbackService uses it as a per-user activity heuristic.
 // Flips when feedbackService refactors.
+export const existsForUser = async (userId: string): Promise<boolean> =>
+  !!(await Transaction.exists({ userId: new Types.ObjectId(userId) }));
+
+export const findUserIdsWithAny = async (userIds: Types.ObjectId[]): Promise<string[]> => {
+  const found = await Transaction.distinct('userId', { userId: { $in: userIds } });
+
+  return found.map(String);
+};
+
 export const countByUser = async (userId: string): Promise<number> =>
   Transaction.countDocuments({ userId: new Types.ObjectId(userId) });
 

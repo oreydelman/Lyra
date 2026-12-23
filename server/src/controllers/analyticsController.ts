@@ -1,3 +1,4 @@
+import { AppCrashedDTO, FirstTransactionStartedDTO, ImportFailedDTO } from '@lyra/shared';
 import { Request, Response } from 'express';
 
 import { ApiError } from '../errors/ApiError';
@@ -46,6 +47,39 @@ export const trackAnnouncementTourController = asyncHandler(async (req: Request,
 
   const { announcementId, outcome } = req.body as AnnouncementTourBody;
   await analyticsService.recordAnnouncementTour(req.userId, announcementId, outcome);
+
+  return ApiResponse.ok(res, { tracked: true });
+});
+
+export const trackImportFailedController = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.userId) {
+    throw ApiError.unauthorized('Unauthorized');
+  }
+
+  const { reason } = req.validatedBody as ImportFailedDTO;
+  await analyticsService.recordImportFailure(req.userId, reason);
+
+  return ApiResponse.ok(res, { tracked: true });
+});
+
+export const trackFirstTransactionStartedController = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.userId) {
+    throw ApiError.unauthorized('Unauthorized');
+  }
+
+  const { entry } = req.validatedBody as FirstTransactionStartedDTO;
+  await analyticsService.recordFirstTransactionStarted(req.userId, entry);
+
+  return ApiResponse.ok(res, { tracked: true });
+});
+
+export const trackAppCrashedController = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.userId) {
+    throw ApiError.unauthorized('Unauthorized');
+  }
+
+  const { page, description } = req.validatedBody as AppCrashedDTO;
+  await analyticsService.recordAppCrash(req.userId, page, description);
 
   return ApiResponse.ok(res, { tracked: true });
 });

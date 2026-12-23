@@ -155,3 +155,12 @@ export const countDistinctUsers = async (): Promise<number> => {
 
   return userIds.length;
 };
+
+export const existsForUser = async (userId: string): Promise<boolean> =>
+  !!(await RecurringTemplate.exists({ userId: new Types.ObjectId(userId) }));
+
+export const findUserIdsWithAny = async (userIds: Types.ObjectId[]): Promise<string[]> => {
+  const found = await RecurringTemplate.distinct('userId', { userId: { $in: userIds } });
+
+  return found.map(String);
+};

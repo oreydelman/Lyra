@@ -15,6 +15,7 @@ import FunnelBar from './FunnelBar';
 import RetentionSection from './RetentionSection';
 import { useAdminAnalytics } from './useAdminAnalytics';
 import UsersTable from './UsersTable';
+import WhatFailedSection from './WhatFailedSection';
 
 export const AdminDashboard = () => {
   const { t } = useTranslation('admin');
@@ -29,6 +30,7 @@ export const AdminDashboard = () => {
   const [funnelOpen, setFunnelOpen] = useState(isDesktop);
   const [adoptionOpen, setAdoptionOpen] = useState(isDesktop);
   const [retentionOpen, setRetentionOpen] = useState(false);
+  const [failuresOpen, setFailuresOpen] = useState(isDesktop);
   const [activityOpen, setActivityOpen] = useState(true);
   const [usersOpen, setUsersOpen] = useState(isDesktop);
 
@@ -256,6 +258,14 @@ export const AdminDashboard = () => {
         onToggle={() => setRetentionOpen(v => !v)}
       >
         <RetentionSection />
+      </CollapsibleSection>
+
+      <CollapsibleSection
+        title={t('failures.title')}
+        open={failuresOpen}
+        onToggle={() => setFailuresOpen(v => !v)}
+      >
+        <WhatFailedSection />
       </CollapsibleSection>
 
       <Row justifyContent="center" spacing={1.5}>

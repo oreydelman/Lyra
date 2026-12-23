@@ -8,6 +8,7 @@ import { runForDebugUser } from '../jobs/runForDebugUserJob';
 import { asyncHandler } from '../middlewares/asyncHandler';
 import * as debugSnapshotRepository from '../repositories/debugSnapshotRepository';
 import { ChangeUserPremiumBody, ChangeUserRoleBody } from '../schemas/adminSchemas';
+import * as adminFailureService from '../services/adminFailureService';
 import * as adminService from '../services/adminService';
 import * as adminSnapshotService from '../services/adminSnapshotService';
 import * as retentionService from '../services/retentionService';
@@ -22,6 +23,12 @@ export const getAnalytics = asyncHandler(async (_req: Request, res: Response) =>
   const analytics = await adminService.getAnalytics();
 
   return ApiResponse.ok(res, analytics);
+});
+
+export const getFailures = asyncHandler(async (_req: Request, res: Response) => {
+  const failures = await adminFailureService.getFailureReport();
+
+  return ApiResponse.ok(res, failures);
 });
 
 export const getRetention = asyncHandler(async (_req: Request, res: Response) => {

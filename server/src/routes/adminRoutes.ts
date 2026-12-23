@@ -9,6 +9,7 @@ import {
   getAnalytics,
   getBalanceBreakdown,
   getDebugSnapshots,
+  getFailures,
   getKpiOverview,
   getLoginEvents,
   getRecentActivity,
@@ -30,6 +31,7 @@ router.get('/activity', requireAdmin, getLoginEvents);
 router.get('/analytics', requireAdmin, getAnalytics);
 router.get('/analytics/activity', requireAdmin, getRecentActivity);
 router.get('/retention', requireAdmin, getRetention);
+router.get('/failures', requireAdmin, getFailures);
 router.get('/snapshot', requireAdmin, getSnapshot);
 router.get('/users', requireAdmin, getAllUsers);
 router.get('/users/:id/summary', requireAdmin, getUserSummary);

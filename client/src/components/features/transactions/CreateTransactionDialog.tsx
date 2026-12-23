@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
+import { useFirstTransactionStartedTracking } from '@/hooks/analytics/useFirstTransactionStartedTracking';
 import { ApiResponse } from '@/hooks/common/useFetch';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useAccounts } from '@/hooks/entities/useAccounts';
@@ -64,6 +65,8 @@ const CreateTransactionDialog = ({
   const isSmallScreen = useIsSmallScreen();
   const queryClient = useQueryClient();
   const attachments = useAttachmentItems({});
+
+  useFirstTransactionStartedTracking('transaction_form', isOpen);
 
   const methods = useForm<TransactionFormValues>({
     resolver: zodResolver(TransactionFormSchema),

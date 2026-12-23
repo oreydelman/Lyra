@@ -34,6 +34,7 @@ export interface TransactionDto {
   isVirtual?: boolean;
   isPendingDelete?: boolean;
   isAwaitingApproval?: boolean;
+  isBalancingEntry?: boolean;
   belongToPreviousMonth?: boolean;
   attachments?: AttachmentDto[];
   category: CategoryDto;

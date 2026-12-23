@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import ReconcileStepper from '@/components/features/reconcile/ReconcileStepper';
 import StatusGate from '@/components/features/reconcile/StatusGate';
 import AddedStep from '@/components/features/reconcile/steps/AddedStep';
 import CategorizeRowsStep from '@/components/features/reconcile/steps/CategorizeRowsStep';
@@ -31,32 +32,35 @@ const ReconcileScreens = ({ account, closeDialog, onScreenChange }: ReconcileScr
   useEffect(() => onScreenChange(flow.screen), [flow.screen, onScreenChange]);
 
   return (
-    <StatusGate accountId={account._id}>
-      {status => {
-        switch (flow.screen) {
-          case 'confirm':
-            return <ConfirmBalanceStep account={account} balance={status.balance} flow={flow} />;
-          case 'matched':
-            return (
-              <MatchedStep account={account} balance={status.balance} closeDialog={closeDialog} />
-            );
-          case 'upload':
-            return needsCard ? (
-              <NoCardStep closeDialog={closeDialog} />
-            ) : (
-              <UploadStep flow={flow} />
-            );
-          case 'results':
-            return <ResultsStep flow={flow} cards={cards} closeDialog={closeDialog} />;
-          case 'categorize':
-            return <CategorizeRowsStep flow={flow} />;
-          case 'added':
-            return <AddedStep outcome={flow.outcome} closeDialog={closeDialog} />;
-          case 'difference':
-            return <DifferenceStep flow={flow} closeDialog={closeDialog} />;
-        }
-      }}
-    </StatusGate>
+    <>
+      {flow.screen !== 'matched' && <ReconcileStepper screen={flow.screen} />}
+      <StatusGate accountId={account._id}>
+        {status => {
+          switch (flow.screen) {
+            case 'confirm':
+              return <ConfirmBalanceStep account={account} balance={status.balance} flow={flow} />;
+            case 'matched':
+              return (
+                <MatchedStep account={account} balance={status.balance} closeDialog={closeDialog} />
+              );
+            case 'upload':
+              return needsCard ? (
+                <NoCardStep closeDialog={closeDialog} />
+              ) : (
+                <UploadStep flow={flow} checkpointDate={status.checkpointDate} />
+              );
+            case 'results':
+              return <ResultsStep flow={flow} cards={cards} />;
+            case 'categorize':
+              return <CategorizeRowsStep flow={flow} />;
+            case 'added':
+              return <AddedStep outcome={flow.outcome} closeDialog={closeDialog} />;
+            case 'difference':
+              return <DifferenceStep flow={flow} closeDialog={closeDialog} />;
+          }
+        }}
+      </StatusGate>
+    </>
   );
 };
 

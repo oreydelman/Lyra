@@ -1,41 +1,94 @@
 import { describe, expect, it } from 'vitest';
 
-import { findMissingRows } from '../../src/services/reconcile/compareRows';
+import {
+  isStatementFinal,
+  splitCardBills,
+  toMissingRows,
+} from '../../src/services/reconcile/compareRows';
 import { markInstallments } from '../../src/services/reconcile/installments';
 
 const card = { id: 'card', billingDay: 10 };
 const context = {
   cards: [card, { id: 'second', billingDay: 2, lastFourDigits: '4321' }],
   defaultCard: card,
+  bankMethodId: 'bank',
   checkpointDate: new Date('2026-11-05'),
   now: new Date('2026-12-03'),
 };
-const row = (date: string, cardDigits: string | null = null) => ({
+const row = (date: string, cardDigits: string | null = null, amount = 100) => ({
   date,
   name: 'shop',
-  amount: 100,
+  amount,
   card: cardDigits,
 });
 
-describe('findMissingRows', () => {
+describe('toMissingRows', () => {
   it('splits rows by when the bank is charged', () => {
-    const { missing } = findMissingRows(
+    const rows = toMissingRows(
       [row('2026-10-01'), row('2026-10-20'), row('2026-11-20')],
-      [],
+      'card',
       context
     );
 
-    expect(missing.map(m => m.chargeState)).toEqual(['beforeCheckpoint', 'charged', 'upcoming']);
+    expect(rows.map(m => m.chargeState)).toEqual(['beforeCheckpoint', 'charged', 'upcoming']);
   });
 
   it('uses the card matching the last four digits', () => {
-    const { missing } = findMissingRows([row('2026-11-20', '4321')], [], context);
+    const [missing] = toMissingRows([row('2026-11-20', '4321')], 'card', context);
 
-    expect(missing[0]).toMatchObject({
+    expect(missing).toMatchObject({
       paymentMethodId: 'second',
       chargeDate: '2026-12-02',
       chargeState: 'charged',
     });
+  });
+
+  it('charges bank rows on their own day', () => {
+    const [missing] = toMissingRows([row('2026-12-01')], 'bank', context);
+
+    expect(missing).toMatchObject({ paymentMethodId: 'bank', chargeDate: '2026-12-01' });
+  });
+});
+
+describe('splitCardBills', () => {
+  it("skips a bank debit that equals a billing day's card total", () => {
+    const cardRows = toMissingRows(
+      [row('2026-10-20', null, 60), row('2026-10-25', null, 40)],
+      'card',
+      context
+    );
+    const bankRows = toMissingRows(
+      [
+        { ...row('2026-11-10', null, 100), name: 'transfer' },
+        { ...row('2026-11-20', null, 100), name: 'groceries' },
+      ],
+      'bank',
+      context
+    );
+    const { cardBills, bankRows: kept } = splitCardBills(bankRows, cardRows, []);
+
+    expect(cardBills.map(bill => bill.name)).toEqual(['transfer']);
+    expect(kept.map(bankRow => bankRow.name)).toEqual(['groceries']);
+  });
+
+  it('keeps bank debits that match no card total', () => {
+    const bankRows = toMissingRows([row('2026-11-20', null, 37)], 'bank', context);
+
+    expect(splitCardBills(bankRows, [], []).bankRows).toHaveLength(1);
+  });
+});
+
+describe('isStatementFinal', () => {
+  it('is not final when purchases are newer than the last billing day', () => {
+    const rows = toMissingRows([row('2026-11-25')], 'card', context);
+
+    expect(isStatementFinal(rows, context)).toBe(false);
+  });
+
+  it('is final when every purchase is from a closed cycle', () => {
+    const rows = toMissingRows([row('2026-11-05')], 'card', context);
+
+    expect(isStatementFinal(rows, context)).toBe(true);
   });
 });
 

@@ -1,8 +1,7 @@
-import { toCents } from '@lyra/shared';
+import { fromCents, toCents } from '@lyra/shared';
 import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
-import { Alert, alpha, Button, DialogActions, InputAdornment, Typography } from '@mui/material';
+import { Button, DialogActions, InputAdornment, Typography } from '@mui/material';
 import { TextInput } from '@oreydelman/myui/inputs';
 import { Column } from '@oreydelman/myui/layout';
 import { useWatch } from 'react-hook-form';
@@ -10,8 +9,10 @@ import { useTranslation } from 'react-i18next';
 
 import BalanceComparison from '@/components/features/reconcile/BalanceComparison';
 import { formatLongDay } from '@/components/features/reconcile/formatDay';
-import { isCloseEnough } from '@/components/features/reconcile/reconcileTotals';
+import Note from '@/components/features/reconcile/Note';
+import { gapLevelOf } from '@/components/features/reconcile/reconcileTotals';
 import StepContent from '@/components/features/reconcile/StepContent';
+import { useMoney } from '@/components/features/reconcile/useMoney';
 import { ReconcileFlow, ReconcileForm } from '@/components/features/reconcile/useReconcileFlow';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import { AccountDto } from '@/types/Account';
@@ -26,10 +27,13 @@ interface ConfirmBalanceStepProps {
 const ConfirmBalanceStep = ({ account, balance, flow }: ConfirmBalanceStepProps) => {
   const { t, i18n } = useTranslation('reconcile');
   const { t: tAccounts } = useTranslation('accounts');
+  const money = useMoney();
   const bankBalance = useWatch<ReconcileForm, 'bankBalance'>({ name: 'bankBalance' });
   const hasBankBalance = typeof bankBalance === 'number' && Number.isFinite(bankBalance);
   const differenceCents = hasBankBalance ? toCents(balance) - toCents(bankBalance) : 0;
-  const isDifferent = hasBankBalance && differenceCents !== 0;
+  const level = gapLevelOf(differenceCents);
+  const isDifferent = hasBankBalance && level === 'gap';
+  const isAlmost = hasBankBalance && level === 'almost';
 
   return (
     <>
@@ -42,21 +46,11 @@ const ConfirmBalanceStep = ({ account, balance, flow }: ConfirmBalanceStepProps)
           <Typography variant="caption" color="text.secondary">
             {t('confirm.asOf', { date: formatLongDay(new Date(), i18n.language) })}
           </Typography>
+          <Typography variant="caption" color="text.secondary">
+            {t('confirm.notProjection')}
+          </Typography>
         </Column>
-        <Alert
-          severity="info"
-          icon={<InfoOutlinedIcon />}
-          sx={theme => ({
-            alignItems: 'center',
-            textAlign: 'start',
-            color: 'text.primary',
-            bgcolor: alpha(theme.palette.primary.main, 0.12),
-            border: `1px solid ${alpha(theme.palette.primary.main, 0.4)}`,
-            '& .MuiAlert-icon': { color: 'primary.main' },
-          })}
-        >
-          {t('confirm.hint')}
-        </Alert>
+        <Note>{t('confirm.hint')}</Note>
         {/* Thousand separators are off because that mode strips the minus sign of an overdraft. */}
         <TextInput
           name="bankBalance"
@@ -74,21 +68,37 @@ const ConfirmBalanceStep = ({ account, balance, flow }: ConfirmBalanceStepProps)
           }}
         />
         {isDifferent && <BalanceComparison lyraBalance={balance} bankBalance={bankBalance} />}
+        {isAlmost && (
+          <Note tone="warning">
+            {t('almost.body', { amount: money(fromCents(Math.abs(differenceCents))) })}
+          </Note>
+        )}
       </StepContent>
       <DialogActions>
-        {isCloseEnough(differenceCents) && (
-          <Button color="inherit" onClick={flow.acceptDifference} disabled={flow.isVerifying}>
-            {t('accept')}
+        {isAlmost ? (
+          <>
+            <Button color="inherit" onClick={() => flow.submitBalance(balance)}>
+              {t('almost.search')}
+            </Button>
+            <Button
+              variant="contained"
+              startIcon={<VerifiedUserIcon />}
+              loading={flow.isVerifying}
+              onClick={flow.acceptDifference}
+            >
+              {t('almost.verify')}
+            </Button>
+          </>
+        ) : (
+          <Button
+            variant="contained"
+            startIcon={isDifferent ? undefined : <VerifiedUserIcon />}
+            loading={flow.isVerifying}
+            onClick={() => flow.submitBalance(balance)}
+          >
+            {isDifferent ? t('bank.next') : t('confirm.yes')}
           </Button>
         )}
-        <Button
-          variant="contained"
-          startIcon={isDifferent ? undefined : <VerifiedUserIcon />}
-          loading={flow.isVerifying}
-          onClick={() => flow.submitBalance(balance)}
-        >
-          {isDifferent ? t('bank.next') : t('confirm.yes')}
-        </Button>
       </DialogActions>
     </>
   );

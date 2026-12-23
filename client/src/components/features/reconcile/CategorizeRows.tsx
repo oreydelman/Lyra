@@ -3,7 +3,6 @@ import { Column } from '@oreydelman/myui/layout';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BackButton from '@/components/features/reconcile/BackButton';
 import { ReconcileFlow, RowToAdd } from '@/components/features/reconcile/useReconcileFlow';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
 import CategorizeStep from '@/pages/Import/steps/categorize';
@@ -52,11 +51,13 @@ const CategorizeRows = ({ flow }: CategorizeRowsProps) => {
     <>
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', height: '70dvh' }}>
         <Column flex={1} minHeight={0} spacing={1}>
-          <BackButton goBack={() => flow.goTo('results')} />
           <CategorizeStep />
         </Column>
       </DialogContent>
       <DialogActions>
+        <Button color="inherit" onClick={() => flow.goTo('results')}>
+          {t('ui.back')}
+        </Button>
         <Button
           color="inherit"
           disabled={!rows.length || flow.isAdding}

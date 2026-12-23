@@ -39,6 +39,8 @@ export const EVENT_BADGE_COLOR: Record<AnalyticsEventType, ChipProps['color']> =
   reconcile_answered_yes: 'success',
   reconcile_answered_no: 'warning',
   reconcile_files_uploaded: 'info',
+  reconcile_bank_file_uploaded: 'info',
   reconcile_rows_added: 'primary',
+  reconcile_balancing_added: 'warning',
   reconcile_finished: 'success',
 };

@@ -25,6 +25,11 @@ const MissingRowItem = ({ row, isSelected, toggle }: MissingRowItemProps) => {
             ? t('results.purchasedOn', { date: formatShortDay(row.originalDate) })
             : formatShortDay(row.date)}
         </Typography>
+        {row.isPending && (
+          <Typography variant="caption" color="warning.main">
+            {t('results.pendingLine')}
+          </Typography>
+        )}
         {row.chargeState === 'upcoming' && (
           <Typography variant="caption" color="info.main">
             {t('results.chargedOn', { date: formatShortDay(row.chargeDate) })}

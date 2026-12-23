@@ -36,7 +36,9 @@ export const ANALYTICS_EVENT_TYPES = [
   'reconcile_answered_yes',
   'reconcile_answered_no',
   'reconcile_files_uploaded',
+  'reconcile_bank_file_uploaded',
   'reconcile_rows_added',
+  'reconcile_balancing_added',
   'reconcile_finished',
 ] as const;
 

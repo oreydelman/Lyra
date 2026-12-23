@@ -5,6 +5,7 @@ import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import AccountIcon from '@/components/features/accounts/AccountIcon';
+import { gapLevelOf } from '@/components/features/reconcile/reconcileTotals';
 import ResultMark from '@/components/features/reconcile/ResultMark';
 import StepContent from '@/components/features/reconcile/StepContent';
 import { useMoney } from '@/components/features/reconcile/useMoney';
@@ -27,19 +28,25 @@ const MatchedStep = ({ account, balance, closeDialog }: MatchedStepProps) => {
   const { getValues } = useFormContext<ReconcileForm>();
   const bankBalance = getValues('bankBalance');
   const gapCents = bankBalance === null ? 0 : Math.abs(toCents(balance) - toCents(bankBalance));
+  const isAccepted = gapLevelOf(gapCents) !== 'match';
 
   return (
     <>
       <StepContent alignItems="center" textAlign="center">
         <ResultMark tone="success" />
         <Typography variant="h5" fontWeight={700}>
-          {t(gapCents ? 'matched.acceptedTitle' : 'matched.title')}
+          {t(isAccepted ? 'matched.acceptedTitle' : 'matched.title')}
         </Typography>
         <Typography color="text.secondary">
-          {gapCents
+          {isAccepted
             ? t('matched.acceptedBody', { amount: money(fromCents(gapCents)) })
             : t('matched.body')}
         </Typography>
+        {!isAccepted && gapCents > 0 && (
+          <Typography variant="caption" color="text.secondary">
+            {t('matched.exact', { amount: money(fromCents(gapCents)) })}
+          </Typography>
+        )}
         <Card variant="outlined" sx={{ alignSelf: 'stretch', p: 2 }}>
           <Row alignItems="center" spacing={1.5}>
             <AccountIcon icon={account.icon} />

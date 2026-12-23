@@ -216,6 +216,7 @@ export const API_ROUTES = {
   RECONCILE_FILES: (accountId: string) => `/api/accounts/${accountId}/reconcile/files`,
   RECONCILE_COMPARE: (accountId: string) => `/api/accounts/${accountId}/reconcile/compare`,
   RECONCILE_ROWS: (accountId: string) => `/api/accounts/${accountId}/reconcile/rows`,
+  RECONCILE_BALANCING: (accountId: string) => `/api/accounts/${accountId}/reconcile/balancing`,
 
   WORKSPACES: '/api/workspaces',
   WORKSPACE_BY_ID: (workspaceId: string) => `/api/workspaces/${workspaceId}`,

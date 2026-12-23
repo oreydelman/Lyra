@@ -1,10 +1,11 @@
-import { fromCents, toCents } from '@lyra/shared';
+import { toCents } from '@lyra/shared';
 import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
-import { Card, Divider, Typography } from '@mui/material';
+import { Card, Divider } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import lyraMark from '@/assets/lyraIconNoBg.webp';
+import GapNotice from '@/components/features/reconcile/GapNotice';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import IconText from '@/components/shared/ui/IconText';
 
@@ -15,7 +16,6 @@ interface BalanceComparisonProps {
 
 const BalanceComparison = ({ lyraBalance, bankBalance }: BalanceComparisonProps) => {
   const { t } = useTranslation('reconcile');
-  const difference = fromCents(toCents(lyraBalance) - toCents(bankBalance));
 
   return (
     <Column spacing={1.5}>
@@ -39,17 +39,12 @@ const BalanceComparison = ({ lyraBalance, bankBalance }: BalanceComparisonProps)
             </IconText>
             <CurrencyText value={bankBalance} />
           </Row>
-          <Row justifyContent="space-between">
-            <Typography fontWeight={700}>{t('bank.difference')}</Typography>
-            <CurrencyText value={difference} fontWeight={700} hasSign hasColor />
-          </Row>
         </Column>
       </Card>
-      {difference !== 0 && (
-        <Typography variant="body2" color="text.secondary">
-          {t(difference > 0 ? 'bank.lyraMore' : 'bank.bankMore')}
-        </Typography>
-      )}
+      <GapNotice
+        differenceCents={toCents(lyraBalance) - toCents(bankBalance)}
+        bankCents={toCents(bankBalance)}
+      />
     </Column>
   );
 };

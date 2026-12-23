@@ -251,6 +251,16 @@ export const remove = async (id: string, workspaceId: string) =>
     .lean<ITransactionPopulated>()
     .exec();
 
+export const findByIdsOnAccount = async (ids: string[], workspaceId: string, accountId: string) =>
+  Transaction.find({
+    _id: { $in: ids.map(id => new Types.ObjectId(id)) },
+    workspaceId: new Types.ObjectId(workspaceId),
+    account: new Types.ObjectId(accountId),
+  })
+    .select('_id')
+    .lean()
+    .exec();
+
 export const countByPaymentMethod = async (workspaceId: string) => {
   const counts = await Transaction.aggregate<{ _id: Types.ObjectId; count: number }>([
     { $match: { workspaceId: new Types.ObjectId(workspaceId), paymentMethod: { $ne: null } } },

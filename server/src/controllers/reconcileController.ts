@@ -3,7 +3,11 @@ import { Request, Response } from 'express';
 import { ApiError } from '../errors/ApiError';
 import { ApiResponse } from '../http/ApiResponse';
 import { asyncHandler } from '../middlewares/asyncHandler';
-import { AddReconciledRowsDTO, CompareStatementsDTO } from '../schemas/reconcileSchemas';
+import {
+  AddBalancingEntryDTO,
+  ApplyReconcileDTO,
+  CompareStatementsDTO,
+} from '../schemas/reconcileSchemas';
 import * as reconcileService from '../services/reconcile/reconcileService';
 
 export const getReconcileStatus = asyncHandler(async (req: Request, res: Response) => {
@@ -48,13 +52,24 @@ export const compareStatementRows = asyncHandler(async (req: Request, res: Respo
   return ApiResponse.ok(res, comparison);
 });
 
-export const addReconciledRows = asyncHandler(async (req: Request, res: Response) => {
-  const result = await reconcileService.addRows(
+export const applyReconcileChanges = asyncHandler(async (req: Request, res: Response) => {
+  const result = await reconcileService.applyChanges(
     req.workspaceId,
     req.userId,
     req.params.accountId as string,
-    req.validatedBody as AddReconciledRowsDTO
+    req.validatedBody as ApplyReconcileDTO
   );
 
-  return ApiResponse.created(res, result);
+  return ApiResponse.ok(res, result);
+});
+
+export const addBalancingEntry = asyncHandler(async (req: Request, res: Response) => {
+  const status = await reconcileService.addBalancingEntry(
+    req.workspaceId,
+    req.userId,
+    req.params.accountId as string,
+    req.validatedBody as AddBalancingEntryDTO
+  );
+
+  return ApiResponse.created(res, status);
 });

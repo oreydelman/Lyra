@@ -21,7 +21,7 @@ const AddedStep = ({ outcome, closeDialog }: AddedStepProps) => {
       <StepContent alignItems="center" textAlign="center">
         <ResultMark tone="success" />
         <Typography variant="h5" fontWeight={700}>
-          {t('added.title', { count: outcome?.added ?? 0 })}
+          {outcome?.added ? t('added.title', { count: outcome.added }) : t('added.updated')}
         </Typography>
         <Typography color="text.secondary">
           {t('added.body', { balance: money(outcome?.balance ?? 0) })}

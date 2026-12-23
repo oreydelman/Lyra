@@ -2,6 +2,7 @@ import { Paper, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import BalancingEntryChip from '@/components/features/reconcile/BalancingEntryChip';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import SwipeableCard from '@/components/shared/ui/SwipeableCard';
 import RecurrenceBadge from '@/pages/Transactions/components/RecurrenceBadge';
@@ -42,6 +43,7 @@ const TransactionCard = ({ transaction, columns }: TransactionCardProps) => {
               {row.title}
             </Typography>
             <RecurrenceBadge transaction={transaction} />
+            {transaction.isBalancingEntry && <BalancingEntryChip />}
             {transaction.note && <TransactionNoteIcon note={transaction.note} />}
             {!!transaction.attachments?.length && (
               <TransactionAttachmentIcon

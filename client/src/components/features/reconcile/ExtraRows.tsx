@@ -1,36 +1,42 @@
-import { ReconcileExtraRow } from '@lyra/shared';
-import { Typography } from '@mui/material';
-import { ExpandableSection, ListRow } from '@oreydelman/myui/ui';
+import { Card, Divider, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import { formatShortDay } from '@/components/features/reconcile/formatDay';
-import CurrencyText from '@/components/shared/ui/CurrencyText';
+import ExtraRowItem from '@/components/features/reconcile/ExtraRowItem';
+import ShowMoreButton from '@/components/features/reconcile/ShowMoreButton';
+import { ReconcileFlow } from '@/components/features/reconcile/useReconcileFlow';
+import { useVisibleRows } from '@/components/features/reconcile/useVisibleRows';
 
 interface ExtraRowsProps {
-  rows: ReconcileExtraRow[];
+  flow: ReconcileFlow;
 }
 
-const ExtraRows = ({ rows }: ExtraRowsProps) => {
+const ExtraRows = ({ flow }: ExtraRowsProps) => {
   const { t } = useTranslation('reconcile');
+  const rows = flow.extraRows;
+  const { visibleRows, hiddenCount, showMore } = useVisibleRows(rows);
 
   if (rows.length === 0) {
     return null;
   }
 
   return (
-    <ExpandableSection title={t('results.extra', { count: rows.length })}>
-      <Typography variant="caption" color="text.secondary">
-        {t('results.extraHint')}
-      </Typography>
-      {rows.map(row => (
-        <ListRow
-          key={row.id}
-          title={row.name}
-          subtitle={formatShortDay(row.date)}
-          value={<CurrencyText value={-row.amount} hasColor hasSign />}
-        />
-      ))}
-    </ExpandableSection>
+    <Column spacing={1}>
+      <Column>
+        <Typography fontWeight={700}>{t('extra.title', { count: rows.length })}</Typography>
+        <Typography variant="caption" color="text.secondary">
+          {t('extra.hint')}
+        </Typography>
+      </Column>
+      <Card variant="outlined" sx={{ p: 1.5 }}>
+        <Column spacing={1.5} divider={<Divider />}>
+          {visibleRows.map(row => (
+            <ExtraRowItem key={row.id} row={row} flow={flow} />
+          ))}
+          <ShowMoreButton hiddenCount={hiddenCount} showMore={showMore} />
+        </Column>
+      </Card>
+    </Column>
   );
 };
 

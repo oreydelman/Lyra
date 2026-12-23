@@ -33,7 +33,7 @@ export const useAdminAnalytics = () => {
       { labelKey: 'funnel.signedUp', value: data.totalUsers, color: 'text.secondary' },
       { labelKey: 'funnel.onboarded', value: data.activatedUsers, color: 'info.main' },
       { labelKey: 'funnel.firstTx', value: data.usersWithTransactions, color: 'success.main' },
-      { labelKey: 'funnel.recurringSet', value: data.eventCounts.recurring_created, color: 'warning.main' },
+      { labelKey: 'funnel.recurringSet', value: data.usersWithRecurring, color: 'warning.main' },
       { labelKey: 'funnel.pwaInstalled', value: data.eventCounts.pwa_installed ?? 0, color: 'secondary.main' },
     ];
   }, [data]);
@@ -44,10 +44,10 @@ export const useAdminAnalytics = () => {
     }
 
     return [
-      { labelKey: 'adoption.transactions', value: data.eventCounts.transaction_created, color: 'text.secondary' },
-      { labelKey: 'adoption.recurring', value: data.eventCounts.recurring_created, color: 'info.main' },
-      { labelKey: 'adoption.csvImport', value: data.eventCounts.csv_imported, color: 'warning.main' },
-      { labelKey: 'adoption.customCategories', value: data.eventCounts.category_created, color: 'success.main' },
+      { labelKey: 'adoption.transactions', value: data.usersWithTransactions, color: 'text.secondary' },
+      { labelKey: 'adoption.recurring', value: data.usersWithRecurring, color: 'info.main' },
+      { labelKey: 'adoption.csvImport', value: data.usersWithImports, color: 'warning.main' },
+      { labelKey: 'adoption.customCategories', value: data.usersWithCustomCategories, color: 'success.main' },
     ];
   }, [data]);
 

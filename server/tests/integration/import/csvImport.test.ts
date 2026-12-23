@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
+import * as XLSX from 'xlsx';
 
 import app from '../../../src/app';
 import Transaction from '../../../src/models/Transaction';
@@ -14,11 +15,16 @@ import {
   World,
 } from '../helpers/factories';
 
-const uploadPreview = (userId: string, content: Buffer | string, mimetype = 'text/csv') =>
+const uploadPreview = (
+  userId: string,
+  content: Buffer | string,
+  mimetype = 'text/csv',
+  filename = 'statement.csv'
+) =>
   request(app)
     .post('/api/import/preview')
     .set('Authorization', bearer(signTestToken({ userId })))
-    .attach('file', Buffer.from(content), { filename: 'statement.csv', contentType: mimetype });
+    .attach('file', Buffer.from(content), { filename, contentType: mimetype });
 
 const importBody = (world: World, rows: object[], overrides: Record<string, unknown> = {}) => ({
   accountId: world.accountId,
@@ -76,9 +82,63 @@ describe('previewing a file', () => {
 
   it('rejects an unsupported file type with 400', async () => {
     const world = await createWorld();
-    const res = await uploadPreview(world.id, '%PDF-1.4', 'application/pdf');
+    const res = await uploadPreview(world.id, '%PDF-1.4', 'application/pdf', 'statement.pdf');
 
     expect(res.status).toBe(400);
+    expect(res.body.error).toContain('Unsupported file type');
+  });
+
+  it.each([
+    ['application/vnd.ms-excel', 'statement.csv'],
+    ['application/octet-stream', 'statement.csv'],
+    ['text/comma-separated-values', 'statement.csv'],
+    ['application/vnd.ms-excel', 'STATEMENT.CSV'],
+  ])('reads a csv the browser labels as %s (%s)', async (mimetype, filename) => {
+    const world = await createWorld();
+    const res = await uploadPreview(
+      world.id,
+      'Date,Description,Amount\n03/11/2026,Shop,10',
+      mimetype,
+      filename
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.rows).toMatchObject([{ name: 'Shop', amount: 10 }]);
+  });
+
+  it('reads an xlsx the browser could not label', async () => {
+    const world = await createWorld();
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(
+      workbook,
+      XLSX.utils.aoa_to_sheet([
+        ['Date', 'Description', 'Amount'],
+        ['03/11/2026', 'Shop', 10],
+      ])
+    );
+    const content = XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' });
+    const res = await uploadPreview(
+      world.id,
+      content,
+      'application/octet-stream',
+      'statement.xlsx'
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.rows).toMatchObject([{ name: 'Shop', amount: 10 }]);
+  });
+
+  it('still rejects an old xls file, which can carry the same label as a csv', async () => {
+    const world = await createWorld();
+    const res = await uploadPreview(
+      world.id,
+      'old excel',
+      'application/vnd.ms-excel',
+      'statement.xls'
+    );
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('Unsupported file type');
   });
 
   it('rejects a file with no recognisable columns with 400', async () => {

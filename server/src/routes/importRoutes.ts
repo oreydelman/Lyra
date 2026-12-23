@@ -9,19 +9,13 @@ import {
 import { ApiError } from '../errors/ApiError';
 import { validateBody } from '../middlewares/validate';
 import { CheckDuplicatesSchema, ImportTransactionsSchema } from '../schemas/importSchemas';
+import { isSupportedMimetype, resolveImportMimetype } from '../utils/fileParser';
 
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    const allowed = [
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'text/csv',
-      'application/csv',
-      'text/plain',
-    ];
-
-    if (allowed.includes(file.mimetype)) {
+    if (isSupportedMimetype(resolveImportMimetype(file.originalname, file.mimetype))) {
       cb(null, true);
     } else {
       cb(

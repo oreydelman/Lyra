@@ -8,7 +8,7 @@ import * as paymentMethodRepository from '../repositories/paymentMethodRepositor
 import * as transactionRepository from '../repositories/transactionRepository';
 import * as workspaceMemberRepository from '../repositories/workspaceMemberRepository';
 import { CheckDuplicatesDTO, ImportTransactionsDTO } from '../schemas/importSchemas';
-import { FileFormat, parseFile } from '../utils/fileParser';
+import { FileFormat, parseFile, resolveImportMimetype } from '../utils/fileParser';
 import { fingerprintForImportRow } from '../utils/importFingerprint';
 import * as analyticsService from './analyticsService';
 import { invalidateQuickChipsCache } from './transactions/quickChipsService';
@@ -56,7 +56,10 @@ const summarizeCards = (
 };
 
 export const getImportPreview = async (file: Express.Multer.File): Promise<ImportPreview> => {
-  const { rows, warnings, format } = parseFile(file.buffer, file.mimetype);
+  const { rows, warnings, format } = parseFile(
+    file.buffer,
+    resolveImportMimetype(file.originalname, file.mimetype)
+  );
 
   if (rows.length === 0) {
     warnings.push('No valid rows found after parsing.');

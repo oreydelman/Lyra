@@ -17,15 +17,16 @@ There is no nightly balance job. See [Balances](#balances-are-refreshed-when-rea
 - It fails the run (red in Cloudflare, listed under Issues) when the API doesn't answer 200 or when the job failed for any user.
 - It logs counts only. The API's response also lists user ids, which must stay out of Cloudflare's logs.
 - It has no public URL.
+- It runs in Lyra's own Cloudflare account (the one with the `lyra-attachments` bucket), pinned by `account_id`.
 - It doesn't retry. `generatePendingTransactions` continues from each template's `lastGeneratedDate`, so a missed night is made up by the next one.
 - Merging to `main` does not deploy it. After changing it, deploy from the repository root.
 
-First-time setup (`CRON_SECRET` is the same value the API has in Render):
+Log in once to Lyra's account as a separate profile, then deploy with it. `CRON_SECRET` is the same value the API has in Render, and only needs setting again when it changes there:
 
 ```powershell
-npx wrangler@4 login
-npx wrangler@4 deploy --config workers/cron/wrangler.jsonc
-npx wrangler@4 secret put CRON_SECRET --config workers/cron/wrangler.jsonc
+npx wrangler@4 auth create lyra
+npx wrangler@4 deploy --config workers/cron/wrangler.jsonc --profile lyra
+npx wrangler@4 secret put CRON_SECRET --config workers/cron/wrangler.jsonc --profile lyra
 ```
 
 Never let two schedulers call the job at the same moment. The duplicate check below reads before it writes, so two simultaneous runs could both insert the same month.

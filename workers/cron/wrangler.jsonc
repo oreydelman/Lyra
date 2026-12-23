@@ -1,6 +1,8 @@
 // The nightly trigger for the API's recurring transactions job. See docs/CRON.md.
 {
   "name": "lyra-cron",
+  // Lyra's own Cloudflare account, so a personal login can't deploy this by mistake.
+  "account_id": "5403384ef898ef9f84ecbdebbc45176f",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,

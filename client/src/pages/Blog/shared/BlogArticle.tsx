@@ -98,39 +98,41 @@ const BlogArticle = ({
           spacing={sectionSpacing}
           sx={{ width: '100%', maxWidth: 760, textAlign: 'start' }}
         >
-          <Column spacing={1}>
-            <Typography
-              component="h1"
-              variant="h3"
-              sx={{
-                ...headingSx,
-                letterSpacing: 'normal',
-                fontSize: { xs: '1.6rem', sm: '2.25rem', md: '3rem' },
-              }}
-            >
-              {content.title}
-            </Typography>
-            <Row alignItems="center" spacing={0.75} sx={{ color: 'text.secondary' }}>
-              <AccessTimeRoundedIcon sx={{ fontSize: '1rem' }} />
-              <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>
-                {t('readingTime', { minutes: readingMinutes })}
+          <Column spacing={3}>
+            <Column spacing={1}>
+              <Typography
+                component="h1"
+                variant="h3"
+                sx={{
+                  ...headingSx,
+                  letterSpacing: 'normal',
+                  fontSize: { xs: '1.6rem', sm: '2.25rem', md: '3rem' },
+                }}
+              >
+                {content.title}
               </Typography>
-              <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>·</Typography>
-              <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>
-                {t('publishedDate')}
+              <Row alignItems="center" spacing={0.75} sx={{ color: 'text.secondary' }}>
+                <AccessTimeRoundedIcon sx={{ fontSize: '1rem' }} />
+                <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>
+                  {t('readingTime', { minutes: readingMinutes })}
+                </Typography>
+                <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>·</Typography>
+                <Typography sx={{ fontSize: '0.85rem', color: 'inherit' }}>
+                  {t('publishedDate')}
+                </Typography>
+              </Row>
+            </Column>
+
+            {content.intro.map(paragraph => (
+              <Typography key={paragraph} variant="body1" sx={bodyTextSx}>
+                {paragraph}
               </Typography>
-            </Row>
+            ))}
+
+            {introEmbed}
+
+            {content.keyFacts && <ArticleKeyFacts facts={content.keyFacts} />}
           </Column>
-
-          {content.intro.map(paragraph => (
-            <Typography key={paragraph} variant="body1" sx={bodyTextSx}>
-              {paragraph}
-            </Typography>
-          ))}
-
-          {introEmbed}
-
-          {content.keyFacts && <ArticleKeyFacts facts={content.keyFacts} />}
 
           {content.sections.map(section => (
             <ArticleSection

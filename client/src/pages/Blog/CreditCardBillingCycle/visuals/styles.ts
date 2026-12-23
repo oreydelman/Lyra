@@ -31,11 +31,12 @@ export const getRuleTileStyle = (): SxProps<Theme> => ({
   gap: 0.25,
 });
 
-// Room at both ends, so a marker on the first or last day stays inside the panel.
+// Narrower than the panel, so a marker on the first or last day stays inside it.
 export const getTimelineTrackStyle = (): SxProps<Theme> => theme => ({
   position: 'relative',
   height: 64,
-  mx: 3.5,
+  width: 'calc(100% - 64px)',
+  alignSelf: 'center',
   '&::before': {
     content: '""',
     position: 'absolute',

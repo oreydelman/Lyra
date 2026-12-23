@@ -151,7 +151,7 @@
       "recommended": "With payday on day {{salaryDay}}, a charge on day {{day}} fits",
       "fine": "Your current date works too, the money just waits longer in the account.",
       "fallback": "No 20th on your card? Next in line is day {{day}} of the next month.",
-      "missing": "Even then you are {{amount}} short on the 1st to stay above zero.",
+      "missing": "Even on that date you are {{amount}} short on the 1st to stay above zero.",
       "switchMonth": "In the switch month you may be charged twice, on the old date and on the new one."
     },
     "optionsTitle": "If the card is charged on",

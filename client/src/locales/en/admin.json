@@ -107,12 +107,22 @@
       "category_trends_viewed": "viewed trends",
       "announcement_opened": "Opened an announcement",
       "announcement_tour_completed": "Finished a feature tour",
-      "announcement_tour_skipped": "Skipped a feature tour"
+      "announcement_tour_skipped": "Skipped a feature tour",
+      "import_failed": "import failed",
+      "first_transaction_started": "started first transaction",
+      "app_crashed": "app crashed"
+    },
+    "firstTransactionEntry": {
+      "transaction_form": "form",
+      "import_page": "import"
     }
   },
   "allUsers": {
     "filterLabel": "Which users to show",
-    "filter": { "all": "All users", "premium": "Premium ({{count}})" },
+    "filter": {
+      "all": "All users",
+      "premium": "Premium ({{count}})"
+    },
     "title": "All users",
     "user": "User",
     "email": "Email",
@@ -171,5 +181,42 @@
     "grantPremium": "Grant premium",
     "removePremium": "Remove premium",
     "premiumError": "Couldn't change premium. Try again."
+  },
+  "failures": {
+    "title": "What failed",
+    "scope": "Last {{days}} days. Covers only people who accepted tracking.",
+    "empty": "Nothing failed in the last 30 days.",
+    "error": "Couldn't load the failure numbers",
+    "retry": "Retry",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "events_one": "{{count}} event",
+    "events_other": "{{count}} events",
+    "imports": {
+      "title": "Failed imports",
+      "empty": "No failed imports",
+      "reason": {
+        "wrong_type_pdf": "Wrong file type: PDF",
+        "wrong_type_xls": "Wrong file type: old Excel (.xls)",
+        "wrong_type_other": "Wrong file type: other",
+        "too_big": "File too big",
+        "columns_not_recognized": "Columns not recognized",
+        "mixed_formats": "Mixed formats",
+        "no_rows": "No rows found",
+        "could_not_read": "Could not read the file",
+        "save_failed": "Save failed",
+        "unknown": "Unknown"
+      }
+    },
+    "firstTransaction": {
+      "title": "First transaction",
+      "empty": "No one started a first transaction",
+      "started": "Started one",
+      "neverSaved": "Never saved one"
+    },
+    "crashes": {
+      "title": "Crashes by page",
+      "empty": "No crashes"
+    }
   }
 }

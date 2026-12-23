@@ -126,6 +126,7 @@ export const queryKeys = {
 
   adminAnalytics: () => ['admin-analytics'],
   adminRetention: () => ['admin-retention'],
+  adminFailures: () => ['admin-failures'],
   adminRecentActivity: () => ['admin-recent-activity'],
   adminUsers: () => ['admin-users'],
   adminUserSummary: (userId: string) => ['admin-user-summary', userId],

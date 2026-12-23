@@ -11,6 +11,7 @@ import { bankAccountIconMap } from '@/constants/BankAccountIcons';
 import { paymentMethodTypeIconMap } from '@/constants/PaymentMethodIcons';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES, ROUTES } from '@/constants/Routes';
+import { useImportFailureTracking } from '@/hooks/analytics/useImportFailureTracking';
 import { ApiResponse } from '@/hooks/common/useFetch';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
@@ -85,6 +86,7 @@ const ConfirmStep = () => {
   const { accounts } = useAccounts();
   const { paymentMethods } = usePaymentMethods();
   const [result, setResult] = useState<ImportResult | null>(null);
+  const trackImportFailure = useImportFailureTracking();
 
   const { mutate: runImport, isPending } = useApiMutation<ApiResponse<ImportResult>, ImportBody>({
     method: 'post',
@@ -96,6 +98,7 @@ const ConfirmStep = () => {
     ],
     options: {
       onSuccess: data => setResult(data.data),
+      onError: () => trackImportFailure('save_failed'),
     },
   });
 

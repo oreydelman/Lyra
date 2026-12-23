@@ -1,6 +1,10 @@
+import { FirstTransactionEntry, ImportFailureReason, toCrashSubject } from '@lyra/shared';
+
 import { AnalyticsEventType } from '../models/AnalyticsEvent';
 import User from '../models/User';
 import * as analyticsEventRepository from '../repositories/analyticsEventRepository';
+import * as recurringTemplateRepository from '../repositories/recurringTemplateRepository';
+import * as transactionRepository from '../repositories/transactionRepository';
 import { AnnouncementTourOutcome, ShareClickBody } from '../schemas/analyticsSchemas';
 import { isExcludedEmail } from '../utils/excludedEmails';
 
@@ -102,4 +106,40 @@ export const recordAnnouncementTour = async (
   void track(userId, event, announcementId).catch(err =>
     console.error(`Failed to track ${event}:`, err)
   );
+};
+
+// Failure events are fire and forget: the request answers at once and a failed write is only logged,
+// so recording never slows or breaks what the person is doing.
+const trackInBackground = (userId: string, event: AnalyticsEventType, subjectId: string) => {
+  void track(userId, event, subjectId).catch(err => console.error(`Failed to track ${event}:`, err));
+};
+
+export const recordImportFailure = async (userId: string, reason: ImportFailureReason) => {
+  trackInBackground(userId, 'import_failed', reason);
+};
+
+export const recordAppCrash = async (userId: string, page: string, description: string) => {
+  trackInBackground(userId, 'app_crashed', toCrashSubject(page, description));
+};
+
+export const recordFirstTransactionStarted = async (userId: string, entry: FirstTransactionEntry) => {
+  void trackFirstTransactionStartedOnce(userId, entry).catch(err =>
+    console.error('Failed to track first_transaction_started:', err)
+  );
+};
+
+// Counts what this person created, not what their household holds, so a partner who joins a
+// shared household full of transactions still counts as starting their first one.
+const trackFirstTransactionStartedOnce = async (userId: string, entry: FirstTransactionEntry) => {
+  const [hasTransaction, hasRule, alreadyRecorded] = await Promise.all([
+    transactionRepository.existsForUser(userId),
+    recurringTemplateRepository.existsForUser(userId),
+    analyticsEventRepository.existsForUser('first_transaction_started', userId),
+  ]);
+
+  if (hasTransaction || hasRule || alreadyRecorded) {
+    return;
+  }
+
+  return track(userId, 'first_transaction_started', entry);
 };

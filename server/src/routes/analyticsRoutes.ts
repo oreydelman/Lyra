@@ -1,8 +1,12 @@
+import { AppCrashedSchema, FirstTransactionStartedSchema, ImportFailedSchema } from '@lyra/shared';
 import express from 'express';
 
 import {
   trackAnnouncementTourController,
+  trackAppCrashedController,
   trackCategoryTrendsViewController,
+  trackFirstTransactionStartedController,
+  trackImportFailedController,
   trackPwaInstallController,
   trackShareClickController,
 } from '../controllers/analyticsController';
@@ -19,5 +23,13 @@ router.post(
   validateBody(AnnouncementTourSchema),
   trackAnnouncementTourController
 );
+
+router.post('/import-failed', validateBody(ImportFailedSchema), trackImportFailedController);
+router.post(
+  '/first-transaction-started',
+  validateBody(FirstTransactionStartedSchema),
+  trackFirstTransactionStartedController
+);
+router.post('/app-crashed', validateBody(AppCrashedSchema), trackAppCrashedController);
 
 export default router;

@@ -29,6 +29,9 @@ export const ANALYTICS_EVENT_TYPES = [
   'announcement_opened',
   'announcement_tour_completed',
   'announcement_tour_skipped',
+  'import_failed',
+  'first_transaction_started',
+  'app_crashed',
 ] as const;
 
 export type AnalyticsEventType = (typeof ANALYTICS_EVENT_TYPES)[number];
@@ -40,7 +43,8 @@ export interface IAnalyticsEvent {
   userId?: Types.ObjectId | null;
   userName: string;
   userAvatar: string;
-  // What the event is about when the name alone doesn't say, e.g. which announcement was opened.
+  // What the event is about when the name alone doesn't say, e.g. which announcement was opened,
+  // why an import failed, or the page and cleaned error kind of a crash.
   subjectId?: string | null;
   createdAt: Date;
 }

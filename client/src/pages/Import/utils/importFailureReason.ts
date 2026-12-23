@@ -1,0 +1,42 @@
+import { ImportFailureReason } from '@lyra/shared';
+
+export const reasonForRejectedExtension = (extension: string): ImportFailureReason => {
+  if (extension === '.pdf') {
+    return 'wrong_type_pdf';
+  }
+
+  if (extension === '.xls') {
+    return 'wrong_type_xls';
+  }
+
+  return 'wrong_type_other';
+};
+
+// Mirrors resolveErrorKey, so the reason recorded matches the message the person saw.
+export const reasonForServerMessage = (message: string): ImportFailureReason => {
+  if (message.includes('Unsupported file type')) {
+    return 'wrong_type_other';
+  }
+
+  if (message.includes('size limit')) {
+    return 'too_big';
+  }
+
+  if (message.includes('mixes formats')) {
+    return 'mixed_formats';
+  }
+
+  if (message.includes('Could not detect') || message.includes('Supported formats')) {
+    return 'columns_not_recognized';
+  }
+
+  if (message.includes('No valid rows')) {
+    return 'no_rows';
+  }
+
+  if (message.includes('empty') || message.includes('parse') || message.includes('column')) {
+    return 'could_not_read';
+  }
+
+  return 'unknown';
+};

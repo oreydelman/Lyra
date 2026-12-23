@@ -30,6 +30,25 @@ export const countByEvent = async (event: AnalyticsEventType, since?: Date): Pro
   return AnalyticsEvent.countDocuments(filter);
 };
 
+export const existsForUser = async (event: AnalyticsEventType, userId: string): Promise<boolean> =>
+  !!(await AnalyticsEvent.exists({ event, userId: new Types.ObjectId(userId) }));
+
+export interface SubjectCountRow {
+  subjectId: string | null;
+  events: number;
+  userIds: Types.ObjectId[];
+}
+
+export const countBySubjectSince = async (
+  event: AnalyticsEventType,
+  since: Date
+): Promise<SubjectCountRow[]> =>
+  AnalyticsEvent.aggregate<SubjectCountRow>([
+    { $match: { event, createdAt: { $gte: since } } },
+    { $group: { _id: '$subjectId', events: { $sum: 1 }, userIds: { $addToSet: '$userId' } } },
+    { $project: { _id: 0, subjectId: '$_id', events: 1, userIds: 1 } },
+  ]);
+
 export interface RecentActivityRow {
   userName: string;
   userAvatar: string;

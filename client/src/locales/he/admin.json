@@ -107,12 +107,22 @@
       "category_trends_viewed": "צפייה במגמות",
       "announcement_opened": "פתח עדכון",
       "announcement_tour_completed": "סיים סיור בפיצ'ר",
-      "announcement_tour_skipped": "דילג על סיור בפיצ'ר"
+      "announcement_tour_skipped": "דילג על סיור בפיצ'ר",
+      "import_failed": "ייבוא נכשל",
+      "first_transaction_started": "התחיל תנועה ראשונה",
+      "app_crashed": "קריסה"
+    },
+    "firstTransactionEntry": {
+      "transaction_form": "טופס",
+      "import_page": "ייבוא"
     }
   },
   "allUsers": {
     "filterLabel": "אילו משתמשים להציג",
-    "filter": { "all": "כולם", "premium": "פרימיום ({{count}})" },
+    "filter": {
+      "all": "כולם",
+      "premium": "פרימיום ({{count}})"
+    },
     "title": "כל המשתמשים",
     "user": "משתמש",
     "email": "אימייל",
@@ -171,5 +181,44 @@
     "grantPremium": "הענקת פרימיום",
     "removePremium": "הסרת פרימיום",
     "premiumError": "לא הצלחנו לשנות את מצב הפרימיום. נסו שוב."
+  },
+  "failures": {
+    "title": "מה נכשל",
+    "scope": "{{days}} הימים האחרונים. כולל רק משתמשים שאישרו מעקב.",
+    "empty": "שום דבר לא נכשל ב-30 הימים האחרונים.",
+    "error": "טעינת הנתונים על כשלים נכשלה",
+    "retry": "נסה שוב",
+    "people_one": "משתמש אחד",
+    "people_two": "2 משתמשים",
+    "people_other": "{{count}} משתמשים",
+    "events_one": "אירוע אחד",
+    "events_two": "2 אירועים",
+    "events_other": "{{count}} אירועים",
+    "imports": {
+      "title": "ייבוא שנכשל",
+      "empty": "אין ייבוא שנכשל",
+      "reason": {
+        "wrong_type_pdf": "סוג קובץ שגוי: PDF",
+        "wrong_type_xls": "סוג קובץ שגוי: XLS (אקסל ישן)",
+        "wrong_type_other": "סוג קובץ שגוי: אחר",
+        "too_big": "קובץ גדול מדי",
+        "columns_not_recognized": "העמודות לא זוהו",
+        "mixed_formats": "פורמטים מעורבים",
+        "no_rows": "לא נמצאו שורות",
+        "could_not_read": "לא ניתן לקרוא את הקובץ",
+        "save_failed": "השמירה נכשלה",
+        "unknown": "לא ידוע"
+      }
+    },
+    "firstTransaction": {
+      "title": "תנועה ראשונה",
+      "empty": "אף אחד לא התחיל תנועה ראשונה",
+      "started": "התחילו",
+      "neverSaved": "לא שמרו אף פעם"
+    },
+    "crashes": {
+      "title": "קריסות לפי עמוד",
+      "empty": "אין קריסות"
+    }
   }
 }

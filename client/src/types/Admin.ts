@@ -29,7 +29,10 @@ export type AnalyticsEventType =
   | 'workspace_switched'
   | 'announcement_opened'
   | 'announcement_tour_completed'
-  | 'announcement_tour_skipped';
+  | 'announcement_tour_skipped'
+  | 'import_failed'
+  | 'first_transaction_started'
+  | 'app_crashed';
 
 export type ShareMethod = 'whatsapp' | 'telegram' | 'copy_link';
 
@@ -142,4 +145,23 @@ export interface AdminSnapshotDto {
   retention: RetentionReportDto;
   funnel: AdminSnapshotFunnelDto;
   featureAdoption: AdminSnapshotFeatureAdoptionDto;
+}
+
+export interface FailureCountDto {
+  key: string;
+  events: number;
+  people: number;
+}
+
+export interface FirstTransactionDropOffDto {
+  events: number;
+  startedPeople: number;
+  neverSavedPeople: number;
+}
+
+export interface FailureReportDto {
+  days: number;
+  importFailures: FailureCountDto[];
+  firstTransaction: FirstTransactionDropOffDto;
+  crashes: FailureCountDto[];
 }

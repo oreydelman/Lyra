@@ -205,6 +205,9 @@ export const API_ROUTES = {
   ANALYTICS_PWA_INSTALL: '/api/analytics/pwa-install',
   ANALYTICS_CATEGORY_TRENDS_VIEW: '/api/analytics/category-trends-view',
   ANALYTICS_ANNOUNCEMENT_TOUR: '/api/analytics/announcement-tour',
+  ANALYTICS_IMPORT_FAILED: '/api/analytics/import-failed',
+  ANALYTICS_FIRST_TRANSACTION_STARTED: '/api/analytics/first-transaction-started',
+  ANALYTICS_APP_CRASHED: '/api/analytics/app-crashed',
 
   WORKSPACES: '/api/workspaces',
   WORKSPACE_BY_ID: (workspaceId: string) => `/api/workspaces/${workspaceId}`,

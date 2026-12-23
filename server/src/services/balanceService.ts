@@ -10,12 +10,18 @@ import utc from 'dayjs/plugin/utc';
 import mongoose from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
-import Account from '../models/Account';
+import Account, { IAccount } from '../models/Account';
 import * as accountRepository from '../repositories/accountRepository';
 import * as transactionRepository from '../repositories/transactionRepository';
 import { GetBalanceForecastQuery } from '../schemas/accountSchemas';
 import { ITransactionPopulated } from '../types/Transaction';
 import { getEffectiveBalanceDate, signedDeltaForAccount } from '../utils/transaction';
+import {
+  balanceNow,
+  isRefreshedToday,
+  markBalancesStale,
+  refreshOncePerDay,
+} from './balance/dailyRefresh';
 import { findScheduledTransactions } from './balance/findScheduledTransactions';
 import {
   balanceSinceCheckpoint,
@@ -24,7 +30,6 @@ import {
   toBalanceDeltas,
   toBudgetMonth,
 } from './balance/ledger';
-import { getActiveWorkspaceIdOrThrow } from './workspaceService';
 
 dayjs.extend(utc);
 
@@ -116,6 +121,19 @@ const buildBreakdownEntry = (
   };
 };
 
+const checkpointDateOf = (account: IAccount) => account.checkpointDate ?? new Date(0);
+
+// Card purchases leave the account on a later billing day, so older ones can still count.
+const firstRelevantDate = (checkpointDate: Date) =>
+  dayjs.utc(checkpointDate).subtract(1, 'month').startOf('month').toDate();
+
+const settledBalance = (account: IAccount, transactions: ITransactionPopulated[], now: Date) =>
+  balanceSinceCheckpoint(
+    account.checkpointBalance,
+    toBalanceDeltas(transactions, account._id.toString()),
+    { after: checkpointDateOf(account), upTo: now }
+  );
+
 export const computeAccountBalance = async (
   workspaceId: string,
   accountId: string
@@ -129,14 +147,12 @@ export const computeAccountBalance = async (
     throw ApiError.notFound('Account not found');
   }
 
-  const checkpointDate = account.checkpointDate ?? new Date(0);
-  const now = dayjs.utc().add(3, 'hours').toDate();
-
-  const queryFrom = dayjs.utc(checkpointDate).subtract(1, 'month').startOf('month').toDate();
+  const checkpointDate = checkpointDateOf(account);
+  const now = balanceNow();
 
   const rawTransactions = await transactionRepository.findMany(workspaceId, {
     accountId,
-    from: queryFrom,
+    from: firstRelevantDate(checkpointDate),
   });
 
   let totalSkippedPreCheckpoint = 0;
@@ -154,11 +170,7 @@ export const computeAccountBalance = async (
     }
   }
 
-  const finalBalance = balanceSinceCheckpoint(
-    account.checkpointBalance,
-    toBalanceDeltas(rawTransactions, accountId),
-    { after: checkpointDate, upTo: now }
-  );
+  const finalBalance = settledBalance(account, rawTransactions, now);
 
   return {
     accountId,
@@ -268,24 +280,66 @@ export const syncBalancesFor = async (
   });
 };
 
-// Called from the auth flow at login (before workspaceContextMiddleware runs), so we bridge userId→workspaceId here.
-export const syncAllAccountsForUser = async (userId: string) => {
-  const workspaceId = (await getActiveWorkspaceIdOrThrow(userId)).toString();
+export const findAccountsWithFreshBalances = async (workspaceId: string) => {
+  await refreshBalances(workspaceId);
 
-  await syncAllAccountsForWorkspace(workspaceId);
+  return accountRepository.findMany(workspaceId);
+};
+
+// For read-only callers: the same balances, but a recalculation is not saved.
+export const findAccountsWithoutSaving = async (workspaceId: string): Promise<IAccount[]> => {
+  if (isRefreshedToday(workspaceId)) {
+    return accountRepository.findMany(workspaceId);
+  }
+
+  const accounts = await accountRepository.findMany(workspaceId);
+  const balances = await calculateBalances(workspaceId, accounts);
+
+  return accounts.map((account, index) => ({ ...account, balance: balances[index] }));
 };
 
 export const syncAllAccountsForWorkspace = async (workspaceId: string) => {
+  markBalancesStale(workspaceId);
+  await refreshBalances(workspaceId);
+};
+
+// The stored balance changes without a write when a scheduled transaction or a card's billing day
+// arrives, so the first read of each day recalculates it. A failure must not block opening the
+// app: the stored balance is served and the next read tries again.
+export const refreshBalances = async (workspaceId: string) => {
+  try {
+    await refreshOncePerDay(workspaceId, () => recalculateBalances(workspaceId));
+  } catch (err) {
+    markBalancesStale(workspaceId);
+    console.error(`Balance refresh failed for workspace ${workspaceId}:`, err);
+  }
+};
+
+const recalculateBalances = async (workspaceId: string) => {
   const accounts = await accountRepository.findMany(workspaceId);
+  const balances = await calculateBalances(workspaceId, accounts);
+  const changes = accounts
+    .map(({ _id, balance }, index) => ({ accountId: _id, from: balance, to: balances[index] }))
+    .filter(({ from, to }) => from !== to);
 
-  const results = await Promise.allSettled(
-    accounts.map(a => syncAccountBalance(workspaceId, a._id.toString()))
+  const wereAllReplaced = await accountRepository.replaceBalances(workspaceId, changes);
+
+  if (!wereAllReplaced) {
+    markBalancesStale(workspaceId);
+  }
+};
+
+const calculateBalances = async (workspaceId: string, accounts: IAccount[]) => {
+  if (accounts.length === 0) {
+    return [];
+  }
+
+  const earliestCheckpoint = Math.min(...accounts.map(a => checkpointDateOf(a).getTime()));
+  const transactions = await transactionRepository.findForBalances(
+    workspaceId,
+    firstRelevantDate(new Date(earliestCheckpoint))
   );
+  const now = balanceNow();
 
-  results.forEach((result, index) => {
-    if (result.status === 'rejected') {
-      const accountId = accounts[index]._id.toString();
-      console.error(`Balance sync failed for account ${accountId}:`, result.reason);
-    }
-  });
+  return accounts.map(account => settledBalance(account, transactions, now));
 };

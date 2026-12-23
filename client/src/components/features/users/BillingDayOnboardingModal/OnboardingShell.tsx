@@ -53,6 +53,7 @@ const OnboardingShell = ({ onDone }: OnboardingShellProps) => {
         updateUser(updatedUser ?? { ...user!, hasCompletedOnboarding: true });
         queryClient.invalidateQueries({ queryKey: queryKeys.user() });
         queryClient.invalidateQueries({ queryKey: queryKeys.paymentMethods() });
+        queryClient.invalidateQueries({ queryKey: queryKeys.accounts() });
       },
       onError: () => {
         updateUser({ ...user!, hasCompletedOnboarding: true });

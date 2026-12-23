@@ -25,7 +25,8 @@ import { isCategoryCompatibleWithTransactionType } from '../utils/categoryCompat
 import { fingerprintForTransaction } from '../utils/importFingerprint';
 import * as analyticsService from './analyticsService';
 import * as attachmentService from './attachmentService';
-import { syncAllAccountsForUser, syncAllAccountsForWorkspace } from './balanceService';
+import { markBalancesStale } from './balance/dailyRefresh';
+import { syncAllAccountsForWorkspace } from './balanceService';
 import {
   BILLS_IN_ESTIMATE,
   confirmsAwaitingBill,
@@ -540,7 +541,7 @@ export const cancelTemplate = async (id: string, workspaceId: string, userId: st
   const generated = await generatePendingTransactions(userId);
 
   if (generated.length > 0) {
-    await syncAllAccountsForUser(userId);
+    await syncAllAccountsForWorkspace(workspaceId);
   }
 
   const now = new Date();
@@ -816,6 +817,7 @@ export const generatePendingTransactions = async (
       // template.workspaceId is set by Step 1.5 stamping + the migration backfill.
       if (template.workspaceId) {
         invalidateQuickChipsCache(template.workspaceId.toString());
+        markBalancesStale(template.workspaceId.toString());
       }
       lastMonth = current;
       current = current.add(1, 'month');

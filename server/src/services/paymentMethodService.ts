@@ -7,6 +7,7 @@ import { IPaymentMethod } from '../models/PaymentMethod';
 import * as paymentMethodRepository from '../repositories/paymentMethodRepository';
 import * as transactionRepository from '../repositories/transactionRepository';
 import * as analyticsService from './analyticsService';
+import { markBalancesStale } from './balance/dailyRefresh';
 import { assertRefsBelongToWorkspace } from './workspaceRefsService';
 
 export const findAll = async (workspaceId: string) => paymentMethodRepository.findMany(workspaceId);
@@ -127,6 +128,9 @@ export const update = async (
     throw ApiError.internal('Failed to update payment method');
   }
 
+  // A new billing day changes when this card's purchases leave the account.
+  markBalancesStale(workspaceId);
+
   return updated;
 };
 
@@ -200,6 +204,8 @@ export const deleteById = async (id: string, workspaceId: string, replacementId?
   if (!deleted) {
     throw ApiError.internal('Failed to delete payment method');
   }
+
+  markBalancesStale(workspaceId);
 
   if (deleted.isPrimary) {
     const newPrimary = await paymentMethodRepository.findAnother(workspaceId, id);

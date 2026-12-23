@@ -13,3 +13,6 @@ tmp/
 
 # promo video project (Remotion)
 video/
+
+# Cloudflare Worker local state
+.wrangler/

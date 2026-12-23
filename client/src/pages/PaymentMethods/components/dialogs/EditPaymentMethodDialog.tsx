@@ -38,7 +38,7 @@ const EditPaymentMethodDialog = ({
   const updatePaymentMethod = useApiMutation<PaymentMethodDto, UpdatePaymentMethodDTO>({
     method: 'put',
     url: `${API_ROUTES.PAYMENT_METHODS}/${paymentMethod._id}`,
-    queryKeysToInvalidate: [queryKeys.paymentMethods()],
+    queryKeysToInvalidate: [queryKeys.paymentMethods(), queryKeys.accounts()],
   });
 
   const update = async (data: UpdatePaymentMethodDTO) => {

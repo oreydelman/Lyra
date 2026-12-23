@@ -7,11 +7,16 @@ import * as accountRepository from '../repositories/accountRepository';
 import * as transactionRepository from '../repositories/transactionRepository';
 import * as analyticsService from './analyticsService';
 import * as attachmentService from './attachmentService';
-import { setBalanceCheckpoint, syncAccountBalance } from './balanceService';
+import {
+  findAccountsWithFreshBalances,
+  refreshBalances,
+  setBalanceCheckpoint,
+  syncAccountBalance,
+} from './balanceService';
 import { assertRefsBelongToWorkspace } from './workspaceRefsService';
 
 export const findAll = async (workspaceId: string) => {
-  const accounts = await accountRepository.findMany(workspaceId);
+  const accounts = await findAccountsWithFreshBalances(workspaceId);
 
   return accounts.map(a => ({ ...a, balance: fromCents(a.balance) }));
 };
@@ -20,6 +25,8 @@ export const getAccountById = async (id: string, workspaceId: string) => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
     throw ApiError.badRequest('Invalid account ID');
   }
+
+  await refreshBalances(workspaceId);
 
   const account = await accountRepository.findById(id, workspaceId);
 

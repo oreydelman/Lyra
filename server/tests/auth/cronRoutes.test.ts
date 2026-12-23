@@ -4,11 +4,7 @@ import { describe, expect, it } from 'vitest';
 import app from '../../src/app';
 import { bearer, signAdminToken } from '../helpers/tokens';
 
-const cronPaths = [
-  '/api/cron/recurring-transactions',
-  '/api/cron/sync-balances',
-  '/api/cron/debug-run-for-me',
-];
+const cronPaths = ['/api/cron/recurring-transactions', '/api/cron/debug-run-for-me'];
 
 describe('cron authorization', () => {
   it.each(cronPaths)('POST %s without the secret is 401', async path => {

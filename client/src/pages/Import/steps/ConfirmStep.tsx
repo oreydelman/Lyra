@@ -96,6 +96,7 @@ const ConfirmStep = () => {
       queryKeys.allTransactions(),
       queryKeys.quickChips(),
       queryKeys.categories(),
+      queryKeys.accounts(),
     ],
     options: {
       onSuccess: ({ data }) => {

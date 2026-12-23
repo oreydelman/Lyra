@@ -11,6 +11,7 @@ import { CheckDuplicatesDTO, ImportTransactionsDTO } from '../schemas/importSche
 import { FileFormat, parseFile, resolveImportMimetype } from '../utils/fileParser';
 import { fingerprintForImportRow } from '../utils/importFingerprint';
 import * as analyticsService from './analyticsService';
+import { markBalancesStale } from './balance/dailyRefresh';
 import { invalidateQuickChipsCache } from './transactions/quickChipsService';
 import { assertRefsBelongToWorkspace } from './workspaceRefsService';
 import { getActiveWorkspaceIdOrThrow } from './workspaceService';
@@ -177,6 +178,7 @@ export const importTransactions = async (
     const result = await transactionRepository.insertMany(transactions);
 
     invalidateQuickChipsCache(workspaceIdStr);
+    markBalancesStale(workspaceIdStr);
 
     void analyticsService
       .track(userId, 'csv_imported')
@@ -196,6 +198,7 @@ export const importTransactions = async (
 
       if (inserted > 0) {
         invalidateQuickChipsCache(workspaceIdStr);
+        markBalancesStale(workspaceIdStr);
 
         void analyticsService
           .track(userId, 'csv_imported')

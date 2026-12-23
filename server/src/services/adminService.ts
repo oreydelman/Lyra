@@ -7,6 +7,7 @@ import { AnalyticsConsent, IUser } from '../models/User';
 import * as analyticsEventRepository from '../repositories/analyticsEventRepository';
 import { RecentActivityRow } from '../repositories/analyticsEventRepository';
 import * as budgetRepository from '../repositories/budgetRepository';
+import * as categoryRepository from '../repositories/categoryRepository';
 import * as goalRepository from '../repositories/goalRepository';
 import * as investmentPurchaseRepository from '../repositories/investmentPurchaseRepository';
 import * as recurringTemplateRepository from '../repositories/recurringTemplateRepository';
@@ -76,6 +77,9 @@ export interface AnalyticsOverview {
   activatedUsers: number;
   activationRate: number;
   usersWithTransactions: number;
+  usersWithRecurring: number;
+  usersWithImports: number;
+  usersWithCustomCategories: number;
   eventCounts: Record<AnalyticsEventType, number>;
 }
 
@@ -268,6 +272,9 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     mau,
     activatedUsers,
     usersWithTransactions,
+    usersWithRecurring,
+    usersWithImports,
+    usersWithCustomCategories,
     ...eventCountValues
   ] = await Promise.all([
     userRepository.countAll(),
@@ -279,6 +286,9 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     userRepository.countActiveSince(since30d),
     userRepository.countActivated(),
     transactionRepository.countDistinctUsers(),
+    recurringTemplateRepository.countDistinctUsers(),
+    transactionRepository.countDistinctImporters(),
+    categoryRepository.countDistinctCustomCategoryCreators(),
     ...ANALYTICS_EVENT_TYPES.map(event => analyticsEventRepository.countByEvent(event)),
   ]);
 
@@ -299,6 +309,9 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     activatedUsers,
     activationRate,
     usersWithTransactions,
+    usersWithRecurring,
+    usersWithImports,
+    usersWithCustomCategories,
     eventCounts,
   };
 };

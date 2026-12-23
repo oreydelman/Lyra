@@ -81,6 +81,9 @@ export interface AnalyticsOverviewDto {
   activatedUsers: number;
   activationRate: number;
   usersWithTransactions: number;
+  usersWithRecurring: number;
+  usersWithImports: number;
+  usersWithCustomCategories: number;
   eventCounts: Record<AnalyticsEventType, number>;
 }
 

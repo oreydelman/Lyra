@@ -149,3 +149,9 @@ export const addSkippedMonth = async (id: string, workspaceId: string, month: st
     { _id: id, workspaceId: new Types.ObjectId(workspaceId) },
     { $addToSet: { skippedMonths: month } }
   ).exec();
+
+export const countDistinctUsers = async (): Promise<number> => {
+  const userIds = await RecurringTemplate.distinct('userId');
+
+  return userIds.length;
+};

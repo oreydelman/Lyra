@@ -176,6 +176,12 @@ export const countDistinctUsers = async (): Promise<number> => {
   return userIds.length;
 };
 
+export const countDistinctImporters = async (): Promise<number> => {
+  const userIds = await Transaction.distinct('userId', { importBatchId: { $ne: null } });
+
+  return userIds.length;
+};
+
 export const insert = async (data: Omit<ITransaction, '_id'>) => {
   const transaction = new Transaction(data);
 

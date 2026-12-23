@@ -64,14 +64,14 @@ const toFunnel = (analytics: adminService.AnalyticsOverview): SnapshotFunnel => 
   signedUp: analytics.totalUsers,
   onboarded: analytics.activatedUsers,
   firstTx: analytics.usersWithTransactions,
-  recurringSet: analytics.eventCounts.recurring_created,
+  recurringSet: analytics.usersWithRecurring,
 });
 
 const toFeatureAdoption = (
   analytics: adminService.AnalyticsOverview
 ): SnapshotFeatureAdoption => ({
-  transactions: analytics.eventCounts.transaction_created,
-  recurring: analytics.eventCounts.recurring_created,
-  csvImport: analytics.eventCounts.csv_imported,
-  customCategories: analytics.eventCounts.category_created,
+  transactions: analytics.usersWithTransactions,
+  recurring: analytics.usersWithRecurring,
+  csvImport: analytics.usersWithImports,
+  customCategories: analytics.usersWithCustomCategories,
 });

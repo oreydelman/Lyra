@@ -21,7 +21,9 @@ export const aggregateUserRetention = async (
         from: 'transactions',
         let: { uid: '$_id' },
         pipeline: [
-          { $match: { $expr: { $eq: ['$userId', '$$uid'] } } },
+          // The nightly recurring job writes rows for people who never open the app, so a
+          // rule-generated row (one with a templateId) is not a sign the person came back.
+          { $match: { $expr: { $eq: ['$userId', '$$uid'] }, templateId: null } },
           { $project: { _id: 0, createdAt: 1 } },
         ],
         as: 'userTransactions',

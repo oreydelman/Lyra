@@ -69,3 +69,10 @@ export const findUsageCountsSince = async (
 
   return new Map(rows.map(r => [r._id.toString(), r.count]));
 };
+
+// Default categories are seeded with a key; one without a key was made by a person.
+export const countDistinctCustomCategoryCreators = async (): Promise<number> => {
+  const userIds = await Category.distinct('userId', { key: null });
+
+  return userIds.length;
+};

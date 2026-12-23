@@ -132,7 +132,7 @@
     "salaryAmount": "סכום המשכורת",
     "chargeDay": "האשראי יורד ב",
     "chargeAmount": "חיוב אשראי",
-    "openingBalance": "כרית: יתרה ב 1",
+    "openingBalance": "יתרה ב 1 לחודש",
     "rentDay": "יום השכירות",
     "rentAmount": "שכירות או משכנתא",
     "headline": "האשראי יורד {{relation}}",
@@ -159,7 +159,7 @@
     },
     "optionsTitle": "אם האשראי יורד ב",
     "optionsBalance": "הכי נמוך בחודש",
-    "tagCurrent": "היום",
+    "tagCurrent": "התאריך שלכם",
     "tagRecommended": "מתאים",
     "disclaimer": "הערכה בלבד, לא ייעוץ פיננסי. לא כולל קניות בחו\"ל שיורדות מיד, הוצאות נוספות ודחייה בגלל שבת או חג. המספרים נשארים בדפדפן שלכם."
   }

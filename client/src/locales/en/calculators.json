@@ -132,7 +132,7 @@
     "salaryAmount": "Salary",
     "chargeDay": "Card charged on the",
     "chargeAmount": "Card charge",
-    "openingBalance": "Buffer on the 1st",
+    "openingBalance": "Balance on the 1st",
     "rentDay": "Rent day",
     "rentAmount": "Rent or mortgage",
     "headline": "Your card is charged {{relation}}",
@@ -156,7 +156,7 @@
     },
     "optionsTitle": "If the card is charged on",
     "optionsBalance": "Lowest in the month",
-    "tagCurrent": "now",
+    "tagCurrent": "your date",
     "tagRecommended": "fits",
     "disclaimer": "An estimate, not financial advice. Leaves out purchases abroad that are charged at once, other expenses and delays for weekends or holidays. The numbers stay in your browser."
   }

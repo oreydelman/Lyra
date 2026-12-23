@@ -9,7 +9,6 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 
 import BillingDateForm from '@/pages/Blog/CreditCardBillingCycle/BillingDateCalculator/BillingDateForm';
 import BillingDateResults from '@/pages/Blog/CreditCardBillingCycle/BillingDateCalculator/BillingDateResults';
-import { getCalculatorLayoutStyle } from '@/pages/Blog/CreditCardBillingCycle/BillingDateCalculator/styles';
 
 const BillingDateCalculator = () => {
   const methods = useForm<BillingDateFormValues>({
@@ -23,7 +22,7 @@ const BillingDateCalculator = () => {
 
   return (
     <FormProvider {...methods}>
-      <Column sx={getCalculatorLayoutStyle()}>
+      <Column spacing={2}>
         <BillingDateForm />
         <BillingDateResults result={result} salaryDay={input.salaryDay} />
       </Column>

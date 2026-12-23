@@ -1,13 +1,6 @@
 import type { SxProps, Theme } from '@mui/material';
 import { alpha } from '@mui/material';
 
-export const getCalculatorLayoutStyle = (): SxProps<Theme> => ({
-  display: 'grid',
-  gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
-  alignItems: 'start',
-  gap: 2,
-});
-
 export const getAdviceStyle = (): SxProps<Theme> => theme => ({
   px: 2,
   py: 1.5,

@@ -1,3 +1,4 @@
+import path from 'path';
 import * as XLSX from 'xlsx';
 
 import { ApiError } from '../errors/ApiError';
@@ -49,6 +50,19 @@ const XLSX_MIMETYPES = [
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 ];
 const ALLOWED_MIMETYPES = [...CSV_MIMETYPES, ...XLSX_MIMETYPES];
+
+const MIMETYPE_BY_EXTENSION: Record<string, string> = {
+  '.csv': CSV_MIMETYPES[0],
+  '.xlsx': XLSX_MIMETYPES[0],
+};
+
+// The reported type depends on the browser and device: some take it from the operating system,
+// where Windows with Excel registers .csv as application/vnd.ms-excel. The name is reliable.
+export const resolveImportMimetype = (filename: string, reportedMimetype: string): string =>
+  MIMETYPE_BY_EXTENSION[path.extname(filename).toLowerCase()] ?? reportedMimetype;
+
+export const isSupportedMimetype = (mimetype: string): boolean =>
+  ALLOWED_MIMETYPES.includes(mimetype);
 
 const normalizeHeader = (cell: CellValue): string => {
   if (cell == null) {
@@ -527,7 +541,7 @@ const extractRowsFromSheet = (rawRows: RawRow[], header: DetectedHeader): SheetE
 };
 
 export const parseFile = (buffer: Buffer, mimetype: string): ParseResult => {
-  if (!ALLOWED_MIMETYPES.includes(mimetype)) {
+  if (!isSupportedMimetype(mimetype)) {
     throw ApiError.badRequest(
       `Unsupported file type: ${mimetype}. Only xlsx and csv files are accepted.`
     );

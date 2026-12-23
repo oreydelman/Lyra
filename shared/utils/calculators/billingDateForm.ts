@@ -20,7 +20,7 @@ export const BILLING_DATE_DEFAULTS: BillingDateFormValues = {
   openingBalance: 6_000,
 };
 
-const LAST_DAY = 31;
+export const LAST_DAY_OF_MONTH = 31;
 
 export const toBillingDateInput = (values: Partial<BillingDateFormValues>): BillingDateInput => ({
   salaryDay: toDayOfMonth(values.salaryDay, BILLING_DATE_DEFAULTS.salaryDay),
@@ -40,5 +40,5 @@ const toDayOfMonth = (value: number | null | undefined, fallback: number): numbe
     return fallback;
   }
 
-  return Math.min(Math.max(Math.round(value), 1), LAST_DAY);
+  return Math.min(Math.max(Math.round(value), 1), LAST_DAY_OF_MONTH);
 };

@@ -1,6 +1,6 @@
 import '@/i18n';
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import i18n from 'i18next';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -66,6 +66,18 @@ describe('credit card billing cycle article', () => {
     fireEvent.click(screen.getByRole('button', { name: '15' }));
 
     expect(screen.getByText('האשראי יורד 5 ימים אחרי המשכורת')).toBeTruthy();
+    expect(screen.getByText('התאריך הזה כבר מתאים למשכורת שלכם')).toBeTruthy();
+  });
+
+  it('picks the salary day from a month view with no weekday names', () => {
+    fireEvent.click(screen.getByLabelText('יום המשכורת'));
+
+    const menu = screen.getByRole('dialog', { name: 'יום המשכורת' });
+    expect(menu.textContent).toBe(Array.from({ length: 31 }, (_, index) => index + 1).join(''));
+
+    fireEvent.click(within(menu).getByRole('button', { name: '28' }));
+
+    expect(screen.getByText('האשראי יורד לפחות יומיים אחרי המשכורת')).toBeTruthy();
     expect(screen.getByText('התאריך הזה כבר מתאים למשכורת שלכם')).toBeTruthy();
   });
 

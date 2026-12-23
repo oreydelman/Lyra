@@ -12,6 +12,10 @@ export const reasonForRejectedExtension = (extension: string): ImportFailureReas
   return 'wrong_type_other';
 };
 
+// The preview request only parses the file, so an unexpected server error there means the
+// parser could not open it (damaged or password protected).
+const UNREADABLE_FILE_MESSAGE = 'Internal server error';
+
 // Mirrors resolveErrorKey, so the reason recorded matches the message the person saw.
 export const reasonForServerMessage = (message: string): ImportFailureReason => {
   if (message.includes('Unsupported file type')) {
@@ -30,13 +34,17 @@ export const reasonForServerMessage = (message: string): ImportFailureReason => 
     return 'columns_not_recognized';
   }
 
-  if (message.includes('No valid rows')) {
+  if (message.includes('No valid rows') || message.includes('empty')) {
     return 'no_rows';
   }
 
-  if (message.includes('empty') || message.includes('parse') || message.includes('column')) {
+  if (message.includes('parse') || message.includes('column') || message === UNREADABLE_FILE_MESSAGE) {
     return 'could_not_read';
   }
 
   return 'unknown';
 };
+
+// The server answers with success even when the database refused every row.
+export const isFailedSave = ({ inserted, failed }: { inserted: number; failed: number }): boolean =>
+  inserted === 0 && failed > 0;

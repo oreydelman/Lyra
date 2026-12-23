@@ -26,6 +26,7 @@ import {
 } from '@/pages/Import/steps/confirmSummary/styles';
 import SummaryEntityCard from '@/pages/Import/steps/confirmSummary/SummaryEntityCard';
 import { SINGLE_CARD_KEY, WizardRow } from '@/pages/Import/types/importWizard';
+import { isFailedSave } from '@/pages/Import/utils/importFailureReason';
 import { getAccountDisplayName } from '@/utils/entities/account';
 import { getPaymentMethodDisplayName } from '@/utils/entities/paymentMethod';
 
@@ -97,7 +98,13 @@ const ConfirmStep = () => {
       queryKeys.categories(),
     ],
     options: {
-      onSuccess: data => setResult(data.data),
+      onSuccess: ({ data }) => {
+        setResult(data);
+
+        if (isFailedSave(data)) {
+          trackImportFailure('save_failed');
+        }
+      },
       onError: () => trackImportFailure('save_failed'),
     },
   });

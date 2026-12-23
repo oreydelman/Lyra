@@ -8,6 +8,7 @@ import Transaction from '../../../src/models/Transaction';
 import User from '../../../src/models/User';
 import { aggregateUserRetention } from '../../../src/repositories/retentionRepository';
 import { getAnalytics } from '../../../src/services/adminService';
+import { asUser } from '../helpers/api';
 import { createUser, TestUser } from '../helpers/factories';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -167,5 +168,21 @@ describe('admin funnel and feature adoption count people', () => {
     const analytics = await getAnalytics();
 
     expect(analytics.usersWithCustomCategories).toBe(1);
+  });
+
+  it('does not count someone who only created a goal, which makes its own savings category', async () => {
+    const saver = await createUser();
+    const res = await asUser(saver.id).post('/api/goals', {
+      name: 'Vacation',
+      targetAmount: 5000,
+      targetDate: '2028-06-01',
+      initialAmount: 0,
+    });
+
+    expect(res.status).toBe(201);
+
+    const analytics = await getAnalytics();
+
+    expect(analytics.usersWithCustomCategories).toBe(0);
   });
 });

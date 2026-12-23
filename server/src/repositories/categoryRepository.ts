@@ -70,9 +70,10 @@ export const findUsageCountsSince = async (
   return new Map(rows.map(r => [r._id.toString(), r.count]));
 };
 
-// Default categories are seeded with a key; one without a key was made by a person.
+// Default categories are seeded with a key; one without a key was made by a person. Savings
+// categories have no key either, but the app creates them together with a goal.
 export const countDistinctCustomCategoryCreators = async (): Promise<number> => {
-  const userIds = await Category.distinct('userId', { key: null });
+  const userIds = await Category.distinct('userId', { key: null, type: { $ne: 'Savings' } });
 
   return userIds.length;
 };

@@ -70,6 +70,27 @@ describe('the import upload step when recording a failure fails', () => {
     expect(post).toHaveBeenCalledWith('/api/analytics/import-failed', { reason: 'mixed_formats' });
   });
 
+  it.each([
+    ['a damaged or locked file', 'Internal server error', 'importWizard.upload.error.generic', 'could_not_read'],
+    ['an empty file', 'File is empty or could not be read.', 'importWizard.upload.error.noData', 'no_rows'],
+  ])('records %s once and keeps the message', async (_label, error, messageKey, reason) => {
+    post.mockImplementation(async (url: string) => {
+      if (isAnalytics(url)) {
+        return {};
+      }
+
+      throw { response: { data: { error } } };
+    });
+    await renderUploadStep();
+
+    pick('statement.xlsx');
+
+    expect(await screen.findByText(messageKey)).toBeTruthy();
+    expect(post.mock.calls.filter(([url]) => isAnalytics(url))).toEqual([
+      ['/api/analytics/import-failed', { reason }],
+    ]);
+  });
+
   it('still loads a good file and records nothing', async () => {
     post.mockImplementation(async (url: string) => {
       if (isAnalytics(url)) {

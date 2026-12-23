@@ -127,8 +127,6 @@ export const findById = async (id: string, workspaceId: string) =>
 export const countByWorkspace = async (workspaceId: string): Promise<number> =>
   Transaction.countDocuments({ workspaceId: new Types.ObjectId(workspaceId) });
 
-// Still userId-scoped: feedbackService uses it as a per-user activity heuristic.
-// Flips when feedbackService refactors.
 export const existsForUser = async (userId: string): Promise<boolean> =>
   !!(await Transaction.exists({ userId: new Types.ObjectId(userId) }));
 
@@ -138,6 +136,8 @@ export const findUserIdsWithAny = async (userIds: Types.ObjectId[]): Promise<str
   return found.map(String);
 };
 
+// Still userId-scoped: feedbackService uses it as a per-user activity heuristic.
+// Flips when feedbackService refactors.
 export const countByUser = async (userId: string): Promise<number> =>
   Transaction.countDocuments({ userId: new Types.ObjectId(userId) });
 

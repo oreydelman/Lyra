@@ -1,5 +1,6 @@
 import { Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ArticleCallout from '@/pages/Blog/shared/ArticleCallout';
@@ -30,9 +31,10 @@ const ArticleList = ({ items, markerFor }: ArticleListProps) => (
 
 interface ArticleSectionProps {
   section: ArticleSectionContent;
+  embed?: ReactNode;
 }
 
-const ArticleSection = ({ section }: ArticleSectionProps) => {
+const ArticleSection = ({ section, embed }: ArticleSectionProps) => {
   const { t } = useTranslation('blog');
 
   if (section.variant === 'callout') {
@@ -55,6 +57,7 @@ const ArticleSection = ({ section }: ArticleSectionProps) => {
           {paragraph}
         </Typography>
       ))}
+      {embed}
       {section.bullets && <ArticleList items={section.bullets} markerFor={() => '•'} />}
       {section.numbered && (
         <ArticleList items={section.numbered} markerFor={index => `${index + 1}.`} />

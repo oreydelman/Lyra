@@ -29,7 +29,7 @@ export interface ArticleFaqItem {
 export interface ArticleContent {
   title: string;
   intro: string[];
-  keyFacts: string[];
+  keyFacts?: string[];
   sections: ArticleSectionContent[];
   cta: string;
   faq: { heading: string; items: ArticleFaqItem[] };

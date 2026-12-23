@@ -126,5 +126,38 @@
     "degreeGraduationYear": "Year you finished the degree",
     "degreeHint": "Points start the year after you finish, and last a limited number of years."
   },
-  "outdatedRates": "These figures are based on {{year}} and haven't been updated for the current year yet. The result may differ."
+  "outdatedRates": "These figures are based on {{year}} and haven't been updated for the current year yet. The result may differ.",
+  "billingDate": {
+    "salaryDay": "Payday",
+    "salaryAmount": "Salary",
+    "chargeDay": "Card charged on the",
+    "chargeAmount": "Card charge",
+    "openingBalance": "Buffer on the 1st",
+    "rentDay": "Rent day",
+    "rentAmount": "Rent or mortgage",
+    "headline": "Your card is charged {{relation}}",
+    "relation": {
+      "sameDay": "on payday itself",
+      "before_one": "{{count}} day before payday",
+      "before_other": "{{count}} days before payday",
+      "after_one": "{{count}} day after payday",
+      "after_other": "{{count}} days after payday",
+      "afterAtLeast_one": "at least {{count}} day after payday",
+      "afterAtLeast_other": "at least {{count}} days after payday"
+    },
+    "lowestBalance": "Lowest point of the month, on day {{day}}:",
+    "advice": {
+      "best": "This date already fits your payday",
+      "recommended": "With payday on day {{salaryDay}}, a charge on day {{day}} fits",
+      "fine": "Your current date works too, the money just waits longer in the account.",
+      "fallback": "No 20th on your card? Next in line is day {{day}} of the next month.",
+      "missing": "Even then you are {{amount}} short on the 1st to stay above zero.",
+      "switchMonth": "In the switch month you may be charged twice, on the old date and on the new one."
+    },
+    "optionsTitle": "If the card is charged on",
+    "optionsBalance": "Lowest in the month",
+    "tagCurrent": "now",
+    "tagRecommended": "fits",
+    "disclaimer": "An estimate, not financial advice. Leaves out purchases abroad that are charged at once, other expenses and delays for weekends or holidays. The numbers stay in your browser."
+  }
 }

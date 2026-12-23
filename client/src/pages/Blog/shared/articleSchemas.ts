@@ -8,6 +8,7 @@ interface ArticleSchemaInput {
   description: string;
   canonical: string;
   publishedDate: string;
+  modifiedDate?: string;
 }
 
 export const buildArticleSchema = ({
@@ -15,6 +16,7 @@ export const buildArticleSchema = ({
   description,
   canonical,
   publishedDate,
+  modifiedDate = publishedDate,
 }: ArticleSchemaInput) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -29,7 +31,7 @@ export const buildArticleSchema = ({
     logo: { '@type': 'ImageObject', url: `${SITE_URL}/lyraIcon.webp` },
   },
   datePublished: publishedDate,
-  dateModified: publishedDate,
+  dateModified: modifiedDate,
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
 });
 

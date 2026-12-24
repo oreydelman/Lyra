@@ -3,6 +3,7 @@ import { Button, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import ImportProblemAlert from '@/pages/Import/ImportProblemAlert';
 
 interface ImportResultSummary {
   inserted: number;
@@ -52,6 +53,11 @@ const ImportSuccessScreen = ({
           {t('importWizard.confirm.success.importAnother')}
         </Button>
       </Row>
+      {result.failed > 0 && (
+        <Column sx={{ width: '100%', maxWidth: 480 }}>
+          <ImportProblemAlert problem="partlySaved" />
+        </Column>
+      )}
     </Column>
   );
 };

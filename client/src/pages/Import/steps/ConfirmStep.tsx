@@ -3,6 +3,7 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import { Divider, Grid, Paper, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -16,6 +17,7 @@ import { ApiResponse } from '@/hooks/common/useFetch';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
 import { useApiMutation } from '@/hooks/useApiMutation';
+import ImportProblemAlert from '@/pages/Import/ImportProblemAlert';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
 import CardBreakdown from '@/pages/Import/steps/confirmSummary/CardBreakdown';
 import ImportSuccessScreen from '@/pages/Import/steps/confirmSummary/ImportSuccessScreen';
@@ -27,6 +29,7 @@ import {
 import SummaryEntityCard from '@/pages/Import/steps/confirmSummary/SummaryEntityCard';
 import { SINGLE_CARD_KEY, WizardRow } from '@/pages/Import/types/importWizard';
 import { isFailedSave } from '@/pages/Import/utils/importFailureReason';
+import { ImportProblem, problemForFailedSave } from '@/pages/Import/utils/importProblem';
 import { getAccountDisplayName } from '@/utils/entities/account';
 import { getPaymentMethodDisplayName } from '@/utils/entities/paymentMethod';
 
@@ -87,7 +90,14 @@ const ConfirmStep = () => {
   const { accounts } = useAccounts();
   const { paymentMethods } = usePaymentMethods();
   const [result, setResult] = useState<ImportResult | null>(null);
+  const [problem, setProblem] = useState<ImportProblem | null>(null);
   const trackImportFailure = useImportFailureTracking();
+  const queryClient = useQueryClient();
+
+  const reportFailedSave = (failedSaveProblem: ImportProblem) => {
+    setProblem(failedSaveProblem);
+    trackImportFailure('save_failed');
+  };
 
   const { mutate: runImport, isPending } = useApiMutation<ApiResponse<ImportResult>, ImportBody>({
     method: 'post',
@@ -99,14 +109,20 @@ const ConfirmStep = () => {
       queryKeys.accounts(),
     ],
     options: {
+      onMutate: () => setProblem(null),
       onSuccess: ({ data }) => {
-        setResult(data);
-
         if (isFailedSave(data)) {
-          trackImportFailure('save_failed');
+          reportFailedSave('notSaved');
+          return;
         }
+
+        setResult(data);
       },
-      onError: () => trackImportFailure('save_failed'),
+      onError: error => {
+        reportFailedSave(problemForFailedSave(error));
+        // The message sends people to the Transactions page to see what was saved.
+        void queryClient.invalidateQueries({ queryKey: queryKeys.allTransactions() });
+      },
     },
   });
 
@@ -197,6 +213,7 @@ const ConfirmStep = () => {
 
   return (
     <Column flex={1} spacing={3}>
+      {problem && <ImportProblemAlert problem={problem} onClose={() => setProblem(null)} />}
       <Paper variant="outlined" sx={getSummaryCardStyle}>
         <Column spacing={2.5}>
           <Row justifyContent="space-between" alignItems="center" spacing={1}>

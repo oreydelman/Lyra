@@ -52,6 +52,8 @@ const UploadDropzone = ({
 
   const onFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const picked = e.target.files?.[0];
+    // Without this, picking the same file again after an error fires no change event.
+    e.target.value = '';
 
     if (picked) {
       onProcessFile(picked);

@@ -7,6 +7,7 @@ import {
   TransactionFormValues,
   UpdateTransactionDTO,
 } from '@lyra/shared';
+import dayjs from 'dayjs';
 
 import {
   ExpandedTransactionDto,
@@ -84,10 +85,9 @@ export const mapToRecurringTemplatePayload = (
   data: TransactionFormValues
 ): CreateRecurringTemplateDTO => {
   const base = {
-    frequency: data.recurrence as RecurringFrequency,
-    dayOfMonth: new Date(data.startDate!).getDate(),
-    startDate: data.startDate!,
-    endDate: data.endDate,
+    ...mapSeriesLength(data),
+    dayOfMonth: dayjs(data.date).date(),
+    startDate: data.date!,
     type: data.type,
     amount: Number(data.amount),
     belongToPreviousMonth: data.belongToPreviousMonth,
@@ -101,7 +101,7 @@ export const mapToRecurringTemplatePayload = (
       name: data.name,
       categoryId: data.category,
       accountId: data.account,
-      ...mapFixedExpenseDetails(data),
+      ...(data.recurrence !== 'Installments' && mapFixedExpenseDetails(data)),
     };
   }
 
@@ -112,8 +112,20 @@ export const mapToRecurringTemplatePayload = (
   return { ...base, fromAccountId: data.fromAccount, toAccountId: data.toAccount };
 };
 
+const mapSeriesLength = ({
+  recurrence,
+  installmentCount,
+  endDate,
+}: TransactionFormValues): Pick<
+  CreateRecurringTemplateDTO,
+  'frequency' | 'installmentCount' | 'endDate'
+> =>
+  recurrence === 'Installments'
+    ? { frequency: 'Monthly', installmentCount: installmentCount ?? undefined }
+    : { frequency: recurrence as RecurringFrequency, endDate: endDate || undefined };
+
 const mapFixedExpenseDetails = ({ kind, providerId, cancelUrl, billType }: TransactionFormValues) => ({
-  kind: kind ?? 'regular',
+  kind,
   providerId: kind === 'subscription' ? providerId : undefined,
   cancelUrl: kind === 'subscription' ? cancelUrl || undefined : undefined,
   billType: kind === 'bill' ? billType : undefined,

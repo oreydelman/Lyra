@@ -15,12 +15,7 @@ import { useActiveChipTracker } from './useActiveChipTracker';
 import { useEdgeFadeMask } from './useEdgeFadeMask';
 import { useResolvedChips } from './useResolvedChips';
 
-interface QuickChipsRowProps {
-  activeChipId: string | null;
-  setActiveChipId: (id: string | null) => void;
-}
-
-const QuickChipsRow = ({ activeChipId, setActiveChipId }: QuickChipsRowProps) => {
+const QuickChipsRow = () => {
   const { t, i18n } = useTranslation('transactions');
   const { control } = useFormContext<TransactionFormValues>();
   const transactionType = useWatch({ control, name: 'type' });
@@ -42,12 +37,7 @@ const QuickChipsRow = ({ activeChipId, setActiveChipId }: QuickChipsRowProps) =>
     [t]
   );
 
-  const { applyChip } = useActiveChipTracker({
-    chips,
-    activeChipId,
-    setActiveChipId,
-    resolveLabel,
-  });
+  const { activeChipId, isAmountTyped, applyChip } = useActiveChipTracker({ chips, resolveLabel });
 
   if (!isExpense || isError) {
     return null;
@@ -68,7 +58,7 @@ const QuickChipsRow = ({ activeChipId, setActiveChipId }: QuickChipsRowProps) =>
             <QuickPickChip
               key={chip.id}
               label={resolveLabel(chip)}
-              trailing={`₪${chip.amount.toLocaleString()}`}
+              trailing={isAmountTyped ? undefined : `₪${chip.amount.toLocaleString()}`}
               isActive={activeChipId === chip.id}
               onClick={() => applyChip(chip.id)}
               startAdornment={

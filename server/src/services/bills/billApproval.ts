@@ -40,6 +40,17 @@ export const confirmsAwaitingBill = (
   newAmount: number | undefined
 ) => !!existing.isAwaitingApproval && newAmount !== undefined && newAmount !== existing.amount;
 
+// A file or a note can be added to a bill before its day comes, which records it early. The amount
+// is still a guess then, so the bill asks for approval on its day like any other.
+export const isRecordedBeforeItsDay = (
+  recorded: Pick<ITransaction, 'isAwaitingApproval' | 'amount' | 'createdAt'>,
+  template: Pick<IRecurringTemplate, 'amount'>,
+  occurrenceDate: Date
+) =>
+  recorded.isAwaitingApproval === undefined &&
+  recorded.amount === template.amount &&
+  dayjs.utc(recorded.createdAt).add(3, 'hours').isBefore(dayjs.utc(occurrenceDate), 'day');
+
 // The person who set the bill up approves it. If they left the household, its owner does.
 export const selectBillsAssignedTo = <Bill extends Pick<ITransaction, 'userId'>>(
   bills: Bill[],

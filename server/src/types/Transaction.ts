@@ -2,6 +2,7 @@ import { IAccount } from '../models/Account';
 import { ICategory } from '../models/Category';
 import { IPaymentMethod } from '../models/PaymentMethod';
 import { ITransaction } from '../models/Transaction';
+import { Installment } from './Installment';
 
 export interface ITransactionPopulated
   extends Omit<
@@ -14,4 +15,5 @@ export interface ITransactionPopulated
   fromAccount?: IAccount;
   toAccount?: IAccount;
   isVirtual?: boolean;
+  installment?: Installment;
 }

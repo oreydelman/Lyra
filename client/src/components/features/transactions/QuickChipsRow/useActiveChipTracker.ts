@@ -1,28 +1,26 @@
 import type { QuickChipDto } from '@lyra/shared';
 import { TransactionFormValues } from '@lyra/shared';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 interface TrackerArgs {
   chips: QuickChipDto[];
-  activeChipId: string | null;
-  setActiveChipId: (id: string | null) => void;
   resolveLabel: (chip: QuickChipDto) => string;
 }
 
-export const useActiveChipTracker = ({
-  chips,
-  activeChipId,
-  setActiveChipId,
-  resolveLabel,
-}: TrackerArgs) => {
-  const { control, setValue } = useFormContext<TransactionFormValues>();
-  const watchedAmount = useWatch({ control, name: 'amount' });
-  const watchedName = useWatch({ control, name: 'name' });
-  const watchedCategory = useWatch({ control, name: 'category' });
-  const watchedPaymentMethod = useWatch({ control, name: 'paymentMethod' });
+const FILLED = { shouldDirty: true, shouldValidate: true };
 
-  const activeChip = activeChipId ? chips.find(c => c.id === activeChipId) ?? null : null;
+export const useActiveChipTracker = ({ chips, resolveLabel }: TrackerArgs) => {
+  const { control, setValue } = useFormContext<TransactionFormValues>();
+  const [amount, name, category, paymentMethod] = useWatch({
+    control,
+    name: ['amount', 'name', 'category', 'paymentMethod'],
+  });
+  const [activeChipId, setActiveChipId] = useState<string | null>(null);
+  const [chipAmount, setChipAmount] = useState<number | null>(null);
+
+  const activeChip = chips.find(chip => chip.id === activeChipId);
+  const isAmountTyped = !!amount && amount !== chipAmount;
 
   useEffect(() => {
     if (!activeChip) {
@@ -30,37 +28,34 @@ export const useActiveChipTracker = ({
     }
 
     const matches =
-      watchedAmount === activeChip.amount &&
-      watchedName === resolveLabel(activeChip) &&
-      watchedCategory === activeChip.categoryId &&
-      watchedPaymentMethod === activeChip.paymentMethodId;
+      (isAmountTyped || amount === activeChip.amount) &&
+      name === resolveLabel(activeChip) &&
+      category === activeChip.categoryId &&
+      paymentMethod === activeChip.paymentMethodId;
 
     if (!matches) {
       setActiveChipId(null);
     }
-  }, [
-    activeChip,
-    watchedAmount,
-    watchedName,
-    watchedCategory,
-    watchedPaymentMethod,
-    setActiveChipId,
-    resolveLabel,
-  ]);
+  }, [activeChip, isAmountTyped, amount, name, category, paymentMethod, resolveLabel]);
 
   const applyChip = (chipId: string) => {
-    const chip = chips.find(c => c.id === chipId);
+    const chip = chips.find(({ id }) => id === chipId);
 
     if (!chip) {
       return;
     }
 
     setActiveChipId(chip.id);
-    setValue('amount', chip.amount, { shouldDirty: true, shouldValidate: true });
-    setValue('name', resolveLabel(chip), { shouldDirty: true, shouldValidate: true });
-    setValue('category', chip.categoryId, { shouldDirty: true, shouldValidate: true });
-    setValue('paymentMethod', chip.paymentMethodId, { shouldDirty: true, shouldValidate: true });
+
+    if (!isAmountTyped) {
+      setChipAmount(chip.amount);
+      setValue('amount', chip.amount, FILLED);
+    }
+
+    setValue('name', resolveLabel(chip), FILLED);
+    setValue('category', chip.categoryId, FILLED);
+    setValue('paymentMethod', chip.paymentMethodId, FILLED);
   };
 
-  return { applyChip };
+  return { activeChipId, isAmountTyped, applyChip };
 };

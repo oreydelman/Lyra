@@ -34,13 +34,14 @@ import * as attachmentService from '../attachmentService';
 import { findScheduledTransactions } from '../balance/findScheduledTransactions';
 import { computeAccountBalance, getBalanceForecast, syncBalancesFor } from '../balanceService';
 import { confirmsAwaitingBill } from '../bills/billApproval';
+import { getInstallment, getOccurrenceMonth } from '../recurring/installments';
 import { assertRefsBelongToWorkspace } from '../workspaceRefsService';
 import { buildCalendarDays, flattenEvents } from './buildCalendarDays';
 import { buildVirtualTransactions, occurrenceMonthRange } from './buildVirtualTransactions';
 import { invalidateQuickChipsCache } from './quickChipsService';
 import {
-  assertBillKeepsItsType,
   assertCompleteForType,
+  assertSeriesCanChangeType,
   mergeForType,
   unusedFieldsFor,
 } from './typeChange';
@@ -136,13 +137,44 @@ export const findAll = async (workspaceId: string, options: GetTransactionsOptio
 
   return {
     ...result,
-    data: result.data.map(tx => ({ ...tx, amount: fromCents(tx.amount) })),
+    data: (await withInstallments(result.data, workspaceId)).map(tx => ({
+      ...tx,
+      amount: fromCents(tx.amount),
+    })),
     totals: {
       income: fromCents(income),
       expenses: fromCents(expenses),
       net: fromCents(income - expenses),
     },
   };
+};
+
+// Saved payments only point to their series, which knows how many payments there are.
+const withInstallments = async <Row extends ITransactionPopulated>(
+  rows: Row[],
+  workspaceId: string
+): Promise<Row[]> => {
+  const templateIds = rows.flatMap(row =>
+    row.templateId && !row.isVirtual ? [row.templateId.toString()] : []
+  );
+
+  if (templateIds.length === 0) {
+    return rows;
+  }
+
+  const templates = await recurringTemplateRepository.findInstallmentsByIds(
+    [...new Set(templateIds)],
+    workspaceId
+  );
+  const templatesById = new Map(templates.map(template => [String(template._id), template]));
+
+  return rows.map(row => {
+    const template = templatesById.get(String(row.templateId));
+
+    return template && !row.isVirtual
+      ? { ...row, installment: getInstallment(template, getOccurrenceMonth(row)) }
+      : row;
+  });
 };
 
 export const getTransactionById = async (id: string, workspaceId: string) => {
@@ -458,7 +490,7 @@ const assertTypeCanChange = async (
     ? await recurringTemplateRepository.findById(existing.templateId.toString(), workspaceId)
     : null;
 
-  assertBillKeepsItsType(template?.kind, true);
+  assertSeriesCanChangeType(template);
 
   const merged = mergeForType(newType, data, existing);
   const amount = data.amount ?? fromCents(existing.amount);
@@ -467,23 +499,18 @@ const assertTypeCanChange = async (
   await assertTransactionRefsBelongToWorkspace(workspaceId, merged, newType);
 };
 
-// A past occurrence is never generated again, but an upcoming one would reappear as a virtual row
-// and get generated when its day comes, so the series has to remember it was deleted.
+// The series has to remember a deleted occurrence: an upcoming one would reappear as a virtual row,
+// and a past one would be generated again once the series is rebuilt by a "this and future" edit.
 const skipDeletedOccurrence = async (deleted: ITransactionPopulated, workspaceId: string) => {
   if (!deleted.templateId || !deleted.date) {
     return;
   }
 
-  const templateId = deleted.templateId.toString();
-  const template = await recurringTemplateRepository.findById(templateId, workspaceId);
-  const month = deleted.occurrenceMonth ?? dayjs.utc(deleted.date).format('YYYY-MM');
-  const isUpcoming =
-    !template?.lastGeneratedDate ||
-    month > dayjs.utc(template.lastGeneratedDate).format('YYYY-MM');
-
-  if (template && isUpcoming) {
-    await recurringTemplateRepository.addSkippedMonth(templateId, workspaceId, month);
-  }
+  await recurringTemplateRepository.addSkippedMonth(
+    deleted.templateId.toString(),
+    workspaceId,
+    getOccurrenceMonth(deleted)
+  );
 };
 
 export const deleteTransaction = async (id: string, workspaceId: string, userId: string) => {

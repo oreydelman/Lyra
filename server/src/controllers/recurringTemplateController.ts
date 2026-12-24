@@ -2,6 +2,7 @@ import {
   CreateRecurringTemplateDTO,
   DeactivateFromDTO,
   MaterializeRecurringOccurrenceDTO,
+  SkipRecurringOccurrenceDTO,
   SplitRecurringTemplateDTO,
   UpdateFixedExpenseDetailsDTO,
   UpdateRecurringTemplateDTO,
@@ -106,6 +107,16 @@ export const cancelTemplate = asyncHandler(async (req: Request, res: Response) =
   );
 
   return ApiResponse.ok(res, template);
+});
+
+export const skipOccurrence = asyncHandler(async (req: Request, res: Response) => {
+  await recurringTemplateService.skipOccurrence(
+    req.params.id as string,
+    req.validatedBody as SkipRecurringOccurrenceDTO,
+    req.workspaceId
+  );
+
+  return ApiResponse.deleted(res, 'Upcoming payment deleted successfully');
 });
 
 export const materializeOccurrence = asyncHandler(async (req: Request, res: Response) => {

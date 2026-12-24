@@ -55,6 +55,17 @@ const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: Transacti
   const startSingleDelete = (transaction: ExpandedTransactionDto) => {
     const id = transaction.originalId ?? transaction._id;
 
+    // An upcoming occurrence has no record to delete, so its series leaves the month out instead.
+    if (transaction.isVirtual && transaction.templateId) {
+      triggerDelete(transaction, {
+        method: 'POST',
+        url: API_ROUTES.RECURRING_TEMPLATES_SKIP(transaction.templateId),
+        data: { occurrenceDate: occurrenceDateOf(transaction) ?? transaction.date },
+      });
+
+      return;
+    }
+
     triggerDelete(transaction, { method: 'DELETE', url: `${API_ROUTES.TRANSACTIONS}/${id}` });
   };
 

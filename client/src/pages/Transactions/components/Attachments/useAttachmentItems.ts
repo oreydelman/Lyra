@@ -189,5 +189,6 @@ export const useAttachmentItems = ({
     removeItem,
     retryItem,
     uploadPending,
+    clear: () => setItems([]),
   };
 };

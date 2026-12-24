@@ -14,6 +14,21 @@ export const findByIds = async (ids: Types.ObjectId[], workspaceId: string) =>
     .lean<IRecurringTemplate[]>()
     .exec();
 
+export const findInstallmentsByIds = async (ids: string[], workspaceId: string) =>
+  RecurringTemplate.find({
+    _id: { $in: ids },
+    workspaceId: new Types.ObjectId(workspaceId),
+    installmentCount: { $exists: true },
+  })
+    .select('startDate installmentCount firstInstallmentNumber')
+    .lean<
+      Pick<
+        IRecurringTemplate,
+        '_id' | 'startDate' | 'installmentCount' | 'firstInstallmentNumber'
+      >[]
+    >()
+    .exec();
+
 export const findById = async (id: string, workspaceId: string) =>
   RecurringTemplate.findOne({ _id: id, workspaceId: new Types.ObjectId(workspaceId) })
     .lean<IRecurringTemplate>()

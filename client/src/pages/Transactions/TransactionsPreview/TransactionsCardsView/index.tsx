@@ -2,7 +2,7 @@ import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import { Box, CircularProgress, Pagination } from '@mui/material';
 import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
 import { UndoSnackbar } from '@oreydelman/myui/ui';
-import { ChangeEvent, useMemo, useState } from 'react';
+import { ChangeEvent, Fragment, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import EntityEmpty from '@/components/entities/EntityEmpty';
@@ -85,8 +85,9 @@ const TransactionsCardsView = () => {
       />
     ));
 
+  // The key keeps an open form alive when a save switches the list between its two layouts.
   const renderOverlays = () => (
-    <>
+    <Fragment key="overlays">
       {dialogGhost && (
         <CreateTransactionDialog
           isOpen
@@ -116,7 +117,7 @@ const TransactionsCardsView = () => {
         onUndo={undo}
         onExpire={dismiss}
       />
-    </>
+    </Fragment>
   );
 
   const handleChangePage = (_: ChangeEvent<unknown>, value: number) => {
@@ -137,7 +138,7 @@ const TransactionsCardsView = () => {
     return <TransactionsError refetch={refetch} />;
   }
 
-  if (!transactions.length && pendingGhosts.length === 0 && !hasActiveFilters) {
+  if (!transactions.length && pendingGhosts.length === 0 && !hasActiveFilters && !dialogGhost) {
     return <EntityEmpty entityName="transactions" icon={ReceiptLongIcon} />;
   }
 

@@ -6,6 +6,7 @@ import type {
 } from '@lyra/shared';
 
 import { CategoryDto } from '@/types/Category';
+import { InstallmentDto } from '@/types/Transaction';
 
 export interface FixedExpenseDto {
   _id: string;
@@ -21,6 +22,8 @@ export interface FixedExpenseDto {
   providerId: SubscriptionProviderId | null;
   cancelUrl: string | null;
   billType: BillType | null;
+  // The next payment, when the expense is paid in installments.
+  installment: InstallmentDto | null;
   category: CategoryDto | null;
 }
 

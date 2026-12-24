@@ -1,35 +1,33 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  CreateRecurringTemplateDTO,
-  CreateTransactionDTO,
-  TransactionFormSchema,
-  TransactionFormValues,
-} from '@lyra/shared';
-import { type BaseDialogProps, FormDialog } from '@oreydelman/myui/dialogs';
-import { useQueryClient } from '@tanstack/react-query';
-import dayjs from 'dayjs';
+import { TransactionFormSchema, TransactionFormValues } from '@lyra/shared';
+import { DialogContent } from '@mui/material';
+import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { CSSProperties, FormEvent, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { queryKeys } from '@/constants/queryKeys';
-import { API_ROUTES } from '@/constants/Routes';
+import CreateTransactionActions from '@/components/features/transactions/CreateTransactionActions';
+import { useCreateTransaction } from '@/components/features/transactions/useCreateTransaction';
 import { useFirstTransactionStartedTracking } from '@/hooks/analytics/useFirstTransactionStartedTracking';
-import { ApiResponse } from '@/hooks/common/useFetch';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
-import { useApiMutation } from '@/hooks/useApiMutation';
 import { useAttachmentItems } from '@/pages/Transactions/components/Attachments/useAttachmentItems';
 import TransactionForm from '@/pages/Transactions/components/TransactionForm';
-import { useSnackbar } from '@/providers/SnackbarProvider';
-import { TransactionMutationResult } from '@/types/Transaction';
-import { mapToCreatePayload, mapToRecurringTemplatePayload } from '@/utils/entities/transaction';
 
 interface CreateTransactionDialogProps extends BaseDialogProps {
   initialType?: TransactionFormValues['type'];
   initialAccountId?: string;
   initialValues?: Partial<TransactionFormValues>;
 }
+
+// The form fills the dialog, so its fields scroll while the actions stay in place.
+const FORM_STYLE: CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  flex: '1 1 auto',
+  minHeight: 0,
+};
 
 const getDefaultValues = (
   initialType: TransactionFormValues['type'],
@@ -51,6 +49,22 @@ const getDefaultValues = (
   };
 };
 
+const getNextDefaultValues = (
+  saved: TransactionFormValues,
+  recurrence: TransactionFormValues['recurrence']
+): Partial<TransactionFormValues> => ({
+  type: saved.type,
+  date: saved.date,
+  account: saved.account,
+  fromAccount: saved.fromAccount,
+  toAccount: saved.toAccount,
+  paymentMethod: saved.paymentMethod,
+  recurrence,
+  name: '',
+  category: '',
+});
+
+// Not MyUI's FormDialog: that one has a single submit button and always closes after it.
 const CreateTransactionDialog = ({
   isOpen,
   closeDialog,
@@ -58,13 +72,17 @@ const CreateTransactionDialog = ({
   initialAccountId,
   initialValues,
 }: CreateTransactionDialogProps) => {
-  const { t, i18n } = useTranslation('transactions');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { t } = useTranslation('transactions');
   const { primaryAccount } = useAccounts();
-  const { paymentMethods, primaryPaymentMethod } = usePaymentMethods();
+  const { primaryPaymentMethod } = usePaymentMethods();
   const isSmallScreen = useIsSmallScreen();
-  const queryClient = useQueryClient();
   const attachments = useAttachmentItems({});
+  const saveTransaction = useCreateTransaction(attachments);
+  const [isSaving, setIsSaving] = useState(false);
+  const [entryNumber, setEntryNumber] = useState(0);
+  // A second tap can arrive before the disabled buttons are drawn.
+  const isSavingNow = useRef(false);
+  const amountInput = useRef<HTMLInputElement>(null);
 
   useFirstTransactionStartedTracking('transaction_form', isOpen);
 
@@ -79,100 +97,70 @@ const CreateTransactionDialog = ({
     mode: 'all',
   });
 
-  const createTransaction = useApiMutation<
-    ApiResponse<TransactionMutationResult>,
-    CreateTransactionDTO
-  >({
-    method: 'post',
-    url: API_ROUTES.TRANSACTIONS,
-    queryKeysToInvalidate: [
-      queryKeys.allTransactions(),
-      ['transactionSummary'],
-      queryKeys.quickChips(),
-      queryKeys.categories(),
-    ],
-    options: {
-      onSuccess: response => {
-        queryClient.setQueryData(queryKeys.accounts(), {
-          success: true,
-          data: response.data.accounts,
-        });
-      },
-    },
-  });
-
-  const createRecurringTemplate = useApiMutation<unknown, CreateRecurringTemplateDTO>({
-    method: 'post',
-    url: API_ROUTES.RECURRING_TEMPLATES_WITH_TRANSACTIONS,
-    queryKeysToInvalidate: [
-      queryKeys.allTransactions(),
-      ['transactionSummary'],
-      queryKeys.quickChips(),
-      queryKeys.categories(),
-      queryKeys.accounts(),
-    ],
-  });
-
-  const createNewTransaction = async (data: TransactionFormValues) => {
-    const isRecurring = data.recurrence !== 'None';
-
-    let createdTransactionId: string | undefined;
-
-    try {
-      if (isRecurring) {
-        await createRecurringTemplate.mutateAsync(mapToRecurringTemplatePayload(data));
-      } else {
-        const created = await createTransaction.mutateAsync(mapToCreatePayload(data));
-        createdTransactionId = created.data.transaction._id;
-      }
-
-      const selectedPm = paymentMethods.find(pm => pm._id === data.paymentMethod);
-
-      const billingDay = selectedPm?.type === 'Credit Card' ? selectedPm.billingDay : undefined;
-      const parsedDate = data.date && dayjs(data.date).isValid() ? dayjs(data.date) : null;
-      const isPreviousCycle = !!billingDay && !!parsedDate && parsedDate.date() < billingDay;
-
-      if (isPreviousCycle) {
-        const prevMonth = parsedDate!.subtract(1, 'month').locale(i18n.language).format('MMMM');
-        alertSuccess(t('messages.createSuccessBillingCycle', { month: prevMonth }));
-      } else {
-        alertSuccess(t('messages.createSuccess'));
-      }
-      closeDialog();
-    } catch (err) {
-      alertError(t('messages.createError'));
-      console.error('❌ Failed to create transaction:', err);
-
+  const saveOnce = async (data: TransactionFormValues, continueAfterSave: () => void) => {
+    if (isSavingNow.current) {
       return;
     }
 
-    await uploadAttachmentsAfterCreate(createdTransactionId);
+    isSavingNow.current = true;
+    setIsSaving(true);
+
+    const isSaved = await saveTransaction(data);
+
+    isSavingNow.current = false;
+    setIsSaving(false);
+
+    if (isSaved) {
+      continueAfterSave();
+    }
   };
 
-  const uploadAttachmentsAfterCreate = async (transactionId?: string) => {
-    if (!transactionId) {
-      return;
-    }
+  const startNextTransaction = (saved: TransactionFormValues) => {
+    // The amount field shows what was typed until it loses focus, even after the form is cleared.
+    amountInput.current?.blur();
+    methods.reset(getNextDefaultValues(saved, initialValues?.recurrence ?? 'None'));
+    attachments.clear();
+    setEntryNumber(current => current + 1);
+    amountInput.current?.focus();
+  };
 
-    const failedCount = await attachments.uploadPending(transactionId);
+  const createAndClose = (event: FormEvent) => {
+    // The dialog can be opened from inside another form, which must not be submitted too.
+    event.stopPropagation();
+    void methods.handleSubmit(data => saveOnce(data, closeDialog))(event);
+  };
 
-    if (failedCount > 0) {
-      alertError(t('attachments.errors.savedButUploadFailed'));
-    }
+  const createAndAddAnother = () => {
+    // A phone opens its keyboard only for a focus that happens during the tap itself.
+    amountInput.current?.focus();
+    void methods.handleSubmit(data => saveOnce(data, () => startNextTransaction(data)))();
   };
 
   return (
     <FormProvider {...methods}>
-      <FormDialog
+      <AppDialog
         isOpen={isOpen}
-        closeDialog={closeDialog}
+        closeDialog={isSaving ? () => {} : closeDialog}
         title={t('actions.create')}
-        onSubmit={createNewTransaction}
-        isSubmitDisabled={attachments.isBusy}
         maxWidth={isSmallScreen ? 'xs' : 'sm'}
       >
-        <TransactionForm showQuickChips attachments={attachments} />
-      </FormDialog>
+        <form noValidate style={FORM_STYLE} onSubmit={createAndClose}>
+          <DialogContent sx={{ pt: 1 }}>
+            <TransactionForm
+              showQuickChips
+              attachments={attachments}
+              amountInputRef={amountInput}
+              entryNumber={entryNumber}
+            />
+          </DialogContent>
+          <CreateTransactionActions
+            isSaving={isSaving}
+            isDisabled={attachments.isBusy}
+            onCancel={closeDialog}
+            onAddAnother={createAndAddAnother}
+          />
+        </form>
+      </AppDialog>
     </FormProvider>
   );
 };

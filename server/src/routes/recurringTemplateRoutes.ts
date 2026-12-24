@@ -2,6 +2,7 @@ import {
   CreateRecurringTemplateSchema,
   DeactivateFromSchema,
   MaterializeRecurringOccurrenceSchema,
+  SkipRecurringOccurrenceSchema,
   SplitRecurringTemplateSchema,
   UpdateFixedExpenseDetailsSchema,
   UpdateRecurringTemplateSchema,
@@ -18,6 +19,7 @@ import {
   getTemplateById,
   getTemplates,
   materializeOccurrence,
+  skipOccurrence,
   splitTemplate,
   updateFixedExpenseDetails,
   updateTemplate,
@@ -41,6 +43,7 @@ router.post(
   validateBody(MaterializeRecurringOccurrenceSchema),
   materializeOccurrence
 );
+router.post('/:id/skip', validateBody(SkipRecurringOccurrenceSchema), skipOccurrence);
 router.post('/:id/cancel', cancelTemplate);
 router.put('/:id/details', validateBody(UpdateFixedExpenseDetailsSchema), updateFixedExpenseDetails);
 router.put('/:id/split', validateBody(SplitRecurringTemplateSchema), splitTemplate);

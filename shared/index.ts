@@ -35,4 +35,5 @@ export * from './utils/calculators/netSalary';
 export * from './utils/calculators/netSalaryForm';
 export * from './utils/calculators/rates';
 export * from './utils/crashReport';
+export * from './utils/installments';
 export * from './utils/money';

@@ -14,14 +14,16 @@ interface FixedExpenseKindFieldsProps {
 const FixedExpenseKindFields = ({ isNewExpense = false }: FixedExpenseKindFieldsProps) => {
   const { t } = useTranslation('transactions');
   const { control } = useFormContext<FixedExpenseDetailsDTO>();
-  const kind = useWatch({ control, name: 'kind' }) ?? 'regular';
+  // A new expense may be left undecided, and the fixed expenses page asks about it later.
+  const defaultKind = isNewExpense ? undefined : 'regular';
+  const kind = useWatch({ control, name: 'kind' }) ?? defaultKind;
 
   return (
     <Column spacing={1.5}>
       <RHFToggleGroup
         name="kind"
         label={t('fixedExpense.question')}
-        defaultValue="regular"
+        defaultValue={defaultKind}
         options={FIXED_EXPENSE_KINDS.map(value => ({ value, label: t(`fixedExpense.kinds.${value}`) }))}
       />
       {kind === 'subscription' && <SubscriptionProviderPicker isNewExpense={isNewExpense} />}

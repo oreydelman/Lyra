@@ -3,6 +3,8 @@ import {
   BillType,
   FIXED_EXPENSE_KINDS,
   FixedExpenseKind,
+  MAX_INSTALLMENTS,
+  MIN_INSTALLMENTS,
   RECURRING_FREQUENCIES,
   RecurringFrequency,
   SUBSCRIPTION_PROVIDER_IDS,
@@ -38,6 +40,10 @@ export interface IRecurringTemplate {
   cancelUrl?: string;
   billType?: BillType;
   cancelledAt?: Date;
+  // How many payments the whole purchase has. Absent on every other series.
+  installmentCount?: number;
+  // The number of this series' first payment, set once an edit continues it from a later payment.
+  firstInstallmentNumber?: number;
   createdAt?: Date;
 }
 
@@ -67,6 +73,8 @@ const RecurringTemplateSchema: Schema = new Schema(
     cancelUrl: { type: String, maxlength: 500, trim: true },
     billType: { type: String, enum: BILL_TYPES },
     cancelledAt: { type: Date },
+    installmentCount: { type: Number, min: MIN_INSTALLMENTS, max: MAX_INSTALLMENTS },
+    firstInstallmentNumber: { type: Number, min: 1 },
   },
   { timestamps: true },
 );

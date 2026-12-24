@@ -3,9 +3,9 @@ import BillingDayOnboardingPage from '@/components/features/users/BillingDayOnbo
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useAuth } from '@/providers/AuthProvider';
 
-import QuickAddPage from './QuickAddPage';
+import QuickAddPage, { type QuickAddPageProps } from './QuickAddPage';
 
-const OnBoardingPage = () => {
+const OnBoardingPage = (quickAddProps: QuickAddPageProps) => {
   const { user } = useAuth();
   const isSmallScreen = useIsSmallScreen();
 
@@ -17,7 +17,7 @@ const OnBoardingPage = () => {
 
   return (
     <>
-      <QuickAddPage />
+      <QuickAddPage {...quickAddProps} />
       <BillingDayOnboardingDialog />
     </>
   );

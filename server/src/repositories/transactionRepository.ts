@@ -542,6 +542,22 @@ export const sumAttachmentBytesByUploader = async (userId: string): Promise<numb
   return result?.totalBytes ?? 0;
 };
 
+export const findRowsWithAttachments = (filter: object) =>
+  Transaction.find({ ...filter, 'attachments.0': { $exists: true } })
+    .select('occurrenceMonth date attachments')
+    .lean<Pick<ITransaction, 'occurrenceMonth' | 'date' | 'attachments'>[]>()
+    .exec();
+
+export const setAttachments = (
+  id: string,
+  workspaceId: string,
+  attachments: ITransactionAttachment[]
+) =>
+  Transaction.updateOne(
+    { _id: id, workspaceId: new Types.ObjectId(workspaceId) },
+    { $set: { attachments } }
+  );
+
 export const findAttachmentFileIds = async (filter: object): Promise<Types.ObjectId[]> => {
   const rows = await Transaction.find({ ...filter, 'attachments.0': { $exists: true } })
     .select('attachments.fileId')

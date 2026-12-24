@@ -1,6 +1,7 @@
 import { Chip } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
+import InstallmentBadge from '@/components/features/transactions/InstallmentBadge';
 import { TransactionDto } from '@/types/Transaction';
 
 interface RecurrenceBadgeProps {
@@ -9,6 +10,10 @@ interface RecurrenceBadgeProps {
 
 const RecurrenceBadge = ({ transaction }: RecurrenceBadgeProps) => {
   const { t } = useTranslation('transactions');
+
+  if (transaction.installment) {
+    return <InstallmentBadge installment={transaction.installment} />;
+  }
 
   return (
     transaction.frequency && (

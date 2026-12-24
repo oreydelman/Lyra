@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
-import { useSnackbar } from '@/providers/SnackbarProvider';
 import { ExpandedTransactionDto } from '@/types/Transaction';
 import { getAccountDisplayName } from '@/utils/entities/account';
 import { getPaymentMethodDisplayName } from '@/utils/entities/paymentMethod';
@@ -22,7 +21,6 @@ export const useTransactionRow = (transaction: ExpandedTransactionDto) => {
     setTransactionAction,
     pendingDelete: { pendingDelete, undoDelete },
   } = useTransactionPageData();
-  const { alertError } = useSnackbar();
   const isTransfer = transaction.type === 'Transfer';
   const categoryIcon = transaction.category?.icon;
 
@@ -49,11 +47,6 @@ export const useTransactionRow = (transaction: ExpandedTransactionDto) => {
 
   const deleteTransaction = () => {
     if (isPendingDelete) {
-      return;
-    }
-
-    if (transaction.isVirtual) {
-      alertError(t('messages.cannotDeleteVirtual'));
       return;
     }
 

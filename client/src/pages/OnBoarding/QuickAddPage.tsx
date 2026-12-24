@@ -5,20 +5,24 @@ import { useState } from 'react';
 
 import lyraIcon from '@/assets/lyraIconNoBg.webp';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
-import { useOpen } from '@/hooks/common/useOpen';
 
 import AddTransactionButtons from './AddTransactionButtons';
 import QuickAddPanel from './QuickAddPanel';
 import SetupPanelHeader from './SetupPanelHeader';
 import { QuickAddPreset } from './types';
 
-const QuickAddPage = () => {
-  const [isDialogOpen, openDialog, closeDialog] = useOpen();
+export interface QuickAddPageProps {
+  isQuickAddOpen: boolean;
+  openQuickAdd: () => void;
+  closeQuickAdd: () => void;
+}
+
+const QuickAddPage = ({ isQuickAddOpen, openQuickAdd, closeQuickAdd }: QuickAddPageProps) => {
   const [activePreset, setActivePreset] = useState<QuickAddPreset | undefined>();
 
   const openWithPreset = (preset: QuickAddPreset) => {
     setActivePreset(preset);
-    openDialog();
+    openQuickAdd();
   };
 
   return (
@@ -54,10 +58,10 @@ const QuickAddPage = () => {
         </Grid>
       </Column>
 
-      {isDialogOpen && (
+      {isQuickAddOpen && (
         <CreateTransactionDialog
-          isOpen={isDialogOpen}
-          closeDialog={closeDialog}
+          isOpen={isQuickAddOpen}
+          closeDialog={closeQuickAdd}
           initialType={activePreset?.type ?? 'Expense'}
           initialValues={{
             type: activePreset?.type ?? 'Expense',

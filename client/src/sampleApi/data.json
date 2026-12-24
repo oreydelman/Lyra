@@ -1,0 +1,302 @@
+{
+ "categories": [
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776ed",
+   "key": "dining_out",
+   "name": "Dining Out",
+   "type": "Expense",
+   "color": "#ff5722",
+   "icon": "Restaurant",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776ee",
+   "key": "entertainment",
+   "name": "Entertainment",
+   "type": "Expense",
+   "color": "#e91e63",
+   "icon": "LocalMovies",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776e7",
+   "key": "freelance",
+   "name": "Freelance",
+   "type": "Income",
+   "color": "#8bc34a",
+   "icon": "Work",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776eb",
+   "key": "groceries",
+   "name": "Groceries",
+   "type": "Expense",
+   "color": "#2196f3",
+   "icon": "ShoppingCart",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776ef",
+   "key": "health",
+   "name": "Health",
+   "type": "Expense",
+   "color": "#f44336",
+   "icon": "MedicalServices",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776e9",
+   "key": "housing",
+   "name": "Housing",
+   "type": "Expense",
+   "color": "#673ab7",
+   "icon": "Home",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776f1",
+   "key": "insurance",
+   "name": "Insurance",
+   "type": "Expense",
+   "color": "#795548",
+   "icon": "HealthAndSafety",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776e8",
+   "key": "investments",
+   "name": "Investments",
+   "type": "Income",
+   "color": "#009688",
+   "icon": "TrendingUp",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776f2",
+   "key": "loan",
+   "name": "Loan",
+   "type": "Expense",
+   "color": "#ff9800",
+   "icon": "Payments",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776e6",
+   "key": "salary",
+   "name": "Salary",
+   "type": "Income",
+   "color": "#4caf50",
+   "icon": "AccountBalanceWallet",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776f0",
+   "key": "subscriptions",
+   "name": "Subscriptions",
+   "type": "Expense",
+   "color": "#9c27b0",
+   "icon": "Subscriptions",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776ec",
+   "key": "transportation",
+   "name": "Transportation",
+   "type": "Expense",
+   "color": "#03a9f4",
+   "icon": "DirectionsCar",
+   "usageCount": 0,
+   "isFrequent": false
+  },
+  {
+   "_id": "6b2cfb9f2e5cb7bffac776ea",
+   "key": "utilities",
+   "name": "Utilities",
+   "type": "Expense",
+   "color": "#ffeb3b",
+   "icon": "Bolt",
+   "usageCount": 0,
+   "isFrequent": false
+  }
+ ],
+ "user": {
+  "_id": "6b2cfb9f2e5cb7bffac776de",
+  "email": "demo@example.com",
+  "name": "דוגמה",
+  "role": "user",
+  "createdAt": "2026-12-24T11:01:51.128Z",
+  "updatedAt": "2026-12-24T11:01:51.241Z",
+  "activeWorkspaceId": "6b2cfb9f2e5cb7bffac776e0",
+  "isPremium": true,
+  "premiumGiftSeenAt": "2026-12-01T00:00:00.000Z",
+  "acceptedTermsAt": "2026-12-24T11:01:51.157Z",
+  "consentVersion": "1.0",
+  "analyticsConsent": "rejected",
+  "analyticsConsentUpdatedAt": null,
+  "displayCurrency": "ILS",
+  "hasCompletedOnboarding": true
+ },
+ "workspaces": [
+  {
+   "workspace": {
+    "_id": "6b2cfb9f2e5cb7bffac776e0",
+    "name": "האישי שלי",
+    "type": "personal",
+    "currency": "ILS",
+    "icon": "Person",
+    "color": "#534AB7",
+    "createdAt": "2026-12-24T11:01:51.133Z",
+    "updatedAt": "2026-12-24T11:01:51.133Z",
+    "__v": 0
+   },
+   "role": "owner",
+   "memberCount": 1,
+   "members": [
+    {
+     "userId": "6b2cfb9f2e5cb7bffac776de",
+     "name": "דוגמה",
+     "email": "demo@example.com",
+     "role": "owner"
+    }
+   ],
+   "pendingInvitations": []
+  }
+ ],
+ "fixed": {
+  "/api/feedback/survey-eligibility": {
+   "shouldShow": false
+  },
+  "/api/investments/purchases": [],
+  "/api/investments/summary": {
+   "totals": {
+    "invested": 0,
+    "value": null,
+    "pl": null,
+    "plPct": null
+   },
+   "funds": [],
+   "purchases": [],
+   "usdIls": null,
+   "pricesAsOf": null,
+   "stale": false,
+   "hasMissingPrices": false,
+   "fxApproximate": false
+  },
+  "/api/monthly-report/eligibility": {
+   "shouldShow": false
+  },
+  "/api/transactions/review-count": {
+   "count": 0
+  },
+  "/api/users/me/storage": {
+   "usedBytes": 0,
+   "limitBytes": 524288000
+  },
+  "/api/budgets": [],
+  "/api/goals": [],
+  "/api/goals/ghosts": [],
+  "/api/shortcut/connection": {
+   "connected": false,
+   "connectedAt": null,
+   "lastSeenAt": null
+  },
+  "/api/transactions/category-trends": {
+   "periods": [
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11",
+    "2026-12"
+   ],
+   "asOf": "2026-12-24T14:01:51.430Z",
+   "categories": [
+    {
+     "categoryId": "6b2cfb9f2e5cb7bffac776ed",
+     "name": "Dining Out",
+     "key": "dining_out",
+     "color": "#ff5722",
+     "icon": "Restaurant",
+     "months": [
+      {
+       "period": "2026-07",
+       "total": 0,
+       "budget": null,
+       "delta": {
+        "kind": "none",
+        "absolute": 0,
+        "basis": "fullMonth"
+       }
+      },
+      {
+       "period": "2026-08",
+       "total": 0,
+       "budget": null,
+       "delta": {
+        "kind": "none",
+        "absolute": 0,
+        "basis": "fullMonth"
+       }
+      },
+      {
+       "period": "2026-09",
+       "total": 0,
+       "budget": null,
+       "delta": {
+        "kind": "none",
+        "absolute": 0,
+        "basis": "fullMonth"
+       }
+      },
+      {
+       "period": "2026-10",
+       "total": 0,
+       "budget": null,
+       "delta": {
+        "kind": "none",
+        "absolute": 0,
+        "basis": "fullMonth"
+       }
+      },
+      {
+       "period": "2026-11",
+       "total": 0,
+       "budget": null,
+       "delta": {
+        "kind": "none",
+        "absolute": 0,
+        "basis": "fullMonth"
+       }
+      },
+      {
+       "period": "2026-12",
+       "total": 350,
+       "budget": null,
+       "delta": {
+        "kind": "new",
+        "absolute": 350,
+        "basis": "monthToDate"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "/api/transactions/review": {
+   "transactions": [],
+   "categories": []
+  }
+ }
+}

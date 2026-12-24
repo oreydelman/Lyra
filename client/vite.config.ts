@@ -23,8 +23,13 @@ export default defineConfig({
     }),
     tsconfigPaths(),
   ],
+  // PREVIEW ONLY: no build of this branch can reach the real server.
+  define: {
+    'import.meta.env.VITE_API_URL': JSON.stringify('https://sample.invalid'),
+  },
   resolve: {
     alias: {
+      mongoose: resolve(__dirname, 'src/sampleApi/mongooseShim.ts'),
       '@': resolve(__dirname, 'src'),
       '@lyra/shared': resolve(__dirname, '../shared/index.ts'),
     },

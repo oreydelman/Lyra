@@ -1,4 +1,5 @@
 import './i18n';
+import './sampleApi/install';
 
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';

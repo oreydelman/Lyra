@@ -82,14 +82,14 @@ describe('deleting an upcoming occurrence that was edited', () => {
     expect(generated).toContain('2027-03-15');
   });
 
-  it('keeps a deleted past row gone without remembering it', async () => {
+  it('keeps a deleted past row gone and remembers it for a later rebuild of the series', async () => {
     const world = await createWorld();
     const templateId = await createSeries(world);
     const [october] = await Transaction.find({ templateId }).sort({ date: -1 }).limit(1).lean();
 
     await asUser(world.id).delete(`/api/transactions/${october._id}`);
 
-    expect((await RecurringTemplate.findById(templateId).lean())?.skippedMonths).toBeUndefined();
+    expect((await RecurringTemplate.findById(templateId).lean())?.skippedMonths).toEqual(['2026-10']);
     expect(await rowsInMonth(world, templateId, 2026, 10)).toHaveLength(0);
   });
 });

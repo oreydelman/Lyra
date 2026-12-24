@@ -1,3 +1,5 @@
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -47,8 +49,8 @@ vi.mock('@/hooks/entities/usePaymentMethods', () => ({
 vi.mock('@/hooks/entities/useCategories', () => ({
   useCategories: () => ({
     categories: [
-      { _id: FOOD, name: 'Food', type: 'Expense', key: 'groceries' },
-      { _id: FUN, name: 'Fun', type: 'Expense', key: 'entertainment' },
+      { _id: FOOD, name: 'Food', type: 'Expense' },
+      { _id: FUN, name: 'Fun', type: 'Expense' },
     ],
     isLoading: false,
   }),
@@ -66,12 +68,25 @@ vi.mock('@/pages/Transactions/components/Attachments/AttachmentsSection', () => 
   default: () => <div>files</div>,
 }));
 
+// jsdom has no layout, so it lacks these two.
+vi.stubGlobal(
+  'ResizeObserver',
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+);
+Element.prototype.scrollIntoView = vi.fn();
+
 const closeDialog = vi.fn();
 
 const renderDialog = (props: Partial<Parameters<typeof CreateTransactionDialog>[0]> = {}) =>
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <CreateTransactionDialog isOpen closeDialog={closeDialog} {...props} />
+      <LocalizationProvider dateAdapter={AdapterDayjs}>
+        <CreateTransactionDialog isOpen closeDialog={closeDialog} {...props} />
+      </LocalizationProvider>
     </QueryClientProvider>
   );
 
@@ -142,7 +157,7 @@ describe('saving', () => {
   });
 
   it('sends the number of payments for installments', async () => {
-    renderDialog();
+    renderDialog({ initialValues: { date: '2027-01-31' } });
     fillWithChip(/Coffee/);
     press('installments.button');
     press('installments.more');
@@ -151,7 +166,7 @@ describe('saving', () => {
     await waitFor(() => expect(post).toHaveBeenCalledOnce());
     expect(post.mock.calls[0]).toMatchObject([
       API_ROUTES.RECURRING_TEMPLATES_WITH_TRANSACTIONS,
-      { frequency: 'Monthly', installmentCount: 4, endDate: undefined },
+      { frequency: 'Monthly', installmentCount: 4, endDate: '2027-04-30' },
     ]);
   });
 

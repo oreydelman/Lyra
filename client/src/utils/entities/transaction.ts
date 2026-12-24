@@ -1,6 +1,7 @@
 import {
   CreateRecurringTemplateDTO,
   CreateTransactionDTO,
+  getLastInstallmentDay,
   MaterializeRecurringOccurrenceDTO,
   RecurringFrequency,
   SplitRecurringTemplateDTO,
@@ -112,16 +113,23 @@ export const mapToRecurringTemplatePayload = (
   return { ...base, fromAccountId: data.fromAccount, toAccountId: data.toAccount };
 };
 
+// The end date is repeated for installments because the app can reach users minutes before the new
+// server does, and the old one would drop the count and charge forever.
 const mapSeriesLength = ({
   recurrence,
   installmentCount,
+  date,
   endDate,
 }: TransactionFormValues): Pick<
   CreateRecurringTemplateDTO,
   'frequency' | 'installmentCount' | 'endDate'
 > =>
   recurrence === 'Installments'
-    ? { frequency: 'Monthly', installmentCount: installmentCount ?? undefined }
+    ? {
+        frequency: 'Monthly',
+        installmentCount: installmentCount!,
+        endDate: getLastInstallmentDay(date!, installmentCount!),
+      }
     : { frequency: recurrence as RecurringFrequency, endDate: endDate || undefined };
 
 const mapFixedExpenseDetails = ({ kind, providerId, cancelUrl, billType }: TransactionFormValues) => ({

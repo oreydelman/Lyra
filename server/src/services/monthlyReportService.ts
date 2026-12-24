@@ -123,7 +123,9 @@ export const getEligibility = async (
   });
 
   const incomeCount = transactions.filter(tx => tx.type === 'Income').length;
-  const expenseCount = transactions.filter(tx => tx.type === 'Expense').length;
+  const expenseCount = transactions.filter(
+    tx => tx.type === 'Expense' && !tx.isBalancingEntry
+  ).length;
   const daysInMonth = dayjs.utc(from).daysInMonth();
   const savingsRate =
     monthlyIncome > 0

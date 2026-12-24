@@ -110,7 +110,13 @@
       "announcement_tour_skipped": "Skipped a feature tour",
       "import_failed": "import failed",
       "first_transaction_started": "started first transaction",
-      "app_crashed": "app crashed"
+      "app_crashed": "app crashed",
+      "reconcile_started": "Started a bank check",
+      "reconcile_answered_yes": "Bank check: balance matched",
+      "reconcile_answered_no": "Bank check: balance differs",
+      "reconcile_files_uploaded": "Bank check: compared card files",
+      "reconcile_rows_added": "Bank check: added missing rows",
+      "reconcile_finished": "Finished a bank check"
     },
     "firstTransactionEntry": {
       "transaction_form": "form",

@@ -155,3 +155,15 @@ describe('parseFile: bank statements', () => {
     expect(result.warnings).toContain('Could not parse 1 row(s).');
   });
 });
+
+describe('parseFile: installment notes', () => {
+  it('flags a row noted as an installment, but not a merchant named that way', () => {
+    const { rows } = parse(
+      'תאריך עסקה,שם בית עסק,סכום חיוב,הערות',
+      '03/11/2026,חנות,100,תשלום 2 מתוך 6',
+      '04/11/2026,חברת תשלומים,50,'
+    );
+
+    expect(rows.map(row => !!row.isInstallment)).toEqual([true, false]);
+  });
+});

@@ -1,0 +1,201 @@
+{
+  "title": "Verify balance",
+  "entry": {
+    "action": "Verify balance",
+    "prompt": "Balance correct?"
+  },
+  "verified": "Verified on {{date}}",
+  "verifiedTooltip": "Verified on {{date}}. Click to verify again",
+  "dueTooltip": "Last verified on {{date}}. Time to check again",
+  "ui": {
+    "back": "Back",
+    "close": "Close",
+    "retry": "Try again",
+    "loadError": "Something went wrong while loading.",
+    "actionError": "That didn't work. Check your connection and try again.",
+    "showMore_one": "Show more ({{count}})",
+    "showMore_other": "Show more ({{count}})"
+  },
+  "confirm": {
+    "label": "Balance as of today, {{account}}",
+    "asOf": "{{date}}",
+    "notProjection": "Not your projected end of month balance.",
+    "hint": "Compare it to the current balance in your bank app, not to \"available to withdraw\", which includes the overdraft.",
+    "yes": "Yes, it matches",
+    "field": "Doesn't match? Type your bank balance here"
+  },
+  "almost": {
+    "body": "Almost there: {{amount}} left. That's usually rounding. Mark as verified?",
+    "verify": "Mark as verified",
+    "search": "Look for it anyway"
+  },
+  "gap": {
+    "lyraMore": "Lyra shows {{amount}} more than your bank.",
+    "bankMore": "Lyra shows {{amount}} less than your bank.",
+    "lyraMoreCause": "Usually an expense is missing.",
+    "bankMoreCause": "Usually income or a refund is missing.",
+    "largeCauses": "A gap this big rarely comes from one forgotten purchase. Common causes: transactions that were never imported, a wrong starting balance, or transactions recorded on the wrong account."
+  },
+  "matched": {
+    "acceptedTitle": "Balance confirmed",
+    "acceptedBody": "You confirmed the balance with a difference of {{amount}}. You can check again any time.",
+    "title": "Everything matches",
+    "body": "Lyra's balance is the same as your bank's. You can come back here every month.",
+    "exact": "Exact difference: {{amount}}",
+    "close": "Close"
+  },
+  "bank": {
+    "overdraft": "In overdraft? Add a minus sign.",
+    "inLyra": "In Lyra",
+    "inBank": "At the bank",
+    "next": "Next: find the difference"
+  },
+  "upload": {
+    "hint": "Statements from all your cards, and your bank statement if you have it. You can pick several files at once.",
+    "chooseFiles": "Choose files",
+    "dropFiles": "Drop files here, or choose them",
+    "dropFilesActive": "Drop to add",
+    "reading": "Reading the file…",
+    "noRows": "We found no transactions in this file.",
+    "unreadable": "We couldn't read this file.",
+    "tooLarge": "This file is larger than 5 MB.",
+    "unsupported": "Only xlsx and csv files work here.",
+    "remove": "Remove {{name}}",
+    "compare": "Check against Lyra",
+    "dropTitle": "Drag files here or choose them",
+    "kinds": {
+      "card": "Card statements",
+      "bank": "Bank statement (optional)"
+    },
+    "privacyShort": "Files are used for this check only and never saved",
+    "preview": {
+      "card_one": "Card · {{count}} transaction · {{from}}–{{to}} · {{total}}",
+      "card_other": "Card · {{count}} transactions · {{from}}–{{to}} · {{total}}",
+      "bank_one": "Bank · {{count}} movement · {{from}}–{{to}}",
+      "bank_other": "Bank · {{count}} movements · {{from}}–{{to}}"
+    },
+    "bankOnly": "We'll check your bank entries only. Add a card statement to check card purchases too.",
+    "readingButton": "Reading files…",
+    "needFile": "Add at least one file to continue.",
+    "range": {
+      "title": "You need charges from {{date}} until today",
+      "hint": "You already checked everything before that, no need to upload it again."
+    },
+    "pickTitle": "Upload your files"
+  },
+  "noCard": {
+    "title": "Add a credit card first",
+    "body": "To compare card statements, Lyra needs a credit card under payment methods. Add one and run the check again.",
+    "close": "Close"
+  },
+  "results": {
+    "progress": {
+      "gap": "Gap",
+      "explained": "Explained",
+      "left": "Left"
+    },
+    "notFinal": "The statement isn't final yet, amounts may change.",
+    "coverage": "The files may not cover the whole billing period.",
+    "cardTotals": "Card purchases {{from}}–{{to}}: {{file}} in the file, {{lyra}} in Lyra",
+    "card": "Card these were charged to",
+    "matched_one": "{{count}} transaction matches exactly.",
+    "matched_other": "{{count}} transactions match exactly.",
+    "matchedNotFinal_one": "{{count}} transaction looks already in Lyra.",
+    "matchedNotFinal_other": "{{count}} transactions look already in Lyra.",
+    "dateShifted_one": "Matched with a date difference ({{count}})",
+    "dateShifted_other": "Matched with a date difference ({{count}})",
+    "dateShiftedHint": "Same amount, a few days apart. Unlink one if it's a different purchase.",
+    "datesPair": "File {{file}}, Lyra {{lyra}}",
+    "unlink": "Unlink",
+    "relink": "Link again",
+    "suggestions": "Did you mean this?",
+    "suggestionsHint": "These look alike but aren't the same. Nothing changes until you answer.",
+    "openQuestions_one": "{{count}} question is still open. Unanswered pairs stay as they are.",
+    "openQuestions_other": "{{count}} questions are still open. Unanswered pairs stay as they are.",
+    "charged": "Missing in Lyra, already charged to the bank",
+    "chargedHint": "These count toward today's gap.",
+    "upcoming": "Missing in Lyra, will be charged later",
+    "upcomingHint": "Today's balance stays the same, but your projection will change.",
+    "unbilledNote": "Purchases not yet billed don't change today's balance, but they do change your projection, so we suggest adding them too.",
+    "chargedOn": "Will be charged on {{date}}",
+    "pendingLine": "Not posted yet, may still change",
+    "installments": "Installments, check manually",
+    "installmentsHint": "Lyra may already have these as one full amount or a recurring expense. Tick only what's really missing.",
+    "purchasedOn": "Bought on {{date}}",
+    "cardBills_one": "{{count}} bank line pays your card bill ({{dates}}), so we skipped it.",
+    "cardBills_other": "{{count}} bank lines pay your card bill ({{dates}}), so we skipped them.",
+    "next_one": "Next: categorize {{count}}",
+    "next_other": "Next: categorize {{count}}",
+    "apply": "Apply changes",
+    "continue": "Continue",
+    "skipped_one": "{{count}} line from before {{date}} wasn't checked: your balance was already confirmed then.",
+    "skipped_other": "{{count}} lines from before {{date}} weren't checked: your balance was already confirmed then."
+  },
+  "pairs": {
+    "question": {
+      "dateShift": "Same purchase?",
+      "closeAmount": "Did you mean this?",
+      "nearby": "Did you mean this?",
+      "maybe_one": "Maybe, {{count}} day apart",
+      "maybe_other": "Maybe, {{count}} days apart",
+      "combine": "Same purchase?",
+      "wrongAmount": "Same purchase? The amount is different"
+    },
+    "inCardFile": "In the card file",
+    "inBankFile": "In the bank file",
+    "inLyra": "In Lyra",
+    "amountDiff": "Amount differs by {{amount}}",
+    "dayDiff_one": "Date differs by {{count}} day",
+    "dayDiff_other": "Date differs by {{count}} days",
+    "wrongMethod": "Wrong payment method",
+    "yes": "Yes, same",
+    "no": "No",
+    "update": "Update Lyra to match the file"
+  },
+  "extra": {
+    "title_one": "Extra in Lyra ({{count}})",
+    "title_other": "Extra in Lyra ({{count}})",
+    "hint": "These are in Lyra but not in the files, for the dates the files cover.",
+    "questionCard": "This isn't in your card file. Was it paid another way?",
+    "questionBank": "This isn't in your bank file. Is it a mistake?",
+    "move": "Paid from the bank",
+    "delete": "Delete",
+    "keep": "Keep"
+  },
+  "categorize": {
+    "add_one": "Add {{count}} transaction",
+    "add_other": "Add {{count}} transactions",
+    "skip": "Add without categories"
+  },
+  "added": {
+    "title_one": "Added {{count}} transaction",
+    "title_other": "Added {{count}} transactions",
+    "updated": "Lyra is updated",
+    "body": "Lyra's balance, {{balance}}, now matches the bank.",
+    "done": "Done"
+  },
+  "difference": {
+    "title": "There's still a difference",
+    "reasonsTitle": "Common reasons",
+    "today": "Today's transactions that the bank hasn't posted yet",
+    "pending": "Charges the bank hasn't posted yet",
+    "fees": "Bank fees, or an expense not paid by credit card",
+    "coverage": "A file that doesn't cover the whole month",
+    "another": "Upload another file",
+    "close": "Close, I'll deal with it later"
+  },
+  "balancing": {
+    "title": "Can't find the cause?",
+    "offer": "We recommend adding a balancing entry now. We'll mark it as special so you can find it and fix it later. It counts in the balance, not as spending.",
+    "add": "Add a balancing entry of {{amount}}",
+    "name": "Balancing entry",
+    "chip": "Balancing entry",
+    "tooltip": "Added by the balance check to close a gap. Counts in the balance, not as spending."
+  },
+  "steps": {
+    "balance": "Balance",
+    "files": "Files",
+    "review": "Review",
+    "done": "Done"
+  }
+}

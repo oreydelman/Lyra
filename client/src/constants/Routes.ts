@@ -208,6 +208,15 @@ export const API_ROUTES = {
   ANALYTICS_IMPORT_FAILED: '/api/analytics/import-failed',
   ANALYTICS_FIRST_TRANSACTION_STARTED: '/api/analytics/first-transaction-started',
   ANALYTICS_APP_CRASHED: '/api/analytics/app-crashed',
+  ANALYTICS_RECONCILE: '/api/analytics/reconcile',
+
+  // Reconcile with bank
+  RECONCILE: (accountId: string) => `/api/accounts/${accountId}/reconcile`,
+  RECONCILE_VERIFY: (accountId: string) => `/api/accounts/${accountId}/reconcile/verify`,
+  RECONCILE_FILES: (accountId: string) => `/api/accounts/${accountId}/reconcile/files`,
+  RECONCILE_COMPARE: (accountId: string) => `/api/accounts/${accountId}/reconcile/compare`,
+  RECONCILE_ROWS: (accountId: string) => `/api/accounts/${accountId}/reconcile/rows`,
+  RECONCILE_BALANCING: (accountId: string) => `/api/accounts/${accountId}/reconcile/balancing`,
 
   WORKSPACES: '/api/workspaces',
   WORKSPACE_BY_ID: (workspaceId: string) => `/api/workspaces/${workspaceId}`,

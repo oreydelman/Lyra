@@ -110,7 +110,13 @@
       "announcement_tour_skipped": "דילג על סיור בפיצ'ר",
       "import_failed": "ייבוא נכשל",
       "first_transaction_started": "התחיל תנועה ראשונה",
-      "app_crashed": "קריסה"
+      "app_crashed": "קריסה",
+      "reconcile_started": "התחלה של אימות יתרה",
+      "reconcile_answered_yes": "אימות יתרה: היתרה תאמה",
+      "reconcile_answered_no": "אימות יתרה: נמצא הפרש",
+      "reconcile_files_uploaded": "אימות יתרה: הושוו קבצי אשראי",
+      "reconcile_rows_added": "אימות יתרה: נוספו עסקאות",
+      "reconcile_finished": "סיום אימות יתרה"
     },
     "firstTransactionEntry": {
       "transaction_form": "טופס",

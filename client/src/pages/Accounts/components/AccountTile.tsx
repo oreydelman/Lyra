@@ -3,6 +3,7 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { Avatar, MetricChip } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
+import VerifiedStamp from '@/components/features/reconcile/VerifiedStamp';
 import EntityTile from '@/components/shared/management/EntityTile';
 import TileMenuButton from '@/components/shared/management/TileMenuButton';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
@@ -54,6 +55,7 @@ const AccountTile = ({ account, selectAccount }: AccountTileProps) => {
               {accountName}
             </Typography>
             {account.isPrimary && <MetricChip label={t('details.primary')} />}
+            {account.lastVerifiedAt && <VerifiedStamp date={account.lastVerifiedAt} />}
           </Row>
           <Row
             alignItems="baseline"

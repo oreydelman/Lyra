@@ -30,6 +30,8 @@ export interface ParsedRow {
   name: string;
   amount: number;
   card: string | null;
+  isInstallment?: boolean;
+  isPending?: boolean;
 }
 
 export interface ParseResult {
@@ -476,6 +478,22 @@ interface SheetExtraction {
   nameMissing: boolean;
 }
 
+const INSTALLMENT_NOTE = /תשלומים|תשלום\s*\d+|\d+\s*מתוך\s*\d+|installment/i;
+
+// The merchant's own name is skipped: a business can be called "payments".
+const hasInstallmentNote = (row: RawRow, nameIdx: number) =>
+  row.some(
+    (cell, index) => index !== nameIdx && typeof cell === 'string' && INSTALLMENT_NOTE.test(cell)
+  );
+
+// Issuers mark lines of the open cycle this way; such a line can still change or disappear.
+const PENDING_NOTE = /טרם נקלט|טרם נקלטה|לא נקלט|ממתין|בקליטה|עסקה בתהליך|pending|not yet posted|not posted/i;
+
+const hasPendingNote = (row: RawRow, nameIdx: number) =>
+  row.some(
+    (cell, index) => index !== nameIdx && typeof cell === 'string' && PENDING_NOTE.test(cell)
+  );
+
 const extractRowsFromSheet = (rawRows: RawRow[], header: DetectedHeader): SheetExtraction => {
   const { cols, nameMissing } = header;
   const rows: ParsedRow[] = [];
@@ -534,7 +552,19 @@ const extractRowsFromSheet = (rawRows: RawRow[], header: DetectedHeader): SheetE
     const name = rawName == null ? '' : String(rawName).trim();
     const card = cols.cardIdx === -1 ? null : normalizeCardValue(row[cols.cardIdx]);
 
-    rows.push({ date, name, amount, card });
+    const isInstallment =
+      cols.format === 'credit-card' && hasInstallmentNote(row, cols.nameIdx);
+
+    const isPending = cols.format === 'credit-card' && hasPendingNote(row, cols.nameIdx);
+
+    rows.push({
+      date,
+      name,
+      amount,
+      card,
+      ...(isInstallment && { isInstallment }),
+      ...(isPending && { isPending }),
+    });
   }
 
   return { rows, failCount, nameMissing };

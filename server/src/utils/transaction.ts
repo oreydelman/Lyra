@@ -266,6 +266,19 @@ export function getEffectiveMonth(tx: ITransactionPopulated) {
   return { year: date.year(), month: date.month() };
 }
 
+export const getCardChargeDate = (purchaseDate: Date, billingDay: number): Date => {
+  const date = dayjs.utc(purchaseDate);
+
+  if (date.date() < billingDay) {
+    return date.date(billingDay).toDate();
+  }
+
+  const nextMonth = date.add(1, 'month');
+  const safeDay = Math.min(billingDay, nextMonth.daysInMonth());
+
+  return nextMonth.date(safeDay).toDate();
+};
+
 export function getEffectiveBalanceDate(tx: ITransactionPopulated): Date {
   if (!tx.date) {
     throw new Error('Transaction date is required for balance calculation');
@@ -275,16 +288,7 @@ export function getEffectiveBalanceDate(tx: ITransactionPopulated): Date {
   const pm = tx.paymentMethod;
 
   if (pm?.type === 'Credit Card' && typeof pm.billingDay === 'number') {
-    const billingDay = pm.billingDay;
-
-    if (date.date() < billingDay) {
-      return date.date(billingDay).toDate();
-    }
-
-    const nextMonth = date.add(1, 'month');
-    const safeDay = Math.min(billingDay, nextMonth.daysInMonth());
-
-    return nextMonth.date(safeDay).toDate();
+    return getCardChargeDate(date.toDate(), pm.billingDay);
   }
 
   return date.toDate();

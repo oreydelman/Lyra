@@ -3,6 +3,7 @@ import { Column, Row } from '@oreydelman/myui/layout';
 
 import AwaitingApprovalChip from '@/components/features/bills/AwaitingApprovalChip';
 import CategoryPill from '@/components/features/categories/CategoryPill';
+import BalancingEntryChip from '@/components/features/reconcile/BalancingEntryChip';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import RecurrenceBadge from '@/pages/Transactions/components/RecurrenceBadge';
 import TransactionAttachmentIcon from '@/pages/Transactions/TransactionsPreview/TransactionAttachmentIcon';
@@ -44,6 +45,7 @@ const TransactionTableRow = ({ transaction, columns }: TransactionTableRowProps)
                 {row.title}
               </Typography>
               <RecurrenceBadge transaction={transaction} />
+              {transaction.isBalancingEntry && <BalancingEntryChip />}
               {!!transaction.attachments?.length && (
                 <TransactionAttachmentIcon
                   transactionId={transaction.originalId ?? transaction._id}

@@ -1,8 +1,6 @@
-import { toCents } from '@lyra/shared';
 import { Types } from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
-import { ITransaction } from '../models/Transaction';
 import * as accountRepository from '../repositories/accountRepository';
 import * as paymentMethodRepository from '../repositories/paymentMethodRepository';
 import * as transactionRepository from '../repositories/transactionRepository';
@@ -12,6 +10,7 @@ import { FileFormat, parseFile, resolveImportMimetype } from '../utils/fileParse
 import { fingerprintForImportRow } from '../utils/importFingerprint';
 import * as analyticsService from './analyticsService';
 import { markBalancesStale } from './balance/dailyRefresh';
+import { buildFileTransaction } from './fileTransaction';
 import { invalidateQuickChipsCache } from './transactions/quickChipsService';
 import { assertRefsBelongToWorkspace } from './workspaceRefsService';
 import { getActiveWorkspaceIdOrThrow } from './workspaceService';
@@ -154,25 +153,12 @@ export const importTransactions = async (
 
   const importBatchId = new Types.ObjectId();
 
-  const transactions: Omit<ITransaction, '_id'>[] = filteredRows.map(row => {
-    const isRefund = row.amount < 0;
-    const paymentMethodId = row.paymentMethodId ?? dto.paymentMethodId;
-
-    return {
-      name: row.name.slice(0, 50) || '',
-      type: isRefund ? 'Income' : 'Expense',
-      amount: toCents(Math.abs(row.amount)),
-      date: new Date(row.date),
-      account: new Types.ObjectId(dto.accountId),
-      ...(paymentMethodId && { paymentMethod: new Types.ObjectId(paymentMethodId) }),
-      ...(row.categoryId && { category: new Types.ObjectId(row.categoryId) }),
-      userId: new Types.ObjectId(userId),
-      workspaceId,
-      importBatchId,
-      importFingerprint: fingerprintForImportRow(userId, dto.accountId, row),
-      source: 'csv',
-    };
-  });
+  const transactions = filteredRows.map(row =>
+    buildFileTransaction(
+      { ...row, paymentMethodId: row.paymentMethodId ?? dto.paymentMethodId },
+      { userId, workspaceId, accountId: dto.accountId, importBatchId }
+    )
+  );
 
   try {
     const result = await transactionRepository.insertMany(transactions);

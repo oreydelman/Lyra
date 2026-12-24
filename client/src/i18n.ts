@@ -33,6 +33,7 @@ import enOverview from '@/locales/en/overview.json';
 import enPaymentMethods from '@/locales/en/paymentMethods.json';
 import enPrivacyPolicy from '@/locales/en/privacyPolicy.json';
 import enPublicCalculators from '@/locales/en/publicCalculators.json';
+import enReconcile from '@/locales/en/reconcile.json';
 import enRiseupReview from '@/locales/en/riseupReview.json';
 import enSidebar from '@/locales/en/sidebar.json';
 import enTermsOfService from '@/locales/en/termsOfService.json';
@@ -65,6 +66,7 @@ import heOverview from '@/locales/he/overview.json';
 import hePaymentMethods from '@/locales/he/paymentMethods.json';
 import hePrivacyPolicy from '@/locales/he/privacyPolicy.json';
 import hePublicCalculators from '@/locales/he/publicCalculators.json';
+import heReconcile from '@/locales/he/reconcile.json';
 import heRiseupReview from '@/locales/he/riseupReview.json';
 import heSidebar from '@/locales/he/sidebar.json';
 import heTermsOfService from '@/locales/he/termsOfService.json';
@@ -94,6 +96,7 @@ i18n
         sidebar: enSidebar,
         overview: enOverview,
         transactions: enTransactions,
+        reconcile: enReconcile,
         accounts: enAccounts,
         categories: enCategories,
         categoryTrends: enCategoryTrends,
@@ -128,6 +131,7 @@ i18n
         sidebar: heSidebar,
         overview: heOverview,
         transactions: heTransactions,
+        reconcile: heReconcile,
         accounts: heAccounts,
         categories: heCategories,
         categoryTrends: heCategoryTrends,

@@ -45,6 +45,8 @@ export interface ITransaction {
   sourceMerchant?: string | null;
   // A due bill recorded at its estimate. Absent on every other row, which reads as approved.
   isAwaitingApproval?: boolean;
+  // Added by the balance check to close a gap nobody could explain. Absent on every other row.
+  isBalancingEntry?: boolean;
   attachments?: ITransactionAttachment[];
   createdAt?: Date;
 }
@@ -95,6 +97,7 @@ const TransactionSchema: Schema = new Schema(
     reviewedAt: { type: Date },
     sourceMerchant: { type: String, default: null },
     isAwaitingApproval: { type: Boolean },
+    isBalancingEntry: { type: Boolean },
     attachments: {
       type: [AttachmentSchema],
       default: undefined,

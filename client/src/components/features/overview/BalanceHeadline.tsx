@@ -12,9 +12,10 @@ export interface BalanceHeadlineProps {
   asOfDate?: Date | string;
   tooltip?: string | ReactNode;
   valueColor?: string;
+  action?: ReactNode;
 }
 
-const BalanceHeadline = ({ balance, label, asOfDate, tooltip, valueColor }: BalanceHeadlineProps) => {
+const BalanceHeadline = ({ balance, label, asOfDate, tooltip, valueColor, action }: BalanceHeadlineProps) => {
   const { i18n, t } = useTranslation('overview');
 
   const formattedDate = asOfDate
@@ -42,6 +43,7 @@ const BalanceHeadline = ({ balance, label, asOfDate, tooltip, valueColor }: Bala
           )}
         </Typography>
         {tooltip && <InfoTooltip content={tooltip} maxWidth={tooltipMaxWidth} />}
+        {action}
       </Row>
     </Column>
   );

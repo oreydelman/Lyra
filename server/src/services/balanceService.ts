@@ -136,7 +136,8 @@ const settledBalance = (account: IAccount, transactions: ITransactionPopulated[]
 
 export const computeAccountBalance = async (
   workspaceId: string,
-  accountId: string
+  accountId: string,
+  now = balanceNow()
 ): Promise<BalanceBreakdownResult> => {
   const account = await Account.findOne({
     _id: accountId,
@@ -148,7 +149,6 @@ export const computeAccountBalance = async (
   }
 
   const checkpointDate = checkpointDateOf(account);
-  const now = balanceNow();
 
   const rawTransactions = await transactionRepository.findMany(workspaceId, {
     accountId,
@@ -246,7 +246,8 @@ export const syncAccountBalance = async (workspaceId: string, accountId: string)
 export const setBalanceCheckpoint = async (
   workspaceId: string,
   accountId: string,
-  balance: number
+  balance: number,
+  checkpointDate = new Date()
 ) => {
   const account = await Account.findOne({
     _id: accountId,
@@ -258,11 +259,20 @@ export const setBalanceCheckpoint = async (
   }
 
   account.checkpointBalance = toCents(balance);
-  account.checkpointDate = new Date();
+  account.checkpointDate = checkpointDate;
 
   await account.save();
 
   return syncAccountBalance(workspaceId, accountId);
+};
+
+// The balance day runs ahead of the clock, so the amount is taken at the checkpoint itself:
+// otherwise a transaction between the two would be in the amount and then be added again.
+export const moveCheckpointToNow = async (workspaceId: string, accountId: string) => {
+  const checkpointDate = new Date();
+  const { finalBalance } = await computeAccountBalance(workspaceId, accountId, checkpointDate);
+
+  return setBalanceCheckpoint(workspaceId, accountId, fromCents(finalBalance), checkpointDate);
 };
 
 export const syncBalancesFor = async (

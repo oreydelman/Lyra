@@ -1,4 +1,4 @@
-import { ANNOUNCEMENT_IDS } from '@lyra/shared';
+import { ANNOUNCEMENT_IDS, RECONCILE_STEPS } from '@lyra/shared';
 import { z } from 'zod';
 
 export const ShareClickSchema = z.object({
@@ -15,3 +15,9 @@ export const AnnouncementTourSchema = z.object({
 export type AnnouncementTourBody = z.infer<typeof AnnouncementTourSchema>;
 
 export type AnnouncementTourOutcome = AnnouncementTourBody['outcome'];
+
+export const ReconcileStepSchema = z.object({
+  step: z.enum(RECONCILE_STEPS),
+});
+
+export type ReconcileStepBody = z.infer<typeof ReconcileStepSchema>;

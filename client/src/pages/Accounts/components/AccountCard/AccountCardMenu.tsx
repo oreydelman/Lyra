@@ -3,9 +3,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import DeleteWithReassignDialog from '@/components/dialogs/deletion/DeleteWithReassignDialog';
+import ReconcileDialog from '@/components/features/reconcile/ReconcileDialog';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
+import { useOpen } from '@/hooks/common/useOpen';
 import { useAccounts } from '@/hooks/entities/useAccounts';
+import { useHasAccountTransactions } from '@/hooks/reconcile/useHasAccountTransactions';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { AccountDto } from '@/types/Account';
@@ -18,10 +21,13 @@ interface AccountCardMenuProps {
 }
 
 const AccountCardMenu = ({ account, open, handleMenuClose, anchorEl }: AccountCardMenuProps) => {
-  const { t } = useTranslation(['accounts', 'common']);
+  const { t } = useTranslation(['accounts', 'common', 'reconcile']);
   const { alertSuccess, alertError } = useSnackbar();
   const { accounts } = useAccounts();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+
+  const [isReconcileOpen, openReconcile, closeReconcile] = useOpen();
+  const hasTransactions = useHasAccountTransactions(account._id);
 
   const isOnlyAccount = accounts.length <= 1;
 
@@ -53,6 +59,7 @@ const AccountCardMenu = ({ account, open, handleMenuClose, anchorEl }: AccountCa
   });
 
   const menuItems: ActionMenuItem[] = [
+    hasTransactions && { label: t('reconcile:entry.action'), onClick: openReconcile },
     !account.isPrimary && {
       label: t('common:actions.setPrimary'),
       onClick: () => setPrimaryAccount.mutate({ id: account._id }),
@@ -69,6 +76,7 @@ const AccountCardMenu = ({ account, open, handleMenuClose, anchorEl }: AccountCa
   return (
     <>
       <ActionMenu anchorEl={anchorEl} open={open} onClose={handleMenuClose} items={menuItems} />
+      {isReconcileOpen && <ReconcileDialog account={account} closeDialog={closeReconcile} />}
       <DeleteWithReassignDialog
         isOpen={deleteDialogOpen}
         closeDialog={() => setDeleteDialogOpen(false)}

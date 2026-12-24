@@ -12,6 +12,7 @@ export interface IAccount {
   isPrimary: boolean;
   checkpointBalance: number;
   checkpointDate?: Date;
+  lastVerifiedAt?: Date;
   key?: DefaultAccountKey;
   userId: Types.ObjectId;
   workspaceId?: Types.ObjectId;
@@ -28,6 +29,7 @@ const AccountSchema: Schema = new Schema(
     isPrimary: { type: Boolean, default: false },
     checkpointBalance: { type: Number, default: 0 },
     checkpointDate: { type: Date },
+    lastVerifiedAt: { type: Date },
     key: { type: String },
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     workspaceId: { type: Schema.Types.ObjectId, ref: 'Workspace' },

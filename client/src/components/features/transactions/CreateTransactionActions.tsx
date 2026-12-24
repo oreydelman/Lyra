@@ -9,7 +9,14 @@ interface CreateTransactionActionsProps {
 }
 
 // The phone sheet stretches every button and doubles the filled one, which leaves no room for three.
-const EQUAL_WIDTH = { '&&&&': { flex: 1, whiteSpace: 'nowrap', px: 1 } };
+const EQUAL_WIDTH = {
+  '&&&&': {
+    flex: { xs: 1, md: '0 0 auto' },
+    minWidth: { md: 144 },
+    px: { xs: 1, md: 2 },
+    whiteSpace: 'nowrap',
+  },
+};
 const OWN_WIDTH = { '&&&&': { flex: '0 0 auto', px: 2 } };
 
 const CreateTransactionActions = ({

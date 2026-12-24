@@ -102,7 +102,7 @@
   },
   "moreOptions": {
     "title": "More options",
-    "kind": "type of expense",
+    "kind": "type",
     "file": "file"
   },
   "table": {

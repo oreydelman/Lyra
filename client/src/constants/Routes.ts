@@ -70,6 +70,7 @@ export const API_ROUTES = {
   RECURRING_TEMPLATES_SPLIT: (id: string) => `/api/recurring-templates/${id}/split`,
   RECURRING_TEMPLATES_DEACTIVATE_FROM: (id: string) => `/api/recurring-templates/${id}/deactivate-from`,
   RECURRING_TEMPLATES_MATERIALIZE: (id: string) => `/api/recurring-templates/${id}/materialize`,
+  RECURRING_TEMPLATES_SKIP: (id: string) => `/api/recurring-templates/${id}/skip`,
   PENDING_BILLS: '/api/bills/pending',
   BILL_APPROVE: (id: string) => `/api/bills/${id}/approve`,
   NOTIFICATIONS: '/api/notifications',

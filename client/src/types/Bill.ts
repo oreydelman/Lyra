@@ -1,4 +1,4 @@
-import type { BillType } from '@lyra/shared';
+import type { AttachmentDto, BillType } from '@lyra/shared';
 
 export interface PendingBillDto {
   transactionId: string;
@@ -7,4 +7,5 @@ export interface PendingBillDto {
   amount: number;
   date: string;
   createdAt: string;
+  attachments?: AttachmentDto[];
 }

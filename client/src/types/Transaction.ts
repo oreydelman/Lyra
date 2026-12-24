@@ -21,6 +21,12 @@ export interface TransactionPageFormValues {
   paymentMethod: string;
 }
 
+// Payment 2 of 3 is { number: 2, count: 3 }.
+export interface InstallmentDto {
+  number: number;
+  count: number;
+}
+
 export interface TransactionDto {
   _id: string;
   name: string;
@@ -32,6 +38,7 @@ export interface TransactionDto {
   templateId?: string;
   occurrenceMonth?: string;
   isVirtual?: boolean;
+  installment?: InstallmentDto;
   isPendingDelete?: boolean;
   isAwaitingApproval?: boolean;
   isBalancingEntry?: boolean;
@@ -69,6 +76,10 @@ export interface TransactionSummaryDto {
 
 export interface ExpandedTransactionDto extends TransactionDto {
   originalId?: string;
+}
+
+export interface RecurringTemplateCreationResult {
+  template: { _id: string };
 }
 
 export interface TransactionMutationResult {

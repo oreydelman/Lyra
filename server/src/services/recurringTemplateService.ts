@@ -2,7 +2,9 @@ import {
   CreateRecurringTemplateDTO,
   DeactivateFromDTO,
   fromCents,
+  getLastInstallmentDay,
   MaterializeRecurringOccurrenceDTO,
+  SkipRecurringOccurrenceDTO,
   SplitRecurringTemplateDTO,
   toCents,
   UpdateFixedExpenseDetailsDTO,
@@ -32,15 +34,17 @@ import {
   confirmsAwaitingBill,
   estimateBillAmount,
   isDueForApproval,
+  isRecordedBeforeItsDay,
 } from './bills/billApproval';
 import { buildFixedExpenses } from './recurring/buildFixedExpenses';
 import { normalizeFixedExpenseDetails } from './recurring/fixedExpenseDetails';
+import { getInstallment, getOccurrenceMonth } from './recurring/installments';
 import { isOccurrenceMonth } from './recurring/occurrence';
 import { clampedDate } from './transactions/buildVirtualTransactions';
 import { invalidateQuickChipsCache } from './transactions/quickChipsService';
 import {
-  assertBillKeepsItsType,
   assertCompleteForType,
+  assertSeriesCanChangeType,
   mergeForType,
   StoredTypedFields,
   TypedFields,
@@ -159,7 +163,7 @@ export const create = async (
     frequency: dto.frequency,
     dayOfMonth: dto.dayOfMonth,
     startDate: new Date(dto.startDate),
-    endDate: dto.endDate ? new Date(dto.endDate) : undefined,
+    ...toSeriesLength(dto),
     name: dto.name,
     note: dto.note,
     type: dto.type,
@@ -172,7 +176,10 @@ export const create = async (
     toAccount: dto.toAccountId ? new Types.ObjectId(dto.toAccountId) : undefined,
     isActive: true,
     lastGeneratedDate: null,
-    ...normalizeFixedExpenseDetails(dto.type, dto),
+    ...normalizeFixedExpenseDetails(
+      dto.type,
+      dto.installmentCount ? INSTALLMENT_DETAILS : dto
+    ),
   };
 
   const created = await recurringTemplateRepository.insert(mapped);
@@ -182,6 +189,33 @@ export const create = async (
     .catch(err => console.error('Failed to track recurring_created:', err));
 
   return { ...created.toObject(), amount: fromCents(created.amount) };
+};
+
+// Installments are never a subscription or a bill, so nobody is asked what they are.
+const INSTALLMENT_DETAILS = { kind: 'regular' } as const;
+
+const toSeriesLength = ({
+  installmentCount,
+  startDate,
+  endDate,
+  dayOfMonth,
+}: CreateRecurringTemplateDTO): Pick<IRecurringTemplate, 'endDate' | 'installmentCount'> => {
+  if (installmentCount) {
+    return { installmentCount, endDate: new Date(getLastInstallmentDay(startDate, installmentCount)) };
+  }
+
+  return { endDate: endDate ? toLastChargedMonth(new Date(endDate), dayOfMonth) : undefined };
+};
+
+// Schedules read an end date by its month only, so a series that ends before that month's charge
+// has to end with the month before it.
+const toLastChargedMonth = (endDate: Date, dayOfMonth: number) => {
+  const end = dayjs.utc(endDate);
+  const chargeInEndMonth = clampedDate(end.year(), end.month(), dayOfMonth);
+
+  return end.isBefore(chargeInEndMonth, 'day')
+    ? end.startOf('month').subtract(1, 'day').toDate()
+    : endDate;
 };
 
 export const update = async (
@@ -362,7 +396,7 @@ export const splitTemplate = async (
   let refs: TypedFields = changes;
 
   if (isTypeChanging) {
-    assertBillKeepsItsType(existing.kind, true);
+    assertSeriesCanChangeType(existing);
     refs = mergeForType(effectiveType, changes, toStoredFields(existing));
 
     const amount = changes.amount ?? fromCents(existing.amount);
@@ -384,7 +418,7 @@ export const splitTemplate = async (
     frequency: changes.frequency ?? existing.frequency,
     dayOfMonth: changes.dayOfMonth ?? existing.dayOfMonth,
     startDate: splitPoint.toDate(),
-    endDate: changes.endDate ? new Date(changes.endDate) : undefined,
+    ...continuedSeriesLength(existing, splitPoint, changes.endDate),
     name: changes.name ?? existing.name,
     note: changes.note ?? existing.note,
     type: effectiveType,
@@ -428,13 +462,15 @@ export const splitTemplate = async (
       toRecordedRowChanges(newTemplateId, newTemplateData),
       workspaceId
     );
-  } else {
-    await deleteTemplateTransactionsFrom(
-      templateId,
-      { date: splitPoint.toDate(), occurrenceMonth: occurrenceMonthOf(occurrenceDate) },
-      workspaceId
-    );
   }
+
+  const rowsWithFiles = isBill
+    ? []
+    : await removeRowsKeepingFiles(
+        templateId,
+        { date: splitPoint.toDate(), occurrenceMonth: occurrenceMonthOf(occurrenceDate) },
+        workspaceId
+      );
 
   await materializeOccurrence(
     newTemplateId,
@@ -445,12 +481,71 @@ export const splitTemplate = async (
   await generatePendingTransactions(userId).catch(err =>
     console.error('Failed to generate pending transactions after split:', err)
   );
+  await returnFilesToTheirMonths(newTemplateId, rowsWithFiles, workspaceId);
   await syncAllAccountsForWorkspace(workspaceId);
 
   return {
     oldTemplate: existing,
     newTemplate: { ...newTemplate.toObject(), amount: fromCents(newTemplate.amount) },
   };
+};
+
+// The new series still ends, and counts its payments, where the old one did.
+const continuedSeriesLength = (
+  existing: IRecurringTemplate,
+  splitPoint: dayjs.Dayjs,
+  newEndDate?: string
+): Pick<IRecurringTemplate, 'endDate' | 'installmentCount' | 'firstInstallmentNumber'> => {
+  const installment = getInstallment(existing, splitPoint.format('YYYY-MM'));
+
+  if (installment) {
+    return {
+      endDate: existing.endDate,
+      installmentCount: installment.count,
+      firstInstallmentNumber: installment.number,
+    };
+  }
+
+  return { endDate: newEndDate ? new Date(newEndDate) : existing.endDate };
+};
+
+const removeRowsKeepingFiles = async (
+  templateId: string,
+  from: TemplateRowsFrom,
+  workspaceId: string
+) => {
+  const rowsWithFiles = await transactionRepository.findRowsWithAttachments(
+    transactionRepository.templateRowsFromFilter(templateId, workspaceId, from)
+  );
+
+  await transactionRepository.deleteByTemplateIdFromDate(templateId, workspaceId, from);
+
+  return rowsWithFiles;
+};
+
+// The rebuilt rows are new records, so each file is attached again to the payment of its month.
+const returnFilesToTheirMonths = async (
+  templateId: string,
+  rowsWithFiles: Awaited<ReturnType<typeof transactionRepository.findRowsWithAttachments>>,
+  workspaceId: string
+) => {
+  for (const row of rowsWithFiles) {
+    const month = dayjs.utc(`${getOccurrenceMonth(row)}-01`);
+    const rebuilt =
+      (await transactionRepository.findOneByTemplateAndMonth(
+        templateId,
+        workspaceId,
+        month.year(),
+        month.month()
+      )) ??
+      (await materializeOccurrence(templateId, { occurrenceDate: month.toISOString() }, workspaceId));
+
+    await transactionRepository.setAttachments(
+      String(rebuilt._id),
+      workspaceId,
+      row.attachments ?? []
+    );
+  }
 };
 
 // Deleted occurrences from the cut onwards now belong to the new series.
@@ -485,7 +580,7 @@ export const getFixedExpenses = async (workspaceId: string) => {
   const { items, totals } = buildFixedExpenses(templates, dayjs.utc().add(3, 'hours').toDate());
 
   return {
-    items: items.map(({ template, kind, nextDate, monthlyAmount, yearlyAmount }) => ({
+    items: items.map(({ template, kind, nextDate, monthlyAmount, yearlyAmount, installment }) => ({
       _id: template._id.toString(),
       name: template.name ?? '',
       kind,
@@ -498,6 +593,7 @@ export const getFixedExpenses = async (workspaceId: string) => {
       providerId: template.providerId ?? null,
       cancelUrl: template.cancelUrl ?? null,
       billType: template.billType ?? null,
+      installment: installment ?? null,
       category: template.category ?? null,
       paymentMethod: template.paymentMethod ?? null,
     })),
@@ -514,6 +610,10 @@ export const updateFixedExpenseDetails = async (
 
   if (existing.type !== 'Expense') {
     throw ApiError.badRequest('Only expenses can be fixed expenses');
+  }
+
+  if (existing.installmentCount) {
+    throw ApiError.badRequest('Installments cannot be marked as another kind of expense');
   }
 
   const updated = await recurringTemplateRepository.replaceFixedExpenseDetails(
@@ -575,6 +675,34 @@ const findExistingTemplate = async (id: string, workspaceId: string) => {
   return existing;
 };
 
+// Deletes a payment that has no row yet: the series remembers to leave that month out.
+export const skipOccurrence = async (
+  id: string,
+  { occurrenceDate }: SkipRecurringOccurrenceDTO,
+  workspaceId: string
+) => {
+  await findExistingTemplate(id, workspaceId);
+
+  const occurrence = dayjs.utc(occurrenceDate);
+
+  if (!occurrence.isValid()) {
+    throw ApiError.badRequest('Invalid occurrence date');
+  }
+
+  const recorded = await transactionRepository.findOneByTemplateAndMonth(
+    id,
+    workspaceId,
+    occurrence.year(),
+    occurrence.month()
+  );
+
+  if (recorded) {
+    throw ApiError.conflict('This payment was already recorded');
+  }
+
+  await recurringTemplateRepository.addSkippedMonth(id, workspaceId, occurrence.format('YYYY-MM'));
+};
+
 export const materializeOccurrence = async (
   templateId: string,
   dto: MaterializeRecurringOccurrenceDTO,
@@ -619,7 +747,7 @@ export const materializeOccurrence = async (
       };
 
   if (isTypeChanging) {
-    assertBillKeepsItsType(template.kind, true);
+    assertSeriesCanChangeType(template);
 
     const amount = dto.amount ?? fromCents(template.amount);
 
@@ -693,7 +821,12 @@ export const materializeOccurrence = async (
   }
 
   const txData = buildTypedTxData(template.amount);
-  txData.importFingerprint = fingerprintForTransaction(txData);
+
+  if (isStillEstimated(template, txData)) {
+    txData.isAwaitingApproval = true;
+  } else {
+    txData.importFingerprint = fingerprintForTransaction(txData);
+  }
 
   const created = await transactionRepository.insert(txData);
 
@@ -704,6 +837,21 @@ export const materializeOccurrence = async (
   await syncAllAccountsForWorkspace(workspaceId);
 
   return { ...created.toObject(), amount: fromCents(created.amount) };
+};
+
+// A bill whose day already came but was not recorded yet, saved with nobody saying what it cost.
+const isStillEstimated = (
+  template: IRecurringTemplate,
+  { amount, date }: Pick<ITransaction, 'amount' | 'date'>
+) => {
+  const today = dayjs.utc().add(3, 'hours');
+
+  return (
+    !!date &&
+    amount === template.amount &&
+    !dayjs.utc(date).isAfter(today, 'day') &&
+    isDueForApproval(template, date)
+  );
 };
 
 const toStoredFields = (record: IRecurringTemplate): StoredTypedFields => ({
@@ -778,13 +926,22 @@ export const generatePendingTransactions = async (
           )
         : null;
 
+      const needsApproval = isDueForApproval(template, txDate);
+
       if (alreadyMaterialized) {
+        if (needsApproval && isRecordedBeforeItsDay(alreadyMaterialized, template, txDate)) {
+          await transactionRepository.updateById(
+            String(alreadyMaterialized._id),
+            { isAwaitingApproval: true },
+            template.workspaceId!.toString()
+          );
+          markBalancesStale(template.workspaceId!.toString());
+        }
+
         lastMonth = current;
         current = current.add(1, 'month');
         continue;
       }
-
-      const needsApproval = isDueForApproval(template, txDate);
 
       const txData: Omit<ITransaction, '_id'> = {
         name: template.name ?? '',

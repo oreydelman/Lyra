@@ -62,12 +62,7 @@
     "account": "חשבון",
     "fromAccount": "מחשבון",
     "toAccount": "לחשבון",
-    "recurrence": "חזרתיות",
-    "startDate": "תאריך התחלה",
-    "endDate": "סיום",
-    "countTowardPreviousMonth": "לשייך לחודש הקודם?",
-    "advancedSettings": "הגדרות נוספות",
-    "addNote": "הוסף הערה"
+    "countTowardPreviousMonth": "לשייך לחודש הקודם?"
   },
   "types": {
     "income": "הכנסה",
@@ -75,10 +70,40 @@
     "transfer": "העברה"
   },
   "recurrence": {
-    "none": "ללא",
     "monthly": "חודשי",
     "yearly": "שנתי",
     "bimonthly": "דו-חודשי"
+  },
+  "installments": {
+    "button": "תשלומים",
+    "firstPayment": "תשלום ראשון",
+    "perPayment": "לכל תשלום",
+    "howMany": "כמה תשלומים?",
+    "fewer": "פחות תשלומים",
+    "more": "יותר תשלומים",
+    "total": "סה״כ <amount/>",
+    "summary": "{{total}} תשלומים של <amount/>, עד <date/>",
+    "summaryWithoutAmount": "{{total}} תשלומים, עד <date/>",
+    "badge": "{{number}} מתוך {{total}}"
+  },
+  "fixed": {
+    "button": "קבוע",
+    "starts": "מתחיל",
+    "howOften": "כל כמה זמן?",
+    "frequencies": {
+      "monthly": "כל חודש",
+      "bimonthly": "כל חודשיים",
+      "yearly": "כל שנה"
+    },
+    "until": "עד מתי?",
+    "noEnd": "ללא סיום",
+    "amountVaries": "הסכום משתנה כל פעם",
+    "amountVariesHint": "נבקש ממך לאשר את הסכום בכל חיוב"
+  },
+  "moreOptions": {
+    "title": "עוד אפשרויות",
+    "kind": "סוג",
+    "file": "קובץ"
   },
   "table": {
     "amount": "סכום",
@@ -99,7 +124,8 @@
     "edit": "ערוך עסקה",
     "delete": "מחק עסקה",
     "import": "ייבוא",
-    "export": "ייצוא"
+    "export": "ייצוא",
+    "createAndAddAnother": "צור והוסף עוד"
   },
   "dataTransfer": {
     "title": "העברת נתונים",
@@ -249,8 +275,7 @@
     "updateError": "עדכון העסקה נכשל",
     "deleteSuccess": "העסקה נמחקה בהצלחה",
     "deleteError": "מחיקת העסקה נכשלה",
-    "transactionDeleted": "העסקה נמחקה",
-    "cannotDeleteVirtual": "עסקה זו טרם התרחשה ולכן אי אפשר למחוק אותה. כשהיא תתרחש, מחקו אותה ובחרו \"עסקה זו וכל העסקאות הבאות\" כדי לעצור את הסדרה."
+    "transactionDeleted": "העסקה נמחקה"
   },
   "deleteRecurring": {
     "title": "מחיקת עסקה חוזרת",
@@ -367,7 +392,10 @@
       "savedButUploadFailed": "העסקה נשמרה, אבל הקובץ לא הועלה. אפשר לנסות שוב בעריכת העסקה.",
       "removeFailed": "מחיקת הקובץ נכשלה. נסו שוב."
     },
-    "addNoteOrFile": "הוספת הערה / קובץ"
+    "belongsTo": {
+      "firstPayment": "הקובץ יישמר עם התשלום הראשון.",
+      "thisPayment": "הקובץ נשמר עם התשלום הזה בלבד."
+    }
   },
   "deleteWithFiles": {
     "title": "מחיקת עסקה עם קבצים",

@@ -69,7 +69,7 @@ const validRecurringForm = {
   name: 'Rent',
   amount: 100,
   recurrence: 'Monthly',
-  startDate: '2024-01-01',
+  date: '2024-01-01',
   account: accountId,
   category: otherId,
 };
@@ -77,17 +77,34 @@ const validRecurringForm = {
 const isValidForm = (payload: object) => TransactionFormSchema.safeParse(payload).success;
 
 describe('TransactionFormSchema — Recurring', () => {
-  it('accepts a valid recurring Expense with startDate', () => {
+  it('accepts a valid recurring Expense with a date', () => {
     expect(isValidForm(validRecurringForm)).toBe(true);
   });
 
-  it('rejects recurring Expense missing startDate', () => {
-    expect(isValidForm({ ...validRecurringForm, startDate: undefined })).toBe(false);
+  it('rejects recurring Expense missing a date', () => {
+    expect(isValidForm({ ...validRecurringForm, date: undefined })).toBe(false);
   });
 
-  it('rejects endDate before startDate', () => {
-    expect(isValidForm({ ...validRecurringForm, startDate: '2024-06-01', endDate: '2024-01-01' })).toBe(
+  it('rejects endDate before the first date', () => {
+    expect(isValidForm({ ...validRecurringForm, date: '2024-06-01', endDate: '2024-01-01' })).toBe(
       false
     );
+  });
+});
+
+describe('TransactionFormSchema — Installments', () => {
+  const installments = { ...validRecurringForm, recurrence: 'Installments', installmentCount: 3 };
+
+  it.each([2, 3, 120])('accepts %s payments', installmentCount => {
+    expect(isValidForm({ ...installments, installmentCount })).toBe(true);
+  });
+
+  it.each([null, undefined, 0, 1, 121, 2.5])('rejects %s payments', installmentCount => {
+    expect(isValidForm({ ...installments, installmentCount })).toBe(false);
+  });
+
+  it('ignores a leftover end date and a leftover count when they are not in use', () => {
+    expect(isValidForm({ ...installments, endDate: '2020-01-01' })).toBe(true);
+    expect(isValidForm({ ...validRecurringForm, installmentCount: 1 })).toBe(true);
   });
 });

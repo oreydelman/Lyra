@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { MAX_INSTALLMENTS, MIN_INSTALLMENTS } from '../utils/installments';
 import { nameSchema, objectIdSchema, positiveAmountSchema } from './common';
 import { FixedExpenseDetailsSchema, RECURRING_FREQUENCIES } from './fixedExpense';
 
@@ -25,13 +26,22 @@ const BaseRecurringTemplateSchema = FixedExpenseDetailsSchema.extend({
   toAccountId: objectIdSchema.optional(),
 });
 
-export const CreateRecurringTemplateSchema = BaseRecurringTemplateSchema.superRefine(
-  (data, ctx) => {
-    if (data.endDate && new Date(data.endDate) <= new Date(data.startDate)) {
-      ctx.addIssue({ path: ['endDate'], code: 'custom', message: 'validation.endDateAfterStart' });
-    }
+export const CreateRecurringTemplateSchema = BaseRecurringTemplateSchema.extend({
+  // Makes the series a fixed number of payments; its end date follows from the count.
+  installmentCount: z.number().int().min(MIN_INSTALLMENTS).max(MAX_INSTALLMENTS).optional(),
+}).superRefine((data, ctx) => {
+  if (data.endDate && new Date(data.endDate) <= new Date(data.startDate)) {
+    ctx.addIssue({ path: ['endDate'], code: 'custom', message: 'validation.endDateAfterStart' });
   }
-);
+
+  if (data.installmentCount && (data.type !== 'Expense' || data.frequency !== 'Monthly')) {
+    ctx.addIssue({
+      path: ['installmentCount'],
+      code: 'custom',
+      message: 'validation.installmentsMonthlyExpense',
+    });
+  }
+});
 
 export type CreateRecurringTemplateDTO = z.infer<typeof CreateRecurringTemplateSchema>;
 
@@ -62,6 +72,12 @@ export const SplitRecurringTemplateSchema = BaseRecurringTemplateSchema.partial(
   });
 
 export type SplitRecurringTemplateDTO = z.infer<typeof SplitRecurringTemplateSchema>;
+
+export const SkipRecurringOccurrenceSchema = z.object({
+  occurrenceDate: z.string().min(1),
+});
+
+export type SkipRecurringOccurrenceDTO = z.infer<typeof SkipRecurringOccurrenceSchema>;
 
 export const MaterializeRecurringOccurrenceSchema = z.object({
   occurrenceDate: z.string().min(1),

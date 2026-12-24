@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { isValidInstallmentCount } from '../utils/installments';
 import { nameSchema, objectIdSchema, positiveAmountSchema } from './common';
 import { FixedExpenseDetailsSchema, RECURRING_FREQUENCIES } from './fixedExpense';
 
@@ -93,9 +94,9 @@ const BaseTransactionFormSchema = FixedExpenseDetailsSchema.extend({
   name: nameSchema(50).optional(),
   amount: positiveAmountSchema,
   date: z.string().optional(),
-  startDate: z.string().optional(),
   endDate: z.string().optional(),
-  recurrence: z.enum(['None', ...RECURRING_FREQUENCIES]),
+  recurrence: z.enum(['None', 'Installments', ...RECURRING_FREQUENCIES]),
+  installmentCount: z.number().nullable().optional(),
   belongToPreviousMonth: z.boolean().optional(),
   type: z.enum(['Income', 'Expense', 'Transfer']),
   category: optionalObjectIdField,
@@ -107,21 +108,22 @@ const BaseTransactionFormSchema = FixedExpenseDetailsSchema.extend({
 });
 
 export const TransactionFormSchema = BaseTransactionFormSchema.superRefine((data, ctx) => {
-  if (data.recurrence === 'None') {
-    if (!data.date) {
-      ctx.addIssue({ path: ['date'], code: 'custom', message: 'validation.dateRequired' });
-    }
-  } else {
-    if (!data.startDate) {
-      ctx.addIssue({
-        path: ['startDate'],
-        code: 'custom',
-        message: 'validation.startDateRequired',
-      });
-    }
-    if (data.startDate && data.endDate && new Date(data.endDate) <= new Date(data.startDate)) {
-      ctx.addIssue({ path: ['endDate'], code: 'custom', message: 'validation.endDateAfterStart' });
-    }
+  if (!data.date) {
+    ctx.addIssue({ path: ['date'], code: 'custom', message: 'validation.dateRequired' });
+  }
+
+  if (data.recurrence === 'Installments' && !isValidInstallmentCount(data.installmentCount)) {
+    ctx.addIssue({
+      path: ['installmentCount'],
+      code: 'custom',
+      message: 'validation.installmentCountRange',
+    });
+  }
+
+  const isFixed = data.recurrence !== 'None' && data.recurrence !== 'Installments';
+
+  if (isFixed && data.date && data.endDate && new Date(data.endDate) <= new Date(data.date)) {
+    ctx.addIssue({ path: ['endDate'], code: 'custom', message: 'validation.endDateAfterStart' });
   }
 
   if (data.type === 'Transfer') {

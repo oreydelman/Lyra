@@ -1,4 +1,4 @@
-import { SxProps, Theme } from '@mui/material';
+import { alpha, SxProps, Theme } from '@mui/material';
 
 export const getToggleButtonGroupStyles = (
   selectedColor: string,
@@ -98,11 +98,6 @@ const getAmountHuggingStyle = (amount: unknown) => ({
 });
 
 export const getAmountInputStyle = (amount: unknown): SxProps<Theme> => ({
-  '& .MuiFilledInput-root': { height: '72px' },
-  ...getAmountHuggingStyle(amount),
-});
-
-export const getMobileAmountInputStyle = (amount: unknown): SxProps<Theme> => ({
   '& .MuiFilledInput-root': {
     backgroundColor: 'transparent',
     '&:hover': { backgroundColor: 'transparent' },
@@ -112,3 +107,89 @@ export const getMobileAmountInputStyle = (amount: unknown): SxProps<Theme> => ({
   },
   ...getAmountHuggingStyle(amount),
 });
+
+export const getPerPaymentLabelStyle = (): SxProps<Theme> => ({
+  position: 'absolute',
+  insetInlineStart: 14,
+  color: 'text.secondary',
+  pointerEvents: 'none',
+});
+
+export const getRepeatButtonStyle = (isSelected: boolean): SxProps<Theme> => ({
+  flex: 1,
+  minWidth: 0,
+  height: 48,
+  gap: 1,
+  borderRadius: '10px',
+  border: '1px solid',
+  borderColor: isSelected ? 'primary.main' : 'divider',
+  bgcolor: theme => (isSelected ? alpha(theme.palette.primary.main, 0.14) : 'transparent'),
+  color: isSelected ? 'primary.main' : 'text.primary',
+  transition: 'background-color 200ms, border-color 200ms, color 200ms',
+  '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+});
+
+export const getRepeatBoxStyle = (): SxProps<Theme> => ({
+  mt: 1.25,
+  px: 1.75,
+  py: 1.5,
+  gap: 1.25,
+  borderRadius: '12px',
+  border: '1px solid',
+  borderColor: 'divider',
+  bgcolor: theme => alpha(theme.palette.primary.main, 0.05),
+});
+
+export const getCountControlStyle = (hasError: boolean): SxProps<Theme> => ({
+  flexShrink: 0,
+  height: 44,
+  alignItems: 'center',
+  borderRadius: '10px',
+  border: '1px solid',
+  borderColor: hasError ? 'error.main' : 'divider',
+  bgcolor: 'background.paper',
+});
+
+export const getCountButtonStyle = (): SxProps<Theme> => ({
+  width: 44,
+  height: 42,
+  color: 'primary.main',
+});
+
+export const getCountInputStyle = (): SxProps<Theme> => ({
+  width: 44,
+  '& input': { p: 0, textAlign: 'center', fontSize: '1.25rem', fontWeight: 700 },
+});
+
+export const getInstallmentSummaryStyle = (): SxProps<Theme> => ({
+  flex: 1,
+  minWidth: 0,
+  borderColor: 'divider',
+  borderStyle: 'solid',
+  borderWidth: 0,
+  borderTopWidth: { xs: 1, md: 0 },
+  borderInlineStartWidth: { xs: 0, md: 1 },
+  pt: { xs: 1.25, md: 0 },
+  paddingInlineStart: { xs: 0, md: 2 },
+});
+
+export const getEndDateFieldStyle = (isOpen: boolean, hasError: boolean): SxProps<Theme> => ({
+  width: '100%',
+  height: 56,
+  px: 1.5,
+  gap: 1,
+  justifyContent: 'space-between',
+  textAlign: 'start',
+  borderRadius: 2,
+  border: '1px solid',
+  borderColor: getEndDateBorderColor(isOpen, hasError),
+  bgcolor: 'action.hover',
+});
+
+const getEndDateBorderColor = (isOpen: boolean, hasError: boolean) => {
+  if (hasError) {
+    return 'error.main';
+  }
+
+  return isOpen ? 'primary.main' : 'divider';
+};

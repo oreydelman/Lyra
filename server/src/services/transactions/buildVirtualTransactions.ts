@@ -4,6 +4,7 @@ import { Types } from 'mongoose';
 
 import { IRecurringTemplatePopulated } from '../../types/RecurringTemplate';
 import { ITransactionPopulated } from '../../types/Transaction';
+import { getInstallment } from '../recurring/installments';
 import { isOccurrenceMonth } from '../recurring/occurrence';
 
 dayjs.extend(utc);
@@ -96,6 +97,7 @@ export const buildVirtualTransactions = (
           occurrenceMonth,
           source: 'manual',
           isVirtual: true,
+          installment: getInstallment(template, occurrenceMonth),
         };
 
         virtualTransactions.push(virtual);

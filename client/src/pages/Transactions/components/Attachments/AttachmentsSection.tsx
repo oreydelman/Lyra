@@ -17,9 +17,11 @@ import { useAuth } from '@/providers/AuthProvider';
 interface AttachmentsSectionProps {
   controller: AttachmentsController;
   transactionId?: string;
+  // Says which payment of a series the files are kept with.
+  belongsTo?: 'firstPayment' | 'thisPayment';
 }
 
-const AttachmentsSection = ({ controller, transactionId }: AttachmentsSectionProps) => {
+const AttachmentsSection = ({ controller, transactionId, belongsTo }: AttachmentsSectionProps) => {
   const { t } = useTranslation('transactions');
   const { user } = useAuth();
   const isSharedHousehold = useIsSharedHousehold();
@@ -48,6 +50,7 @@ const AttachmentsSection = ({ controller, transactionId }: AttachmentsSectionPro
         <>
           <AttachmentSourceMenu addFiles={controller.addFiles} />
           <Typography variant="caption" color="text.secondary">
+            {belongsTo && `${t(`attachments.belongsTo.${belongsTo}`)} `}
             {t('attachments.hint')} {t(privacyKey)}
           </Typography>
         </>

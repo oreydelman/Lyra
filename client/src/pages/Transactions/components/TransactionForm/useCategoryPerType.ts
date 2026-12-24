@@ -5,7 +5,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { useCategories } from '@/hooks/entities/useCategories';
 
 // Lives in the form root: the category picker unmounts for transfers and would forget.
-export const useCategoryPerType = () => {
+export const useCategoryPerType = (entryNumber: number) => {
   const { control, getValues, setValue } = useFormContext<TransactionFormValues>();
   const { categories } = useCategories();
   const transactionType = useWatch({ control, name: 'type' });
@@ -17,6 +17,10 @@ export const useCategoryPerType = () => {
 
     return categoryType === type || categoryType === 'Savings';
   };
+
+  useEffect(() => {
+    chosenCategories.current = {};
+  }, [entryNumber]);
 
   useEffect(() => {
     if (previousType.current === transactionType) {

@@ -12,6 +12,9 @@ import AmountInput from '@/components/shared/inputs/AmountInput';
 import { useBillTitle } from '@/hooks/business/useBillTitle';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useApproveBill } from '@/hooks/entities/useBills';
+import AttachmentsSection from '@/pages/Transactions/components/Attachments/AttachmentsSection';
+import { useAttachmentItems } from '@/pages/Transactions/components/Attachments/useAttachmentItems';
+import { useAuth } from '@/providers/AuthProvider';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { PendingBillDto } from '@/types/Bill';
 
@@ -31,6 +34,11 @@ const BillApprovalDialog = ({ isOpen, closeDialog, bill }: BillApprovalDialogPro
   const isSmallScreen = useIsSmallScreen();
   const title = useBillTitle(bill);
   const approveBill = useApproveBill();
+  const { user } = useAuth();
+  const attachments = useAttachmentItems({
+    transactionId: bill.transactionId,
+    initialAttachments: bill.attachments,
+  });
 
   const methods = useForm<ApproveBillDTO>({
     resolver: zodResolver(ApproveBillSchema),
@@ -72,13 +80,16 @@ const BillApprovalDialog = ({ isOpen, closeDialog, bill }: BillApprovalDialogPro
                 </Typography>
               </Column>
               <AmountInput name="amount" label={t('approval.amount')} required />
+              {user?.isPremium && (
+                <AttachmentsSection controller={attachments} transactionId={bill.transactionId} />
+              )}
             </Column>
           </DialogContent>
           <DialogActions>
             <Button onClick={closeDialog} variant="outlined">
               {tCommon('buttons.cancel')}
             </Button>
-            <Button type="submit" variant="contained" disabled={approveBill.isPending}>
+            <Button type="submit" variant="contained" disabled={approveBill.isPending || attachments.isBusy}>
               {approveBill.isPending ? (
                 <CircularProgress size={20} color="inherit" />
               ) : (

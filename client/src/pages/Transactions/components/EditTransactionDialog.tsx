@@ -20,10 +20,11 @@ import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useIsRecurringBill } from '@/hooks/entities/useIsRecurringBill';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import { useAttachmentItems } from '@/pages/Transactions/components/Attachments/useAttachmentItems';
+import { useUploadPendingFiles } from '@/pages/Transactions/components/Attachments/useUploadPendingFiles';
 import EditRecurringTransactionDialog from '@/pages/Transactions/components/EditRecurringTransactionDialog';
 import TransactionForm from '@/pages/Transactions/components/TransactionForm';
 import { useSnackbar } from '@/providers/SnackbarProvider';
-import { ExpandedTransactionDto, TransactionMutationResult } from '@/types/Transaction';
+import { ExpandedTransactionDto, TransactionDto, TransactionMutationResult } from '@/types/Transaction';
 import {
   mapToMaterializePayload,
   mapToTemplateChangesPayload,
@@ -50,9 +51,10 @@ const EditTransactionDialog = ({
   );
   const realTransactionId = transaction.originalId ?? transaction._id;
   const attachments = useAttachmentItems({
-    transactionId: realTransactionId,
+    transactionId: transaction.isVirtual ? undefined : realTransactionId,
     initialAttachments: transaction.attachments,
   });
+  const { uploadToTransaction, uploadToOccurrence } = useUploadPendingFiles(attachments);
 
   const methods = useForm<TransactionFormValues>({
     resolver: zodResolver(TransactionFormSchema),
@@ -95,7 +97,10 @@ const EditTransactionDialog = ({
     },
   });
 
-  const splitTemplate = useApiMutation<unknown, SplitRecurringTemplateDTO>({
+  const splitTemplate = useApiMutation<
+    ApiResponse<{ newTemplate: { _id: string } }>,
+    SplitRecurringTemplateDTO
+  >({
     method: 'put',
     url: API_ROUTES.RECURRING_TEMPLATES_SPLIT(transaction.templateId ?? ''),
     queryKeysToInvalidate: [
@@ -107,7 +112,10 @@ const EditTransactionDialog = ({
     ],
   });
 
-  const materializeOccurrence = useApiMutation<unknown, MaterializeRecurringOccurrenceDTO>({
+  const materializeOccurrence = useApiMutation<
+    ApiResponse<TransactionDto>,
+    MaterializeRecurringOccurrenceDTO
+  >({
     method: 'post',
     url: API_ROUTES.RECURRING_TEMPLATES_MATERIALIZE(transaction.templateId ?? ''),
     queryKeysToInvalidate: [
@@ -134,7 +142,10 @@ const EditTransactionDialog = ({
   const editSingleOccurrence = async (data: TransactionFormValues) => {
     try {
       if (transaction.isVirtual && transaction.templateId && transaction.date) {
-        await materializeOccurrence.mutateAsync(mapToMaterializePayload(data, transaction.date));
+        const saved = await materializeOccurrence.mutateAsync(
+          mapToMaterializePayload(data, transaction.date)
+        );
+        void uploadToTransaction(saved.data._id);
       } else {
         await updateTransaction.mutateAsync(mapToUpdatePayload(data));
       }
@@ -153,7 +164,10 @@ const EditTransactionDialog = ({
     }
 
     try {
-      await splitTemplate.mutateAsync(mapToTemplateChangesPayload(data, transaction.date, transaction.occurrenceMonth));
+      const split = await splitTemplate.mutateAsync(
+        mapToTemplateChangesPayload(data, transaction.date, transaction.occurrenceMonth)
+      );
+      void uploadToOccurrence(split.data.newTemplate._id, transaction.date);
       alertSuccess(t('messages.updateSuccess'));
       methods.reset();
       closeDialog();
@@ -177,10 +191,13 @@ const EditTransactionDialog = ({
           <form onSubmit={methods.handleSubmit(submitEdit)} noValidate>
             <DialogContent sx={{ pt: 1 }}>
               <TransactionForm
-                disableTypeSelector={isRecurringBill || isLoadingTemplate}
-                hideRecurrence
-                attachments={transaction.isVirtual ? undefined : attachments}
+                disableTypeSelector={
+                  isRecurringBill || isLoadingTemplate || !!transaction.installment
+                }
+                hideRepeat
+                attachments={attachments}
                 attachmentsTransactionId={realTransactionId}
+                filesBelongTo={transaction.templateId ? 'thisPayment' : undefined}
               />
             </DialogContent>
             <DialogActions>

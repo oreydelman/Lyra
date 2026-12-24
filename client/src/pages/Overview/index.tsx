@@ -1,6 +1,7 @@
 import { PageLayout } from '@oreydelman/myui/layout';
 
 import { useHasAnyTransaction } from '@/hooks/business/useHasAnyTransaction';
+import { useOpen } from '@/hooks/common/useOpen';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
 import OnBoardingPage from '@/pages/OnBoarding';
@@ -12,12 +13,15 @@ const Overview = () => {
   const { accounts, isLoading: loadingAccounts } = useAccounts();
   const { paymentMethods, isLoading: loadingPaymentMethods } = usePaymentMethods();
   const { hasAnyTransaction, isLoading: loadingTransactions } = useHasAnyTransaction();
+  const [isQuickAddOpen, openQuickAdd, closeQuickAdd] = useOpen();
 
   const hasAccount = accounts.length > 0;
   const hasPaymentMethod = paymentMethods.length > 0;
   const isLoading = loadingAccounts || loadingPaymentMethods || loadingTransactions;
 
-  const isSetupComplete = hasAccount && hasPaymentMethod && hasAnyTransaction;
+  // The first save completes the setup, but its form can stay open for another transaction.
+  const isSetupComplete =
+    hasAccount && hasPaymentMethod && hasAnyTransaction && !isQuickAddOpen;
 
   if (isLoading) {
     return (
@@ -34,7 +38,11 @@ const Overview = () => {
           <OverviewDashboard />
         </OverviewFiltersProvider>
       ) : (
-        <OnBoardingPage />
+        <OnBoardingPage
+          isQuickAddOpen={isQuickAddOpen}
+          openQuickAdd={openQuickAdd}
+          closeQuickAdd={closeQuickAdd}
+        />
       )}
     </PageLayout>
   );

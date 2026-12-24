@@ -11,11 +11,12 @@ import { useRef, useState } from 'react';
 interface DaySelectorMobileProps {
   value: Dayjs;
   onChange: (newDate: Dayjs) => void;
+  label?: string;
 }
 
 const flipIconForRtl = (theme: Theme) => (theme.direction === 'rtl' ? 'scaleX(-1)' : 'none');
 
-const DaySelectorMobile = ({ value, onChange }: DaySelectorMobileProps) => {
+const DaySelectorMobile = ({ value, onChange, label }: DaySelectorMobileProps) => {
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLDivElement>(null);
 
@@ -50,6 +51,11 @@ const DaySelectorMobile = ({ value, onChange }: DaySelectorMobileProps) => {
       >
         <CalendarTodayIcon sx={{ fontSize: '13px', color: 'action.active' }} />
 
+        {label && (
+          <Typography variant="body2" color="text.secondary" noWrap>
+            {label}
+          </Typography>
+        )}
         <Typography variant="body1" fontWeight={600}>
           {value.format('DD/MM/YYYY')}
         </Typography>

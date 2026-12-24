@@ -32,7 +32,6 @@
     "digitsOnly": "Digits only",
     "exactlyFourDigits": "Must be exactly 4 digits",
     "billingDayRange": "Must be between 1 and 31",
-    "startDateRequired": "Start date is required",
     "endDateAfterStart": "End date must be after start date",
     "dateRequired": "Date is required",
     "transferSameAccount": "From and to accounts must be different",
@@ -44,7 +43,8 @@
     "accountNumberTooLong": "Account number must be at most 20 digits",
     "startMonthBeforeEnd": "Start month must be before end month",
     "invalidUrl": "Enter a link that starts with https://",
-    "urlTooLong": "Link is too long"
+    "urlTooLong": "Link is too long",
+    "installmentCountRange": "Choose between 2 and 120 payments"
   },
   "entities": {
     "empty": {

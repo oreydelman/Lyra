@@ -1,6 +1,7 @@
 import { CreateTransactionSchema } from '@lyra/shared';
 
 import { ApiError } from '../../errors/ApiError';
+import { IRecurringTemplate } from '../../models/RecurringTemplate';
 import { ITransaction } from '../../models/Transaction';
 
 type TransactionType = ITransaction['type'];
@@ -78,9 +79,16 @@ export const assertCompleteForType = (
   }
 };
 
-// Recorded bills hold amounts the user typed in, which a new type could not keep.
-export const assertBillKeepsItsType = (kind: string | undefined, isTypeChanging: boolean) => {
-  if (kind === 'bill' && isTypeChanging) {
+// Recorded bills hold amounts the user typed in, which a new type could not keep, and only an
+// expense can be paid in installments.
+export const assertSeriesCanChangeType = (
+  template: Pick<IRecurringTemplate, 'kind' | 'installmentCount'> | null
+) => {
+  if (template?.kind === 'bill') {
     throw ApiError.badRequest('The type of a recurring bill cannot be changed');
+  }
+
+  if (template?.installmentCount) {
+    throw ApiError.badRequest('The type of an installment cannot be changed');
   }
 };

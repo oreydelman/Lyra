@@ -20,6 +20,7 @@ export interface AttachmentsController {
   removeItem: (key: string) => Promise<void>;
   retryItem: (key: string) => Promise<void>;
   uploadPending: (transactionId: string) => Promise<number>;
+  clear: () => void;
 }
 
 export const toUploadedItem = (attachment: AttachmentDto): AttachmentItem => ({

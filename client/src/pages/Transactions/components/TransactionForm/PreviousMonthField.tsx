@@ -6,17 +6,18 @@ import { useTranslation } from 'react-i18next';
 
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
 
-const PreviousMonthCollapse = () => {
+const PreviousMonthField = () => {
   const { t } = useTranslation('transactions');
   const { control } = useFormContext<TransactionFormValues>();
   const { paymentMethods } = usePaymentMethods();
   const paymentMethodId = useWatch({ control, name: 'paymentMethod' });
-  const paymentMethod = paymentMethods.find(pm => pm._id === paymentMethodId);
+  const paymentMethod = paymentMethods.find(({ _id }) => _id === paymentMethodId);
 
-  const show = !!paymentMethodId && paymentMethod?.type !== 'Credit Card';
+  // A card's own billing day already decides which month its purchases belong to.
+  const isShown = !!paymentMethodId && paymentMethod?.type !== 'Credit Card';
 
   return (
-    <Collapse in={show} unmountOnExit>
+    <Collapse in={isShown} unmountOnExit>
       <Row alignItems="center">
         <FormControlLabel
           control={
@@ -36,10 +37,7 @@ const PreviousMonthCollapse = () => {
           label={t('fields.countTowardPreviousMonth')}
           sx={{
             ml: 0,
-            '& .MuiFormControlLabel-label': {
-              fontSize: '0.875rem',
-              color: 'text.secondary',
-            },
+            '& .MuiFormControlLabel-label': { fontSize: '0.875rem', color: 'text.secondary' },
           }}
         />
       </Row>
@@ -47,4 +45,4 @@ const PreviousMonthCollapse = () => {
   );
 };
 
-export default PreviousMonthCollapse;
+export default PreviousMonthField;

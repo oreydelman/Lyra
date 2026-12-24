@@ -32,21 +32,27 @@ A per-month dedupe guard (`transactionRepository.findOneByTemplateAndMonth`) ski
 |---|---|---|
 | `templateId` | Transaction | Links a real or virtual TX back to its template |
 | `frequency` | Transaction | Copied from template on generation; drives the RecurrenceBadge |
-| `isVirtual` | Transaction (runtime) | `true` on ghost TXs — not in DB, cannot be edited or deleted |
+| `isVirtual` | Transaction (runtime) | `true` on ghost TXs — not in DB until edited |
+| `installment` | Transaction (runtime) | `{ number, count }` ("2 of 3"), worked out from the template on read — never stored |
 | `lastGeneratedDate` | RecurringTemplate | High-water mark for generation; prevents duplicates |
 | `dayOfMonth` | RecurringTemplate | Target day; clamped to month length at generation time |
-| `startDate` / `endDate` | RecurringTemplate | Inclusive generation window |
+| `startDate` / `endDate` | RecurringTemplate | Inclusive generation window, read by month. An end day before that month's charge is stored as the end of the month before |
+| `skippedMonths` | RecurringTemplate | Months whose occurrence was deleted, so it never comes back |
+| `installmentCount` | RecurringTemplate | Number of payments of the whole purchase. Absent on every other series |
+| `firstInstallmentNumber` | RecurringTemplate | The number of this template's first payment, once a "this and future" edit continued the purchase from a later payment |
 | `isActive` | RecurringTemplate | `false` = permanently stopped; skipped by generation |
 
 ---
 
 ## Create Flow
 
-The "Make Recurring" toggle in `CreateTransactionDialog` switches the form into recurring mode (sets `recurrence` to `Monthly` or `Yearly`, shows start/end date fields). On submit it posts to:
+`CreateTransactionDialog` has two optional buttons, Installments and Recurring, that set the form's `recurrence`. On submit either one posts to:
 
 ```
 POST /api/recurring-templates/with-transactions
 ```
+
+Installments are a `Monthly` template with an `installmentCount`; the server works out the end date from it.
 
 This creates the template and immediately calls `generatePendingTransactions` so transactions for past/current months appear without waiting for the next login.
 
@@ -61,7 +67,8 @@ Editing a transaction that has a `templateId` shows `EditRecurringTransactionDia
 - **This and future** → `PUT /api/recurring-templates/:id/split`. Works the same way for real and ghost rows because the split endpoint only needs `templateId` (URL) + `fromDate` (body), never a transaction `_id`.
   - Sets `endDate` on the old template to the last day of the month before the TX's date. The old template stays `isActive: true` so its ghosts continue to render for the months it still covers (start → endDate); `buildVirtualTransactions` and `generatePendingTransactions` both honor `endDate`.
   - Creates a new template starting from that month with the updated fields.
-  - Deletes all real TXs with the old `templateId` from that month onward.
+  - The new template keeps the old one's `endDate`, `installmentCount` and numbering.
+  - Deletes all real TXs with the old `templateId` from that month onward (bills are moved instead). Their files go to the rebuilt row of the same month.
   - Materializes the boundary month (`fromDate`) immediately as a real row under the new template, via the same `materializeOccurrence` path used by single-occurrence edits. Without this, a future-dated split would leave the edited month as a ghost — `generatePendingTransactions` skips months whose `startMonth > today`, so a brand-new template starting in the future would materialize nothing on its own. The boundary materialization is deduped by `buildVirtualTransactions` (it keys on `(templateId, year, month)`, so the new template's ghost-emission for that month is suppressed) and by the cron-loop guard, so the month renders exactly once.
   - Fires `generatePendingTransactions` async to fill any past-or-current months of the new template that aren't the boundary month.
 
@@ -71,12 +78,19 @@ Editing a transaction that has a `templateId` shows `EditRecurringTransactionDia
 
 Deleting a transaction with a `templateId` shows `DeleteRecurringTransactionDialog`:
 
-- **This transaction only** → `DELETE /api/transactions/:id` (template and other TXs untouched)
+- **This transaction only** on a real row → `DELETE /api/transactions/:id` (its month joins `skippedMonths`)
+- **This transaction only** on a ghost → `POST /api/recurring-templates/:id/skip`, which only adds the month to `skippedMonths`
 - **This and future** → `POST /api/recurring-templates/:id/deactivate-from`
   - If `fromDate` is the same month as the template's `startDate`: sets `isActive: false` and deletes **all** TXs for that template
   - Otherwise: sets `endDate` to the last day of the month before `fromDate`, deletes TXs from `fromDate` onward
 
-Virtual transactions can be edited (they materialize on save — see Edit Flow). Deleting a ghost is not supported; the UI guards delete and shows a snackbar suggesting the user stop the template or wait for the occurrence to land.
+---
+
+## Files
+
+A file belongs to one occurrence, never to the whole series. A ghost has no record to hold a file, so adding one to an upcoming payment materializes it first, and a file added while creating a series goes to its first payment.
+
+A bill materialized before its day with the estimated amount unchanged still asks for approval when its day comes (`isRecordedBeforeItsDay`).
 
 ---
 
@@ -91,5 +105,6 @@ Virtual transactions can be edited (they materialize on save — see Edit Flow).
 | `PUT` | `/api/recurring-templates/:id` | Update template fields |
 | `PUT` | `/api/recurring-templates/:id/split` | Split template at a date (edit this & future) |
 | `POST` | `/api/recurring-templates/:id/materialize` | Persist a single ghost as a real override (this transaction only on a virtual row) |
+| `POST` | `/api/recurring-templates/:id/skip` | Delete one upcoming occurrence |
 | `POST` | `/api/recurring-templates/:id/deactivate-from` | Stop template from a date (delete this & future) |
 | `DELETE` | `/api/recurring-templates/:id` | Hard-delete template |

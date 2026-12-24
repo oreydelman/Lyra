@@ -62,12 +62,7 @@
     "account": "Account",
     "fromAccount": "From Account",
     "toAccount": "To Account",
-    "recurrence": "Recurrence",
-    "startDate": "Start Date",
-    "endDate": "End Date",
-    "countTowardPreviousMonth": "Count toward previous month?",
-    "advancedSettings": "Advanced Settings",
-    "addNote": "Add note"
+    "countTowardPreviousMonth": "Count toward previous month?"
   },
   "types": {
     "income": "Income",
@@ -75,10 +70,40 @@
     "transfer": "Transfer"
   },
   "recurrence": {
-    "none": "None",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "bimonthly": "Every 2 months"
+  },
+  "installments": {
+    "button": "Installments",
+    "firstPayment": "First payment",
+    "perPayment": "per payment",
+    "howMany": "How many payments?",
+    "fewer": "Fewer payments",
+    "more": "More payments",
+    "total": "Total <amount/>",
+    "summary": "{{total}} payments of <amount/>, until <date/>",
+    "summaryWithoutAmount": "{{total}} payments, until <date/>",
+    "badge": "{{number}} of {{total}}"
+  },
+  "fixed": {
+    "button": "Recurring",
+    "starts": "Starts",
+    "howOften": "How often?",
+    "frequencies": {
+      "monthly": "Every month",
+      "bimonthly": "Every two months",
+      "yearly": "Every year"
+    },
+    "until": "Until when?",
+    "noEnd": "No end date",
+    "amountVaries": "The amount changes every time",
+    "amountVariesHint": "We'll ask you to approve the amount of each charge"
+  },
+  "moreOptions": {
+    "title": "More options",
+    "kind": "type",
+    "file": "file"
   },
   "table": {
     "amount": "Amount",
@@ -99,7 +124,8 @@
     "edit": "Edit Transaction",
     "delete": "Delete Transaction",
     "import": "Import",
-    "export": "Export"
+    "export": "Export",
+    "createAndAddAnother": "Create & add another"
   },
   "dataTransfer": {
     "title": "Data Transfer",
@@ -249,8 +275,7 @@
     "updateError": "Failed to update transaction",
     "deleteSuccess": "Transaction deleted successfully",
     "deleteError": "Failed to delete transaction",
-    "transactionDeleted": "Transaction deleted",
-    "cannotDeleteVirtual": "This payment hasn't happened yet, so it can't be deleted. Once it happens, delete it and choose \"This and future transactions\" to stop the series."
+    "transactionDeleted": "Transaction deleted"
   },
   "deleteRecurring": {
     "title": "Delete Recurring Transaction",
@@ -366,7 +391,10 @@
       "savedButUploadFailed": "The transaction was saved, but the file wasn't uploaded. You can try again from the edit screen.",
       "removeFailed": "Couldn't remove the file. Try again."
     },
-    "addNoteOrFile": "Add note / file"
+    "belongsTo": {
+      "firstPayment": "The file is kept with the first payment.",
+      "thisPayment": "The file is kept with this payment only."
+    }
   },
   "deleteWithFiles": {
     "title": "Delete transaction with files",

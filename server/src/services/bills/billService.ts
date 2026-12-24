@@ -31,6 +31,7 @@ export const toPendingBills = async (
     amount: fromCents(bill.amount),
     date: bill.date!,
     createdAt: bill.createdAt!,
+    attachments: bill.attachments ?? [],
   }));
 };
 

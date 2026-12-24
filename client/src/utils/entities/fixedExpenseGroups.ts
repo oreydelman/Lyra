@@ -17,6 +17,10 @@ export interface FixedExpenseGroup {
 // What the user chose wins; otherwise the category decides. Everything else that is paid
 // regularly, installments included, sits with the loans and payments.
 export const getFixedExpenseGroupId = (item: FixedExpenseDto): FixedExpenseGroupId => {
+  if (item.installment) {
+    return 'loans';
+  }
+
   if (item.kind === 'bill') {
     return 'bills';
   }

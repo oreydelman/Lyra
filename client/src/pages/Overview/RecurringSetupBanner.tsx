@@ -19,7 +19,8 @@ const RecurringSetupBanner = () => {
   const isCurrentMonth = date.isSame(dayjs(), 'month');
   const { shouldShow, dismiss } = useRecurringSetupBanner(transactions, account?._id ?? '');
 
-  if (isLoading || !isCurrentMonth || !shouldShow) {
+  // Saving can hide the banner while its form is still open for another transaction.
+  if (!isDialogOpen && (isLoading || !isCurrentMonth || !shouldShow)) {
     return null;
   }
 

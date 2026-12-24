@@ -32,7 +32,6 @@
     "digitsOnly": "ספרות בלבד",
     "exactlyFourDigits": "חייב להיות 4 ספרות בדיוק",
     "billingDayRange": "חייב להיות בין 1 ל-31",
-    "startDateRequired": "תאריך התחלה נדרש",
     "endDateAfterStart": "תאריך סיום חייב להיות אחרי תאריך ההתחלה",
     "dateRequired": "תאריך נדרש",
     "transferSameAccount": "חשבון מקור ויעד חייבים להיות שונים",
@@ -44,7 +43,8 @@
     "accountNumberTooLong": "מספר חשבון לא יכול לעלות על 20 ספרות",
     "startMonthBeforeEnd": "חודש התחלה חייב להיות לפני חודש הסיום",
     "invalidUrl": "יש להזין קישור שמתחיל ב-https://",
-    "urlTooLong": "הקישור ארוך מדי"
+    "urlTooLong": "הקישור ארוך מדי",
+    "installmentCountRange": "אפשר לבחור בין 2 ל-120 תשלומים"
   },
   "entities": {
     "empty": {

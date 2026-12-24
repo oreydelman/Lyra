@@ -67,7 +67,7 @@ describe('every two months', () => {
         amount: 320,
         name: 'חשבון חשמל',
         recurrence: 'Bimonthly',
-        startDate: '2026-12-10',
+        date: '2026-12-10',
         account: validId,
         category: validId,
         kind: 'bill',

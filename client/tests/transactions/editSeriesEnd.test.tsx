@@ -56,8 +56,8 @@ vi.mock('@/pages/Transactions/components/Attachments/AttachmentsSection', () => 
   default: () => <div>files</div>,
 }));
 // The calendar itself is the one the add form uses; here only the chosen day matters.
-vi.mock('@/pages/Transactions/components/TransactionForm/EndDateField', () => ({
-  default: () => {
+vi.mock('@/pages/Transactions/components/TransactionForm/EndDateField', () => {
+  const FakeEndDateField = () => {
     const { field } = useController({ name: 'endDate' });
 
     return (
@@ -65,8 +65,10 @@ vi.mock('@/pages/Transactions/components/TransactionForm/EndDateField', () => ({
         until {field.value ?? 'forever'}
       </button>
     );
-  },
-}));
+  };
+
+  return { default: FakeEndDateField };
+});
 
 vi.stubGlobal(
   'ResizeObserver',

@@ -12,7 +12,13 @@ const captureRequests = () => {
   api.defaults.adapter = async config => {
     requests.push(config);
 
-    return { data: { success: true, data: {} }, status: 200, statusText: 'OK', headers: {}, config };
+    return {
+      data: { success: true, data: {} },
+      status: 200,
+      statusText: 'OK',
+      headers: {},
+      config,
+    };
   };
 
   return requests;

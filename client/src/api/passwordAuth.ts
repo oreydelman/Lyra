@@ -9,6 +9,7 @@ import {
 
 import api from '@/api/axios';
 import { API_ROUTES } from '@/constants/Routes';
+import i18n from '@/i18n';
 import { UserDto } from '@/types/User';
 
 export interface CodeSentDto {
@@ -33,8 +34,14 @@ export interface ExistingAccountDto {
 export type VerifySignupResult = SignedInDto | ExistingAccountDto;
 export type LinkSignupResult = SignedInDto | { status: 'declined' };
 
+// Tells the server which language to write the code email in. Sent only here: a server that doesn't
+// allow this header yet would make the browser block every request that carries it.
+const getLocaleHeader = () => ({ 'X-App-Locale': i18n.language === 'en' ? 'en' : 'he' });
+
 const postData = async <T>(url: string, body: object) => {
-  const { data } = await api.post<{ success: boolean; data: T }>(url, body);
+  const { data } = await api.post<{ success: boolean; data: T }>(url, body, {
+    headers: getLocaleHeader(),
+  });
 
   return data.data;
 };

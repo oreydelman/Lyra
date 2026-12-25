@@ -1,6 +1,5 @@
 import axios from 'axios';
 
-import i18n from '@/i18n';
 import { queryClient } from '@/queryClient';
 
 // A wrong password or code is a 401 or 400 on these routes, not an expired session.
@@ -25,8 +24,6 @@ api.interceptors.request.use(config => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-
-  config.headers['X-App-Locale'] = i18n.language === 'en' ? 'en' : 'he';
 
   return config;
 });

@@ -112,20 +112,21 @@ const SetPasswordDialog = ({ isOpen, closeDialog, isChange }: SetPasswordDialogP
           <AuthErrorAlert error={error} />
           <FormProvider {...form}>
             <form id={FORM_ID} noValidate onSubmit={form.handleSubmit(submitPassword)}>
-              <TextInput
-                name="password"
-                label={t('login:fields.newPassword')}
-                autoComplete="new-password"
-                {...passwordProps}
-              />
-              <PasswordRuleHint password={password} />
-              <TextInput
-                name="confirmPassword"
-                label={t('login:fields.confirmPassword')}
-                autoComplete="new-password"
-                sx={{ mt: 2 }}
-                {...confirmProps}
-              />
+              <Column spacing={2}>
+                <TextInput
+                  name="password"
+                  label={t('login:fields.newPassword')}
+                  autoComplete="new-password"
+                  {...passwordProps}
+                />
+                <PasswordRuleHint password={password} />
+                <TextInput
+                  name="confirmPassword"
+                  label={t('login:fields.confirmPassword')}
+                  autoComplete="new-password"
+                  {...confirmProps}
+                />
+              </Column>
             </form>
           </FormProvider>
           {isCodeNeeded && (

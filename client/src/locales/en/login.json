@@ -15,6 +15,9 @@
   "or": "or",
   "continueWithEmail": "Continue with email",
   "noBankNote": "No bank connection. Your data stays yours.",
+  "brand": {
+    "tagline": "Your money, clear and calm"
+  },
   "back": "Back",
   "fields": {
     "email": "Email",

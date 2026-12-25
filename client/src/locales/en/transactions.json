@@ -31,6 +31,10 @@
     "subtitle": "Start by adding your first one",
     "chart": "Add some to see your income & expenses graph"
   },
+  "monthEmpty": {
+    "title": "No transactions in {{month}}",
+    "subtitle": "Add one, or move to another month"
+  },
   "getStartedEmpty": {
     "title": "Let's start tracking your money",
     "manual": {

@@ -10,7 +10,7 @@ export const getFlowPageStyle = (visibleHeight: number | null): SxProps<Theme> =
 });
 
 export const getFlowScrollStyle: SxProps<Theme> = {
-  flex: 1,
+  flex: { xs: 1, md: '0 1 auto' },
   minHeight: 0,
   px: { xs: 3, sm: 4 },
   pt: 2,
@@ -19,7 +19,7 @@ export const getFlowScrollStyle: SxProps<Theme> = {
 
 export const getFlowFooterStyle: SxProps<Theme> = {
   flexShrink: 0,
-  borderTop: 1,
+  borderTop: { xs: 1, md: 0 },
   borderColor: 'divider',
   bgcolor: 'background.default',
   px: { xs: 3, sm: 4 },

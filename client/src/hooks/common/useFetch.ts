@@ -28,6 +28,16 @@ interface UseFetchProps<TData, TError = AxiosError> {
   staleTime?: number;
 }
 
+export const fetchApi = async <TData>(url: string) => {
+  const { data: apiResponse } = await api.get<ApiResponse<TData>>(url);
+
+  if (!apiResponse.success) {
+    throw new Error(apiResponse.error || 'Request failed');
+  }
+
+  return apiResponse;
+};
+
 export const useFetch = <TData, TError = AxiosError>({
   url,
   queryKey,
@@ -39,15 +49,7 @@ export const useFetch = <TData, TError = AxiosError>({
 }: UseFetchProps<TData, TError>) => {
   const query = useQuery<ApiResponse<TData>, TError>({
     queryKey,
-    queryFn: async () => {
-      const { data: apiResponse } = await api.get<ApiResponse<TData>>(url);
-
-      if (!apiResponse.success) {
-        throw new Error(apiResponse.error || 'Request failed');
-      }
-
-      return apiResponse;
-    },
+    queryFn: () => fetchApi<TData>(url),
     enabled,
     refetchInterval,
     staleTime,

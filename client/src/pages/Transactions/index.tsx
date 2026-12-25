@@ -3,10 +3,10 @@ import { Column, PageLayout } from '@oreydelman/myui/layout';
 import { usePrimaryAction } from '@oreydelman/myui/shell';
 import { FormProvider, useForm } from 'react-hook-form';
 
+import { useHasAnyTransaction } from '@/hooks/business/useHasAnyTransaction';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useGhosts } from '@/hooks/entities/useGoals';
-import { useTransactions } from '@/hooks/entities/useTransactions';
 import {
   TransactionPageDataProvider,
   useTransactionPageData,
@@ -17,6 +17,7 @@ import MobileTransactionsFilters from '@/pages/Transactions/TransactionsFilters/
 import TransactionsHeader from '@/pages/Transactions/TransactionsHeader';
 import TransactionsPreview from '@/pages/Transactions/TransactionsPreview';
 import TransactionsToolbar from '@/pages/Transactions/TransactionsToolbar';
+import { usePrefetchAdjacentMonths } from '@/pages/Transactions/usePrefetchAdjacentMonths';
 import { TransactionPageFormValues } from '@/types/Transaction';
 
 interface TransactionsBodyProps {
@@ -27,18 +28,14 @@ const TransactionsBody = ({ openCreateDialog }: TransactionsBodyProps) => {
   const isSmallScreen = useIsSmallScreen();
   const { selectedMonth, hasActiveFilters } = useTransactionPageData();
 
-  const {
-    transactions,
-    isLoading: isLoadingTransactions,
-    error,
-  } = useTransactions(selectedMonth.year(), selectedMonth.month());
-  const { ghosts, isLoading: isLoadingGhosts } = useGhosts(selectedMonth.format('YYYY-MM'));
-  const isLoading = isLoadingTransactions || isLoadingGhosts;
+  const { hasNoTransactions } = useHasAnyTransaction();
+  const { ghosts } = useGhosts(selectedMonth.format('YYYY-MM'));
+  usePrefetchAdjacentMonths();
 
-  const isTrulyEmpty =
-    !isLoading && !error && transactions.length === 0 && ghosts.length === 0 && !hasActiveFilters;
+  // Decided by the whole account, not the month, so a new user never waits to move between months.
+  const isFirstRun = hasNoTransactions && ghosts.length === 0 && !hasActiveFilters;
 
-  if (isTrulyEmpty) {
+  if (isFirstRun) {
     return (
       <>
         <TransactionsHeader />

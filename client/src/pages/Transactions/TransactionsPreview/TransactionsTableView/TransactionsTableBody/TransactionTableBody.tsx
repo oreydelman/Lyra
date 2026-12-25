@@ -1,11 +1,10 @@
-import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import { TableBody, TableCell, TableRow } from '@mui/material';
 import { Fragment } from 'react';
 
-import EntityEmpty from '@/components/entities/EntityEmpty';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilteredEmptyState from '@/pages/Transactions/TransactionsPreview/FilteredEmptyState';
+import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
 import GhostTransactionRow from '@/pages/Transactions/TransactionsPreview/GhostTransactionRow';
 import TransactionDayRow from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionDayRow';
 import TransactionTableRow from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionTableRow';
@@ -60,7 +59,7 @@ const TransactionTableBody = ({
             {hasActiveFilters ? (
               <FilteredEmptyState />
             ) : (
-              <EntityEmpty entityName="transactions" icon={ReceiptLongIcon} />
+              <MonthEmptyState />
             )}
           </TableCell>
         </TableRow>

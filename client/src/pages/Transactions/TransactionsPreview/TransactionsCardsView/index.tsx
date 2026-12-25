@@ -1,11 +1,9 @@
-import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import { Box, CircularProgress, Pagination } from '@mui/material';
 import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
 import { UndoSnackbar } from '@oreydelman/myui/ui';
 import { ChangeEvent, Fragment, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import EntityEmpty from '@/components/entities/EntityEmpty';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import { useInViewTrigger } from '@/hooks/common/useInViewTrigger';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
@@ -16,6 +14,7 @@ import MobileTransactionsTotals from '@/pages/Transactions/components/MobileTran
 import MobileTransactionsTotalsSkeleton from '@/pages/Transactions/components/MobileTransactionsTotalsSkeleton';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilteredEmptyState from '@/pages/Transactions/TransactionsPreview/FilteredEmptyState';
+import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
 import GhostTransactionCard from '@/pages/Transactions/TransactionsPreview/GhostTransactionCard';
 import SwipeToDeleteHint from '@/pages/Transactions/TransactionsPreview/SwipeToDeleteHint';
 import TransactionDayCard from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionDayCard';
@@ -139,7 +138,7 @@ const TransactionsCardsView = () => {
   }
 
   if (!transactions.length && pendingGhosts.length === 0 && !hasActiveFilters && !dialogGhost) {
-    return <EntityEmpty entityName="transactions" icon={ReceiptLongIcon} />;
+    return <MonthEmptyState />;
   }
 
   if (!transactions.length) {

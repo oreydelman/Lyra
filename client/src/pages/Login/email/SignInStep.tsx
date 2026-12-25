@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { PasswordLoginDto, passwordLoginSchema } from '@lyra/shared';
 import { Link, Typography } from '@mui/material';
 import { TextInput } from '@oreydelman/myui/inputs';
+import { Column } from '@oreydelman/myui/layout';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -74,20 +75,21 @@ const SignInStep = ({ state, update, goTo, exitToStart, finishSignIn }: EmailFlo
       <AuthErrorAlert error={error} overrideMessage={errorMessage} />
       <FormProvider {...form}>
         <form id={FORM_ID} noValidate onSubmit={form.handleSubmit(submitLogin)}>
-          <TextInput
-            name="email"
-            label={t('fields.email')}
-            type="email"
-            autoComplete="username"
-            slotProps={{ htmlInput: { dir: 'ltr', inputMode: 'email' } }}
-          />
-          <TextInput
-            name="password"
-            label={t('fields.password')}
-            autoComplete="current-password"
-            sx={{ mt: 2 }}
-            {...passwordProps}
-          />
+          <Column spacing={2}>
+            <TextInput
+              name="email"
+              label={t('fields.email')}
+              type="email"
+              autoComplete="username"
+              slotProps={{ htmlInput: { dir: 'ltr', inputMode: 'email' } }}
+            />
+            <TextInput
+              name="password"
+              label={t('fields.password')}
+              autoComplete="current-password"
+              {...passwordProps}
+            />
+          </Column>
         </form>
       </FormProvider>
       <Link

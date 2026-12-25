@@ -136,9 +136,7 @@ const LoginPage = () => {
         >
           {t('backToHome')}
         </Button>
-        <Card
-          sx={getStartCardStyle}
-        >
+        <Card sx={getStartCardStyle}>
           <CardContent sx={{ py: isMobile ? 3 : 5, height: '100%' }}>
             <Column height="100%" justifyContent="space-between" spacing={isMobile ? 2 : 3}>
               <Column spacing={isMobile ? 0.5 : 1} alignItems={'center'}>
@@ -150,10 +148,7 @@ const LoginPage = () => {
                 >
                   {t('title')}
                 </Typography>
-                <Typography
-                  variant="body1"
-                  sx={getStartSubtitleStyle}
-                >
+                <Typography variant="body1" sx={getStartSubtitleStyle}>
                   {t('subtitle')}
                 </Typography>
               </Column>
@@ -184,7 +179,12 @@ const LoginPage = () => {
                     />
                   </Box>
                 )}
-                <Divider sx={{ color: { xs: 'rgba(255,255,255,0.5)', md: 'text.secondary' }, fontSize: '0.8rem' }}>
+                <Divider
+                  sx={{
+                    color: { xs: 'rgba(255,255,255,0.5)', md: 'text.secondary' },
+                    fontSize: '0.8rem',
+                  }}
+                >
                   {t('or')}
                 </Divider>
                 {emailButton}

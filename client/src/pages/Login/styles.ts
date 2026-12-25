@@ -7,11 +7,12 @@ export const getPrimaryButtonStyle = (): SxProps<Theme> => ({
   fontSize: '1rem',
   py: 1.25,
   color: '#fff',
-  background: (theme) =>
+  background: theme =>
     `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
-  boxShadow: (theme) => `0 8px 24px ${alpha(theme.palette.primary.main, 0.35)}`,
+  boxShadow: theme => `0 8px 24px ${alpha(theme.palette.primary.main, 0.35)}`,
   '&:hover': {
-    background: (theme) => `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.dark} 100%)`,
+    background: theme =>
+      `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.dark} 100%)`,
   },
 });
 

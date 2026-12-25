@@ -17,9 +17,7 @@ const MonthEmptyState = () => {
   return (
     <EntityPlaceholderContainer>
       <ReceiptLongIcon sx={{ fontSize: 48, opacity: 0.6 }} />
-      <Typography variant="h6">
-        {t('monthEmpty.title', { month: monthName })}
-      </Typography>
+      <Typography variant="h6">{t('monthEmpty.title', { month: monthName })}</Typography>
       <Typography variant="body2">{t('monthEmpty.subtitle')}</Typography>
     </EntityPlaceholderContainer>
   );

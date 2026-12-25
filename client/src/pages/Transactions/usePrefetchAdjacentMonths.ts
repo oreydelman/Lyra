@@ -1,14 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
-import { API_ROUTES } from '@/constants/Routes';
 import { queryKeys } from '@/constants/queryKeys';
+import { API_ROUTES } from '@/constants/Routes';
 import { fetchApi } from '@/hooks/common/useFetch';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { getInfiniteTransactionsQuery } from '@/hooks/entities/useInfiniteTransactions';
 import { getTransactionsPageRequest } from '@/hooks/entities/useTransactions';
-import { useAuth } from '@/providers/AuthProvider';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
+import { useAuth } from '@/providers/AuthProvider';
 
 // Loads the months either side ahead of time, so the month arrows show them without a skeleton.
 export const usePrefetchAdjacentMonths = () => {

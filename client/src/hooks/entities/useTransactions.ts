@@ -26,7 +26,11 @@ export interface TransactionsPageResponse {
   totals: TransactionTotalsDto;
 }
 
-export const buildTransactionsUrl = (filters: TransactionsFilters, page: number, limit?: number) => {
+export const buildTransactionsUrl = (
+  filters: TransactionsFilters,
+  page: number,
+  limit?: number
+) => {
   const {
     year,
     month,

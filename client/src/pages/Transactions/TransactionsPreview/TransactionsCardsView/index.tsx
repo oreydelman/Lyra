@@ -14,8 +14,8 @@ import MobileTransactionsTotals from '@/pages/Transactions/components/MobileTran
 import MobileTransactionsTotalsSkeleton from '@/pages/Transactions/components/MobileTransactionsTotalsSkeleton';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilteredEmptyState from '@/pages/Transactions/TransactionsPreview/FilteredEmptyState';
-import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
 import GhostTransactionCard from '@/pages/Transactions/TransactionsPreview/GhostTransactionCard';
+import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
 import SwipeToDeleteHint from '@/pages/Transactions/TransactionsPreview/SwipeToDeleteHint';
 import TransactionDayCard from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionDayCard';
 import TransactionsCardsSkeleton from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionsCardsSkeleton';
@@ -56,14 +56,8 @@ const TransactionsCardsView = () => {
 
   const { ghosts } = useGhosts(selectedYearMonth);
   const { categories } = useCategories();
-  const {
-    contribute,
-    undo,
-    dismiss,
-    pending,
-    defaultAccountId,
-    defaultPaymentMethodId,
-  } = useGhostQuickContribute();
+  const { contribute, undo, dismiss, pending, defaultAccountId, defaultPaymentMethodId } =
+    useGhostQuickContribute();
 
   const resolveGoalColor = (categoryId: string): string =>
     categories.find(c => c._id === categoryId)?.color ?? FALLBACK_GOAL_COLOR;

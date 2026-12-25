@@ -4,8 +4,8 @@ import { Fragment } from 'react';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilteredEmptyState from '@/pages/Transactions/TransactionsPreview/FilteredEmptyState';
-import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
 import GhostTransactionRow from '@/pages/Transactions/TransactionsPreview/GhostTransactionRow';
+import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
 import TransactionDayRow from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionDayRow';
 import TransactionTableRow from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionTableRow';
 import { TransactionListColumns } from '@/pages/Transactions/useTransactionListColumns';
@@ -56,11 +56,7 @@ const TransactionTableBody = ({
       {showEmptyRow && (
         <TableRow sx={{ height: '100%' }}>
           <TableCell colSpan={columnCount} align="center" sx={{ verticalAlign: 'middle' }}>
-            {hasActiveFilters ? (
-              <FilteredEmptyState />
-            ) : (
-              <MonthEmptyState />
-            )}
+            {hasActiveFilters ? <FilteredEmptyState /> : <MonthEmptyState />}
           </TableCell>
         </TableRow>
       )}

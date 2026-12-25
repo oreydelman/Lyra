@@ -60,7 +60,8 @@ jobs:
 
   # The real app on a small phone screen: in-memory MongoDB, the API, the UI and a stand-in for Resend.
   e2e:
-    runs-on: ubuntu-latest
+    # The installed Playwright has no Chromium for the Ubuntu 26.04 that ubuntu-latest now points to.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -71,7 +72,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/mongodb-binaries
-          key: mongodb-memory-server-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: mongodb-memory-server-ubuntu24.04-${{ hashFiles('package-lock.json') }}
 
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium

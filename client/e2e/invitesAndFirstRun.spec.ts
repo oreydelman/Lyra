@@ -63,6 +63,8 @@ test('an invited person with no account signs up with email from the invite and 
   await page.getByRole('button', { name: 'התחבר/י כדי להצטרף' }).click();
   await page.getByRole('button', { name: 'המשך עם אימייל' }).click();
   await page.getByRole('button', { name: 'הרשמה' }).click();
+  // The sign-in step has the same field labels, so typing before the switch would fill the wrong form.
+  await expect(page.getByRole('heading', { name: 'יצירת חשבון' })).toBeVisible();
   await page.getByLabel('אימייל').fill(email);
   await page.getByLabel('סיסמה', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'המשך' }).click();

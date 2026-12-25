@@ -2,7 +2,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { useFormContext } from 'react-hook-form';
+import { useController } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import EditTransactionDialog from '@/pages/Transactions/components/EditTransactionDialog';
@@ -58,11 +58,11 @@ vi.mock('@/pages/Transactions/components/Attachments/AttachmentsSection', () => 
 // The calendar itself is the one the add form uses; here only the chosen day matters.
 vi.mock('@/pages/Transactions/components/TransactionForm/EndDateField', () => ({
   default: () => {
-    const { setValue, watch } = useFormContext();
+    const { field } = useController({ name: 'endDate' });
 
     return (
-      <button type="button" onClick={() => setValue('endDate', '2028-10-31')}>
-        until {watch('endDate') ?? 'forever'}
+      <button type="button" onClick={() => field.onChange('2028-10-31')}>
+        until {field.value ?? 'forever'}
       </button>
     );
   },

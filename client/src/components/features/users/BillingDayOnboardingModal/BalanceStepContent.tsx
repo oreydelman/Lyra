@@ -1,4 +1,11 @@
-import { Button, InputAdornment, TextField, Typography } from '@mui/material';
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  InputAdornment,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,6 +45,7 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
   const isRtl = i18n.dir() === 'rtl';
   const [rawValue, setRawValue] = useState('');
   const [showError, setShowError] = useState(false);
+  const [hasSaveError, setHasSaveError] = useState(false);
 
   const mutation = useApiMutation<AccountDto, { balance: number }>({
     method: 'patch',
@@ -54,8 +62,12 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
     }
 
     setShowError(false);
-    mutation.mutate({ balance: parsed });
-    onComplete();
+    setHasSaveError(false);
+    // Move on only once the balance is saved, so a failed save is never silently lost.
+    mutation.mutate(
+      { balance: parsed },
+      { onSuccess: onComplete, onError: () => setHasSaveError(true) }
+    );
   };
 
   const skipBalance = () => {
@@ -105,15 +117,26 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
         }}
       />
 
+      {hasSaveError && (
+        <Alert severity="error" role="alert">
+          {t('onboarding.saveError')}
+        </Alert>
+      )}
+
       <Button
         variant="contained"
         color="primary"
         fullWidth
         onClick={submitBalance}
         disabled={mutation.isPending}
+        aria-busy={mutation.isPending}
         sx={{ mt: 1 }}
       >
-        {t('balanceStep.continue')}
+        {mutation.isPending ? (
+          <CircularProgress size={22} color="inherit" />
+        ) : (
+          t('balanceStep.continue')
+        )}
       </Button>
 
       <Button

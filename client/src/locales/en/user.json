@@ -160,6 +160,23 @@
       "connectedSince": "Connected on {{date}}",
       "disconnect": "Disconnect",
       "downloadError": "Couldn't download the automation. Please try again."
+    },
+    "security": {
+      "title": "Sign-in and security",
+      "google": "Google",
+      "googleConnected": "Connected",
+      "password": "Password",
+      "passwordNotSet": "Not set. Add one to sign in without Google too.",
+      "passwordSet": "Set. You can sign in without Google too.",
+      "set": "Set",
+      "change": "Change",
+      "sheetTitle": "Set a password",
+      "sheetSubtitle": "Your email is already verified through Google, so you can set a password right away.",
+      "changeTitle": "Change password",
+      "codeNeeded": "To protect your account, we sent a code to {{email}}. Enter it to save.",
+      "cancel": "Cancel",
+      "save": "Save password",
+      "saved": "Password saved. You can now sign in with email too."
     }
   },
   "shortcutAuth": {
@@ -324,7 +341,18 @@
     "steps": {
       "billingDay": "Billing day",
       "balance": "Current balance"
-    }
+    },
+    "logout": "Log out",
+    "back": "Back",
+    "loading": "Loading your account",
+    "loadError": {
+      "title": "We couldn't load your account",
+      "body": "Check your connection and try again. Your data is safe and untouched.",
+      "retry": "Try again",
+      "skip": "Skip for now"
+    },
+    "saveError": "We couldn't save this. Check your connection and try again.",
+    "retry": "Try again"
   },
   "billingStep": {
     "title": "When does your credit card hit your account?",

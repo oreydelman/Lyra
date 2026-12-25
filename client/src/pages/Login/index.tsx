@@ -1,16 +1,29 @@
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { Box, Card, CardContent, Typography, useMediaQuery, useTheme } from '@mui/material';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import MailOutlineIcon from '@mui/icons-material/MailOutline';
+import {
+  Box,
+  Card,
+  CardContent,
+  Divider,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from '@mui/material';
 import { Button } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
 import { Trans, useTranslation } from 'react-i18next';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 
+import { SignedInDto } from '@/api/passwordAuth';
 import login from '@/assets/login.webp';
 import loginMobile from '@/assets/loginMobile.webp';
 import LanguageSelect from '@/components/shared/ui/LanguageSelect';
 import { ROUTES } from '@/constants/Routes';
+import EmailAuthFlow from '@/pages/Login/email/EmailAuthFlow';
+import { EMAIL_FLOW_STEPS, EmailFlowStep } from '@/pages/Login/email/types';
 import InAppBrowserNotice from '@/pages/Login/InAppBrowserNotice';
 import LyraIcon from '@/pages/Login/LyraIcon';
 import { useAuth } from '@/providers/AuthProvider';
@@ -20,12 +33,15 @@ import { isInAppBrowser } from '@/utils/device';
 const isSafeInternalPath = (path: string | null): path is string =>
   !!path && path.startsWith('/') && !path.startsWith('//') && !path.includes('://');
 
+const readFlowStep = (value: string | null): EmailFlowStep | null =>
+  EMAIL_FLOW_STEPS.includes(value as EmailFlowStep) ? (value as EmailFlowStep) : null;
+
 const LoginPage = () => {
   const { t, i18n } = useTranslation('login');
   const isRtl = i18n.language === 'he';
-  const { user, loginWithGoogle } = useAuth();
+  const { user, loginWithGoogle, startSession } = useAuth();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { alertError } = useSnackbar();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -33,6 +49,25 @@ const LoginPage = () => {
 
   const nextParam = searchParams.get('next');
   const postLoginTarget = isSafeInternalPath(nextParam) ? nextParam : ROUTES.OVERVIEW_URL;
+  const flowStep = readFlowStep(searchParams.get('flow'));
+
+  // Each step is a history entry, so the phone's back button walks back through the flow.
+  const goToFlowStep = (step: EmailFlowStep) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('flow', step);
+    setSearchParams(next);
+  };
+
+  const exitEmailFlow = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('flow');
+    setSearchParams(next);
+  };
+
+  const finishEmailSignIn = (session: SignedInDto) => {
+    startSession(session);
+    navigate(postLoginTarget, { replace: true });
+  };
 
   const handleSuccess = async (credentialResponse: CredentialResponse) => {
     if (credentialResponse.credential) {
@@ -48,6 +83,35 @@ const LoginPage = () => {
   if (user) {
     return <Navigate to={postLoginTarget} replace />;
   }
+
+  if (flowStep) {
+    return (
+      <EmailAuthFlow
+        step={flowStep}
+        goTo={goToFlowStep}
+        exitToStart={exitEmailFlow}
+        onSignedIn={finishEmailSignIn}
+      />
+    );
+  }
+
+  const emailButton = (
+    <Button
+      variant="outlined"
+      fullWidth
+      startIcon={<MailOutlineIcon />}
+      onClick={() => goToFlowStep('signin')}
+      sx={{
+        minHeight: 48,
+        borderRadius: 3,
+        color: '#e0e7ff',
+        borderColor: 'rgba(167, 139, 250, 0.6)',
+        '&:hover': { borderColor: '#a78bfa', backgroundColor: 'rgba(167, 139, 250, 0.08)' },
+      }}
+    >
+      {t('continueWithEmail')}
+    </Button>
+  );
 
   return (
     <Box
@@ -164,6 +228,10 @@ const LoginPage = () => {
                   />
                 </Box>
               )}
+              <Divider sx={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '0.8rem' }}>
+                {t('or')}
+              </Divider>
+              {emailButton}
               {!inAppBrowser && (
                 <Typography
                   variant="caption"
@@ -206,6 +274,23 @@ const LoginPage = () => {
           </Column>
         </CardContent>
       </Card>
+      <Typography
+        variant="caption"
+        sx={{
+          position: 'absolute',
+          bottom: 'max(16px, env(safe-area-inset-bottom))',
+          insetInline: 0,
+          textAlign: 'center',
+          color: 'rgba(255, 255, 255, 0.6)',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: 0.75,
+        }}
+      >
+        <LockOutlinedIcon sx={{ fontSize: 14 }} />
+        {t('noBankNote')}
+      </Typography>
     </Box>
   );
 };

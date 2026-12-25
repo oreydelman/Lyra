@@ -58,11 +58,46 @@ jobs:
       - name: Client build
         run: npm run build:no-prerender -w client
 
-  # Main's branch protection requires a check named "test"; it passes only when both jobs pass.
+  # The real app on a small phone screen: in-memory MongoDB, the API, the UI and a stand-in for Resend.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/install
+
+      - name: Cache MongoDB binary
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-memory-server-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: client
+
+      - name: Sign-in journeys (Playwright)
+        run: npm run test:e2e -w client
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            client/playwright-report
+            client/test-results
+          if-no-files-found: ignore
+
+  # Main's branch protection requires a check named "test"; it passes only when every job passes.
   test:
-    needs: [server, client]
+    needs: [server, client, e2e]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Server and client passed
-        run: test "${{ needs.server.result }}" = success && test "${{ needs.client.result }}" = success
+      - name: Server, client and end-to-end passed
+        run: >-
+          test "${{ needs.server.result }}" = success &&
+          test "${{ needs.client.result }}" = success &&
+          test "${{ needs.e2e.result }}" = success

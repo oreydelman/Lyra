@@ -190,3 +190,14 @@ export const acceptTerms = async ({
     { new: true }
   );
 };
+
+export const findByEmailWithPasswordHash = async (
+  email: string
+): Promise<HydratedDocument<IUser> | null> => User.findOne({ email }).select('+auth.passwordHash');
+
+export const setPasswordHash = async (userId: string | Types.ObjectId, passwordHash: string, setAt: Date) =>
+  User.findByIdAndUpdate(
+    userId,
+    { $set: { 'auth.passwordHash': passwordHash, 'auth.passwordSetAt': setAt } },
+    { new: true }
+  );

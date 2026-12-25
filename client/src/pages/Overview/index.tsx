@@ -10,13 +10,16 @@ import OverviewDashboardSkeleton from '@/pages/Overview/OverviewDashboardSkeleto
 import { OverviewFiltersProvider } from '@/pages/Overview/OverviewFiltersProvider';
 
 const Overview = () => {
-  const { accounts, isLoading: loadingAccounts } = useAccounts();
+  const { accounts, isLoading: isAccountsLoading, errorUpdateCount } = useAccounts();
   const { paymentMethods, isLoading: loadingPaymentMethods } = usePaymentMethods();
   const { hasAnyTransaction, isLoading: loadingTransactions } = useHasAnyTransaction();
   const [isQuickAddOpen, openQuickAdd, closeQuickAdd] = useOpen();
 
   const hasAccount = accounts.length > 0;
   const hasPaymentMethod = paymentMethods.length > 0;
+  // After a failed accounts load, first run shows its own loading and retry states. Swapping back to the
+  // skeleton on every refetch would unmount it, and its remount would refetch again, forever.
+  const loadingAccounts = isAccountsLoading && errorUpdateCount === 0;
   const isLoading = loadingAccounts || loadingPaymentMethods || loadingTransactions;
 
   // The first save completes the setup, but its form can stay open for another transaction.

@@ -11,6 +11,7 @@ import LanguageSetting from '@/components/features/users/SettingsModal/LanguageS
 import PremiumSettingsGroup from '@/components/features/users/SettingsModal/PremiumSettingsGroup';
 import SettingsGroup from '@/components/features/users/SettingsModal/SettingsGroup';
 import SettingsRow from '@/components/features/users/SettingsModal/SettingsRow';
+import SignInSecurityGroup from '@/components/features/users/SettingsModal/SignInSecurityGroup';
 import { CURRENCIES } from '@/constants/currencies';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
@@ -142,6 +143,8 @@ const GeneralSettingsTab = ({ openDeletionDialog }: GeneralSettingsTabProps) => 
 
   return (
     <Column spacing={3}>
+      <SignInSecurityGroup />
+
       <SettingsGroup title={t('settingsModal.general')}>
         <LanguageSetting />
         <SettingsRow

@@ -284,6 +284,11 @@
     "warning": "This action cannot be undone",
     "filesNote": "The files attached to this transaction will be deleted too."
   },
+  "seriesEnd": {
+    "hint": "Changes only how long the payment repeats. The payments themselves stay as they are.",
+    "removes": "Payments already recorded after this date will be deleted, along with their files.",
+    "continues": "This payment was changed and goes on separately from {{month}}. To change when it ends, edit a payment from that month on."
+  },
   "editRecurring": {
     "title": "Edit Recurring Transaction",
     "thisOnly": "This transaction only",

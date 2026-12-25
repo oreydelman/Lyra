@@ -67,6 +67,7 @@ export const API_ROUTES = {
   TRANSACTIONS_REVIEW_COUNT: '/api/transactions/review-count',
   RECURRING_TEMPLATE_BY_ID: (id: string) => `/api/recurring-templates/${id}`,
   RECURRING_TEMPLATES_WITH_TRANSACTIONS: '/api/recurring-templates/with-transactions',
+  RECURRING_TEMPLATES_END_DATE: (id: string) => `/api/recurring-templates/${id}/end-date`,
   RECURRING_TEMPLATES_SPLIT: (id: string) => `/api/recurring-templates/${id}/split`,
   RECURRING_TEMPLATES_DEACTIVATE_FROM: (id: string) => `/api/recurring-templates/${id}/deactivate-from`,
   RECURRING_TEMPLATES_MATERIALIZE: (id: string) => `/api/recurring-templates/${id}/materialize`,

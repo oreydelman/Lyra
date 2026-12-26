@@ -12,7 +12,7 @@ import {
   YearWrapEntry,
   YearWrapKind,
   YearWrapProfile,
-} from '../../shared/utils/yearWrap';
+} from '../../shared/utils/yearWrap/profile';
 import { isExcludedEmail } from '../src/utils/excludedEmails';
 
 dayjs.extend(utc);
@@ -221,13 +221,17 @@ const printReport = (
     profiles.map(p => p.kind)
   );
 
-  const billHouseholds = households.filter(h => h.profile.kind === 'bills');
+  const billHouseholds = households.filter(
+    h => h.profile.kind === 'notEnough' && h.profile.recurringExpenses > 0
+  );
 
-  printTitle(`THE ${billHouseholds.length} "BILLS" HOUSEHOLDS: EVERYDAY EXPENSES THEY ADDED`);
+  printTitle(
+    `THE ${billHouseholds.length} HOUSEHOLDS WITH BILLS BUT NO WRAP: EVERYDAY EXPENSES THEY ADDED`
+  );
   [
     ['None, only recurring bills', 0, 0],
     ['1-9', 1, 9],
-    ['10 or more', 10, Infinity],
+    ['10 or more, on too few days', 10, Infinity],
   ].forEach(([label, from, to]) =>
     printLine(
       String(label),
@@ -243,7 +247,7 @@ const printReport = (
     billHouseholds.length
   );
 
-  const withStory = households.filter(h => !['empty', 'tooLittle'].includes(h.profile.kind));
+  const withStory = households.filter(h => ['short', 'full'].includes(h.profile.kind));
   const flags: [string, (h: Household) => boolean][] = [
     ['Shared (2+ members)', h => h.isShared],
     [`Budgets in ${MIN_BUDGET_MONTHS}+ months`, h => h.hasBudgets],
@@ -286,7 +290,9 @@ const run = async () => {
   const uri = process.env.MONGO_URI;
 
   if (!uri) {
-    throw new Error('MONGO_URI is required (set it in .env or point ENV_FILE at a file that has it).');
+    throw new Error(
+      'MONGO_URI is required (set it in .env or point ENV_FILE at a file that has it).'
+    );
   }
 
   if (!(await confirmDatabase(uri))) {

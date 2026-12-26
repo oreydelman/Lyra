@@ -1,38 +1,30 @@
-import { MenuItem, Select, Typography } from '@mui/material';
-import { Row } from '@oreydelman/myui/layout';
+import LanguageIcon from '@mui/icons-material/Language';
+import { IconFrame } from '@oreydelman/myui/ui';
 import ReactCountryFlag from 'react-country-flag';
 import { useTranslation } from 'react-i18next';
 
-import SettingsRow from '@/components/features/users/SettingsModal/SettingsRow';
+import PickerRow from '@/components/features/users/SettingsModal/PickerRow';
 import { LANGUAGES } from '@/constants/languages';
+
+const languageOptions = LANGUAGES.map(language => ({
+  value: language.code,
+  label: language.label,
+  adornment: <ReactCountryFlag countryCode={language.flag} svg style={{ fontSize: '1.25em' }} />,
+}));
 
 const LanguageSetting = () => {
   const { t, i18n } = useTranslation('user');
   const selectedCode = LANGUAGES.find(({ code }) => code === i18n.language)?.code ?? 'he';
 
-  const changeLanguage = (code: string) => {
-    void i18n.changeLanguage(code);
-  };
-
   return (
-    <SettingsRow label={t('settingsModal.language')}>
-      <Select
-        size="small"
-        value={selectedCode}
-        onChange={e => changeLanguage(e.target.value)}
-        inputProps={{ 'aria-label': t('settingsModal.language') }}
-        sx={{ width: 160, flexShrink: 0 }}
-      >
-        {LANGUAGES.map(language => (
-          <MenuItem key={language.code} value={language.code}>
-            <Row spacing={1.5} alignItems="center">
-              <ReactCountryFlag countryCode={language.flag} svg style={{ fontSize: '1.25em' }} />
-              <Typography variant="body2">{language.label}</Typography>
-            </Row>
-          </MenuItem>
-        ))}
-      </Select>
-    </SettingsRow>
+    <PickerRow
+      name="language"
+      icon={<IconFrame icon={LanguageIcon} />}
+      label={t('settingsModal.language')}
+      options={languageOptions}
+      selectedValue={selectedCode}
+      selectValue={code => void i18n.changeLanguage(code)}
+    />
   );
 };
 

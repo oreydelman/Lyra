@@ -28,13 +28,13 @@
     "retry": "Try again"
   },
   "connectedApps": {
-    "title": "Connected apps",
+    "title": "Connect AI",
     "description": "Want to ask Claude or another AI assistant about your spending? Create a token, paste it there, and it can read your data. Read-only, so it can never change anything.",
     "generateToken": "Generate token",
-    "loadError": "Couldn't load your connected apps.",
+    "loadError": "Couldn't load your AI connections.",
     "retry": "Try again",
     "empty": {
-      "title": "No connected apps yet",
+      "title": "No AI assistant connected yet",
       "body": "When you connect an AI app like Claude or generate a personal token, it will show up here."
     },
     "kind": {

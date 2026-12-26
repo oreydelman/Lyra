@@ -3,8 +3,6 @@ import { alpha } from '@mui/material/styles';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import { getMonogram } from '@/pages/Invitation/utils/nameUtils';
-
 const FALLBACK_COLOR = '#9ca3af';
 
 interface HouseholdContextCardProps {
@@ -31,23 +29,10 @@ const HouseholdContextCard = ({ name, color }: HouseholdContextCardProps) => {
       }}
     >
       <Box
-        sx={{
-          width: 36,
-          height: 36,
-          borderRadius: '10px',
-          backgroundColor: accent,
-          color: '#ffffff',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontWeight: 700,
-          fontSize: 16,
-          flexShrink: 0,
-        }}
-      >
-        {getMonogram(name)}
-      </Box>
-      <Column sx={{ minWidth: 0, flex: 1 }}>
+        aria-hidden
+        sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: accent, flexShrink: 0 }}
+      />
+      <Column sx={{ minWidth: 0, flex: 1, textAlign: 'start' }}>
         <Typography
           variant="body2"
           fontWeight={600}

@@ -17,6 +17,8 @@ export const useHasAnyTransaction = () => {
 
   return {
     hasAnyTransaction: total + recurringTemplates > 0,
+    // False while unknown, so a slow or failed count never hides someone's transactions.
+    hasNoTransactions: !!query.data && total + recurringTemplates === 0,
     isLoading: query.isLoading,
   };
 };

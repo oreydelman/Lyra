@@ -17,6 +17,11 @@ export interface IUser {
   picture?: string;
   role: UserRole;
   providers: Provider[];
+  // Email and password sign-in. The hash is never selected unless a query asks for it.
+  auth?: {
+    passwordHash?: string;
+    passwordSetAt?: Date;
+  };
   premium?: {
     isActive?: boolean;
     grantedAt?: Date;
@@ -71,6 +76,10 @@ const UserSchema = new Schema<IUser>(
       required: true,
     },
     providers: { type: [ProviderSchema], default: [] },
+    auth: {
+      passwordHash: { type: String, select: false },
+      passwordSetAt: { type: Date },
+    },
     // Fields are grouped by subject. Only values the code relies on have defaults.
     premium: {
       isActive: { type: Boolean },

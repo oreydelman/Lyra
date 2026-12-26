@@ -14,7 +14,7 @@ const StorageUsageContent = ({ usage }: StorageUsageContentProps) => {
 
   if (!usage) {
     return (
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" color="text.secondary" p={2}>
         {t('premium.settings.storageError')}
       </Typography>
     );
@@ -27,7 +27,7 @@ const StorageUsageContent = ({ usage }: StorageUsageContentProps) => {
   });
 
   return (
-    <Column spacing={0.75} py={1}>
+    <Column spacing={0.75} py={1.5} px={2}>
       <Typography>{t('premium.settings.storageLabel')}</Typography>
       <LinearProgress variant="determinate" value={usedPercent} aria-label={usedLabel} />
       <Typography variant="body2" color="text.secondary">

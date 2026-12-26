@@ -16,3 +16,8 @@ video/
 
 # Cloudflare Worker local state
 .wrangler/
+
+# test output
+coverage/
+test-results/
+playwright-report/

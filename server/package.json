@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:auth": "vitest run tests/auth",
+    "test:auth": "vitest run --config vitest.auth.config.ts",
+    "test:auth:coverage": "vitest run --config vitest.auth.config.ts --coverage",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:integration:utc": "cross-env TZ=UTC vitest run --config vitest.integration.config.ts",
     "test:money:utc": "cross-env TZ=UTC vitest run tests/money",
@@ -30,7 +31,8 @@
     "stats:adoption": "ts-node scripts/adoption-stats.ts",
     "verify:catalog": "ts-node scripts/verify-catalog.ts",
     "seed:bill-alerts": "ts-node scripts/seed-bill-alerts.ts",
-    "sweep:attachments": "ts-node scripts/sweep-orphan-attachments.ts"
+    "sweep:attachments": "ts-node scripts/sweep-orphan-attachments.ts",
+    "email:examples": "cross-env ENV_FILE=.env.claude ts-node --transpile-only scripts/send-example-emails.ts"
   },
   "keywords": [],
   "author": "",
@@ -41,6 +43,7 @@
     "@lyra/shared": "*",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "archiver": "7.0.1",
+    "argon2": "^0.45.3",
     "cors": "^2.8.5",
     "dayjs": "^1.11.18",
     "dotenv": "^17.2.2",
@@ -72,6 +75,7 @@
     "@types/supertest": "7.2.1",
     "@typescript-eslint/eslint-plugin": "7.18.0",
     "@typescript-eslint/parser": "7.18.0",
+    "@vitest/coverage-v8": "5.0.5",
     "adm-zip": "0.5.17",
     "cross-env": "7.0.3",
     "eslint": "^8.57.1",

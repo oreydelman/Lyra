@@ -1,63 +1,58 @@
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { Box, Button } from '@mui/material';
-import Typography from '@mui/material/Typography';
-import { Column, ResponsiveRow } from '@oreydelman/myui/layout';
+import { IconFrame } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
+import SettingsGroup from '@/components/features/users/SettingsModal/SettingsGroup';
+import SettingsRow from '@/components/features/users/SettingsModal/SettingsRow';
+import UserDeletionDialog, {
+  DeletionFeedbackPayload,
+} from '@/components/features/users/UserDeletionDialog';
+import { API_ROUTES } from '@/constants/Routes';
+import { useOpen } from '@/hooks/common/useOpen';
+import { useApiMutation } from '@/hooks/useApiMutation';
+import { useAuth } from '@/providers/AuthProvider';
+import { useSnackbar } from '@/providers/SnackbarProvider';
 
-interface DangerZoneProps {
-  openDeletionDialog: () => void;
-}
-
-const DangerZone = ({ openDeletionDialog }: DangerZoneProps) => {
+const DangerZone = () => {
   const { t } = useTranslation('user');
+  const { user, logout } = useAuth();
+  const { alertSuccess, alertError } = useSnackbar();
+  const [isDeletionDialogOpen, openDeletionDialog, closeDeletionDialog] = useOpen();
+
+  const deleteUser = useApiMutation<void, { feedback: DeletionFeedbackPayload }>({
+    method: 'delete',
+    url: `${API_ROUTES.USERS}/${user?._id}`,
+    options: {
+      onError: () => {
+        alertError(t('deleteDialog.error'));
+      },
+    },
+  });
+
+  const completeDeletion = () => {
+    alertSuccess(t('deleteDialog.success'));
+    logout();
+  };
 
   return (
-    <Column spacing={1.5}>
-      <Typography
-        variant="subtitle2"
-        fontWeight={600}
-        color="error.main"
-        textTransform="uppercase"
-        fontSize="0.7rem"
-        letterSpacing={0.8}
-      >
-        {t('settingsModal.dangerZone')}
-      </Typography>
-      <Box
-        sx={{
-          border: '1px solid',
-          borderColor: 'error.main',
-          borderRadius: 2,
-          p: 2,
-        }}
-      >
-        <ResponsiveRow
-          alignItems={{ xs: 'flex-start', sm: 'center' }}
-          justifyContent="space-between"
-          spacing={2}
-        >
-          <Column spacing={0.5}>
-            <Typography variant="body2" fontWeight={600}>
-              {t('settingsModal.deleteAccount')}
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              {t('deleteDialog.description')}
-            </Typography>
-          </Column>
-          <Button
-            variant="outlined"
-            color="error"
-            size="small"
-            startIcon={<DeleteOutlineIcon />}
-            onClick={openDeletionDialog}
-            sx={{ flexShrink: 0, alignSelf: 'center' }}
-          >
-            {t('settingsModal.deleteAccount')}
-          </Button>
-        </ResponsiveRow>
-      </Box>
-    </Column>
+    <SettingsGroup title={t('settingsModal.dangerZone')}>
+      <SettingsRow
+        icon={<IconFrame icon={DeleteOutlineIcon} color="error" />}
+        label={t('settingsModal.deleteAccount')}
+        onClick={openDeletionDialog}
+        isDestructive
+      />
+      {isDeletionDialogOpen && (
+        <UserDeletionDialog
+          isOpen={isDeletionDialogOpen}
+          closeDialog={closeDeletionDialog}
+          onConfirm={feedback => deleteUser.mutate({ feedback })}
+          isDeletionError={deleteUser.isError}
+          isDeletionSuccess={deleteUser.isSuccess}
+          onDeletionComplete={completeDeletion}
+        />
+      )}
+    </SettingsGroup>
   );
 };
 

@@ -1,47 +1,67 @@
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { Box, Card, CardContent, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { Button } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
-import { CredentialResponse, GoogleLogin } from '@react-oauth/google';
-import { Trans, useTranslation } from 'react-i18next';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { CredentialResponse } from '@react-oauth/google';
+import { useState } from 'react';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
-import login from '@/assets/login.webp';
-import loginMobile from '@/assets/loginMobile.webp';
-import LanguageSelect from '@/components/shared/ui/LanguageSelect';
+import { SignedInDto } from '@/api/passwordAuth';
 import { ROUTES } from '@/constants/Routes';
-import InAppBrowserNotice from '@/pages/Login/InAppBrowserNotice';
-import LyraIcon from '@/pages/Login/LyraIcon';
+import EmailAuthFlow from '@/pages/Login/email/EmailAuthFlow';
+import { EMAIL_FLOW_STEPS, EmailFlowStep, EMPTY_FLOW_STATE } from '@/pages/Login/email/types';
+import AuthStartScreen from '@/pages/Login/start/AuthStartScreen';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSnackbar } from '@/providers/SnackbarProvider';
-import { isInAppBrowser } from '@/utils/device';
+import { isSafeInternalPath } from '@/utils/authUrls';
 
-const isSafeInternalPath = (path: string | null): path is string =>
-  !!path && path.startsWith('/') && !path.startsWith('//') && !path.includes('://');
+const SIGNUP_STEPS: EmailFlowStep[] = ['signup', 'verify', 'existing'];
 
+const readFlowStep = (value: string | null): EmailFlowStep | null =>
+  EMAIL_FLOW_STEPS.includes(value as EmailFlowStep) ? (value as EmailFlowStep) : null;
+
+// Serves both /signup and /login. It stays mounted between them, so what was typed comes along.
 const LoginPage = () => {
-  const { t, i18n } = useTranslation('login');
-  const isRtl = i18n.language === 'he';
-  const { user, loginWithGoogle } = useAuth();
+  const { user, loginWithGoogle, startSession } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
   const { alertError } = useSnackbar();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const inAppBrowser = isInAppBrowser();
+  const [flowState, setFlowState] = useState(EMPTY_FLOW_STATE);
 
+  const mode = pathname === ROUTES.SIGNUP_URL ? 'signup' : 'signin';
   const nextParam = searchParams.get('next');
   const postLoginTarget = isSafeInternalPath(nextParam) ? nextParam : ROUTES.OVERVIEW_URL;
+  const flowStep = readFlowStep(searchParams.get('flow'));
 
-  const handleSuccess = async (credentialResponse: CredentialResponse) => {
-    if (credentialResponse.credential) {
-      try {
-        await loginWithGoogle(credentialResponse.credential);
-        navigate(postLoginTarget);
-      } catch (err) {
-        console.error('Google login failed:', err);
-      }
+  // Each step is a history entry, so the phone's back button walks back through the flow.
+  const openScreen = (path: string, step: EmailFlowStep | null) => {
+    const params = new URLSearchParams(searchParams);
+
+    if (step) {
+      params.set('flow', step);
+    } else {
+      params.delete('flow');
+    }
+
+    navigate({ pathname: path, search: params.toString() });
+  };
+
+  const goToFlowStep = (step: EmailFlowStep) => {
+    openScreen(SIGNUP_STEPS.includes(step) ? ROUTES.SIGNUP_URL : ROUTES.LOGIN_URL, step);
+  };
+
+  const finishEmailSignIn = (session: SignedInDto) => {
+    startSession(session);
+    navigate(postLoginTarget, { replace: true });
+  };
+
+  const finishGoogleSignIn = async ({ credential }: CredentialResponse) => {
+    if (!credential) {
+      return;
+    }
+
+    try {
+      await loginWithGoogle(credential);
+      navigate(postLoginTarget);
+    } catch (err) {
+      console.error('Google login failed:', err);
     }
   };
 
@@ -49,164 +69,30 @@ const LoginPage = () => {
     return <Navigate to={postLoginTarget} replace />;
   }
 
+  if (flowStep) {
+    return (
+      <EmailAuthFlow
+        step={flowStep}
+        state={flowState}
+        setState={setFlowState}
+        goTo={goToFlowStep}
+        exitToStart={() => openScreen(pathname, null)}
+        onSignedIn={finishEmailSignIn}
+      />
+    );
+  }
+
   return (
-    <Box
-      display="flex"
-      justifyContent="center"
-      alignItems={{ xs: 'flex-start', md: 'center' }}
-      paddingTop={{ xs: '25vh', md: 0 }}
-      height="100%"
-      sx={{
-        backgroundImage: {
-          xs: `url(${loginMobile})`,
-          md: `url(${login})`,
-        },
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-      }}
-    >
-      <Box
-        sx={{
-          position: 'absolute',
-          top: { xs: 16, md: 24 },
-          right: { xs: 16, md: 24 },
-          left: 'auto',
-          zIndex: 10,
-        }}
-      >
-        <LanguageSelect />
-      </Box>
-      <Button
-        onClick={() => navigate(ROUTES.HOME_URL)}
-        startIcon={isRtl ? <ArrowForwardIcon /> : <ArrowBackIcon />}
-        sx={{
-          position: 'absolute',
-          top: 12,
-          left: 12,
-          color: 'rgba(255,255,255,0.8)',
-          backdropFilter: 'blur(8px)',
-          borderRadius: '100px',
-          px: 2,
-          '&:hover': {
-            backgroundColor: 'rgba(255,255,255,0.12)',
-            color: '#fff',
-          },
-        }}
-      >
-        {t('backToHome')}
-      </Button>
-      <Card
-        sx={{
-          width: isMobile ? '88%' : '100%',
-          maxWidth: '420px',
-          height: 'auto',
-          textAlign: 'center',
-          borderRadius: 6,
-          boxShadow: '0px 20px 60px rgba(0,0,0,0.6)',
-          background: 'rgba(17, 25, 40, 0.75)',
-          backdropFilter: 'blur(16px) saturate(180%)',
-          border: '1px solid rgba(255, 255, 255, 0.125)',
-        }}
-      >
-        <CardContent sx={{ py: isMobile ? 3 : 5, height: '100%' }}>
-          <Column height="100%" justifyContent="space-between" spacing={isMobile ? 2 : 3}>
-            <Column spacing={isMobile ? 0.5 : 1} alignItems={'center'}>
-              <LyraIcon size={isMobile ? 56 : 80} />
-              <Typography
-                variant={isMobile ? 'h6' : 'h4'}
-                fontWeight={700}
-                sx={{
-                  background: 'linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%)',
-                  backgroundClip: 'text',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                {t('title')}
-              </Typography>
-              <Typography
-                variant="body1"
-                sx={{
-                  color: 'rgba(255, 255, 255, 0.7)',
-                  fontSize: isMobile ? '0.95rem' : '1.1rem',
-                  fontWeight: 400,
-                }}
-              >
-                {t('subtitle')}
-              </Typography>
-            </Column>
-            <Column spacing={2}>
-              {inAppBrowser ? (
-                <InAppBrowserNotice />
-              ) : (
-                <Box
-                  display="flex"
-                  justifyContent="center"
-                  sx={{
-                    '& button': {
-                      transition: 'all 0.2s ease',
-                      '&:hover': {
-                        transform: 'scale(1.05)',
-                        boxShadow: '0 8px 24px rgba(66, 133, 244, 0.3)',
-                      },
-                    },
-                  }}
-                >
-                  <GoogleLogin
-                    onSuccess={handleSuccess}
-                    onError={() => alertError('Google login failed')}
-                    shape="pill"
-                    useOneTap={false}
-                    ux_mode="popup"
-                    width="200px"
-                  />
-                </Box>
-              )}
-              {!inAppBrowser && (
-                <Typography
-                  variant="caption"
-                  sx={{
-                    display: 'block',
-                    color: 'rgba(255, 255, 255, 0.4)',
-                    fontSize: '0.75rem',
-                    mt: 0.5,
-                  }}
-                >
-                  <Trans
-                    i18nKey="legal_acceptance"
-                    t={t}
-                    components={{
-                      1: (
-                        <a
-                          href={ROUTES.TERMS_OF_SERVICE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: 'inherit', textDecoration: 'underline' }}
-                        >
-                          Terms
-                        </a>
-                      ),
-                      2: (
-                        <a
-                          href={ROUTES.PRIVACY_POLICY_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: 'inherit', textDecoration: 'underline' }}
-                        >
-                          Privacy
-                        </a>
-                      ),
-                    }}
-                  />
-                </Typography>
-              )}
-            </Column>
-          </Column>
-        </CardContent>
-      </Card>
-    </Box>
+    <AuthStartScreen
+      mode={mode}
+      onGoogleCredential={finishGoogleSignIn}
+      onGoogleError={() => alertError('Google login failed')}
+      onContinueWithEmail={() => goToFlowStep(mode)}
+      onSwitchMode={() =>
+        openScreen(mode === 'signup' ? ROUTES.LOGIN_URL : ROUTES.SIGNUP_URL, null)
+      }
+      onLeave={() => navigate(ROUTES.HOME_URL)}
+    />
   );
 };
 

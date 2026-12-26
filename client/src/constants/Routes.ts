@@ -1,6 +1,8 @@
 export const ROUTES = {
   HOME_URL: '/',
   LOGIN_URL: '/login',
+  SIGNUP_URL: '/signup',
+  SETTINGS_URL: '/settings',
   TERMS_OF_SERVICE_URL: '/terms-of-service',
   PRIVACY_POLICY_URL: '/privacy-policy',
   ACCESSIBILITY_URL: '/accessibility',
@@ -45,6 +47,14 @@ export const API_ROUTES = {
     ACCEPT_TERMS: '/api/auth/accept-terms',
     ME: '/api/auth/me',
     DEV_LOGIN: '/api/auth/dev-login',
+    SIGNUP: '/api/auth/signup',
+    SIGNUP_VERIFY: '/api/auth/signup/verify',
+    SIGNUP_LINK: '/api/auth/signup/link',
+    PASSWORD_LOGIN: '/api/auth/login',
+    PASSWORD_FORGOT: '/api/auth/password/forgot',
+    PASSWORD_RESET: '/api/auth/password/reset',
+    PASSWORD_SET: '/api/auth/password/set',
+    PASSWORD_SET_CODE: '/api/auth/password/set/code',
   },
 
   FEEDBACK: '/api/feedback',
@@ -68,7 +78,8 @@ export const API_ROUTES = {
   RECURRING_TEMPLATE_BY_ID: (id: string) => `/api/recurring-templates/${id}`,
   RECURRING_TEMPLATES_WITH_TRANSACTIONS: '/api/recurring-templates/with-transactions',
   RECURRING_TEMPLATES_SPLIT: (id: string) => `/api/recurring-templates/${id}/split`,
-  RECURRING_TEMPLATES_DEACTIVATE_FROM: (id: string) => `/api/recurring-templates/${id}/deactivate-from`,
+  RECURRING_TEMPLATES_DEACTIVATE_FROM: (id: string) =>
+    `/api/recurring-templates/${id}/deactivate-from`,
   RECURRING_TEMPLATES_MATERIALIZE: (id: string) => `/api/recurring-templates/${id}/materialize`,
   RECURRING_TEMPLATES_SKIP: (id: string) => `/api/recurring-templates/${id}/skip`,
   PENDING_BILLS: '/api/bills/pending',
@@ -121,7 +132,8 @@ export const API_ROUTES = {
   GOAL_GHOSTS: (month: string) => `/api/goals/ghosts?month=${month}`,
 
   INVESTMENTS: {
-    INSTRUMENT_SEARCH: (query: string) => `/api/investments/instruments/search?q=${encodeURIComponent(query)}`,
+    INSTRUMENT_SEARCH: (query: string) =>
+      `/api/investments/instruments/search?q=${encodeURIComponent(query)}`,
     PURCHASES: '/api/investments/purchases',
     PURCHASE_TRENDS: '/api/investments/purchases/trends',
     PURCHASE_BY_ID: (id: string) => `/api/investments/purchases/${id}`,
@@ -181,13 +193,12 @@ export const API_ROUTES = {
     TOKEN: '/api/shortcut/token',
     STATUS: '/api/shortcut/status',
     REVOKE: '/api/shortcut/revoke',
-    MACRO: '/api/shortcut/macro',
     CONNECTION: '/api/shortcut/connection',
-    ANDROID_TOKEN: '/api/shortcut/android/token',
   },
 
   MCP: {
-    OAUTH_REQUEST: (requestId: string) => `/api/mcp/oauth/requests/${encodeURIComponent(requestId)}`,
+    OAUTH_REQUEST: (requestId: string) =>
+      `/api/mcp/oauth/requests/${encodeURIComponent(requestId)}`,
     OAUTH_APPROVE: (requestId: string) =>
       `/api/mcp/oauth/requests/${encodeURIComponent(requestId)}/approve`,
     OAUTH_DENY: (requestId: string) =>
@@ -221,8 +232,7 @@ export const API_ROUTES = {
 
   WORKSPACES: '/api/workspaces',
   WORKSPACE_BY_ID: (workspaceId: string) => `/api/workspaces/${workspaceId}`,
-  WORKSPACE_INVITATIONS: (workspaceId: string) =>
-    `/api/workspaces/${workspaceId}/invitations`,
+  WORKSPACE_INVITATIONS: (workspaceId: string) => `/api/workspaces/${workspaceId}/invitations`,
   WORKSPACE_INVITATION_BY_ID: (workspaceId: string, invitationId: string) =>
     `/api/workspaces/${workspaceId}/invitations/${invitationId}`,
   WORKSPACE_LEAVE: (workspaceId: string) => `/api/workspaces/${workspaceId}/leave`,

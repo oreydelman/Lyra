@@ -31,6 +31,10 @@
     "subtitle": "Start by adding your first one",
     "chart": "Add some to see your income & expenses graph"
   },
+  "monthEmpty": {
+    "title": "No transactions in {{month}}",
+    "subtitle": "Add one, or move to another month"
+  },
   "getStartedEmpty": {
     "title": "Let's start tracking your money",
     "manual": {
@@ -128,9 +132,10 @@
     "createAndAddAnother": "Create & add another"
   },
   "dataTransfer": {
-    "title": "Data Transfer",
-    "import": "Import from Excel",
-    "export": "Export to Excel"
+    "title": "Import and export",
+    "import": "Import a bank file",
+    "export": "Export to Excel",
+    "nothingToExport": "No transactions this month"
   },
   "importWizard": {
     "pageTitle": "Import Transactions",
@@ -147,32 +152,26 @@
       "confirm": "Import"
     },
     "upload": {
-      "dropzone": "Drag & drop your bank export here",
-      "dropzoneMobile": "Choose a file to import",
-      "dropzoneActive": "Drop it!",
-      "dropzoneSub": "Supports xlsx and csv files, up to 5 MB",
-      "dropzonePrivacy": "The file is parsed on the server for import only. Only transactions you confirm are saved.",
-      "browse": "Browse file",
-      "browseChange": "Change file",
-      "fileReady": "File ready",
-      "fileReadySize": "{{size}} KB",
-      "previewTitle": "Preview",
+      "dropzone": "Drag your file here",
+      "dropzoneActive": "Drop it here",
+      "dropzonePrivacy": "Your file isn't saved, only the transactions you approve.",
+      "browse": "Choose a file",
       "rowCount": "{{count}} transactions found",
       "dateRange": "Date range: {{from}} – {{to}}",
       "dateRangeLabel": "Date range",
-      "sampleRows": "Sample rows",
-      "warnings": "Warnings",
       "col.date": "Date",
       "col.name": "Description",
       "col.amount": "Amount",
-      "error.unsupported": "Unsupported file type. Please upload an xlsx or csv file.",
-      "error.noData": "No transaction data found in this file.",
-      "error.parse": "Could not parse the file. Make sure it's a valid bank export.",
-      "error.unsupportedFormat": "Unsupported file format. Lyra supports credit-card statements (date + amount) and bank statements (date + debit/credit columns).",
-      "error.mixedFormats": "This file mixes credit-card and bank-statement sheets. Please upload one format at a time.",
-      "error.generic": "Something went wrong. Please try again.",
       "detectedFormatCreditCard": "Identified as credit-card statement",
-      "detectedFormatBankStatement": "Identified as bank statement"
+      "detectedFormatBankStatement": "Identified as bank statement",
+      "browseAnother": "Choose another file",
+      "reading": "Reading your file",
+      "replace": "Replace",
+      "rowCount_one": "{{count}} transaction found",
+      "banks": "Cal · Max · Isracard · American Express · Discount · Leumi",
+      "otherBankLink": "Another bank?",
+      "otherBankText": "You can try. The file needs columns for date, description and amount.",
+      "supportLink": "Still not working? Write to us"
     },
     "settings": {
       "account": "Account",
@@ -251,6 +250,74 @@
         "failedCount": "{{count}} failed",
         "goToTransactions": "View Transactions",
         "importAnother": "Import another file"
+      }
+    },
+    "problem": {
+      "pdf": {
+        "title": "Lyra can't read PDF files yet",
+        "tip": "Look for an Excel export on your bank or card company's site, then choose the xlsx or csv file here."
+      },
+      "oldExcel": {
+        "title": "An xls file is an old Excel format",
+        "tip": "Open it in Excel or Google Sheets, save it as xlsx, then choose the new file."
+      },
+      "wrongType": {
+        "title": "This file type isn't supported",
+        "tip": "You can import xlsx and csv files."
+      },
+      "tooBig": {
+        "title": "The file is too big",
+        "tip": "The limit is 5 MB. Export a shorter date range and try again."
+      },
+      "noRows": {
+        "title": "We found no transactions in this file",
+        "tip": "Check that the file has dates and amounts, and that the period you picked had transactions."
+      },
+      "unreadable": {
+        "title": "We couldn't open the file",
+        "tip": "It may be damaged or locked with a password. Open it in Excel, save an xlsx copy without a password, and try again."
+      },
+      "unknownColumns": {
+        "title": "We didn't recognize the columns in this file",
+        "tip": "The file needs a header row: date and amount for a credit card, or date, debit and credit for a bank account. If you edited the file, try the original."
+      },
+      "mixedFormats": {
+        "title": "This file has both a credit card and a bank account",
+        "tip": "Save each one as its own file and import them one after the other."
+      },
+      "noConnection": {
+        "title": "We couldn't reach the server",
+        "tip": "Check your internet connection and choose the file again."
+      },
+      "unexpected": {
+        "title": "Something went wrong",
+        "tip": "Choose the file again in a minute."
+      },
+      "notSaved": {
+        "title": "Your transactions weren't saved",
+        "tip": "Try again in a minute. If it happens again, go back and pick the account again, or import a shorter date range."
+      },
+      "saveUnconfirmed": {
+        "title": "We couldn't confirm that your transactions were saved",
+        "tip": "Before you try again, check the Transactions page to see if they're already there, so they don't show up twice."
+      },
+      "partlySaved": {
+        "title": "Some transactions weren't saved",
+        "tip": "Import the same file again. Lyra marks what's already saved, so you can add only what's missing."
+      }
+    },
+    "support": {
+      "title": "Still not working? Write to us",
+      "subject": "Importing a file to Lyra didn't work",
+      "writeEmail": "Write an email",
+      "addressLabel": "Or copy the address",
+      "file": {
+        "text": "Tell us which bank or card company the file is from and what its columns are called. Send only the header row, with no transactions, account numbers or personal details. We'll look into it as soon as we can.",
+        "body": "Hi,\n\nI tried to import a file to Lyra and it didn't work.\n\nBank or card company: \nColumn names in the file (headers only, no transactions or personal details): \n\nThe message I saw: {{problem}}"
+      },
+      "general": {
+        "text": "Tell us which bank or card company the file is from and what happened. There's no need to send the file or your transactions. We'll look into it as soon as we can.",
+        "body": "Hi,\n\nI tried to import a file to Lyra and it didn't work.\n\nBank or card company: \nWhat happened: \n\nThe message I saw: {{problem}}"
       }
     }
   },

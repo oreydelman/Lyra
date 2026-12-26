@@ -1,8 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { authPasswordSchema } from '@lyra/shared';
-import { Typography } from '@mui/material';
 import { TextInput } from '@oreydelman/myui/inputs';
-import { Column } from '@oreydelman/myui/layout';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -10,16 +8,18 @@ import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
 import { requestPasswordReset, resetPassword } from '@/api/passwordAuth';
-import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
+import CodeErrorLine from '@/components/features/auth/CodeErrorLine';
 import CodeInput, { CODE_LENGTH } from '@/components/features/auth/CodeInput';
 import PasswordRuleHint from '@/components/features/auth/PasswordRuleHint';
 import ResendCodeLine from '@/components/features/auth/ResendCodeLine';
 import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
+import { isWrongCodeError } from '@/utils/isWrongCodeError';
 
 import AuthFlowLayout from './AuthFlowLayout';
 import PrimaryActionButton from './PrimaryActionButton';
+import SentToEmail from './SentToEmail';
 import { EmailFlowActions } from './types';
 import { applyFieldErrors } from './useFieldErrors';
 
@@ -77,21 +77,7 @@ const ResetPasswordStep = ({ state, update, goTo, finishSignIn }: EmailFlowActio
   return (
     <AuthFlowLayout
       title={t('reset.title')}
-      subtitle={
-        <Column component="span" spacing={0.5}>
-          <span>{t('reset.sentIfExists')}</span>
-          <Typography
-            component="span"
-            fontWeight={700}
-            color="text.primary"
-            dir="ltr"
-            // Read left to right, but placed where the line above it starts.
-            sx={{ overflowWrap: 'anywhere', alignSelf: 'flex-start' }}
-          >
-            {state.email}
-          </Typography>
-        </Column>
-      }
+      subtitle={<SentToEmail lead={t('reset.sentIfExists')} email={state.email} />}
       onBack={() => goTo('forgot')}
       footer={
         <PrimaryActionButton
@@ -107,11 +93,11 @@ const ResetPasswordStep = ({ state, update, goTo, finishSignIn }: EmailFlowActio
       <CodeInput
         value={state.code}
         onChange={code => update({ code })}
-        hasError={!!error}
+        hasError={isWrongCodeError(error)}
         isAccepted={isAccepted}
         autoFocus
       />
-      <AuthErrorAlert error={error} />
+      <CodeErrorLine error={error} />
       <ResendCodeLine
         resendAt={state.resendAt}
         onResend={() => resend.mutate()}

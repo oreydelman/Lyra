@@ -36,12 +36,10 @@
   "verify": {
     "title": "Check your email",
     "sentTo": "We sent a 6-digit code to",
-    "changeEmail": "Change email",
-    "validFor": "The code is valid for 10 minutes",
-    "notArrived": "Didn't get it? Check spam, or resend in {{time}}",
-    "resend": "Didn't get it? Check spam, or",
-    "resendLink": "send again",
-    "autoCheck": "The code is checked as soon as you enter the sixth digit",
+    "changeEmail": "Change",
+    "validFor": "The code is valid for 10 minutes. Didn't get it? Check spam.",
+    "resendIn": "You can send again in {{time}}",
+    "resendLink": "Send a new code",
     "submit": "Confirm",
     "codeLabel": "Digit {{index}} of 6"
   },

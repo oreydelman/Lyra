@@ -1,4 +1,5 @@
 import { Link, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import { useCountdown } from '@/hooks/common/useCountdown';
@@ -14,27 +15,28 @@ const ResendCodeLine = ({ resendAt, onResend, isPending }: ResendCodeLineProps) 
   const { t } = useTranslation('login');
   const secondsLeft = useCountdown(resendAt);
 
-  if (secondsLeft > 0) {
-    return (
-      <Typography variant="body2" color="text.secondary" textAlign="center" aria-live="polite">
-        {t('verify.notArrived', { time: formatWait(secondsLeft) })}
-      </Typography>
-    );
-  }
-
   return (
-    <Typography variant="body2" color="text.secondary" textAlign="center">
-      {t('verify.resend')}{' '}
-      <Link
-        component="button"
-        type="button"
-        onClick={onResend}
-        disabled={isPending}
-        sx={{ verticalAlign: 'baseline' }}
-      >
-        {t('verify.resendLink')}
-      </Link>
-    </Typography>
+    <Column spacing={0.5}>
+      <Typography variant="body2" color="text.secondary">
+        {t('verify.validFor')}
+      </Typography>
+      {/* The countdown and the link share one line box, so nothing moves when they swap. */}
+      <Typography variant="body2" color="text.secondary" aria-live="polite">
+        {secondsLeft > 0 ? (
+          t('verify.resendIn', { time: formatWait(secondsLeft) })
+        ) : (
+          <Link
+            component="button"
+            type="button"
+            onClick={onResend}
+            disabled={isPending}
+            sx={{ font: 'inherit', fontWeight: 700, verticalAlign: 'baseline' }}
+          >
+            {t('verify.resendLink')}
+          </Link>
+        )}
+      </Typography>
+    </Column>
   );
 };
 

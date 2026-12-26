@@ -72,13 +72,14 @@ const SignupStep = ({ state, update, goTo, exitToStart }: EmailFlowActions) => {
       onBack={exitToStart}
       footer={
         <>
-          <Typography variant="caption" color="text.secondary" textAlign="center">
+          <Typography variant="caption" color="text.secondary">
             {t('signup.codeNote')}
           </Typography>
           <PrimaryActionButton type="submit" form={FORM_ID} isPending={signup.isPending}>
             {error?.code === 'EMAIL_SEND_FAILED' ? t('errors.retry') : t('signup.submit')}
           </PrimaryActionButton>
           <AuthSwitchLine
+            align="start"
             prompt={t('signup.haveAccount')}
             linkLabel={t('signup.signIn')}
             onSwitch={() => goTo('signin')}

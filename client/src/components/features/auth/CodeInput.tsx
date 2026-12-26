@@ -96,7 +96,7 @@ const CodeInput = ({
       spacing={1}
       // Margin spacing is mirrored in Hebrew, while this row stays left to right.
       useFlexGap
-      justifyContent="center"
+      width="100%"
       dir="ltr"
       onPaste={pasteCode}
       role="group"

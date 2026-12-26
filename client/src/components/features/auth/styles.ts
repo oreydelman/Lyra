@@ -27,7 +27,8 @@ export const getCodeBoxStyle = (
   hasError: boolean,
   isAccepted: boolean
 ): SxProps<Theme> => ({
-  width: { xs: 44, sm: 52 },
+  flex: 1,
+  minWidth: 0,
   height: { xs: 52, sm: 56 },
   '& input': {
     textAlign: 'center',

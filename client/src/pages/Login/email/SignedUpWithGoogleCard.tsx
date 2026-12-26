@@ -12,7 +12,6 @@ const SignedUpWithGoogleCard = ({ onSignInWithGoogle }: { onSignInWithGoogle: ()
     <Row
       spacing={1.5}
       alignItems="center"
-      justifyContent="center"
       sx={{ border: 1, borderColor: 'divider', borderRadius: 3, py: 1.75, px: 2 }}
     >
       <GoogleGlyph size={20} />

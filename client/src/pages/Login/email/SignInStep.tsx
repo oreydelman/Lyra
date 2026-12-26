@@ -68,6 +68,7 @@ const SignInStep = ({ state, update, goTo, exitToStart, finishSignIn }: EmailFlo
             {error?.code === 'NETWORK' ? t('errors.retry') : t('signin.submit')}
           </PrimaryActionButton>
           <AuthSwitchLine
+            align="start"
             prompt={t('signin.noAccount')}
             linkLabel={t('signin.signUp')}
             onSwitch={() => goTo('signup')}

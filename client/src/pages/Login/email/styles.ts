@@ -20,8 +20,10 @@ export const getFlowScrollStyle: SxProps<Theme> = {
 
 export const getFlowFooterStyle: SxProps<Theme> = {
   flexShrink: 0,
-  borderTop: { xs: 1, md: 0 },
-  borderColor: 'divider',
+  // The `borderTop` shorthand would reset the colour inside its breakpoint.
+  borderTopStyle: 'solid',
+  borderTopWidth: { xs: 1, md: 0 },
+  borderTopColor: 'divider',
   bgcolor: 'background.default',
   pl: { xs: 3, sm: 4 },
   pr: { xs: 3, sm: 4 },

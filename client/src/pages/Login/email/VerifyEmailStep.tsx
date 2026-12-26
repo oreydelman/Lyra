@@ -1,19 +1,18 @@
-import MailOutlineIcon from '@mui/icons-material/MailOutline';
-import { Avatar, Link, Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { startSignup, verifySignup } from '@/api/passwordAuth';
-import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
+import CodeErrorLine from '@/components/features/auth/CodeErrorLine';
 import CodeInput, { CODE_LENGTH } from '@/components/features/auth/CodeInput';
 import ResendCodeLine from '@/components/features/auth/ResendCodeLine';
 import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
+import { isWrongCodeError } from '@/utils/isWrongCodeError';
 
 import AuthFlowLayout from './AuthFlowLayout';
 import PrimaryActionButton from './PrimaryActionButton';
+import SentToEmail from './SentToEmail';
 import { EmailFlowActions } from './types';
 
 const VerifyEmailStep = ({ state, update, goTo, finishSignIn }: EmailFlowActions) => {
@@ -73,70 +72,34 @@ const VerifyEmailStep = ({ state, update, goTo, finishSignIn }: EmailFlowActions
     <AuthFlowLayout
       title={t('verify.title')}
       onBack={() => goTo('signup')}
-      header={
-        <Avatar
-          sx={{
-            width: 64,
-            height: 64,
-            bgcolor: 'action.hover',
-            color: 'primary.main',
-            alignSelf: 'center',
-          }}
-        >
-          <MailOutlineIcon />
-        </Avatar>
-      }
       subtitle={
-        <Column component="span" spacing={0.5}>
-          <span>{t('verify.sentTo')}</span>
-          <Typography
-            component="span"
-            fontWeight={700}
-            color="text.primary"
-            dir="ltr"
-            // Read left to right, but placed where the line above it starts.
-            sx={{ overflowWrap: 'anywhere', alignSelf: 'flex-start' }}
-          >
-            {state.email}
-          </Typography>
-        </Column>
+        <SentToEmail
+          lead={t('verify.sentTo')}
+          email={state.email}
+          changeLabel={t('verify.changeEmail')}
+          onChangeEmail={() => goTo('signup')}
+        />
       }
       footer={
-        <>
-          <Typography variant="caption" color="text.secondary" textAlign="center">
-            {t('verify.autoCheck')}
-          </Typography>
-          <PrimaryActionButton
-            onClick={() => submitCode(state.code)}
-            isPending={verify.isPending}
-            disabled={state.code.length !== CODE_LENGTH}
-          >
-            {t('verify.submit')}
-          </PrimaryActionButton>
-        </>
+        <PrimaryActionButton
+          onClick={() => submitCode(state.code)}
+          isPending={verify.isPending}
+          disabled={state.code.length !== CODE_LENGTH}
+        >
+          {t('verify.submit')}
+        </PrimaryActionButton>
       }
     >
-      <Link
-        component="button"
-        type="button"
-        onClick={() => goTo('signup')}
-        sx={{ alignSelf: 'center' }}
-      >
-        {t('verify.changeEmail')}
-      </Link>
       <CodeInput
         value={state.code}
         onChange={changeCode}
         onComplete={submitCode}
-        hasError={!!error}
+        hasError={isWrongCodeError(error)}
         disabled={verify.isPending}
         isAccepted={isAccepted}
         autoFocus
       />
-      <AuthErrorAlert error={error} />
-      <Typography variant="body2" color="text.secondary" textAlign="center">
-        {t('verify.validFor')}
-      </Typography>
+      <CodeErrorLine error={error} />
       <ResendCodeLine
         resendAt={state.resendAt}
         onResend={() => resend.mutate()}

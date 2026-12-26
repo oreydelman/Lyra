@@ -109,7 +109,7 @@ describe('verify email screen', () => {
     expect(screen.getByText(EMAIL)).toBeInTheDocument();
     expect(
       screen.getByText(text =>
-        ['1:00', '0:59'].some(time => text === t('login:verify.notArrived', { time }))
+        ['1:00', '0:59'].some(time => text === t('login:verify.resendIn', { time }))
       )
     ).toBeInTheDocument();
 

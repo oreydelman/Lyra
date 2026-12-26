@@ -43,7 +43,11 @@ const AuthFlowLayout = ({
         <ScrollableColumn sx={getFlowScrollStyle}>
           <Column spacing={2.5} sx={{ width: '100%', maxWidth: 420, mx: 'auto' }}>
             {onBack && (
-              <IconButton onClick={onBack} aria-label={t('back')} sx={{ alignSelf: 'flex-start' }}>
+              <IconButton
+                onClick={onBack}
+                aria-label={t('back')}
+                sx={{ alignSelf: 'flex-start', marginInlineStart: '-8px' }}
+              >
                 {isRtl ? <ArrowForwardIcon /> : <ArrowBackIcon />}
               </IconButton>
             )}

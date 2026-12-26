@@ -3,6 +3,7 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import McpFilesCheckbox from '@/components/features/mcp/McpFilesCheckbox';
 import LyraIcon from '@/pages/Login/LyraIcon';
 import McpConsentNotice from '@/pages/McpConsent/McpConsentNotice';
 import McpScopeList from '@/pages/McpConsent/McpScopeList';
@@ -24,13 +25,15 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
   const defaultWorkspaceId = request.workspaces.find(({ isActive }) => isActive)?.id ?? null;
   const [chosenWorkspaceId, setChosenWorkspaceId] = useState<string | null>(null);
   const workspaceId = chosenWorkspaceId ?? defaultWorkspaceId;
+  const workspaceType = request.workspaces.find(({ id }) => id === workspaceId)?.type;
+  const [includeFiles, setIncludeFiles] = useState(false);
 
   const allowAccess = () => {
     if (!workspaceId) {
       return;
     }
 
-    decision.allow(workspaceId);
+    decision.allow({ workspaceId, includeFiles });
   };
 
   if (decision.isExpired) {
@@ -50,11 +53,16 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
         </Typography>
       </Row>
 
-      <McpScopeList />
+      <McpScopeList workspaceType={workspaceType}>
+        <McpFilesCheckbox
+          isChecked={includeFiles}
+          setIsChecked={setIncludeFiles}
+          disabled={decision.isSubmitting}
+        />
+      </McpScopeList>
 
       <McpWorkspacePicker
         workspaces={request.workspaces}
-        clientName={request.clientName}
         selectedWorkspaceId={workspaceId}
         selectWorkspace={setChosenWorkspaceId}
         disabled={decision.isSubmitting}

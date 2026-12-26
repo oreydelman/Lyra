@@ -3,15 +3,17 @@
     "title": "{{clientName}} wants read-only access to your Lyra data",
     "accessIntro": "It will be able to view your:",
     "scopes": {
-      "transactions": "Transactions",
-      "accounts": "Accounts",
-      "categories": "Categories",
-      "budgets": "Budgets"
+      "transactions": "Transactions and comments",
+      "accounts": "Accounts and balances",
+      "budgets": "Categories and budgets",
+      "recurring": "Recurring payments",
+      "goals": "Savings goals",
+      "investments": "Investments",
+      "members": "Household members"
     },
     "readOnlyBadge": "View only",
-    "cannotChange": "It can't add, edit or delete anything in Lyra.",
+    "cannotChange": "It can't add, edit or delete anything.",
     "workspaceLabel": "Which household should it see?",
-    "workspaceHelper": "{{clientName}} will only see data from the household you choose.",
     "workspaceTypes": {
       "personal": "Personal",
       "shared": "Shared household"
@@ -27,9 +29,13 @@
     "loadErrorBody": "Check your connection and try again.",
     "retry": "Try again"
   },
+  "files": {
+    "label": "Attached files too",
+    "description": "Receipts can show personal details."
+  },
   "connectedApps": {
     "title": "Connected apps",
-    "description": "Want to ask Claude or another AI assistant about your spending? Create a token, paste it there, and it can read your data. Read-only, so it can never change anything.",
+    "description": "Want to ask Claude or another AI assistant about your spending? Create a token, paste it there, and it can read everything in the household you choose, comments included. Files only if you allow them. It can never change anything.",
     "generateToken": "Generate token",
     "loadError": "Couldn't load your connected apps.",
     "retry": "Try again",
@@ -45,6 +51,9 @@
     "lastUsed": "Last used {{time}}",
     "neverUsed": "Never used",
     "expiresOn": "Expires {{date}}",
+    "filesAllowed": "Can open files",
+    "filesNotAllowed": "Can't open files",
+    "olderAccess": "Connected before comments, household members and other details were shared. Connect it again to include them.",
     "revoke": "Revoke",
     "revokeDialog": {
       "title": "Revoke access for {{name}}?",

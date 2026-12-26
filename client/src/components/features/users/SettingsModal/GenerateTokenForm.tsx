@@ -3,10 +3,11 @@ import { Button, CircularProgress, DialogActions, DialogContent, Typography } fr
 import { RHFSelect, TextInput } from '@oreydelman/myui/inputs';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useEffect } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
+import McpFilesCheckbox from '@/components/features/mcp/McpFilesCheckbox';
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { useFetch } from '@/hooks/common/useFetch';
@@ -25,6 +26,7 @@ const personalTokenSchema = z.object({
     .min(1, 'validation.required')
     .max(TOKEN_NAME_MAX_LENGTH, 'validation.nameTooLong'),
   workspaceId: z.string().min(1, 'validation.required'),
+  includeFiles: z.boolean(),
 });
 
 type PersonalTokenFormValues = z.infer<typeof personalTokenSchema>;
@@ -58,9 +60,9 @@ const GenerateTokenForm = ({ closeDialog, showCreatedToken }: GenerateTokenFormP
   const methods = useForm<PersonalTokenFormValues>({
     resolver: zodResolver(personalTokenSchema),
     mode: 'onTouched',
-    defaultValues: { name: '', workspaceId: '' },
+    defaultValues: { name: '', workspaceId: '', includeFiles: false },
   });
-  const { getValues, setValue, handleSubmit } = methods;
+  const { control, getValues, setValue, handleSubmit } = methods;
 
   useEffect(() => {
     if (!workspaces || getValues('workspaceId')) {
@@ -106,6 +108,17 @@ const GenerateTokenForm = ({ closeDialog, showCreatedToken }: GenerateTokenFormP
                 {t('personalToken.workspaceHelper')}
               </Typography>
             </Column>
+            <Controller
+              name="includeFiles"
+              control={control}
+              render={({ field }) => (
+                <McpFilesCheckbox
+                  isChecked={field.value}
+                  setIsChecked={field.onChange}
+                  disabled={createToken.isPending}
+                />
+              )}
+            />
           </Column>
         </DialogContent>
         <DialogActions>

@@ -6,6 +6,8 @@ export const MCP_CONFIG = {
   consentPageUrl: `${process.env.APP_URL ?? 'http://localhost:3000'}/oauth/consent`,
   serverName: 'lyra',
   readScope: 'mcp:read',
+  detailsScope: 'mcp:details',
+  filesScope: 'mcp:files',
   authorizationRequestTtlMs: 10 * 60 * 1000,
   authorizationCodeTtlMs: 60 * 1000,
   accessTokenTtlMs: 60 * 60 * 1000,

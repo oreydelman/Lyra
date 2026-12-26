@@ -18,6 +18,8 @@ interface ConnectedAppRowProps {
 const ConnectedAppRow = ({ connection, requestRevoke }: ConnectedAppRowProps) => {
   const { t } = useTranslation('mcp');
 
+  // Missing for the minutes in which the site is already updated and the server isn't yet.
+  const access = connection.access ?? { details: false, files: false };
   const KindIcon = connection.kind === 'oauth' ? SmartToyOutlinedIcon : KeyOutlinedIcon;
   const lastUsedLabel = connection.lastUsedAt
     ? t('connectedApps.lastUsed', { time: formatLastUsed(connection.lastUsedAt) })
@@ -29,6 +31,9 @@ const ConnectedAppRow = ({ connection, requestRevoke }: ConnectedAppRowProps) =>
     lastUsedLabel,
     ...(connection.expiresAt
       ? [t('connectedApps.expiresOn', { date: formatConnectionDate(connection.expiresAt) })]
+      : []),
+    ...(access.details
+      ? [t(access.files ? 'connectedApps.filesAllowed' : 'connectedApps.filesNotAllowed')]
       : []),
   ];
 
@@ -52,6 +57,11 @@ const ConnectedAppRow = ({ connection, requestRevoke }: ConnectedAppRowProps) =>
             <Typography variant="caption" color="text.secondary">
               {details.join(' · ')}
             </Typography>
+            {!access.details && (
+              <Typography variant="caption" color="text.secondary">
+                {t('connectedApps.olderAccess')}
+              </Typography>
+            )}
           </Column>
         </Row>
         <Button

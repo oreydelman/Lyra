@@ -7,6 +7,7 @@ import * as mcpCredentialRepository from '../../repositories/mcpCredentialReposi
 import * as workspaceMemberRepository from '../../repositories/workspaceMemberRepository';
 import * as workspaceRepository from '../../repositories/workspaceRepository';
 import { isUserMemberOf, resolveWorkspaceForRequest } from '../workspaceService';
+import { accessFromScopes, McpAccess, scopesForApproval } from './mcpAccess';
 import * as mcpAuditService from './mcpAuditService';
 import * as mcpTokenService from './mcpTokenService';
 
@@ -26,6 +27,7 @@ export interface McpConnectionView {
   createdAt: Date | undefined;
   lastUsedAt: Date | null;
   expiresAt: Date | null;
+  access: McpAccess;
 }
 
 export const listGrantableWorkspaces = async (userId: string): Promise<GrantableWorkspace[]> => {
@@ -91,7 +93,7 @@ const revokeEarlierConnectionsOfClient = async (userId: string, clientId: string
 
 export const createPersonalConnection = async (
   userId: string,
-  input: { workspaceId: string; name: string }
+  input: { workspaceId: string; name: string; includeFiles?: boolean }
 ) => {
   const workspaceId = await assertWorkspaceMember(userId, input.workspaceId);
   const expiresAt = new Date(Date.now() + MCP_CONFIG.personalTokenTtlMs);
@@ -101,7 +103,7 @@ export const createPersonalConnection = async (
     workspaceId,
     kind: 'personal',
     name: input.name,
-    scopes: [MCP_CONFIG.readScope],
+    scopes: scopesForApproval(input.includeFiles),
     expiresAt,
   });
 
@@ -144,5 +146,6 @@ const toConnectionViews = async (connections: IMcpConnection[]): Promise<McpConn
     createdAt: connection.createdAt,
     lastUsedAt: connection.lastUsedAt ?? null,
     expiresAt: connection.expiresAt ?? null,
+    access: accessFromScopes(connection.scopes),
   }));
 };

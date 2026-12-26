@@ -1,7 +1,6 @@
 import {
   FormControl,
   FormControlLabel,
-  FormHelperText,
   FormLabel,
   Radio,
   RadioGroup,
@@ -14,7 +13,6 @@ import { McpConsentWorkspace } from '@/types/McpConnection';
 
 interface McpWorkspacePickerProps {
   workspaces: McpConsentWorkspace[];
-  clientName: string;
   selectedWorkspaceId: string | null;
   selectWorkspace: (workspaceId: string) => void;
   disabled: boolean;
@@ -22,7 +20,6 @@ interface McpWorkspacePickerProps {
 
 const McpWorkspacePicker = ({
   workspaces,
-  clientName,
   selectedWorkspaceId,
   selectWorkspace,
   disabled,
@@ -65,9 +62,6 @@ const McpWorkspacePicker = ({
           />
         ))}
       </RadioGroup>
-      <FormHelperText sx={{ mx: 0, mt: 0.5 }}>
-        {t('consent.workspaceHelper', { clientName })}
-      </FormHelperText>
     </FormControl>
   );
 };

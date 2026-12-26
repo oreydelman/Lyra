@@ -32,7 +32,13 @@ export const findPendingRequest = (requestId: string): Promise<IMcpAuthorization
 
 export const approvePendingRequest = (
   requestId: string,
-  approval: { userId: string; workspaceId: Types.ObjectId; codeHash: string; codeExpiresAt: Date }
+  approval: {
+    userId: string;
+    workspaceId: Types.ObjectId;
+    scopes: string[];
+    codeHash: string;
+    codeExpiresAt: Date;
+  }
 ): Promise<IMcpAuthorizationRequest | null> =>
   McpAuthorizationRequest.findOneAndUpdate(
     { requestId, status: 'pending', expiresAt: { $gt: new Date() } },
@@ -41,6 +47,7 @@ export const approvePendingRequest = (
         status: 'approved',
         userId: new Types.ObjectId(approval.userId),
         workspaceId: approval.workspaceId,
+        scopes: approval.scopes,
         codeHash: approval.codeHash,
         codeExpiresAt: approval.codeExpiresAt,
       },

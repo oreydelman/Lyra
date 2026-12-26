@@ -31,7 +31,7 @@ const McpWorkspacePicker = ({
 
   return (
     <FormControl required disabled={disabled}>
-      <FormLabel sx={{ mb: 1, fontWeight: 600, color: 'text.primary' }}>
+      <FormLabel sx={{ mb: 0.75, fontWeight: 600, color: 'text.primary' }}>
         {t('consent.workspaceLabel')}
       </FormLabel>
       <RadioGroup
@@ -56,7 +56,7 @@ const McpWorkspacePicker = ({
             }
             sx={{
               m: 0,
-              py: 0.75,
+              py: { xs: 0.25, sm: 0.75 },
               paddingInlineEnd: 1.5,
               border: 1,
               borderRadius: 2,
@@ -65,7 +65,7 @@ const McpWorkspacePicker = ({
           />
         ))}
       </RadioGroup>
-      <FormHelperText sx={{ mx: 0, mt: 1 }}>
+      <FormHelperText sx={{ mx: 0, mt: 0.5 }}>
         {t('consent.workspaceHelper', { clientName })}
       </FormHelperText>
     </FormControl>

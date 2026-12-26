@@ -4,6 +4,7 @@ import { Chip, Paper, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import { getScopeGridStyle } from '@/pages/McpConsent/styles';
 
 const READ_SCOPES = ['transactions', 'accounts', 'categories', 'budgets'] as const;
 
@@ -11,8 +12,8 @@ const McpScopeList = () => {
   const { t } = useTranslation('mcp');
 
   return (
-    <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-      <Column spacing={1.5}>
+    <Paper variant="outlined" sx={{ p: { xs: 1.5, sm: 2 }, borderRadius: 2 }}>
+      <Column spacing={{ xs: 1, sm: 1.5 }}>
         <Row
           spacing={1}
           alignItems="center"
@@ -31,7 +32,7 @@ const McpScopeList = () => {
             label={t('consent.readOnlyBadge')}
           />
         </Row>
-        <Column component="ul" spacing={0.75} sx={{ m: 0, paddingInlineStart: 2.5 }}>
+        <Column component="ul" sx={getScopeGridStyle()}>
           {READ_SCOPES.map(scope => (
             <Typography key={scope} component="li" variant="body2">
               {t(`consent.scopes.${scope}`)}

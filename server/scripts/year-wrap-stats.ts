@@ -1,7 +1,8 @@
+import './loadScriptEnv';
+
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import { config } from 'dotenv';
 import mongoose, { Types } from 'mongoose';
 import * as readline from 'readline';
 
@@ -14,7 +15,6 @@ import {
 } from '../../shared/utils/yearWrap';
 import { isExcludedEmail } from '../src/utils/excludedEmails';
 
-config({ path: [process.env.ENV_FILE, '.env'].filter((p): p is string => Boolean(p)), quiet: true });
 dayjs.extend(utc);
 dayjs.extend(timezone);
 

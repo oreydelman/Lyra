@@ -61,8 +61,9 @@
     "submit": "Sign in",
     "noAccount": "No account?",
     "signUp": "Sign up",
-    "invalid": "The email or password is wrong. Signed up with Google? Sign in with it.",
-    "noAccountAction": "I don't have an account"
+    "invalid": "Email or password is incorrect",
+    "googlePrompt": "Signed up with Google?",
+    "googleAction": "Sign in with it"
   },
   "forgot": {
     "title": "Forgot your password?",

@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { PasswordLoginDto, passwordLoginSchema } from '@lyra/shared';
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import { Link } from '@mui/material';
 import { TextInput } from '@oreydelman/myui/inputs';
 import { Column } from '@oreydelman/myui/layout';
@@ -10,13 +11,14 @@ import { useTranslation } from 'react-i18next';
 
 import { loginWithPassword } from '@/api/passwordAuth';
 import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
+import IconText from '@/components/shared/ui/IconText';
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility';
 import AuthSwitchLine from '@/pages/Login/AuthSwitchLine';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
 
 import AuthFlowLayout from './AuthFlowLayout';
 import PrimaryActionButton from './PrimaryActionButton';
-import SignInFailedAlert from './SignInFailedAlert';
+import SignedUpWithGoogleCard from './SignedUpWithGoogleCard';
 import { EmailFlowActions } from './types';
 
 const FORM_ID = 'signin-form';
@@ -44,6 +46,16 @@ const SignInStep = ({ state, update, goTo, exitToStart, finishSignIn }: EmailFlo
   };
 
   const hasFailedCredentials = error?.code === 'INVALID_CREDENTIALS';
+  // One message for wrong email, wrong password and Google-only accounts, so nothing is revealed.
+  const failedPasswordProps = {
+    error: true,
+    helperText: (
+      <IconText icon={<ErrorOutlineIcon fontSize="small" />} role="alert">
+        {t('signin.invalid')}
+      </IconText>
+    ),
+    slotProps: { formHelperText: { component: 'div' as const } },
+  };
 
   return (
     <AuthFlowLayout
@@ -63,14 +75,7 @@ const SignInStep = ({ state, update, goTo, exitToStart, finishSignIn }: EmailFlo
         </>
       }
     >
-      {hasFailedCredentials ? (
-        <SignInFailedAlert
-          onCreateAccount={() => goTo('signup')}
-          onForgotPassword={() => goTo('forgot')}
-        />
-      ) : (
-        <AuthErrorAlert error={error} />
-      )}
+      {!hasFailedCredentials && <AuthErrorAlert error={error} />}
       <FormProvider {...form}>
         <form id={FORM_ID} noValidate onSubmit={form.handleSubmit(submitLogin)}>
           <Column spacing={2}>
@@ -87,20 +92,20 @@ const SignInStep = ({ state, update, goTo, exitToStart, finishSignIn }: EmailFlo
               label={t('fields.password')}
               autoComplete="current-password"
               {...passwordProps}
+              {...(hasFailedCredentials && failedPasswordProps)}
             />
           </Column>
         </form>
       </FormProvider>
-      {!hasFailedCredentials && (
-        <Link
-          component="button"
-          type="button"
-          onClick={() => goTo('forgot')}
-          sx={{ alignSelf: 'flex-start' }}
-        >
-          {t('signin.forgot')}
-        </Link>
-      )}
+      <Link
+        component="button"
+        type="button"
+        onClick={() => goTo('forgot')}
+        sx={{ alignSelf: 'flex-start', fontWeight: 700 }}
+      >
+        {t('signin.forgot')}
+      </Link>
+      {hasFailedCredentials && <SignedUpWithGoogleCard onSignInWithGoogle={exitToStart} />}
     </AuthFlowLayout>
   );
 };

@@ -50,13 +50,14 @@ describe('sign-in screen', () => {
     expect(api.loginWithPassword).not.toHaveBeenCalled();
   });
 
-  it('shows one message for every wrong-credentials answer, hinting at Google', async () => {
+  it('shows one message for every wrong-credentials answer and points Google users back', async () => {
     vi.mocked(api.loginWithPassword).mockRejectedValue(apiError(401, 'INVALID_CREDENTIALS'));
     const { user } = renderWithProviders(<FlowHarness initialStep="signin" />);
 
     await fillAndSubmit(user);
 
     expect(await screen.findByRole('alert')).toHaveTextContent(INVALID);
+    expect(screen.getByRole('button', { name: t('login:signin.googleAction') })).toBeVisible();
   });
 
   it('asks to wait with a minutes and seconds countdown when slowed down', async () => {

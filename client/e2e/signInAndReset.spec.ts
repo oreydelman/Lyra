@@ -14,7 +14,7 @@ import { expectNotStoredAnywhere, verifyAccount } from './helpers/verify';
 
 const PASSWORD = 'Correct-Horse-42';
 const NEW_PASSWORD = 'Brand-New-Pass-77';
-const INVALID_LOGIN = 'האימייל או הסיסמה לא נכונים. נרשמת עם Google? היכנס איתו.';
+const INVALID_LOGIN = 'האימייל או הסיסמה לא נכונים';
 
 test.afterAll(closeDb);
 

@@ -96,7 +96,7 @@ describe('sign up and sign in entrances', () => {
   });
 
   it.each([
-    ['signin.noAccountAction', ROUTES.SIGNUP_URL],
+    ['signin.signUp', ROUTES.SIGNUP_URL],
     ['signin.forgot', ROUTES.LOGIN_URL],
   ])('after a failed sign in, %s keeps the email', async (actionKey, path) => {
     vi.mocked(api.loginWithPassword).mockRejectedValue(apiError(401, 'INVALID_CREDENTIALS'));
@@ -121,9 +121,7 @@ describe('sign up and sign in entrances', () => {
 
     const alert = await failSignIn(user);
 
-    expect(alert).toHaveTextContent(
-      `${t('login:signin.invalid')}${t('login:signin.noAccountAction')}${t('login:signin.forgot')}`
-    );
+    expect(alert).toHaveTextContent(t('login:signin.invalid'));
   });
 
   it.each([

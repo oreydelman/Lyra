@@ -1,40 +1,26 @@
 import { Column } from '@oreydelman/myui/layout';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CategoriesSection from '@/pages/Categories/components/CategoriesSection';
-import { CategoryDto, CreatableCategoryType } from '@/types/Category';
+import { ENTITY_SECTION } from '@/components/shared/management/styles';
+import SectionLayout from '@/components/shared/ui/SectionLayout';
 
 interface CategoriesDesktopViewProps {
-  expenseCategories: CategoryDto[];
-  incomeCategories: CategoryDto[];
-  selectCategory: (category: CategoryDto) => void;
-  openCreateDialog: (type: CreatableCategoryType) => void;
+  expenseGrid: ReactNode;
+  incomeGrid: ReactNode;
 }
 
-const CategoriesDesktopView = ({
-  expenseCategories,
-  incomeCategories,
-  selectCategory,
-  openCreateDialog,
-}: CategoriesDesktopViewProps) => {
+const CategoriesDesktopView = ({ expenseGrid, incomeGrid }: CategoriesDesktopViewProps) => {
   const { t } = useTranslation('categories');
 
   return (
     <Column spacing={3.5}>
-      <CategoriesSection
-        title={t('sections.Expense')}
-        type="Expense"
-        categories={expenseCategories}
-        selectCategory={selectCategory}
-        openCreateDialog={openCreateDialog}
-      />
-      <CategoriesSection
-        title={t('sections.Income')}
-        type="Income"
-        categories={incomeCategories}
-        selectCategory={selectCategory}
-        openCreateDialog={openCreateDialog}
-      />
+      <SectionLayout {...ENTITY_SECTION} title={t('sections.Expense')}>
+        {expenseGrid}
+      </SectionLayout>
+      <SectionLayout {...ENTITY_SECTION} title={t('sections.Income')}>
+        {incomeGrid}
+      </SectionLayout>
     </Column>
   );
 };

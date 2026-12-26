@@ -32,12 +32,16 @@ const InvestmentsPage = () => {
   usePrimaryAction(openAddDialog);
 
   const editedPurchase =
-    dialog.mode === 'edit' ? purchases.find(purchase => purchase.id === dialog.purchaseId) : undefined;
+    dialog.mode === 'edit'
+      ? purchases.find(purchase => purchase.id === dialog.purchaseId)
+      : undefined;
   const hasPurchases = Boolean(summary && summary.funds.length > 0);
 
   const renderContent = () => {
     if (isLoading) {
-      return <InvestmentsSkeleton />;
+      return (
+        <InvestmentsSkeleton range={range} onRangeChange={setRange} onAddPurchase={openAddDialog} />
+      );
     }
 
     if (isError || !summary) {

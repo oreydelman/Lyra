@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
 
-import { getEventDotStyle } from '@/pages/Overview/MoneyCalendar/styles';
+import { getEventDotsRowStyle, getEventDotStyle } from '@/pages/Overview/MoneyCalendar/styles';
 import { CalendarEventDto } from '@/types/TransactionCalendar';
 import { isIncomeEvent } from '@/utils/entities/calendar';
 
@@ -14,7 +14,7 @@ const CalendarEventDots = ({ events }: CalendarEventDotsProps) => {
   const hasCharges = events.some(event => !isIncomeEvent(event));
 
   return (
-    <Row spacing={0.25} sx={{ height: 5, mt: 0.25 }}>
+    <Row spacing={0.25} sx={getEventDotsRowStyle()}>
       {hasIncome && <Box sx={getEventDotStyle('success')} />}
       {hasCharges && <Box sx={getEventDotStyle('error')} />}
     </Row>

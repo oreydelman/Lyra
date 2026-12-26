@@ -17,6 +17,7 @@ import FixedExpensesErrorState from '@/pages/FixedExpenses/FixedExpensesErrorSta
 import FixedExpensesMobileTitle from '@/pages/FixedExpenses/FixedExpensesMobileTitle';
 import FixedExpensesSkeleton from '@/pages/FixedExpenses/FixedExpensesSkeleton';
 import FixedExpensesSummary from '@/pages/FixedExpenses/FixedExpensesSummary';
+import GroupCard from '@/pages/FixedExpenses/GroupCard';
 import GroupDialog from '@/pages/FixedExpenses/GroupDialog';
 import GroupsSection from '@/pages/FixedExpenses/GroupsSection';
 import { getContentStyle } from '@/pages/FixedExpenses/styles';
@@ -71,7 +72,10 @@ const FixedExpensesPage = () => {
     try {
       await updateDetails.mutateAsync({ id: item._id, kind });
       alertSuccess(
-        t('toast.classified', { name: item.name, kind: tTransactions(`fixedExpense.kinds.${kind}`) })
+        t('toast.classified', {
+          name: item.name,
+          kind: tTransactions(`fixedExpense.kinds.${kind}`),
+        })
       );
     } catch {
       alertError(t('errors.updateFailed'));
@@ -111,7 +115,11 @@ const FixedExpensesPage = () => {
             onSkip={item => skipPrompt(item._id)}
           />
         )}
-        <GroupsSection groups={groups} onOpen={openGroupDialog} />
+        <GroupsSection>
+          {groups.map(group => (
+            <GroupCard key={group.id} group={group} onOpen={openGroupDialog} />
+          ))}
+        </GroupsSection>
         <UpcomingCharges items={items} onEdit={openEditDialog} onCancel={startCancellation} />
       </>
     );

@@ -1,18 +1,4 @@
-import {
-  Avatar,
-  Box,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  TableSortLabel,
-  TextField,
-  Typography,
-} from '@mui/material';
-import { Column, getScrollbarStyle, Row } from '@oreydelman/myui/layout';
+import { Avatar } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -21,17 +7,17 @@ import { AdminUserDto } from '@/types/Admin';
 import { LAZY_AVATAR_SLOT_PROPS } from './avatarImageProps';
 import PremiumFilterToggle, { UserFilter } from './PremiumFilterToggle';
 import { useAdminUsers } from './useAdminUsers';
-import { formatDate, formatRelative, getInitials } from './userDisplay';
+import { formatDate, formatRelative, getInitials, USER_AVATAR_SIZE } from './userDisplay';
 import UserPreviewDialog from './UserPreviewDialog';
+import { DEFAULT_SORT } from './usersSort';
+import UsersTableLayout, { SortDirection, SortKey } from './UsersTableLayout';
+import UsersTableSkeleton from './UsersTableSkeleton';
 
 const matchesSearch = (user: AdminUserDto, term: string): boolean => {
   const lower = term.toLowerCase();
 
   return user.name.toLowerCase().includes(lower) || user.email.toLowerCase().includes(lower);
 };
-
-type SortKey = 'createdAt' | 'lastActiveAt' | 'totalTransactions';
-type SortDirection = 'asc' | 'desc';
 
 const getSortValue = (user: AdminUserDto, key: SortKey): number => {
   if (key === 'totalTransactions') {
@@ -49,11 +35,11 @@ const getSortValue = (user: AdminUserDto, key: SortKey): number => {
 
 const UsersTable = () => {
   const { t } = useTranslation('admin');
-  const { data, isLoading } = useAdminUsers();
+  const { data } = useAdminUsers();
   const [search, setSearch] = useState('');
   const [userFilter, setUserFilter] = useState<UserFilter>('all');
-  const [sortKey, setSortKey] = useState<SortKey>('createdAt');
-  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
+  const [sortKey, setSortKey] = useState<SortKey>(DEFAULT_SORT.key);
+  const [sortDirection, setSortDirection] = useState<SortDirection>(DEFAULT_SORT.direction);
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
@@ -93,136 +79,56 @@ const UsersTable = () => {
     return sorted;
   }, [data, search, userFilter, sortKey, sortDirection]);
 
-  if (isLoading || !data) {
-    return (
-      <Column spacing={1}>
-        {Array.from({ length: 5 }).map((_, i) => (
-          <Skeleton key={i} variant="rectangular" height={48} />
-        ))}
-      </Column>
-    );
+  if (!data) {
+    return <UsersTableSkeleton />;
   }
 
   return (
-    <Column spacing={2}>
-      <Row alignItems="center" justifyContent="space-between" sx={{ flexWrap: 'wrap', gap: 1 }}>
-        <Typography variant="body2" color="text.secondary">
-          {t('allUsers.count', { count: filtered.length, total: data.length })}
-        </Typography>
-        <PremiumFilterToggle
-          value={userFilter}
-          onChange={setUserFilter}
-          premiumCount={data.filter(u => u.isPremium).length}
-        />
-        <TextField
-          size="small"
-          placeholder={t('allUsers.searchPlaceholder')}
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          sx={{ minWidth: 220 }}
-        />
-      </Row>
-
-      <TableContainer sx={[{ maxHeight: 560 }, getScrollbarStyle]}>
-        <Table size="small" stickyHeader>
-          <TableHead>
-            <TableRow>
-              <TableCell>{t('allUsers.user')}</TableCell>
-              <TableCell>{t('allUsers.email')}</TableCell>
-              <TableCell sortDirection={sortKey === 'createdAt' ? sortDirection : false}>
-                <TableSortLabel
-                  active={sortKey === 'createdAt'}
-                  direction={sortKey === 'createdAt' ? sortDirection : 'desc'}
-                  onClick={() => toggleSort('createdAt')}
-                >
-                  {t('allUsers.registered')}
-                </TableSortLabel>
-              </TableCell>
-              <TableCell
-                align="center"
-                sortDirection={sortKey === 'totalTransactions' ? sortDirection : false}
-              >
-                <TableSortLabel
-                  active={sortKey === 'totalTransactions'}
-                  direction={sortKey === 'totalTransactions' ? sortDirection : 'desc'}
-                  onClick={() => toggleSort('totalTransactions')}
-                >
-                  {t('allUsers.transactions')}
-                </TableSortLabel>
-              </TableCell>
-              <TableCell sortDirection={sortKey === 'lastActiveAt' ? sortDirection : false}>
-                <TableSortLabel
-                  active={sortKey === 'lastActiveAt'}
-                  direction={sortKey === 'lastActiveAt' ? sortDirection : 'desc'}
-                  onClick={() => toggleSort('lastActiveAt')}
-                >
-                  {t('allUsers.lastActive')}
-                </TableSortLabel>
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {filtered.map(user => (
-              <TableRow
-                key={user.id}
-                hover
-                onClick={() => openUserPreview(user.id)}
-                sx={{ cursor: 'pointer' }}
-              >
-                <TableCell>
-                  <Row alignItems="center" spacing={1.5}>
-                    <Avatar
-                      src={user.picture || undefined}
-                      slotProps={LAZY_AVATAR_SLOT_PROPS}
-                      sx={{ width: 28, height: 28, fontSize: 12, bgcolor: 'primary.main' }}
-                    >
-                      {getInitials(user.name)}
-                    </Avatar>
-                    <Typography sx={{ fontSize: 13, fontWeight: 600 }}>{user.name}</Typography>
-                  </Row>
-                </TableCell>
-                <TableCell>
-                  <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
-                    {user.email}
-                  </Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography sx={{ fontSize: 12 }}>{formatDate(user.createdAt)}</Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography sx={{ fontSize: 13, fontWeight: 600 }}>
-                    {user.totalTransactions}
-                  </Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
-                    {formatRelative(user.lastActiveAt)}
-                  </Typography>
-                </TableCell>
-              </TableRow>
-            ))}
-
-            {filtered.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={5}>
-                  <Box sx={{ py: 3, textAlign: 'center' }}>
-                    <Typography variant="body2" color="text.secondary">
-                      {t('allUsers.empty')}
-                    </Typography>
-                  </Box>
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </TableContainer>
+    <>
+      <UsersTableLayout
+        count={t('allUsers.count', { count: filtered.length, total: data.length })}
+        filterToggle={
+          <PremiumFilterToggle
+            value={userFilter}
+            onChange={setUserFilter}
+            premiumCount={data.filter(u => u.isPremium).length}
+          />
+        }
+        search={search}
+        onSearch={setSearch}
+        sort={{ key: sortKey, direction: sortDirection }}
+        onSort={toggleSort}
+        rows={filtered.map(user => ({
+          id: user.id,
+          onClick: () => openUserPreview(user.id),
+          avatar: (
+            <Avatar
+              src={user.picture || undefined}
+              slotProps={LAZY_AVATAR_SLOT_PROPS}
+              sx={{
+                width: USER_AVATAR_SIZE,
+                height: USER_AVATAR_SIZE,
+                fontSize: 12,
+                bgcolor: 'primary.main',
+              }}
+            >
+              {getInitials(user.name)}
+            </Avatar>
+          ),
+          name: user.name,
+          email: user.email,
+          registered: formatDate(user.createdAt),
+          transactions: user.totalTransactions,
+          lastActive: formatRelative(user.lastActiveAt),
+        }))}
+      />
 
       <UserPreviewDialog
         isOpen={isPreviewOpen}
         closeDialog={closeUserPreview}
         user={data.find(u => u.id === selectedUserId) ?? null}
       />
-    </Column>
+    </>
   );
 };
 

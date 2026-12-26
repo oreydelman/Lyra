@@ -1,12 +1,4 @@
-import {
-  Alert,
-  Button,
-  CircularProgress,
-  InputAdornment,
-  TextField,
-  Typography,
-} from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Alert, InputAdornment, TextField } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -15,15 +7,13 @@ import { API_ROUTES } from '@/constants/Routes';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import { AccountDto } from '@/types/Account';
 
-import OnboardingStepLayout from './OnboardingStepLayout';
-import { getMainActionStyle } from './styles';
+import BalanceStepLayout, { BALANCE_FIELD_ID } from './BalanceStepLayout';
+import { getBalanceInputStyle } from './styles';
 
 interface BalanceStepContentProps {
   accountId: string;
   onComplete: () => void;
 }
-
-const FIELD_ID = 'onboarding-balance';
 
 const parseBalance = (raw: string): number | null => {
   const trimmed = raw.trim();
@@ -84,42 +74,13 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
   };
 
   return (
-    <OnboardingStepLayout
-      title={t('balanceStep.title')}
-      subtitle={t('balanceStep.subtitle')}
-      footer={
-        <>
-          <Button
-            variant="contained"
-            fullWidth
-            onClick={submitBalance}
-            disabled={mutation.isPending}
-            aria-busy={mutation.isPending}
-            sx={getMainActionStyle}
-          >
-            {mutation.isPending ? (
-              <CircularProgress size={22} color="inherit" />
-            ) : (
-              t('balanceStep.continue')
-            )}
-          </Button>
-          <Button
-            variant="text"
-            onClick={onComplete}
-            disabled={mutation.isPending}
-            sx={{ color: 'text.secondary' }}
-          >
-            {t('balanceStep.skip')}
-          </Button>
-        </>
-      }
-    >
-      <Column spacing={1}>
-        <Typography variant="caption" color="text.secondary" component="label" htmlFor={FIELD_ID}>
-          {t('balanceStep.label')}
-        </Typography>
+    <BalanceStepLayout
+      onContinue={submitBalance}
+      onSkip={onComplete}
+      isSaving={mutation.isPending}
+      field={
         <TextField
-          id={FIELD_ID}
+          id={BALANCE_FIELD_ID}
           value={rawValue}
           onChange={updateRawValue}
           type="text"
@@ -133,7 +94,7 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
                   ₪
                 </InputAdornment>
               ),
-              sx: { borderRadius: 3, fontSize: '1.5rem' },
+              sx: getBalanceInputStyle(),
               inputProps: {
                 inputMode: 'decimal',
                 dir: 'ltr',
@@ -142,14 +103,15 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
             },
           }}
         />
-      </Column>
-
-      {hasSaveError && (
-        <Alert severity="error" role="alert">
-          {t('onboarding.saveError')}
-        </Alert>
-      )}
-    </OnboardingStepLayout>
+      }
+      error={
+        hasSaveError && (
+          <Alert severity="error" role="alert">
+            {t('onboarding.saveError')}
+          </Alert>
+        )
+      }
+    />
   );
 };
 

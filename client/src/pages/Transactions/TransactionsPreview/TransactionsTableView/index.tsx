@@ -1,4 +1,3 @@
-import { Table, TableContainer, TablePagination } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { UndoSnackbar } from '@oreydelman/myui/ui';
 import { ChangeEvent, useMemo, useState } from 'react';
@@ -9,10 +8,9 @@ import { useGhosts } from '@/hooks/entities/useGoals';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import TransactionsError from '@/pages/Transactions/TransactionsPreview/TransactionsError';
-import { getTableStyle } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 import TransactionTableBody from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionTableBody';
+import TransactionsTableLayout from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableLayout';
 import TransactionsTableSkeleton from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableSkeleton';
-import TransactionTableHeaders from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionTableHeaders';
 import { useGhostQuickContribute } from '@/pages/Transactions/TransactionsPreview/useGhostQuickContribute';
 import { useTransactionDayGroups } from '@/pages/Transactions/useTransactionDayGroups';
 import { useTransactionListColumns } from '@/pages/Transactions/useTransactionListColumns';
@@ -30,14 +28,8 @@ const TransactionsTableView = () => {
   const { transactions, pagination, isLoading, error, refetch } = useTransactionsPageQuery();
 
   const { ghosts } = useGhosts(selectedYearMonth);
-  const {
-    contribute,
-    undo,
-    dismiss,
-    pending,
-    defaultAccountId,
-    defaultPaymentMethodId,
-  } = useGhostQuickContribute();
+  const { contribute, undo, dismiss, pending, defaultAccountId, defaultPaymentMethodId } =
+    useGhostQuickContribute();
 
   const dayGroups = useTransactionDayGroups(transactions);
   const columns = useTransactionListColumns();
@@ -52,7 +44,7 @@ const TransactionsTableView = () => {
   const closeGhostDialog = () => setDialogGhost(null);
 
   if (isLoading) {
-    return <TransactionsTableSkeleton hasMultipleAccounts={columns.hasMultipleAccounts} />;
+    return <TransactionsTableSkeleton columns={columns} pageSize={pageSize} />;
   }
 
   if (error) {
@@ -61,37 +53,27 @@ const TransactionsTableView = () => {
 
   return (
     <Column spacing={2} flex={1} minHeight={0}>
-      <Column flex={1} minHeight={0} sx={{ overflow: 'hidden' }}>
-        <TableContainer sx={{ flex: 1, minHeight: 0 }}>
-          <Table
-            stickyHeader
-            aria-label="transactions table"
-            sx={getTableStyle(dayGroups.length === 0)}
-          >
-            <TransactionTableHeaders hasMultipleAccounts={columns.hasMultipleAccounts} />
-            <TransactionTableBody
-              dayGroups={dayGroups}
-              columns={columns}
-              ghosts={ghosts}
-              onLogContribution={contribute}
-              onOpenGhostDialog={openGhostDialog}
-            />
-          </Table>
-        </TableContainer>
-        <TablePagination
-          component="div"
-          count={pagination?.total ?? 0}
-          page={page - 1}
-          onPageChange={handleChangePage}
-          rowsPerPage={pageSize}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-          rowsPerPageOptions={[10, 20, 50]}
-          labelRowsPerPage={t('table.rowsPerPage')}
-          labelDisplayedRows={({ from, to, count }) =>
-            t('table.displayedRows', { from, to, count })
-          }
+      <TransactionsTableLayout
+        hasMultipleAccounts={columns.hasMultipleAccounts}
+        isFillingHeight={dayGroups.length === 0}
+        pagination={{
+          count: pagination?.total ?? 0,
+          page: page - 1,
+          onPageChange: handleChangePage,
+          rowsPerPage: pageSize,
+          onRowsPerPageChange: handleChangeRowsPerPage,
+          labelDisplayedRows: ({ from, to, count }) =>
+            t('table.displayedRows', { from, to, count }),
+        }}
+      >
+        <TransactionTableBody
+          dayGroups={dayGroups}
+          columns={columns}
+          ghosts={ghosts}
+          onLogContribution={contribute}
+          onOpenGhostDialog={openGhostDialog}
         />
-      </Column>
+      </TransactionsTableLayout>
       {dialogGhost && (
         <CreateTransactionDialog
           isOpen

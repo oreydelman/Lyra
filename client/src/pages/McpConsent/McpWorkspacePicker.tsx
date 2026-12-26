@@ -1,15 +1,8 @@
-import {
-  FormControl,
-  FormControlLabel,
-  FormHelperText,
-  FormLabel,
-  Radio,
-  RadioGroup,
-  Typography,
-} from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { RadioGroup } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
+import McpWorkspaceOption from '@/pages/McpConsent/McpWorkspaceOption';
+import McpWorkspacePickerLayout from '@/pages/McpConsent/McpWorkspacePickerLayout';
 import { McpConsentWorkspace } from '@/types/McpConnection';
 
 interface McpWorkspacePickerProps {
@@ -30,45 +23,26 @@ const McpWorkspacePicker = ({
   const { t } = useTranslation('mcp');
 
   return (
-    <FormControl required disabled={disabled}>
-      <FormLabel sx={{ mb: 0.75, fontWeight: 600, color: 'text.primary' }}>
-        {t('consent.workspaceLabel')}
-      </FormLabel>
+    <McpWorkspacePickerLayout
+      disabled={disabled}
+      helper={t('consent.workspaceHelper', { clientName })}
+    >
       <RadioGroup
         value={selectedWorkspaceId ?? ''}
         onChange={(_, value) => selectWorkspace(value)}
         sx={{ gap: 1 }}
       >
         {workspaces.map(workspace => (
-          <FormControlLabel
+          <McpWorkspaceOption
             key={workspace.id}
             value={workspace.id}
-            control={<Radio />}
-            label={
-              <Column sx={{ minWidth: 0 }}>
-                <Typography variant="body2" fontWeight={600} sx={{ overflowWrap: 'anywhere' }}>
-                  {workspace.name}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {t(`consent.workspaceTypes.${workspace.type}`)}
-                </Typography>
-              </Column>
-            }
-            sx={{
-              m: 0,
-              py: { xs: 0.25, sm: 0.75 },
-              paddingInlineEnd: 1.5,
-              border: 1,
-              borderRadius: 2,
-              borderColor: selectedWorkspaceId === workspace.id ? 'primary.main' : 'divider',
-            }}
+            name={workspace.name}
+            type={t(`consent.workspaceTypes.${workspace.type}`)}
+            isSelected={selectedWorkspaceId === workspace.id}
           />
         ))}
       </RadioGroup>
-      <FormHelperText sx={{ mx: 0, mt: 0.5 }}>
-        {t('consent.workspaceHelper', { clientName })}
-      </FormHelperText>
-    </FormControl>
+    </McpWorkspacePickerLayout>
   );
 };
 

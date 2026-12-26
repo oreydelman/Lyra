@@ -23,7 +23,7 @@ const InvitationLandingPage = () => {
   }
 
   if (isLoading) {
-    return <InvitationLoadingSkeleton />;
+    return <InvitationLoadingSkeleton isSignedIn={!!user} />;
   }
 
   if (isError || !invitation) {
@@ -48,8 +48,7 @@ const InvitationLandingPage = () => {
     return <InvitationGuestState invitation={invitation} returnTo={returnTo} />;
   }
 
-  const emailsMatch =
-    user.email.toLowerCase() === invitation.invitedEmail.toLowerCase();
+  const emailsMatch = user.email.toLowerCase() === invitation.invitedEmail.toLowerCase();
 
   if (!emailsMatch) {
     return (

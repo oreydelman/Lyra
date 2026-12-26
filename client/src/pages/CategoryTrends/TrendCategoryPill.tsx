@@ -1,5 +1,6 @@
 import CategoryPill from '@/components/features/categories/CategoryPill';
 import TrendArrow from '@/components/features/categoryTrends/TrendArrow';
+import { PILL_NAME_MAX_WIDTH } from '@/pages/CategoryTrends/styles';
 import { TrendPill } from '@/pages/CategoryTrends/useCategoryTrendsPage';
 
 interface TrendCategoryPillProps {
@@ -7,8 +8,6 @@ interface TrendCategoryPillProps {
   isSelected: boolean;
   onSelect: (categoryId: string) => void;
 }
-
-const PILL_NAME_MAX_WIDTH = 120;
 
 const TrendCategoryPill = ({ pill, isSelected, onSelect }: TrendCategoryPillProps) => (
   <CategoryPill

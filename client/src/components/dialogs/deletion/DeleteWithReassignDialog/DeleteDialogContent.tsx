@@ -1,7 +1,8 @@
-import { FormControl, InputLabel, MenuItem, Select, Skeleton } from '@mui/material';
+import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 
+import DeleteDialogContentSkeleton from '@/components/dialogs/deletion/DeleteWithReassignDialog/DeleteDialogContentSkeleton';
 import TransactionPreviewList from '@/components/features/transactions/TransactionPreviewList';
 import { TransactionDto } from '@/types/Transaction';
 
@@ -34,11 +35,10 @@ const DeleteDialogContent = ({
 
   if (isLoadingPreview) {
     return (
-      <>
-        <Skeleton variant="text" width="60%" />
-        <Skeleton variant="rounded" height={36} />
-        <Skeleton variant="rounded" height={36} />
-      </>
+      <DeleteDialogContentSkeleton
+        hasTransferRemovalHint={showTransferRemovalHint}
+        replacementCount={replacementOptions.length}
+      />
     );
   }
 

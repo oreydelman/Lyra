@@ -1,6 +1,8 @@
 import { LinearProgress, Typography, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
+import { USAGE_BAR_HEIGHT } from '@/components/features/overview/styles';
+
 interface IncomeUsageMeterProps {
   income: number;
   expenses: number;
@@ -20,7 +22,7 @@ const IncomeUsageMeter = ({ income, expenses }: IncomeUsageMeterProps) => {
         variant="determinate"
         value={usage}
         sx={{
-          height: 8,
+          height: USAGE_BAR_HEIGHT,
           borderRadius: 4,
           backgroundColor,
           '& .MuiLinearProgress-bar': {

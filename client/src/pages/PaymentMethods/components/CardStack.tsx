@@ -16,7 +16,7 @@ import {
 
 export interface CardStackItem {
   id: string;
-  title: string;
+  title: ReactNode;
   badge?: string;
   caption?: ReactNode;
   action?: ReactNode;
@@ -69,7 +69,7 @@ const CardStack = ({ items, mark, sx }: CardStackProps) => (
             sx={{ height: CARD_HEADER_HEIGHT, position: 'relative' }}
           >
             <Row alignItems="center" spacing={1} sx={{ minWidth: 0 }}>
-              <Typography component="span" variant="subtitle2" fontWeight={600} noWrap>
+              <Typography component="div" variant="subtitle2" fontWeight={600} noWrap>
                 {item.title}
               </Typography>
               {item.badge && (

@@ -1,42 +1,39 @@
 import { Box, Typography, useMediaQuery } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { AddTile } from '@oreydelman/myui/ui';
+import { Children, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CategoryCard from '@/pages/Categories/components/CategoryCard';
-import { getCategoryGridStyle, NARROW_PHONE } from '@/pages/Categories/components/styles';
-import { CategoryDto, CreatableCategoryType } from '@/types/Category';
+import {
+  CATEGORY_TILE_MIN_HEIGHT,
+  getCategoryGridStyle,
+  NARROW_PHONE,
+} from '@/pages/Categories/components/styles';
+import { CreatableCategoryType } from '@/types/Category';
 
 interface CategoryTilesGridProps {
   type: CreatableCategoryType;
-  categories: CategoryDto[];
-  selectCategory: (category: CategoryDto) => void;
-  openCreateDialog: (type: CreatableCategoryType) => void;
+  // Left out while loading: then nothing in the grid reacts yet.
+  openCreateDialog?: (type: CreatableCategoryType) => void;
+  children: ReactNode;
 }
 
-const CategoryTilesGrid = ({
-  type,
-  categories,
-  selectCategory,
-  openCreateDialog,
-}: CategoryTilesGridProps) => {
+const CategoryTilesGrid = ({ type, openCreateDialog, children }: CategoryTilesGridProps) => {
   const { t } = useTranslation('categories');
   const isNarrowPhone = useMediaQuery(NARROW_PHONE);
 
   return (
-    <Column spacing={1.5}>
+    <Column spacing={1.5} inert={!openCreateDialog}>
       <Box sx={getCategoryGridStyle()}>
-        {categories.map(category => (
-          <CategoryCard key={category._id} category={category} selectCategory={selectCategory} />
-        ))}
+        {children}
         <AddTile
           variant={isNarrowPhone ? 'tile' : 'bar'}
           label={t('actions.createNew')}
-          onClick={() => openCreateDialog(type)}
-          sx={{ minHeight: { xs: 72, md: 64 } }}
+          onClick={() => openCreateDialog?.(type)}
+          sx={{ minHeight: CATEGORY_TILE_MIN_HEIGHT }}
         />
       </Box>
-      {!categories.length && (
+      {Children.count(children) === 0 && (
         <Typography variant="body2" color="text.secondary">
           {t(`emptySection.${type}`)}
         </Typography>

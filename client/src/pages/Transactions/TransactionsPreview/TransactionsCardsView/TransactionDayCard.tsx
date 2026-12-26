@@ -5,6 +5,7 @@ import ApprovalFolderTab from '@/pages/Transactions/TransactionsPreview/Transact
 import {
   getApprovalGroupStyle,
   getDayCardStyle,
+  getDayHeaderStyle,
 } from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/styles';
 import TransactionCard from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionCard';
 import { TransactionListColumns } from '@/pages/Transactions/useTransactionListColumns';
@@ -25,7 +26,7 @@ const TransactionDayCard = ({ group, columns }: TransactionDayCardProps) => {
 
   return (
     <Column sx={{ flexShrink: 0 }}>
-      <Column sx={{ px: 1, pt: 1.5, pb: 0.75 }}>
+      <Column sx={getDayHeaderStyle()}>
         <DayHeaderContent group={group} isTotalHiddenForSingleTransaction />
       </Column>
       {awaitingApproval.length > 0 && (

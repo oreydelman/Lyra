@@ -1,8 +1,9 @@
 import { Divider, Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
-import { Fragment } from 'react';
 
+import SectionLayout from '@/components/shared/ui/SectionLayout';
 import CalendarEventRow from '@/pages/Overview/MoneyCalendar/CalendarEventRow';
+import { SIDE_LIST_SECTION } from '@/pages/Overview/MoneyCalendar/styles';
 import { DatedCalendarEvent } from '@/types/TransactionCalendar';
 
 interface MoneyCalendarUpcomingProps {
@@ -12,22 +13,18 @@ interface MoneyCalendarUpcomingProps {
 }
 
 const MoneyCalendarUpcoming = ({ title, emptyText, events }: MoneyCalendarUpcomingProps) => (
-  <Column sx={{ flex: 1, minWidth: 0 }}>
-    <Typography variant="caption" color="text.secondary" sx={{ mb: 0.5 }}>
-      {title}
-    </Typography>
+  <SectionLayout {...SIDE_LIST_SECTION} title={title}>
     {events.length === 0 && (
       <Typography variant="body2" color="text.secondary">
         {emptyText}
       </Typography>
     )}
-    {events.map(({ date, event }, index) => (
-      <Fragment key={`${date}-${event.id}`}>
-        {index > 0 && <Divider />}
-        <CalendarEventRow event={event} date={date} showDate />
-      </Fragment>
-    ))}
-  </Column>
+    <Column divider={<Divider />}>
+      {events.map(({ date, event }) => (
+        <CalendarEventRow key={`${date}-${event.id}`} event={event} date={date} showDate />
+      ))}
+    </Column>
+  </SectionLayout>
 );
 
 export default MoneyCalendarUpcoming;

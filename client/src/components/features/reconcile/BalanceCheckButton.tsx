@@ -5,6 +5,7 @@ import { IconButton, Tooltip } from '@mui/material';
 import { sizes } from '@oreydelman/myui/theme';
 import { useTranslation } from 'react-i18next';
 
+import { LABEL_ACTION_SIZE } from '@/components/features/overview/styles';
 import { formatLongDay } from '@/components/features/reconcile/formatDay';
 import { getBalanceCheckStatus } from '@/components/features/reconcile/getBalanceCheckStatus';
 import { AccountDto } from '@/types/Account';
@@ -20,9 +21,7 @@ const APPEARANCE = {
   due: { Icon: GppMaybeIcon, color: 'warning', labelKey: 'dueTooltip' },
 } as const;
 
-// Matches the "?" of InfoTooltip, so both balance labels have the same height.
-const BUTTON_SIZE = 20;
-const TAP_AREA_INSET = (BUTTON_SIZE - sizes.touchTarget) / 2;
+const TAP_AREA_INSET = (LABEL_ACTION_SIZE - sizes.touchTarget) / 2;
 
 // Plain MUI because MyUI has no icon button.
 const BalanceCheckButton = ({ account, openCheck }: BalanceCheckButtonProps) => {
@@ -41,8 +40,8 @@ const BalanceCheckButton = ({ account, openCheck }: BalanceCheckButtonProps) => 
         color={color}
         sx={{
           p: 0,
-          width: BUTTON_SIZE,
-          height: BUTTON_SIZE,
+          width: LABEL_ACTION_SIZE,
+          height: LABEL_ACTION_SIZE,
           // The theme gives every icon button the full tap size, which stretches the label row.
           minWidth: 0,
           minHeight: 0,

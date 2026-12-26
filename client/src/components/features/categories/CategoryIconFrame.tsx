@@ -11,7 +11,7 @@ interface CategoryIconFrameProps {
   size?: CategoryIconFrameSize;
 }
 
-const FRAME_DIMENSIONS = {
+export const CATEGORY_ICON_FRAME = {
   small: { frame: 28, icon: 16, radius: '8px' },
   medium: { frame: 40, icon: 20, radius: '12px' },
 } as const;
@@ -27,7 +27,7 @@ const CategoryIconFrame = ({
   size = 'medium',
 }: CategoryIconFrameProps) => {
   const IconComponent = resolveIcon(icon);
-  const { frame, icon: iconSize, radius } = FRAME_DIMENSIONS[size];
+  const { frame, icon: iconSize, radius } = CATEGORY_ICON_FRAME[size];
 
   return (
     <Box

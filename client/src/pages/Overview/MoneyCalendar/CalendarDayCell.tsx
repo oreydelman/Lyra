@@ -1,5 +1,6 @@
 import { Stack, Tooltip } from '@mui/material';
 import { Dayjs } from 'dayjs';
+import { ReactNode } from 'react';
 
 import CalendarDayDetails from '@/pages/Overview/MoneyCalendar/CalendarDayDetails';
 import CalendarEventDots from '@/pages/Overview/MoneyCalendar/CalendarEventDots';
@@ -15,6 +16,7 @@ interface CalendarDayCellProps {
   isSelected: boolean;
   hasTooltip: boolean;
   selectDay?: (date: string) => void;
+  dots?: ReactNode;
 }
 
 const CalendarDayCell = ({
@@ -26,6 +28,7 @@ const CalendarDayCell = ({
   isSelected,
   hasTooltip,
   selectDay,
+  dots = <CalendarEventDots events={details.events} />,
 }: CalendarDayCellProps) => {
   const date = day.format('YYYY-MM-DD');
   const hasDetails = details.events.length > 0 || details.balance !== null;
@@ -44,7 +47,7 @@ const CalendarDayCell = ({
       })}
     >
       {day.date()}
-      <CalendarEventDots events={details.events} />
+      {dots}
     </Stack>
   );
 

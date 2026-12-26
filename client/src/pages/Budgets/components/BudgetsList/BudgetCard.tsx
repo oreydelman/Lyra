@@ -1,9 +1,6 @@
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import EditIcon from '@mui/icons-material/Edit';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Box, Card, CardContent, Collapse, IconButton, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Box, Collapse, IconButton } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +8,8 @@ import BudgetProgressRow from '@/components/features/budgets/BudgetProgressRow';
 import TransactionPreviewList from '@/components/features/transactions/TransactionPreviewList';
 import { useDeleteBudget } from '@/hooks/entities/useBudgetMutations';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
+import BudgetCardActions from '@/pages/Budgets/components/BudgetsList/BudgetCardActions';
+import BudgetCardLayout from '@/pages/Budgets/components/BudgetsList/BudgetCardLayout';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { BudgetDto } from '@/types/Budget';
 import { CategoryDto } from '@/types/Category';
@@ -64,87 +63,49 @@ const BudgetCard = ({
     setIsExpanded(prev => !prev);
   };
 
+  const editBudget = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onEditBudget();
+  };
+
   return (
-    <Card
-      sx={{
-        borderRadius: 2,
-        border: '1px solid',
-        borderColor: 'divider',
-        '&:hover': { borderColor: category.color, boxShadow: 2 },
-        cursor: 'pointer',
-      }}
+    <BudgetCardLayout
       onClick={onEditBudget}
+      onToggleExpand={handleToggleExpand}
+      sx={{ '&:hover': { borderColor: category.color, boxShadow: 2 }, cursor: 'pointer' }}
+      progress={
+        <BudgetProgressRow
+          budget={{
+            id: category._id,
+            name: getCategoryName(category),
+            icon: category.icon,
+            color: category.color,
+            spent,
+            limit: budget.limit,
+            percent: percentage,
+          }}
+          usageChange={usageChange}
+          actions={<BudgetCardActions onEdit={editBudget} onDelete={handleDelete} />}
+        />
+      }
+      transactionCount={`${categoryTransactions.length} ${t('transactions.title')}`}
+      expandButton={
+        categoryTransactions.length > 0 && (
+          <IconButton size="small">
+            {isExpanded ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+          </IconButton>
+        )
+      }
     >
-      <CardContent sx={{ p: { xs: 2, sm: 2.5 }, '&:last-child': { pb: { xs: 2, sm: 2.5 } } }}>
-        <Column spacing={0.5}>
-          <Row spacing={2}>
-            <Column flex={1} spacing={0.5}>
-              <BudgetProgressRow
-                budget={{
-                  id: category._id,
-                  name: getCategoryName(category),
-                  icon: category.icon,
-                  color: category.color,
-                  spent,
-                  limit: budget.limit,
-                  percent: percentage,
-                }}
-                usageChange={usageChange}
-                actions={
-                  <Row spacing={0.5}>
-                    <IconButton
-                      size="small"
-                      onClick={e => {
-                        e.stopPropagation();
-                        onEditBudget();
-                      }}
-                      title={t('editBudget')}
-                    >
-                      <EditIcon fontSize="small" />
-                    </IconButton>
-                    <IconButton
-                      size="small"
-                      onClick={handleDelete}
-                      title={t('deleteBudget')}
-                      color="error"
-                    >
-                      <DeleteOutlineIcon fontSize="small" />
-                    </IconButton>
-                  </Row>
-                }
-              />
-            </Column>
-          </Row>
-          <Row
-            alignItems="center"
-            spacing={0.5}
-            onClick={handleToggleExpand}
-            sx={{ width: 'fit-content' }}
-          >
-            <Typography variant="caption" color="text.secondary">
-              {categoryTransactions.length} {t('transactions.title')}
-            </Typography>
-            {categoryTransactions.length > 0 && (
-              <IconButton size="small">
-                {isExpanded ? (
-                  <ExpandLessIcon fontSize="small" />
-                ) : (
-                  <ExpandMoreIcon fontSize="small" />
-                )}
-              </IconButton>
-            )}
-          </Row>
-        </Column>
-        <Collapse in={isExpanded}>
-          <Box sx={{ mt: 2, pt: 2, borderTop: '1px solid', borderColor: 'divider' }}>
-            <TransactionPreviewList
-              transactions={transactions}
-              emptyMessageKey="transactions.noTransactions"
-            />
-          </Box>
-        </Collapse>
-      </CardContent>
-    </Card>
+      <Collapse in={isExpanded}>
+        <Box sx={{ mt: 2, pt: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+          <TransactionPreviewList
+            transactions={transactions}
+            emptyMessageKey="transactions.noTransactions"
+          />
+        </Box>
+      </Collapse>
+    </BudgetCardLayout>
   );
 };
 

@@ -1,57 +1,39 @@
-import { Box, Card, Divider, Skeleton, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
-import { Fragment } from 'react';
+import { Skeleton } from '@mui/material';
 
+import CategoryIconFrameSkeleton from '@/components/features/categories/CategoryIconFrameSkeleton';
+import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
+import SkeletonText from '@/components/shared/ui/SkeletonText';
 import DonutSkeleton from '@/pages/FixedExpenses/DonutSkeleton';
-import LegendRowSkeleton from '@/pages/FixedExpenses/LegendRowSkeleton';
 import {
-  CHARGE_ICON_SIZE,
   DONUT_SIZE,
-  getCardStyle,
-  getNextChargeBoxStyle,
-  getSummaryGridStyle,
+  LEGEND_DOT_SIZE,
+  LEGEND_ROW,
+  NEXT_CHARGE_ICON_SIZE,
 } from '@/pages/FixedExpenses/styles';
+import WideSummaryLayout, { WIDE_TOTAL_TEXT } from '@/pages/FixedExpenses/WideSummaryLayout';
 
-const LEGEND_ROWS = 4;
+interface WideSummarySkeletonProps {
+  groupCount: number;
+}
 
-const WideSummarySkeleton = () => (
-  <Box sx={getSummaryGridStyle()}>
-    <Card sx={getCardStyle()}>
-      <Column height="100%" justifyContent="space-between" spacing={2}>
-        <Column spacing={0.5}>
-          <Typography>
-            <Skeleton width={130} />
-          </Typography>
-          <Typography variant="h2">
-            <Skeleton width={220} />
-          </Typography>
-          <Typography>
-            <Skeleton width={110} />
-          </Typography>
-        </Column>
-        <Row alignItems="center" spacing={1.5} sx={getNextChargeBoxStyle()}>
-          <Skeleton variant="circular" width={CHARGE_ICON_SIZE} height={CHARGE_ICON_SIZE} />
-          <Typography variant="body2" sx={{ flex: 1 }}>
-            <Skeleton width="70%" />
-          </Typography>
-          <Skeleton width={48} />
-        </Row>
-      </Column>
-    </Card>
-    <Card sx={getCardStyle()}>
-      <Row height="100%" alignItems="center" spacing={4}>
-        <DonutSkeleton size={DONUT_SIZE.wide} />
-        <Column sx={{ flex: 1, minWidth: 0 }}>
-          {Array.from({ length: LEGEND_ROWS }, (_, index) => (
-            <Fragment key={index}>
-              {index > 0 && <Divider />}
-              <LegendRowSkeleton />
-            </Fragment>
-          ))}
-        </Column>
-      </Row>
-    </Card>
-  </Box>
+const WideSummarySkeleton = ({ groupCount }: WideSummarySkeletonProps) => (
+  <WideSummaryLayout
+    monthly={<SkeletonText {...WIDE_TOTAL_TEXT} width={200} />}
+    yearly={<SkeletonText width={72} />}
+    nextChargeIcon={<CategoryIconFrameSkeleton slotWidth={NEXT_CHARGE_ICON_SIZE} />}
+    nextCharge={<Skeleton width={120} sx={{ display: 'inline-block' }} />}
+    nextChargeAmount={<SkeletonText width={56} />}
+    donut={<DonutSkeleton size={DONUT_SIZE.wide} />}
+    legend={Array.from({ length: groupCount }, (_, index) => (
+      <ListRowSkeleton
+        key={index}
+        {...LEGEND_ROW}
+        icon={<Skeleton variant="circular" width={LEGEND_DOT_SIZE} height={LEGEND_DOT_SIZE} />}
+        titleWidth={90}
+        valueWidth={28}
+      />
+    ))}
+  />
 );
 
 export default WideSummarySkeleton;

@@ -1,29 +1,20 @@
-import { Card, Skeleton, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Skeleton } from '@mui/material';
 
+import SkeletonText from '@/components/shared/ui/SkeletonText';
+import CompactSummaryLayout, {
+  COMPACT_TOTAL_TEXT,
+} from '@/pages/FixedExpenses/CompactSummaryLayout';
 import DonutSkeleton from '@/pages/FixedExpenses/DonutSkeleton';
-import { DONUT_SIZE, getCardStyle } from '@/pages/FixedExpenses/styles';
+import { DONUT_SIZE } from '@/pages/FixedExpenses/styles';
 
 const CompactSummarySkeleton = () => (
-  <Card sx={getCardStyle()}>
-    <Row alignItems="center" spacing={2.5}>
-      <DonutSkeleton size={DONUT_SIZE.compact} />
-      <Column spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="body2">
-          <Skeleton width={50} />
-        </Typography>
-        <Typography variant="h5">
-          <Skeleton width={120} />
-        </Typography>
-        <Typography variant="body2">
-          <Skeleton width="80%" />
-        </Typography>
-        <Typography variant="body2">
-          <Skeleton width="60%" />
-        </Typography>
-      </Column>
-    </Row>
-  </Card>
+  <CompactSummaryLayout
+    donut={<DonutSkeleton size={DONUT_SIZE.compact} />}
+    yearly={<SkeletonText {...COMPACT_TOTAL_TEXT} width={104} />}
+    nextChargeName={<Skeleton width={56} sx={{ display: 'inline-block' }} />}
+    nextChargeWhen={<Skeleton width={56} />}
+    nextChargeAmount={<SkeletonText variant="body2" width={40} />}
+  />
 );
 
 export default CompactSummarySkeleton;

@@ -1,13 +1,12 @@
 import { Typography } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
 
-
 interface ValueBreakdownBarProps {
   invested: number;
   value: number;
 }
 
-const BAR_HEIGHT = 8;
+export const BREAKDOWN_BAR_HEIGHT = 8;
 const SEGMENT_GAP = 0.5;
 const MIN_DELTA_WIDTH = 4;
 
@@ -19,7 +18,7 @@ const ValueBreakdownBar = ({ invested, value }: ValueBreakdownBarProps) => {
   const delta = Math.abs(value - invested);
 
   return (
-    <Row spacing={SEGMENT_GAP} aria-hidden sx={{ height: BAR_HEIGHT }}>
+    <Row spacing={SEGMENT_GAP} aria-hidden sx={{ height: BREAKDOWN_BAR_HEIGHT }}>
       <Typography
         component="span"
         sx={{ flex: `${principal / whole} 1 0`, bgcolor: 'primary.main', borderRadius: 4 }}

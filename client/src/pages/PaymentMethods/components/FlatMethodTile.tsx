@@ -1,13 +1,13 @@
-import { Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Row } from '@oreydelman/myui/layout';
 import { MetricChip } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
 import EntityTile from '@/components/shared/management/EntityTile';
-import { getTwoLineClampStyle } from '@/components/shared/management/styles';
 import TileMenuButton from '@/components/shared/management/TileMenuButton';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 import PaymentMethodCardMenu from '@/pages/PaymentMethods/components/PaymentMethodCard/PaymentMethodCardMenu';
 import PaymentTypeBadge from '@/pages/PaymentMethods/components/PaymentTypeBadge';
+import { getMethodTileStyle, METHOD_ROW } from '@/pages/PaymentMethods/components/styles';
 import { PaymentMethodDto } from '@/types/PaymentMethod';
 import {
   getPaymentMethodDisplayName,
@@ -29,32 +29,25 @@ const FlatMethodTile = ({ paymentMethod, editPaymentMethod }: FlatMethodTileProp
     <EntityTile
       isHighlighted={paymentMethod.isPrimary}
       onClick={() => editPaymentMethod(paymentMethod)}
-      sx={{ minHeight: 64, display: 'flex', paddingInlineStart: 1.25, py: 0.5 }}
+      sx={getMethodTileStyle()}
     >
-      <Row alignItems="center" spacing={1} sx={{ width: '100%', minWidth: 0 }}>
-        <PaymentTypeBadge type={paymentMethod.type} />
-        <Column sx={{ flex: 1, minWidth: 0 }}>
-          <Typography
-            fontWeight={600}
-            sx={{ ...getTwoLineClampStyle(), fontSize: { xs: '0.875rem', md: '0.9375rem' } }}
-          >
-            {title}
-          </Typography>
-          {paymentMethod.isPrimary && (
-            <Row>
-              <MetricChip label={t('details.primary')} />
-            </Row>
-          )}
-          {hasName && !paymentMethod.isPrimary && (
-            <Typography variant="caption" color="text.secondary" noWrap>
-              {typeLabel}
-            </Typography>
-          )}
-        </Column>
-        <TileMenuButton
-          renderMenu={menu => <PaymentMethodCardMenu paymentMethod={paymentMethod} {...menu} />}
-        />
-      </Row>
+      <ListRowLayout
+        {...METHOD_ROW}
+        icon={<PaymentTypeBadge type={paymentMethod.type} />}
+        title={title}
+        subtitle={hasName && !paymentMethod.isPrimary && typeLabel}
+        endAction={
+          <TileMenuButton
+            renderMenu={menu => <PaymentMethodCardMenu paymentMethod={paymentMethod} {...menu} />}
+          />
+        }
+      >
+        {paymentMethod.isPrimary && (
+          <Row>
+            <MetricChip label={t('details.primary')} />
+          </Row>
+        )}
+      </ListRowLayout>
     </EntityTile>
   );
 };

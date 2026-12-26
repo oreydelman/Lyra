@@ -1,13 +1,15 @@
 import CallMadeIcon from '@mui/icons-material/CallMade';
-import { Button, ButtonBase, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Button, ButtonBase } from '@mui/material';
+import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import InstallmentBadge from '@/components/features/transactions/InstallmentBadge';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 import FixedExpenseThumbnail from '@/pages/FixedExpenses/FixedExpenseThumbnail';
 import {
   CHARGE_ICON_SIZE,
+  EXPENSE_ROW,
   getChargeRowStyle,
   getPillButtonStyle,
 } from '@/pages/FixedExpenses/styles';
@@ -25,20 +27,13 @@ const ChargeRow = ({ item, onEdit, onCancel }: ChargeRowProps) => {
   const getWhen = useRelativeChargeLabel();
 
   const details = (
-    <Row alignItems="center" spacing={1.5} width="100%" sx={{ minWidth: 0 }}>
-      <FixedExpenseThumbnail item={item} size={CHARGE_ICON_SIZE} />
-      <Column spacing={0.25} sx={{ minWidth: 0 }}>
-        <Row alignItems="center" spacing={1} sx={{ minWidth: 0 }}>
-          <Typography fontWeight={700} noWrap>
-            {item.name}
-          </Typography>
-          {item.installment && <InstallmentBadge installment={item.installment} />}
-        </Row>
-        <Typography variant="body2" color="text.secondary" noWrap>
-          {getWhen(item.nextDate)}
-        </Typography>
-      </Column>
-    </Row>
+    <ListRowLayout
+      {...EXPENSE_ROW}
+      icon={<FixedExpenseThumbnail item={item} size={CHARGE_ICON_SIZE} />}
+      title={item.name}
+      badge={item.installment && <InstallmentBadge installment={item.installment} />}
+      subtitle={getWhen(item.nextDate)}
+    />
   );
 
   return (
@@ -50,7 +45,13 @@ const ChargeRow = ({ item, onEdit, onCancel }: ChargeRowProps) => {
         <ButtonBase
           onClick={() => onEdit(item)}
           aria-label={t('row.edit', { name: item.name })}
-          sx={{ flex: 1, minWidth: 0, justifyContent: 'flex-start', borderRadius: 3, textAlign: 'start' }}
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            justifyContent: 'flex-start',
+            borderRadius: 3,
+            textAlign: 'start',
+          }}
         >
           {details}
         </ButtonBase>

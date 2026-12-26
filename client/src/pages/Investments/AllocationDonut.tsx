@@ -3,7 +3,15 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CurrencyText from '@/components/shared/ui/CurrencyText';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
+import SectionLayout from '@/components/shared/ui/SectionLayout';
 import DonutRing, { DonutSegment } from '@/pages/Investments/DonutRing';
+import {
+  ALLOCATION_DONUT,
+  ALLOCATION_ROW,
+  ALLOCATION_SECTION,
+  SMALL_TEXT_STYLE,
+} from '@/pages/Investments/styles';
 import { FundColor, OTHER_FUND_COLOR } from '@/theme/investmentColors';
 import type { InvestmentFundDto } from '@/types/Investment';
 import { formatWholePercent, ILS_DISPLAY, roundForDisplay } from '@/utils/investmentFormat';
@@ -22,8 +30,6 @@ interface AllocationRow {
 }
 
 const OTHER_KEY = '__other__';
-const DONUT_SIZE = 96;
-const DONUT_STROKE_WIDTH = 10;
 
 const toRows = (funds: InvestmentFundDto[], colors: Map<string, FundColor>, otherLabel: string) => {
   const priced = funds.filter(fund => fund.valueIls !== null && fund.allocationPct !== null);
@@ -61,38 +67,46 @@ const AllocationDonut = ({ funds, colors }: AllocationDonutProps) => {
   }));
 
   return (
-    <Column spacing={2}>
-      <Typography color="text.secondary" sx={{ fontSize: '0.875rem' }}>
-        {t('allocation.title')}
-      </Typography>
+    <SectionLayout {...ALLOCATION_SECTION} title={t('allocation.title')}>
       <Row spacing={2} alignItems="center" justifyContent="space-between">
         <Column spacing={1.5} sx={{ flex: 1, minWidth: 0 }}>
           {rows.map(row => (
             <Column key={row.key} spacing={0.25}>
-              <Row spacing={1} alignItems="center" sx={{ minWidth: 0 }}>
-                <Typography
-                  component="span"
-                  sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: row.color, flexShrink: 0 }}
-                />
-                <Typography noWrap dir="ltr" sx={{ fontSize: '0.875rem', fontWeight: 600 }}>
-                  {row.label}
-                </Typography>
-              </Row>
+              <ListRowLayout
+                {...ALLOCATION_ROW}
+                icon={
+                  <Typography
+                    component="span"
+                    sx={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: '50%',
+                      bgcolor: row.color,
+                      flexShrink: 0,
+                    }}
+                  />
+                }
+                title={row.label}
+              />
               <Row spacing={0.5} alignItems="baseline" dir="ltr">
-                <Typography color="text.secondary" sx={{ fontSize: '0.8125rem' }}>
+                <Typography color="text.secondary" sx={SMALL_TEXT_STYLE}>
                   {`${formatWholePercent(row.share)} ·`}
                 </Typography>
                 <CurrencyText
                   value={roundForDisplay(row.value)}
                   {...ILS_DISPLAY}
                   color="text.secondary"
-                  sx={{ fontSize: '0.8125rem' }}
+                  sx={SMALL_TEXT_STYLE}
                 />
               </Row>
             </Column>
           ))}
         </Column>
-        <DonutRing segments={segments} size={DONUT_SIZE} strokeWidth={DONUT_STROKE_WIDTH}>
+        <DonutRing
+          segments={segments}
+          size={ALLOCATION_DONUT.size}
+          strokeWidth={ALLOCATION_DONUT.strokeWidth}
+        >
           <Typography sx={{ fontSize: '1.375rem', fontWeight: 700, lineHeight: 1 }}>
             {funds.length}
           </Typography>
@@ -101,7 +115,7 @@ const AllocationDonut = ({ funds, colors }: AllocationDonutProps) => {
           </Typography>
         </DonutRing>
       </Row>
-    </Column>
+    </SectionLayout>
   );
 };
 

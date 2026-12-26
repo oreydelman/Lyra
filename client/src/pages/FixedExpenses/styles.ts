@@ -1,10 +1,15 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
+import { ListRowLayoutProps } from '@/components/shared/ui/ListRowLayout';
 import { FixedExpenseGroupId } from '@/utils/entities/fixedExpenseGroups';
 
 export const FIXED_EXPENSES_MAX_WIDTH = 1040;
 export const GROUP_ICON_SIZE = 56;
 export const CHARGE_ICON_SIZE = 48;
+export const CHARGE_ROW_HEIGHT = 72;
+export const NEXT_CHARGE_ICON_SIZE = 44;
+export const LEGEND_DOT_SIZE = 9;
+export const ROWS_ON_SMALL_SCREENS = 3;
 export const DONUT_SIZE = { compact: 132, wide: 160 };
 
 export const getGroupColor = (id: FixedExpenseGroupId) => (theme: Theme) => {
@@ -43,8 +48,8 @@ export const getNextChargeBoxStyle = (): SxProps<Theme> => ({
 });
 
 export const getLegendDotStyle = (id: FixedExpenseGroupId): SxProps<Theme> => ({
-  width: 9,
-  height: 9,
+  width: LEGEND_DOT_SIZE,
+  height: LEGEND_DOT_SIZE,
   borderRadius: '50%',
   flexShrink: 0,
   bgcolor: getGroupColor(id),
@@ -94,7 +99,7 @@ export const getChargeListStyle = (): SxProps<Theme> => ({
 });
 
 export const getChargeRowStyle = (): SxProps<Theme> => ({
-  minHeight: 72,
+  minHeight: CHARGE_ROW_HEIGHT,
   gap: 1.5,
   alignItems: 'center',
 });
@@ -104,3 +109,18 @@ export const getDonutSkeletonStyle = (): SxProps<Theme> => ({
   flexShrink: 0,
   mask: 'radial-gradient(circle, transparent 57%, #000 58%)',
 });
+
+// A charge and a group of charges are written the same way.
+export const EXPENSE_ROW = {
+  width: '100%',
+  textSpacing: 0.25,
+  titleProps: { variant: 'body1', fontWeight: 700 },
+  subtitleProps: { variant: 'body2' },
+} satisfies Partial<ListRowLayoutProps>;
+
+export const LEGEND_ROW = {
+  spacing: 1,
+  sx: { py: 1 },
+  titleProps: { fontWeight: 600 },
+  valueProps: { variant: 'body2', fontWeight: 400, color: 'text.secondary' },
+} satisfies Partial<ListRowLayoutProps>;

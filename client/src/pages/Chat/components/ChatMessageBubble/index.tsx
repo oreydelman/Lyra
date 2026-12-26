@@ -1,12 +1,13 @@
-import SmartToyIcon from '@mui/icons-material/SmartToy';
-import { Avatar, Paper, Typography, useMediaQuery,useTheme } from '@mui/material';
+import { Avatar, Paper, Typography } from '@mui/material';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+import ChatAssistantAvatar from '@/pages/Chat/components/ChatAssistantAvatar';
 import ChatAccountCards from '@/pages/Chat/components/ChatMessageBubble/ChatAccountCards';
 import ChatCategoryPills from '@/pages/Chat/components/ChatMessageBubble/ChatCategoryPills';
 import ChatMessageLayout from '@/pages/Chat/components/ChatMessageBubble/ChatMessageLayout';
 import ModelBadge from '@/pages/Chat/components/ChatMessageBubble/ModelBadge';
+import { getChatAvatarSize, getChatBubbleStyle } from '@/pages/Chat/components/styles';
 import { useAuth } from '@/providers/AuthProvider';
 import { ChatMessage } from '@/types/Chat';
 
@@ -16,8 +17,6 @@ interface ChatMessageBubbleProps {
 
 const ChatMessageBubble = ({ message }: ChatMessageBubbleProps) => {
   const { user } = useAuth();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const isUser = message.role === 'user';
 
   const avatar = isUser ? (
@@ -25,40 +24,17 @@ const ChatMessageBubble = ({ message }: ChatMessageBubbleProps) => {
       src={user?.picture}
       alt={user?.name}
       sx={{
-        width: isMobile ? 32 : 40,
-        height: isMobile ? 32 : 40,
+        ...getChatAvatarSize(),
         border: '2px solid #9c88ff',
         flexShrink: 0,
       }}
     />
   ) : (
-    <Avatar
-      sx={{
-        bgcolor: 'primary.main',
-        width: isMobile ? 32 : 40,
-        height: isMobile ? 32 : 40,
-        flexShrink: 0,
-      }}
-    >
-      <SmartToyIcon sx={{ fontSize: isMobile ? '1rem' : '1.25rem' }} />
-    </Avatar>
+    <ChatAssistantAvatar />
   );
 
   const messageBubble = (
-    <Paper
-      elevation={0}
-      sx={{
-        px: 2,
-        py: 1.5,
-        width: '100%',
-        maxWidth: isMobile ? '100%' : '60%',
-        borderRadius: isUser ? '16px 4px 16px 16px' : '4px 16px 16px 16px',
-        backgroundColor: isUser ? 'primary.main' : 'background.paper',
-        color: isUser ? 'primary.contrastText' : 'text.primary',
-        border: isUser ? 'none' : '1px solid',
-        borderColor: 'divider',
-      }}
-    >
+    <Paper elevation={0} sx={getChatBubbleStyle(isUser)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

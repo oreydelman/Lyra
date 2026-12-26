@@ -1,5 +1,8 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
+import { ListRowLayoutProps } from '@/components/shared/ui/ListRowLayout';
+import { SectionLayoutProps } from '@/components/shared/ui/SectionLayout';
+
 export const MAX_WEEK_COUNT = 6;
 export const CALENDAR_HEADER_HEIGHT = 24;
 export const WEEKDAY_ROW_HEIGHT = 18;
@@ -57,9 +60,39 @@ export const getDayCellStyle = ({
   },
 });
 
+export const EVENT_DOT_SIZE = 5;
+
+export const getEventDotsRowStyle = (): SxProps<Theme> => ({ height: EVENT_DOT_SIZE, mt: 0.25 });
+
 export const getEventDotStyle = (color: 'success' | 'error'): SxProps<Theme> => ({
-  width: 5,
-  height: 5,
+  width: EVENT_DOT_SIZE,
+  height: EVENT_DOT_SIZE,
   borderRadius: '50%',
   bgcolor: `${color}.main`,
 });
+
+export const EVENT_ROW = {
+  spacing: 2,
+  sx: { py: 0.5 },
+  titleProps: { fontWeight: 400 },
+  valueProps: { variant: 'body2', fontWeight: 500 },
+} satisfies Partial<ListRowLayoutProps>;
+
+export const DAY_BALANCE_ROW = {
+  spacing: 2,
+  sx: { py: 0.25 },
+  titleProps: { variant: 'caption', color: 'text.secondary', fontWeight: 400, noWrap: false },
+  valueProps: { variant: 'body2', fontWeight: 600 },
+} satisfies Partial<ListRowLayoutProps>;
+
+export const DAY_SECTION = {
+  spacing: 0,
+  sx: { minWidth: 200 },
+  titleProps: { variant: 'caption', color: 'text.secondary', fontWeight: 400 },
+} satisfies Partial<SectionLayoutProps>;
+
+export const SIDE_LIST_SECTION = {
+  spacing: 0,
+  sx: { flex: 1, minWidth: 0 },
+  titleProps: { variant: 'caption', color: 'text.secondary', fontWeight: 400, sx: { mb: 0.5 } },
+} satisfies Partial<SectionLayoutProps>;

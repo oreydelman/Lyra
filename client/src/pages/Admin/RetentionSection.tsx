@@ -1,19 +1,12 @@
-import {
-  Button,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Button, TableContainer, Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import TableLayout from '@/components/shared/ui/TableLayout';
 import { RetentionCohortDto } from '@/types/Admin';
 
 import { formatRetentionRate } from './formatRetentionRate';
+import { getRetentionColumns } from './retentionColumns';
 import RetentionTableSkeleton from './RetentionTableSkeleton';
 import { useRetention } from './useRetention';
 import { getWeekRangeParts } from './weekRange';
@@ -78,44 +71,21 @@ const RetentionSection = () => {
   return (
     <Column spacing={1.5}>
       <TableContainer>
-        <Table size="small">
-          <TableHead>
-            <TableRow>
-              <TableCell>{t('retention.weekColumn')}</TableCell>
-              <TableCell align="center">{t('retention.signups')}</TableCell>
-              <TableCell align="center">{t('retention.d1')}</TableCell>
-              <TableCell align="center">{t('retention.d7')}</TableCell>
-              <TableCell align="center">{t('retention.activated')}</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {cohorts.map(cohort => (
-              <TableRow key={cohort.weekStart} hover>
-                <TableCell>
-                  <Typography sx={{ fontSize: 13 }}>{formatWeek(cohort)}</Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography sx={{ fontSize: 13, fontWeight: 600 }}>{cohort.signups}</Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography sx={{ fontSize: 13 }}>
-                    {formatRetentionRate(cohort.d1Rate)}
-                  </Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography sx={{ fontSize: 13 }}>
-                    {formatRetentionRate(cohort.d7Rate)}
-                  </Typography>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography sx={{ fontSize: 13 }}>
-                    {formatRetentionRate(cohort.activatedRate)}
-                  </Typography>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+        <TableLayout
+          size="small"
+          hasHover
+          columns={getRetentionColumns(t)}
+          rows={cohorts.map(cohort => ({
+            id: cohort.weekStart,
+            cells: {
+              week: formatWeek(cohort),
+              signups: cohort.signups,
+              d1: formatRetentionRate(cohort.d1Rate),
+              d7: formatRetentionRate(cohort.d7Rate),
+              activated: formatRetentionRate(cohort.activatedRate),
+            },
+          }))}
+        />
       </TableContainer>
 
       {data.totals.pendingD7Count > 0 && (

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SignupStartDto, signupStartSchema, suggestNameFromEmail } from '@lyra/shared';
-import { Link, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { TextInput } from '@oreydelman/myui/inputs';
 import { Column } from '@oreydelman/myui/layout';
 import { useMutation } from '@tanstack/react-query';
@@ -12,6 +12,7 @@ import { startSignup } from '@/api/passwordAuth';
 import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
 import PasswordRuleHint from '@/components/features/auth/PasswordRuleHint';
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility';
+import AuthSwitchLine from '@/pages/Login/AuthSwitchLine';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
 
 import AuthFlowLayout from './AuthFlowLayout';
@@ -29,7 +30,11 @@ const SignupStep = ({ state, update, goTo, exitToStart }: EmailFlowActions) => {
 
   const form = useForm<SignupStartDto>({
     resolver: zodResolver(signupStartSchema),
-    defaultValues: { email: state.email, name: state.name, password: state.password },
+    defaultValues: {
+      email: state.email,
+      name: state.name || suggestNameFromEmail(state.email),
+      password: state.password,
+    },
     mode: 'onTouched',
   });
   const password = form.watch('password') ?? '';
@@ -73,12 +78,11 @@ const SignupStep = ({ state, update, goTo, exitToStart }: EmailFlowActions) => {
           <PrimaryActionButton type="submit" form={FORM_ID} isPending={signup.isPending}>
             {error?.code === 'EMAIL_SEND_FAILED' ? t('errors.retry') : t('signup.submit')}
           </PrimaryActionButton>
-          <Typography variant="body2" color="text.secondary" textAlign="center">
-            {t('signup.haveAccount')}{' '}
-            <Link component="button" type="button" onClick={() => goTo('signin')}>
-              {t('signup.signIn')}
-            </Link>
-          </Typography>
+          <AuthSwitchLine
+            prompt={t('signup.haveAccount')}
+            linkLabel={t('signup.signIn')}
+            onSwitch={() => goTo('signin')}
+          />
         </>
       }
     >
@@ -92,15 +96,19 @@ const SignupStep = ({ state, update, goTo, exitToStart }: EmailFlowActions) => {
               type="email"
               autoComplete="email"
               slotProps={{ htmlInput: { dir: 'ltr', inputMode: 'email' } }}
-              onChange={event => suggestName(event.target.value)}
+              onChange={event => {
+                update({ email: event.target.value });
+                suggestName(event.target.value);
+              }}
             />
             <TextInput
               name="name"
               label={t('fields.name')}
               autoComplete="given-name"
               helperText={t('signup.nameHint')}
-              onChange={() => {
+              onChange={event => {
                 hasEditedName.current = true;
+                update({ name: event.target.value });
               }}
             />
             <TextInput

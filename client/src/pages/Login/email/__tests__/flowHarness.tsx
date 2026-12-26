@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { SignedInDto } from '@/api/passwordAuth';
 import EmailAuthFlow from '@/pages/Login/email/EmailAuthFlow';
-import { EmailFlowStep } from '@/pages/Login/email/types';
+import { EmailFlowStep,EMPTY_FLOW_STATE } from '@/pages/Login/email/types';
 
 interface HarnessProps {
   initialStep: EmailFlowStep;
@@ -18,11 +18,19 @@ export const FlowHarness = ({
   onExit = () => {},
 }: HarnessProps) => {
   const [step, setStep] = useState<EmailFlowStep>(initialStep);
+  const [state, setState] = useState(EMPTY_FLOW_STATE);
 
   return (
     <>
       <output data-testid="step">{step}</output>
-      <EmailAuthFlow step={step} goTo={setStep} exitToStart={onExit} onSignedIn={onSignedIn} />
+      <EmailAuthFlow
+        step={step}
+        state={state}
+        setState={setState}
+        goTo={setStep}
+        exitToStart={onExit}
+        onSignedIn={onSignedIn}
+      />
     </>
   );
 };

@@ -8,4 +8,5 @@ export const isAndroidDevice = (): boolean => /Android/i.test(navigator.userAgen
 export const isInAppBrowser = (): boolean => /FBAN|FBAV|Instagram/i.test(navigator.userAgent);
 
 export const isRunningStandalone = (): boolean =>
-  (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+  (window.navigator as Navigator & { standalone?: boolean }).standalone === true ||
+  !!window.matchMedia?.('(display-mode: standalone)').matches;

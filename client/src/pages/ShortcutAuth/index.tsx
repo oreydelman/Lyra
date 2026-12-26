@@ -10,6 +10,7 @@ import { ROUTES } from '@/constants/Routes';
 import LyraIcon from '@/pages/Login/LyraIcon';
 import ShortcutAuthCard from '@/pages/ShortcutAuth/ShortcutAuthCard';
 import { useAuth } from '@/providers/AuthProvider';
+import { buildAuthUrl } from '@/utils/authUrls';
 
 type ApproveState = 'ready' | 'approving' | 'success' | 'error';
 
@@ -27,8 +28,8 @@ const ShortcutAuthPage = () => {
       return;
     }
 
-    const next = encodeURIComponent(`${ROUTES.SHORTCUT_AUTH_URL}?code=${code ?? ''}`);
-    navigate(`${ROUTES.LOGIN_URL}?next=${next}`, { replace: true });
+    const destination = `${ROUTES.SHORTCUT_AUTH_URL}?code=${code ?? ''}`;
+    navigate(buildAuthUrl(ROUTES.LOGIN_URL, destination), { replace: true });
   }, [isLoadingUser, user, code, navigate]);
 
   if (isLoadingUser || !user) {

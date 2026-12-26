@@ -1,4 +1,4 @@
-import { Button, Link } from '@mui/material';
+import { Link } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
 import { BrandLogo } from '@oreydelman/myui/shell';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import AppearanceSettings from '@/components/shared/layout/NavBar/AppearanceSett
 import NavBarContainer from '@/components/shared/layout/NavBar/NavBarContainer';
 import { ROUTES } from '@/constants/Routes';
 import { useIsMobile } from '@/hooks/common/useIsMobile';
+import LandingAccountButtons from '@/pages/Home/LandingAccountButtons';
 
 const LandingNavbar = () => {
   const { t } = useTranslation('home');
@@ -34,21 +35,7 @@ const LandingNavbar = () => {
         aria-label="Main navigation"
       >
         <AppearanceSettings />
-        {!isMobile && (
-          <Row spacing={1}>
-            <Button
-              variant="outlined"
-              component="a"
-              href={ROUTES.LOGIN_URL}
-              sx={{
-                borderRadius: '100px',
-                px: 3,
-              }}
-            >
-              {t('navLogin')}
-            </Button>
-          </Row>
-        )}
+        <LandingAccountButtons />
       </Row>
     </NavBarContainer>
   );

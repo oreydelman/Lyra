@@ -45,6 +45,7 @@ import { Transactions } from '@/pages/Transactions';
 import TransactionsReview from '@/pages/Transactions/Review';
 import { useAuth } from '@/providers/AuthProvider';
 import { RequireAdmin, RequireAuth, RequireGuest } from '@/routes/guards/ProtectedRoute';
+import RedirectInstalledApp from '@/routes/guards/RedirectInstalledApp';
 
 const BASELINE_EXCLUDED_EMAILS = ['lyra.il.app@gmail.com'];
 
@@ -116,6 +117,14 @@ const AppRoutes = () => {
             <Route path={ROUTES.INVITATION_URL} element={<InvitationLandingPage />} />
             <Route path={ROUTES.SHORTCUT_AUTH_URL} element={<ShortcutAuthPage />} />
             <Route path={ROUTES.MCP_CONSENT_URL} element={<McpConsentPage />} />
+            <Route
+              path={ROUTES.HOME_URL}
+              element={
+                <RedirectInstalledApp>
+                  <HomePage />
+                </RedirectInstalledApp>
+              }
+            />
           </Route>
           <Route
             element={
@@ -124,8 +133,8 @@ const AppRoutes = () => {
               </RequireGuest>
             }
           >
-            <Route path={ROUTES.HOME_URL} element={<HomePage />} />
             <Route path={ROUTES.LOGIN_URL} element={<LoginPage />} />
+            <Route path={ROUTES.SIGNUP_URL} element={<LoginPage />} />
             <Route path="*" element={<NotFoundPage isAuthenticated={!!user} />} />
           </Route>
           <Route

@@ -1,19 +1,13 @@
 {
-  "title": "Welcome to Lyra",
-  "subtitle": "Your personal finance dashboard",
-  "button": "Sign in with Google",
-  "secure_note": "Sign in securely with your Google account",
-  "legal_acceptance": "By clicking the button you agree to our <1>Terms of Service</1> and <2>Privacy Policy</2>.",
+  "legal_acceptance": "By continuing you agree to the <1>Terms of Service</1> and <2>Privacy Policy</2>.",
   "backToHome": "Back to home",
-  "inapp_banner": "Signing in with Google doesn't work inside the Facebook browser. You can sign in easily like this:",
+  "inapp_banner": "Google doesn't work inside the Facebook browser. You can continue with it in Chrome.",
   "inapp_open_chrome": "Open in Chrome",
-  "inapp_open_chrome_note": "The link will open in Chrome automatically",
   "inapp_open_title": "Open in a browser",
   "inapp_open_hint": "Tap \"⋮\" above and choose \"Open in browser\"",
   "inapp_copy": "Copy link",
   "inapp_copied": "Link copied",
   "or": "or",
-  "continueWithEmail": "Continue with email",
   "noBankNote": "No bank connection. Your data stays yours.",
   "brand": {
     "tagline": "Your money, clear and calm"
@@ -61,15 +55,14 @@
     "no": "No, go back"
   },
   "signin": {
-    "title": "Sign in",
+    "title": "Sign in with email",
     "subtitle": "Good to see you again.",
     "forgot": "Forgot password",
     "submit": "Sign in",
     "noAccount": "No account?",
     "signUp": "Sign up",
-    "or": "or",
-    "google": "sign in with Google",
-    "invalid": "The email or password is wrong. Signed up with Google? Sign in with it, or choose \"Forgot password\" to set a password."
+    "invalid": "The email or password is wrong. Signed up with Google? Sign in with it.",
+    "noAccountAction": "I don't have an account"
   },
   "forgot": {
     "title": "Forgot your password?",
@@ -112,5 +105,22 @@
   "time": {
     "seconds": "{{count}} seconds",
     "minutes": "{{count}} minutes"
-  }
+  },
+  "start": {
+    "signup": {
+      "title": "Create an account",
+      "subtitle": "Free. No bank connection. No ads.",
+      "email": "Sign up with email",
+      "switchPrompt": "Already have an account?",
+      "switchLink": "Sign in"
+    },
+    "signin": {
+      "title": "Good to see you again",
+      "subtitle": "Sign in to see what's really left this month.",
+      "email": "Sign in with email",
+      "switchPrompt": "No account?",
+      "switchLink": "Sign up"
+    }
+  },
+  "inapp_google_divider": "Rather use Google?"
 }

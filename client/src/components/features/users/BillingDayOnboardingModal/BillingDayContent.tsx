@@ -1,10 +1,10 @@
 import { Alert, Button, CircularProgress, Grid, Typography } from '@mui/material';
-import { alpha } from '@mui/material/styles';
-import { Column } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import DayGrid from './DayGrid';
+import OnboardingStepLayout from './OnboardingStepLayout';
+import { getDayTileStyle, getMainActionStyle } from './styles';
 
 interface BillingDayContentProps {
   onNext: (billingDay: number) => void;
@@ -27,49 +27,45 @@ const BillingDayContent = ({ onNext, isSubmitting = false, errorMessage }: Billi
     setShowDayGrid(true);
   };
 
-
   return (
-    <Column spacing={2}>
-      <Typography variant="h6" fontWeight={600}>
-        {t('billingStep.title')}
-      </Typography>
-
-      <Typography variant="body2" color="text.secondary">
-        {t('billingStep.subtitle')}
-      </Typography>
-
+    <OnboardingStepLayout
+      title={t('billingStep.title')}
+      subtitle={t('billingStep.subtitle')}
+      footer={
+        <Button
+          variant="contained"
+          fullWidth
+          onClick={advanceStep}
+          disabled={isSubmitting}
+          aria-busy={isSubmitting}
+          sx={getMainActionStyle}
+        >
+          {isSubmitting ? (
+            <CircularProgress size={22} color="inherit" />
+          ) : errorMessage ? (
+            t('onboarding.retry')
+          ) : (
+            t('onboardingModal.confirm')
+          )}
+        </Button>
+      }
+    >
       {!showDayGrid ? (
         <>
-          <Grid container spacing={1} py={1}>
+          <Grid container spacing={1.5}>
             {QUICK_PICK_DAYS.map(day => (
               <Grid key={day} size={6}>
                 <Button
                   fullWidth
                   variant="outlined"
+                  aria-pressed={selectedDay === day}
                   onClick={() => setSelectedDay(day)}
-                  sx={{
-                    flexDirection: 'column',
-                    py: 1.5,
-                    height: '54px',
-                    borderColor: selectedDay === day ? 'primary.main' : 'divider',
-                    backgroundColor:
-                      selectedDay === day
-                        ? theme => alpha(theme.palette.primary.main, 0.12)
-                        : 'action.hover',
-                    color: selectedDay === day ? 'primary.main' : 'text.primary',
-                    '&:hover': {
-                      borderColor: 'primary.main',
-                      backgroundColor:
-                        selectedDay === day
-                          ? theme => alpha(theme.palette.primary.main, 0.12)
-                          : 'action.hover',
-                    },
-                  }}
+                  sx={getDayTileStyle(selectedDay === day)}
                 >
-                  <Typography variant="h6" fontWeight={700} lineHeight={1}>
+                  <Typography variant="h5" component="span" fontWeight={700} lineHeight={1}>
                     {day}
                   </Typography>
-                  <Typography variant="caption" color="inherit">
+                  <Typography variant="caption" color="text.secondary">
                     {t('onboardingModal.ofTheMonth')}
                   </Typography>
                 </Button>
@@ -80,16 +76,7 @@ const BillingDayContent = ({ onNext, isSubmitting = false, errorMessage }: Billi
           <Button
             variant="text"
             onClick={revealDayGrid}
-            sx={{
-              color: 'text.secondary',
-              textDecoration: 'underline',
-              fontSize: 'body2.fontSize',
-              alignSelf: 'center',
-              '&:hover': {
-                textDecoration: 'underline',
-                backgroundColor: 'transparent',
-              },
-            }}
+            sx={{ color: 'text.secondary', textDecoration: 'underline', alignSelf: 'center' }}
           >
             {t('onboardingModal.otherDay')}
           </Button>
@@ -103,25 +90,7 @@ const BillingDayContent = ({ onNext, isSubmitting = false, errorMessage }: Billi
           {errorMessage}
         </Alert>
       )}
-
-      <Button
-        variant="contained"
-        color="primary"
-        fullWidth
-        onClick={advanceStep}
-        disabled={isSubmitting}
-        aria-busy={isSubmitting}
-        sx={{ mt: 1 }}
-      >
-        {isSubmitting ? (
-          <CircularProgress size={22} color="inherit" />
-        ) : errorMessage ? (
-          t('onboarding.retry')
-        ) : (
-          t('onboardingModal.confirm')
-        )}
-      </Button>
-    </Column>
+    </OnboardingStepLayout>
   );
 };
 

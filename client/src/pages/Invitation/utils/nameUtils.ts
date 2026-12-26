@@ -21,13 +21,3 @@ export const getInitials = (fullName: string): string => {
 
   return `${first}${last}`.toUpperCase();
 };
-
-export const getMonogram = (text: string): string => {
-  const trimmed = text.trim();
-
-  if (trimmed.length === 0) {
-    return '?';
-  }
-
-  return trimmed[0].toUpperCase();
-};

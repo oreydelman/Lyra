@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 
 import { SignedInDto } from '@/api/passwordAuth';
 
@@ -12,6 +12,9 @@ import VerifyEmailStep from './VerifyEmailStep';
 
 interface EmailAuthFlowProps {
   step: EmailFlowStep;
+  // The page owns what was typed, so it survives moving between sign up and sign in.
+  state: EmailFlowState;
+  setState: Dispatch<SetStateAction<EmailFlowState>>;
   goTo: (step: EmailFlowStep) => void;
   exitToStart: () => void;
   onSignedIn: (session: SignedInDto) => void;
@@ -34,9 +37,14 @@ const fallbackStep = (step: EmailFlowStep, state: EmailFlowState): EmailFlowStep
   return step;
 };
 
-const EmailAuthFlow = ({ step, goTo, exitToStart, onSignedIn }: EmailAuthFlowProps) => {
-  const [state, setState] = useState<EmailFlowState>(EMPTY_FLOW_STATE);
-
+const EmailAuthFlow = ({
+  step,
+  state,
+  setState,
+  goTo,
+  exitToStart,
+  onSignedIn,
+}: EmailAuthFlowProps) => {
   const actions: EmailFlowActions = {
     state,
     update: patch => setState(previous => ({ ...previous, ...patch })),

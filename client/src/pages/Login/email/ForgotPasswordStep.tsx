@@ -59,6 +59,7 @@ const ForgotPasswordStep = ({ state, update, goTo }: EmailFlowActions) => {
             label={t('fields.email')}
             type="email"
             autoComplete="email"
+            onChange={event => update({ email: event.target.value })}
             slotProps={{ htmlInput: { dir: 'ltr', inputMode: 'email' } }}
           />
         </form>

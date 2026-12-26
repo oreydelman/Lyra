@@ -1,6 +1,7 @@
 export const ROUTES = {
   HOME_URL: '/',
   LOGIN_URL: '/login',
+  SIGNUP_URL: '/signup',
   TERMS_OF_SERVICE_URL: '/terms-of-service',
   PRIVACY_POLICY_URL: '/privacy-policy',
   ACCESSIBILITY_URL: '/accessibility',

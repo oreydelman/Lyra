@@ -284,7 +284,9 @@
       "socialProof": "תצטרפו ל-{{inviter}} במשק הבית",
       "declineLink": "דחיית ההזמנה",
       "guest": {
-        "loginCta": "התחבר/י כדי להצטרף"
+        "joinCta": "הצטרף בחינם",
+        "haveAccount": "כבר יש לך חשבון?",
+        "signIn": "כניסה"
       },
       "match": {
         "accept": "הצטרפו למשק הבית",

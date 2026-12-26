@@ -195,7 +195,7 @@ describe('existing account question', () => {
     await user.click(screen.getByRole('button', { name: t('login:existing.no') }));
 
     expect(
-      await screen.findByRole('heading', { name: t('login:signin.submit') })
+      await screen.findByRole('heading', { name: t('login:signin.title') })
     ).toBeInTheDocument();
     expect(vi.mocked(api.linkSignupPassword).mock.calls[0][0]).toMatchObject({
       attachPassword: false,

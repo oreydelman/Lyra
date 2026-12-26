@@ -284,7 +284,9 @@
       "socialProof": "Join {{inviter}} in the household",
       "declineLink": "Decline invitation",
       "guest": {
-        "loginCta": "Sign in to join"
+        "joinCta": "Join for free",
+        "haveAccount": "Already have an account?",
+        "signIn": "Sign in"
       },
       "match": {
         "accept": "Join household",

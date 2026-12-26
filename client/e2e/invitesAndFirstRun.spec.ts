@@ -60,10 +60,8 @@ test('an invited person with no account signs up with email from the invite and 
   const invite = await inviteToHousehold(email);
 
   await page.goto(invite.path);
-  await page.getByRole('button', { name: 'התחבר/י כדי להצטרף' }).click();
-  await page.getByRole('button', { name: 'המשך עם אימייל' }).click();
-  await page.getByRole('button', { name: 'הרשמה' }).click();
-  // The sign-in step has the same field labels, so typing before the switch would fill the wrong form.
+  await page.getByRole('button', { name: 'הצטרף בחינם' }).click();
+  await page.getByRole('button', { name: 'הרשמה עם אימייל' }).click();
   await expect(page.getByRole('heading', { name: 'יצירת חשבון' })).toBeVisible();
   await page.getByLabel('אימייל').fill(email);
   await page.getByLabel('סיסמה', { exact: true }).fill(PASSWORD);
@@ -121,10 +119,25 @@ test('with the keyboard open on a small phone, the main button stays on screen a
   await page.getByLabel('סיסמה', { exact: true }).fill(PASSWORD);
   await page.getByLabel('סיסמה', { exact: true }).focus();
 
-  // About what is left of a 360×640 screen once the keyboard is up.
-  await page.setViewportSize({ width: 360, height: 330 });
+  // About what is left of a 375×667 screen once the keyboard is up.
+  await page.setViewportSize({ width: 375, height: 340 });
   const submit = page.getByRole('button', { name: 'המשך' });
   await expect(submit).toBeInViewport({ ratio: 1 });
   await submit.click();
   await expect(page.getByRole('heading', { name: 'בדוק את האימייל' })).toBeVisible();
+});
+
+test('sign up and sign in fit a 375×667 phone without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+
+  for (const path of ['/signup', '/login']) {
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: 'מדיניות הפרטיות' })).toBeInViewport({ ratio: 1 });
+    const overflows = await page.evaluate(() =>
+      [...document.querySelectorAll('main, main *')].some(
+        element => element.scrollHeight - element.clientHeight > 1 && element.clientHeight > 100
+      )
+    );
+    expect(overflows).toBe(false);
+  }
 });

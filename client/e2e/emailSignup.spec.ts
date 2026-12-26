@@ -20,8 +20,8 @@ test('signs up with email, enters the code and lands signed in, with the databas
 
   await page.goto('/login');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await page.getByRole('button', { name: 'המשך עם אימייל' }).click();
   await page.getByRole('button', { name: 'הרשמה' }).click();
+  await page.getByRole('button', { name: 'הרשמה עם אימייל' }).click();
 
   await expect(page.getByRole('heading', { name: 'יצירת חשבון' })).toBeVisible();
   await page.getByLabel('אימייל').fill(email);

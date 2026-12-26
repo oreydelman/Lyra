@@ -17,7 +17,7 @@ const OnboardingTopBar = ({ onBack }: OnboardingTopBarProps) => {
   const isRtl = i18n.dir() === 'rtl';
 
   return (
-    <Row alignItems="center" justifyContent="space-between" sx={{ minHeight: 40 }}>
+    <Row alignItems="center" justifyContent="space-between" sx={{ flexShrink: 0, minHeight: 48, px: 1.5, pt: 1 }}>
       {onBack ? (
         <IconButton onClick={onBack} aria-label={t('onboarding.back')}>
           {isRtl ? <ArrowForwardIcon /> : <ArrowBackIcon />}

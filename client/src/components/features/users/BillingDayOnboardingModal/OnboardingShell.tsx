@@ -1,4 +1,3 @@
-import { Step, StepLabel, Stepper } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -15,6 +14,7 @@ import BalanceStepContent from './BalanceStepContent';
 import BillingDayContent from './BillingDayContent';
 import OnboardingLoadError from './OnboardingLoadError';
 import OnboardingSkeleton from './OnboardingSkeleton';
+import OnboardingStepBar from './OnboardingStepBar';
 import OnboardingTopBar from './OnboardingTopBar';
 
 interface CompleteOnboardingPayload {
@@ -68,8 +68,6 @@ const OnboardingShell = ({ onDone }: OnboardingShellProps) => {
     setStep('billingDay');
   };
 
-  const activeStep = step === 'balance' ? 0 : 1;
-
   const renderBalanceStep = () => {
     if (isLoading) {
       return <OnboardingSkeleton />;
@@ -89,16 +87,9 @@ const OnboardingShell = ({ onDone }: OnboardingShellProps) => {
   };
 
   return (
-    <Column spacing={2}>
+    <Column sx={{ width: '100%', height: '100%', minHeight: 0 }}>
       <OnboardingTopBar onBack={step === 'billingDay' ? () => setStep('balance') : undefined} />
-      <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 1 }}>
-        <Step>
-          <StepLabel>{t('onboarding.steps.balance')}</StepLabel>
-        </Step>
-        <Step>
-          <StepLabel>{t('onboarding.steps.billingDay')}</StepLabel>
-        </Step>
-      </Stepper>
+      <OnboardingStepBar activeStep={step === 'balance' ? 0 : 1} />
 
       {step === 'balance' ? (
         renderBalanceStep()

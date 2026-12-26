@@ -322,7 +322,7 @@
     }
   },
   "ctaBottom": "פתיחת חשבון בחינם",
-  "navLogin": "התחברות",
+  "navLogin": "כניסה",
   "bottomCta": {
     "title": "רוצה להתחיל לעקוב,\nבלי להתחייב לשום דבר?",
     "subtitle": "כמה דקות הקמה. בלי בנק, בלי תשלום, בלי אקסל.",
@@ -342,5 +342,7 @@
     },
     "helper": "הזנה ידנית. הנתונים שלך, אצלך. אפשר למחוק בכל רגע."
   },
-  "footerContact": "צור קשר: support@lyra-il.com"
+  "footerContact": "צור קשר: support@lyra-il.com",
+  "navSignup": "הרשמה",
+  "goToApp": "לאפליקציה"
 }

@@ -1,6 +1,8 @@
 import axios from 'axios';
 
+import { ROUTES } from '@/constants/Routes';
 import { queryClient } from '@/queryClient';
+import { buildAuthUrl } from '@/utils/authUrls';
 
 // A wrong password or code is a 401 or 400 on these routes, not an expired session.
 const SIGN_IN_PATHS = [
@@ -36,7 +38,10 @@ api.interceptors.response.use(
       localStorage.removeItem('user');
       localStorage.removeItem('token');
 
-      window.location.href = '/login';
+      window.location.href = buildAuthUrl(
+        ROUTES.LOGIN_URL,
+        window.location.pathname + window.location.search
+      );
     }
 
     return Promise.reject(error);

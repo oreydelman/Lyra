@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import type { McpAccess } from '../../services/mcp/mcpAccess';
 import { ITransactionPopulated } from '../../types/Transaction';
 import * as readModel from '../readModel';
 import { loadReference, resolveNames, WorkspaceReference } from './reference';
@@ -22,7 +23,13 @@ const MAX_LIMIT = 200;
 const MAX_RANGE_DAYS = 731;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-type FoundTransaction = ITransactionPopulated & { amount: number };
+type FoundTransaction = ITransactionPopulated & { amount: number; originalId?: string };
+
+interface PresentationContext {
+  reference: WorkspaceReference;
+  access: McpAccess;
+  memberNames: Map<string, string>;
+}
 
 export const searchTransactions = defineTool({
   name: 'searchTransactions',
@@ -30,9 +37,12 @@ export const searchTransactions = defineTool({
   description:
     'Find individual transactions and get exact totals for any filter, e.g. "how much did I spend at ' +
     'Wolt this year" or "my 10 largest expenses last month". Filter by month or date range, type, ' +
-    'category / account / payment-method names, text in the name, and amount range. Totals (count, ' +
-    'income, expenses, net) cover every match, not just the returned page. Includes projected ' +
-    'recurring items inside the range (isProjected). Defaults to the current month. ' +
+    'category / account / payment-method names, text, amount range, and whether a file is attached. ' +
+    'Totals (count, income, expenses, net) cover every match, not just the returned page. Rows can ' +
+    'also carry the comment, who added it, how it was added, the original merchant name, the ' +
+    'installment number, whether a bill still waits for approval, and attached files. Fields ' +
+    'without a value are left out. Includes projected recurring items inside the range ' +
+    '(isProjected). Defaults to the current month. ' +
     UNTRUSTED_TEXT_NOTICE,
   inputSchema: {
     month: yearMonthArg.describe(
@@ -46,7 +56,15 @@ export const searchTransactions = defineTool({
     categories: nameListArg('Category'),
     accounts: nameListArg('Account'),
     paymentMethods: nameListArg('Payment method'),
-    search: z.string().max(50).optional().describe('Text contained in the transaction name.'),
+    search: z
+      .string()
+      .max(50)
+      .optional()
+      .describe('Text contained in the transaction name, comment or original merchant name.'),
+    hasFiles: z
+      .boolean()
+      .optional()
+      .describe('Only transactions with, or without, attached files.'),
     minAmount: z.number().nonnegative().optional(),
     maxAmount: z.number().nonnegative().optional(),
     sortBy: z.enum(['date', 'amount']).optional().describe('Default date.'),
@@ -54,8 +72,15 @@ export const searchTransactions = defineTool({
     limit: z.number().int().min(1).max(MAX_LIMIT).optional().describe(`Default ${DEFAULT_LIMIT}.`),
     offset: z.number().int().min(0).optional().describe('Rows to skip, for paging. Default 0.'),
   },
-  run: async (args, { workspaceId }) => {
-    const reference = await loadReference(workspaceId);
+  run: async (args, { workspaceId, access }) => {
+    if (args.hasFiles !== undefined && !access.details) {
+      throw new ToolInputError('This connection cannot see which transactions have files.');
+    }
+
+    const [reference, members] = await Promise.all([
+      loadReference(workspaceId),
+      access.details ? readModel.findMembers(workspaceId) : [],
+    ]);
     const window = resolveWindow(args);
 
     const found = await readModel.findTransactions(workspaceId, {
@@ -67,10 +92,11 @@ export const searchTransactions = defineTool({
         args.paymentMethods,
         reference.paymentMethods
       ),
-      search: args.search,
     });
 
     const matches = (found.data as FoundTransaction[])
+      .filter(tx => matchesSearch(tx, args.search, access))
+      .filter(tx => args.hasFiles === undefined || hasFiles(tx) === args.hasFiles)
       .filter(tx => !args.type || tx.type === args.type)
       .filter(tx => args.minAmount === undefined || tx.amount >= args.minAmount)
       .filter(tx => args.maxAmount === undefined || tx.amount <= args.maxAmount);
@@ -79,6 +105,11 @@ export const searchTransactions = defineTool({
     const offset = args.offset ?? 0;
     const limit = args.limit ?? DEFAULT_LIMIT;
     const page = sorted.slice(offset, offset + limit);
+    const presentation: PresentationContext = {
+      reference,
+      access,
+      memberNames: new Map(members.map(member => [member.userId, member.name])),
+    };
 
     return {
       range: describeWindow(window),
@@ -86,7 +117,7 @@ export const searchTransactions = defineTool({
       offset,
       returned: page.length,
       hasMore: offset + page.length < sorted.length,
-      transactions: page.map(tx => presentTransaction(tx, reference)),
+      transactions: page.map(tx => presentTransaction(tx, presentation)),
     };
   },
 });
@@ -166,16 +197,78 @@ const sumTotals = (transactions: FoundTransaction[]) => {
   return { count: transactions.length, income, expenses, net: roundMoney(income - expenses) };
 };
 
-const presentTransaction = (tx: FoundTransaction, reference: WorkspaceReference) => ({
+const hasFiles = (tx: FoundTransaction) => Boolean(tx.attachments?.length);
+
+// Comments and merchant names are searched only when the connection may read them, so a match can't
+// hint at text the user never shared.
+const matchesSearch = (
+  tx: FoundTransaction,
+  search: string | undefined,
+  { details }: McpAccess
+): boolean => {
+  const wanted = search?.trim().toLowerCase();
+
+  if (!wanted) {
+    return true;
+  }
+
+  const texts = details ? [tx.name, tx.note, tx.sourceMerchant] : [tx.name];
+
+  return texts.some(text => text?.toLowerCase().includes(wanted));
+};
+
+const presentTransaction = (tx: FoundTransaction, context: PresentationContext) => ({
   date: tx.date ? toIsoDay(new Date(tx.date)) : null,
   name: tx.name ?? null,
   type: tx.type,
   amount: tx.amount,
   category: tx.category?.name ?? null,
-  account: tx.account?.name ?? reference.nameOf(tx.account) ?? null,
+  account: tx.account?.name ?? context.reference.nameOf(tx.account) ?? null,
   fromAccount: tx.fromAccount?.name ?? null,
   toAccount: tx.toAccount?.name ?? null,
-  paymentMethod: tx.paymentMethod ? reference.nameOf(tx.paymentMethod._id) : null,
+  paymentMethod: tx.paymentMethod ? context.reference.nameOf(tx.paymentMethod._id) : null,
   isRecurring: Boolean(tx.templateId),
   isProjected: Boolean(tx.isVirtual),
+  ...(context.access.details ? presentDetails(tx, context) : {}),
+});
+
+const ADDED_VIA = {
+  manual: 'typed in Lyra',
+  csv: 'imported from a file',
+  google_pay: 'Google Pay',
+  apple_pay: 'Apple Pay',
+} as const;
+
+// Lyra itself records recurring payments and balance corrections, and stores them as manual.
+const describeOrigin = (tx: FoundTransaction) => {
+  if (tx.isVirtual) {
+    return undefined;
+  }
+
+  if (tx.isBalancingEntry) {
+    return 'balance check in Lyra';
+  }
+
+  return tx.source === 'manual' && tx.templateId ? 'recurring payment' : ADDED_VIA[tx.source];
+};
+
+const presentDetails = (tx: FoundTransaction, { access, memberNames }: PresentationContext) => ({
+  comment: tx.note || undefined,
+  addedBy: memberNames.get(String(tx.userId)) ?? 'a former member',
+  addedVia: describeOrigin(tx),
+  originalMerchant: tx.sourceMerchant || undefined,
+  installment: tx.installment ? `${tx.installment.number} of ${tx.installment.count}` : undefined,
+  isAwaitingApproval: tx.isAwaitingApproval || undefined,
+  fileCount: tx.attachments?.length || undefined,
+  ...(access.files && hasFiles(tx) ? presentFiles(tx) : {}),
+});
+
+// A transfer is listed once per account with a made-up id; its files hang on the original.
+const presentFiles = (tx: FoundTransaction) => ({
+  transactionId: String(tx.originalId ?? tx._id),
+  files: tx.attachments?.map(file => ({
+    fileId: String(file.fileId),
+    name: file.name,
+    type: file.mime,
+  })),
 });

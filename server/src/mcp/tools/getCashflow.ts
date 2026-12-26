@@ -11,6 +11,7 @@ import {
   parseYearMonth,
   roundMoney,
   toIsoDay,
+  toOptionalDay,
   UNTRUSTED_TEXT_NOTICE,
   yearMonthArg,
 } from './toolKit';
@@ -23,7 +24,8 @@ export const getCashflow = defineTool({
   description:
     'Day-by-day cash flow for a month: each day with money in/out and the account balance ' +
     '(actual for past days, projected for future ones), plus the full list of active recurring ' +
-    'payments and income (subscriptions, salary, rent, fixed bills). Use for "will I have enough ' +
+    'payments and income (subscriptions, salary, rent, fixed bills) with their comment, start date, ' +
+    'next payment and installment number, and the ones the user cancelled. Use for "will I have enough ' +
     'at the end of the month", "what do I pay every month", or an account\'s balance history. ' +
     UNTRUSTED_TEXT_NOTICE,
   inputSchema: {
@@ -33,7 +35,7 @@ export const getCashflow = defineTool({
       .optional()
       .describe('Account (name) whose balance to track. Defaults to the primary account.'),
   },
-  run: async (args, { workspaceId }) => {
+  run: async (args, { workspaceId, access }) => {
     const reference = await loadReference(workspaceId);
     const period = parseYearMonth(args.month);
     const { start, end } = monthBounds(period);
@@ -51,6 +53,7 @@ export const getCashflow = defineTool({
     ]);
 
     const days = calendar.days;
+    const present = access.details ? presentDetailedTemplate : presentTemplate;
 
     return {
       month: formatYearMonth(period),
@@ -59,7 +62,12 @@ export const getCashflow = defineTool({
       closingBalance: days[days.length - 1]?.balance ?? null,
       lowestBalance: lowestBalanceOf(days),
       days: days.filter(day => day.events.length > 0).map(presentDay),
-      recurring: activeTemplates(templates).map(template => presentTemplate(template, reference)),
+      recurring: activeTemplates(templates).map(template => present(template, reference)),
+      cancelledRecurring: access.details
+        ? templates
+            .filter(template => template.cancelledAt)
+            .map(template => presentCancelledTemplate(template, reference))
+        : undefined,
     };
   },
 });
@@ -103,4 +111,28 @@ const presentTemplate = (template: RecurringTemplate, reference: WorkspaceRefere
   account: reference.nameOf(template.account ?? template.fromAccount),
   paymentMethod: reference.nameOf(template.paymentMethod),
   endsOn: template.endDate ? toIsoDay(new Date(template.endDate)) : null,
+});
+
+// Fields without a value are left out, so most payments stay as short as before.
+const presentDetailedTemplate = (template: RecurringTemplate, reference: WorkspaceReference) => {
+  const { date, installment } = readModel.findNextPayment(template, nowInLyraTime());
+
+  return {
+    ...presentTemplate(template, reference),
+    comment: template.note || undefined,
+    kind: template.kind,
+    billType: template.billType,
+    startsOn: toOptionalDay(template.startDate),
+    nextPaymentOn: toOptionalDay(date),
+    nextInstallment: installment ? `${installment.number} of ${installment.count}` : undefined,
+  };
+};
+
+const presentCancelledTemplate = (template: RecurringTemplate, reference: WorkspaceReference) => ({
+  ...presentTemplate(template, reference),
+  comment: template.note || undefined,
+  kind: template.kind,
+  billType: template.billType,
+  startsOn: toOptionalDay(template.startDate),
+  cancelledOn: toOptionalDay(template.cancelledAt),
 });

@@ -2,6 +2,7 @@ import api from '@/api/axios';
 import { API_ROUTES } from '@/constants/Routes';
 import { ApiResponse } from '@/hooks/common/useFetch';
 import {
+  ApproveMcpConsentInput,
   CreatedPersonalToken,
   CreatePersonalTokenInput,
   McpConnection,
@@ -17,13 +18,13 @@ export const getMcpConsentRequest = async (requestId: string): Promise<McpConsen
   return response.data.data;
 };
 
-export const approveMcpConsentRequest = async (
-  requestId: string,
-  workspaceId: string
-): Promise<McpRedirect> => {
+export const approveMcpConsentRequest = async ({
+  requestId,
+  ...approval
+}: ApproveMcpConsentInput): Promise<McpRedirect> => {
   const response = await api.post<ApiResponse<McpRedirect>>(
     API_ROUTES.MCP.OAUTH_APPROVE(requestId),
-    { workspaceId }
+    approval
   );
 
   return response.data.data;

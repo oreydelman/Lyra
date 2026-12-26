@@ -10,11 +10,10 @@ const McpConsentSkeleton = () => (
         <Skeleton variant="rounded" height={20} width="60%" />
       </Column>
     </Row>
-    <Skeleton variant="rounded" height={150} />
+    <Skeleton variant="rounded" height={228} />
     <Column spacing={0.75}>
       <Skeleton variant="rounded" height={22} width="55%" />
       <Skeleton variant="rounded" height={48} />
-      <Skeleton variant="rounded" height={16} width="80%" />
     </Column>
     <Row spacing={1.5} alignItems="center">
       <Skeleton variant="circular" width={36} height={36} sx={{ flexShrink: 0 }} />

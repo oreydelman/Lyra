@@ -16,11 +16,11 @@ export const getAuthorizationRequest = asyncHandler(async (req: Request, res: Re
 });
 
 export const approveAuthorizationRequest = asyncHandler(async (req: Request, res: Response) => {
-  const { workspaceId } = req.validatedBody as ApproveMcpAuthorizationDTO;
+  const approval = req.validatedBody as ApproveMcpAuthorizationDTO;
   const result = await mcpOAuthService.approveRequest(
     String(req.params.requestId),
     req.userId,
-    workspaceId
+    approval
   );
 
   return ApiResponse.ok(res, result);

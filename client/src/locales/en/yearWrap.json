@@ -1,0 +1,170 @@
+{
+  "player": {
+    "label": "Purchase wrap",
+    "close": "Close",
+    "previous": "Previous screen",
+    "next": "Next screen",
+    "example": "Example"
+  },
+  "period": {
+    "year": "My year in purchases",
+    "months": "My months in purchases",
+    "month": "My month in purchases",
+    "week": "My week in purchases",
+    "partOfYear": "{{from}} to {{to}}"
+  },
+  "intro": {
+    "start": "Start"
+  },
+  "guess": {
+    "exact": "Spot on.",
+    "other": "Your guess was {{guess}}."
+  },
+  "count": {
+    "question": "How many purchases were there in total?",
+    "answer": "purchases",
+    "pace": {
+      "day": "About {{count}} a day.",
+      "week": "About {{count}} a week.",
+      "month": "About {{count}} a month."
+    }
+  },
+  "place": {
+    "question": "Which place had the most purchases?",
+    "answer": "The place with the most purchases:",
+    "visits_one": "{{count}} purchase",
+    "visits_other": "{{count}} purchases",
+    "outOf": "Out of {{count}} different places."
+  },
+  "weekday": {
+    "answer": "The busiest day of the week:",
+    "purchases": "{{count}} purchases were made on it.",
+    "ring": "Each ring in the drawing is a day of the week. The dark one is this day."
+  },
+  "bigDay": {
+    "answer": "The busiest single day:",
+    "purchases": "{{count}} purchases in one day."
+  },
+  "months": {
+    "answer": "The most expensive month:",
+    "calmest": "The calmest month was {{month}}.",
+    "leavesOutBills": "Not counting fixed bills."
+  },
+  "repeats": {
+    "answer_one": "{{count}} charge comes back every month",
+    "answer_other": "{{count}} charges come back every month",
+    "total": "Together, about <amount></amount> a month."
+  },
+  "summary": {
+    "title": "Your wrap is ready",
+    "imageAlt": "Wrap picture: {{lines}}",
+    "chooseLines": "What should the picture show? It never includes amounts.",
+    "share": "Share",
+    "save": "Save picture",
+    "replay": "Start over",
+    "failed": "We couldn't create the picture. Please try again.",
+    "lines": {
+      "purchases": "Purchases",
+      "place": "Most purchases at",
+      "weekday": "Busiest day",
+      "month": "Most expensive month"
+    },
+    "signup": "Open a free Lyra account"
+  },
+  "page": {
+    "seo": {
+      "title": "Your year in purchases, from your card file | Lyra",
+      "description": "Choose a file from your card company and get a wrap of your purchases: how many, where, and which month cost the most. Free, no signup, and the file never leaves your device."
+    },
+    "h1": "What did your year look like in purchases?",
+    "intro": "Choose a file from your card company and get a wrap you can save and share. One month is enough, and a whole year works too.",
+    "dropTitle": "Drop a file from your card company here",
+    "pickTitle": "Choose a file from your card company",
+    "chooseFiles": "Choose files",
+    "fileHint": "Excel or CSV. You can add several files at once.",
+    "privacy": "The file is read on your device and is never sent anywhere.",
+    "reading": "Reading the file…",
+    "noFile": "No file at hand?",
+    "exampleYear": "Example of a year",
+    "exampleMonth": "Example of a month",
+    "previewAlt": "Example wrap: a purple banknote with an engraving drawn from purchases",
+    "result": {
+      "ready_one": "Your wrap is ready, from {{count}} purchase.",
+      "ready_other": "Your wrap is ready, from {{count}} purchases.",
+      "open": "Open the wrap",
+      "clear": "Start over",
+      "notEnough_zero": "We found no purchases in these files. A wrap needs at least {{minimum}}, on two different days. You can add another file.",
+      "notEnough_one": "We found only {{count}} purchase. A wrap needs at least {{minimum}}, on two different days. You can add another file.",
+      "notEnough_other": "We found {{count}} purchases. A wrap needs at least {{minimum}}, on two different days. You can add another file."
+    },
+    "problems": {
+      "empty": "{{file}}: the file is empty.",
+      "noHeaders": "{{file}}: we couldn't find date and amount columns. Try the transaction details file.",
+      "mixedFormats": "{{file}}: it holds both card details and bank activity. Use a separate file for each.",
+      "unsupported": "{{file}}: only Excel and CSV files can be read.",
+      "tooLarge": "{{file}}: the file is over 10MB. Try downloading a shorter period.",
+      "unreadable": "{{file}}: we couldn't read the file. Try downloading it again.",
+      "readerUnavailable": "The Excel reader didn't load. Check your internet connection, refresh and try again."
+    },
+    "howTitle": "How to download the file",
+    "how": [
+      "Sign in to your card company's or bank's website and open the transaction details.",
+      "Choose a period: a month, a few months or the whole year.",
+      "Download it as an Excel or CSV file, and choose it here."
+    ],
+    "faq": [
+      {
+        "q": "What happens to my file?",
+        "a": "It is read inside the browser, on your device. It isn't sent to a server, isn't saved and doesn't reach Lyra. When you close the page, it's gone."
+      },
+      {
+        "q": "I only have one month. Is that enough?",
+        "a": "Yes. One month, or even a week, gives a shorter wrap. With three months or more you also get the most expensive month and the charges that come back every month."
+      },
+      {
+        "q": "Can I add several cards?",
+        "a": "Yes, you can choose several files at once. A purchase that appears in two files is counted once, and so is a purchase paid in installments."
+      },
+      {
+        "q": "What does the shared picture show?",
+        "a": "Only what you choose. It never includes amounts, and the name of a place appears only if you add it."
+      },
+      {
+        "q": "Do I need a Lyra account?",
+        "a": "No. If you want to follow your spending through the year, you can open an account for free."
+      }
+    ],
+    "breadcrumb": "Purchase wrap",
+    "signup": "Want next year's wrap to build itself? Lyra tracks your spending for free, with no bank connection."
+  },
+  "home": {
+    "title": "What did your {{year}} look like in purchases?",
+    "titleOffSeason": "What do your purchases look like?",
+    "body": "Choose a file from your card company and get a short wrap: how many purchases, where, and which month cost the most. It ends with a picture to share, without amounts.",
+    "privacy": "No signup. The file never leaves your device.",
+    "cta": "Get my wrap"
+  },
+  "app": {
+    "bannerReady": "Your {{year}} wrap is ready.",
+    "bannerReadyLink": "Watch it",
+    "bannerNotEnough": "You can get a {{year}} wrap from a card file.",
+    "bannerNotEnoughLink": "Create one",
+    "bannerDismiss": "Hide this message"
+  },
+  "sample": {
+    "places": [
+      "Corner Coffee",
+      "Neighborhood Market",
+      "The Bakery",
+      "Gas Station",
+      "Pharmacy",
+      "Lunch Place",
+      "Bookshop"
+    ],
+    "bills": [
+      "Gym",
+      "Internet",
+      "Music"
+    ]
+  }
+}

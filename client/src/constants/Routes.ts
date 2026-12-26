@@ -19,6 +19,7 @@ export const ROUTES = {
   FIXED_EXPENSES_URL: '/fixed-expenses',
   GOALS_URL: '/goals',
   GOAL_DETAIL_URL: '/goals/:id',
+  YEAR_WRAP_URL: '/year-wrap',
   CALCULATORS_URL: '/calculators',
   CALCULATORS_NET_SALARY_URL: '/calculators/net-salary',
   CALCULATORS_COMPOUND_INTEREST_URL: '/calculators/compound-interest',
@@ -56,6 +57,7 @@ export const API_ROUTES = {
 
   TRANSACTIONS: '/api/transactions',
   CATEGORY_TRENDS: '/api/transactions/category-trends',
+  YEAR_WRAP: '/api/year-wrap',
   TRANSACTION_ATTACHMENTS: (id: string) => `/api/transactions/${id}/attachments`,
   TRANSACTION_ATTACHMENT: (id: string, fileId: string) =>
     `/api/transactions/${id}/attachments/${fileId}`,

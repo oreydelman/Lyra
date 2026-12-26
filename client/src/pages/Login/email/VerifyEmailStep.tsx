@@ -8,12 +8,12 @@ import { useTranslation } from 'react-i18next';
 import { startSignup, verifySignup } from '@/api/passwordAuth';
 import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
 import CodeInput, { CODE_LENGTH } from '@/components/features/auth/CodeInput';
+import ResendCodeLine from '@/components/features/auth/ResendCodeLine';
 import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
 
 import AuthFlowLayout from './AuthFlowLayout';
 import PrimaryActionButton from './PrimaryActionButton';
-import ResendCodeLine from './ResendCodeLine';
 import { EmailFlowActions } from './types';
 
 const VerifyEmailStep = ({ state, update, goTo, finishSignIn }: EmailFlowActions) => {

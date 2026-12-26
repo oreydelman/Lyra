@@ -13,13 +13,13 @@ import { requestPasswordReset, resetPassword } from '@/api/passwordAuth';
 import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
 import CodeInput, { CODE_LENGTH } from '@/components/features/auth/CodeInput';
 import PasswordRuleHint from '@/components/features/auth/PasswordRuleHint';
+import ResendCodeLine from '@/components/features/auth/ResendCodeLine';
 import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
 
 import AuthFlowLayout from './AuthFlowLayout';
 import PrimaryActionButton from './PrimaryActionButton';
-import ResendCodeLine from './ResendCodeLine';
 import { EmailFlowActions } from './types';
 import { applyFieldErrors } from './useFieldErrors';
 

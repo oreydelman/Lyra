@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
 import CodeInput from '@/components/features/auth/CodeInput';
 import PasswordRuleHint from '@/components/features/auth/PasswordRuleHint';
+import ResendCodeLine from '@/components/features/auth/ResendCodeLine';
 import { useSetPassword } from '@/components/features/users/SettingsModal/hooks/useSetPassword';
 import {
   getPasswordActionStyle,
@@ -33,6 +34,9 @@ const SetPasswordForm = ({ onSaved, isFullPage = false }: SetPasswordFormProps) 
     isCodeNeeded,
     code,
     setCode,
+    resendAt,
+    resendCode,
+    isResending,
     isAccepted,
     isSaving,
     isSaveDisabled,
@@ -84,6 +88,9 @@ const SetPasswordForm = ({ onSaved, isFullPage = false }: SetPasswordFormProps) 
             </Column>
           )}
           <AuthErrorAlert error={error} />
+          {isCodeNeeded && (
+            <ResendCodeLine resendAt={resendAt} onResend={resendCode} isPending={isResending} />
+          )}
         </ScrollableColumn>
         <Column sx={getPasswordActionStyle(isFullPage)}>
           <Button

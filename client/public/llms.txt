@@ -24,6 +24,7 @@ Lyra היא אפליקציית ניהול הוצאות אישיות חינמית
 
 - [דף הבית](https://lyra-il.com/)
 - [בלוג — מדריכים פיננסיים](https://lyra-il.com/blog)
+- [סיכום הקניות](https://lyra-il.com/year-wrap) — סיכום של הקניות מקובץ של חברת אשראי: כמה היו, איפה, ובאיזה חודש יצא הכי הרבה. בחינם ובלי הרשמה. הקובץ נקרא בדפדפן ואינו נשלח לשרת.
 - [מחשבונים פיננסיים](https://lyra-il.com/calculators)
 - [מחשבון שכר נטו](https://lyra-il.com/calculators/net-salary)
 - [מחשבון ריבית דריבית](https://lyra-il.com/calculators/compound-interest)

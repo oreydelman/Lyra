@@ -25,6 +25,7 @@ import recurringTemplateRoutes from './recurringTemplateRoutes';
 import sharedWorkspaceRoutes from './sharedWorkspaceRoutes';
 import transactionRoutes from './transactionRoutes';
 import userRoutes from './userRoutes';
+import yearWrapRoutes from './yearWrapRoutes';
 
 const protectedRoutes = Router();
 
@@ -52,5 +53,6 @@ protectedRoutes.use('/mcp', mcpRoutes);
 protectedRoutes.use('/bills', billRoutes);
 protectedRoutes.use('/notifications', notificationRoutes);
 protectedRoutes.use('/announcements', announcementRoutes);
+protectedRoutes.use('/year-wrap', yearWrapRoutes);
 
 export default protectedRoutes;

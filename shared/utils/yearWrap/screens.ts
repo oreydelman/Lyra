@@ -10,6 +10,7 @@ import type {
   RepeatsScreen,
   WeekdayScreen,
   WrapEntry,
+  WrapPace,
 } from './types';
 
 const MIN_VISITS = 3;
@@ -20,8 +21,16 @@ const MAX_PURCHASES_A_DAY = 5;
 const MIN_WEEKS_FOR_WEEKDAY = 2;
 const MIN_MONTHS = 3;
 const MAX_REPEATS_LISTED = 3;
+const SHORT_SPAN_DAYS = 14;
+const SMALLEST_PACE = 2;
 const FIRST_WEEK = 7;
 const LAST_WEEK_STARTS = 22;
+
+const PACE_UNITS = {
+  day: { unit: 'day', days: 1 },
+  week: { unit: 'week', days: 7 },
+  month: { unit: 'month', days: 30 },
+} as const;
 
 // Wrong answers sit around the right one in a different way each time, so its place never gives it away.
 const WRONG_COUNT_RATIOS = [
@@ -30,7 +39,7 @@ const WRONG_COUNT_RATIOS = [
   [0.45, 0.7],
 ];
 
-export const buildCountScreen = (purchases: WrapEntry[]): CountScreen => {
+export const buildCountScreen = (purchases: WrapEntry[], spanDays: number): CountScreen => {
   const count = purchases.length;
   const ratios = WRONG_COUNT_RATIOS[count % WRONG_COUNT_RATIOS.length];
 
@@ -38,7 +47,18 @@ export const buildCountScreen = (purchases: WrapEntry[]): CountScreen => {
     kind: 'count',
     purchases: count,
     options: [count, ...ratios.map((ratio) => Math.round(count * ratio))].sort((a, b) => a - b),
+    pace: toPace(count, spanDays),
   };
+};
+
+const toPace = (count: number, spanDays: number): WrapPace | null => {
+  const units = spanDays < SHORT_SPAN_DAYS ? [PACE_UNITS.day] : [PACE_UNITS.week, PACE_UNITS.month];
+
+  return (
+    units
+      .map(({ unit, days }) => ({ unit, purchases: Math.round((count / spanDays) * days) }))
+      .find(({ purchases }) => purchases >= SMALLEST_PACE) ?? null
+  );
 };
 
 export const buildPlaceScreen = (places: Place[]): PlaceScreen | null => {

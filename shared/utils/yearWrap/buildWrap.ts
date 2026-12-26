@@ -90,7 +90,7 @@ const pickScreens = (
   const leavesOutBills = expenses.length > purchases.length;
 
   const screens: (WrapScreen | null)[] = [
-    buildCountScreen(purchases),
+    buildCountScreen(purchases, spanDays),
     buildPlaceScreen(groupByPlace(purchases)),
     hasRealDays ? buildWeekdayScreen(purchases, spanDays) : null,
     hasRealDays ? buildBigDayScreen(purchases) : null,

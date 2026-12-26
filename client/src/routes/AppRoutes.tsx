@@ -43,6 +43,7 @@ import PublicCalculatorRoute from '@/pages/PublicCalculators/PublicCalculatorRou
 import ShortcutAuthPage from '@/pages/ShortcutAuth';
 import { Transactions } from '@/pages/Transactions';
 import TransactionsReview from '@/pages/Transactions/Review';
+import YearWrapPage from '@/pages/YearWrap';
 import { useAuth } from '@/providers/AuthProvider';
 import { RequireAdmin, RequireAuth, RequireGuest } from '@/routes/guards/ProtectedRoute';
 
@@ -96,6 +97,7 @@ const AppRoutes = () => {
             <Route path={ROUTES.BLOG_FREE_EXPENSE_APPS_URL} element={<FreeExpenseApps />} />
             <Route path={ROUTES.BLOG_CREDIT_CARD_BILLING_CYCLE_URL} element={<CreditCardBillingCycle />} />
             <Route path={ROUTES.BLOG_COUPLES_MONEY_URL} element={<CouplesMoney />} />
+            <Route path={ROUTES.YEAR_WRAP_URL} element={<YearWrapPage />} />
             <Route path={ROUTES.CALCULATORS_URL} element={<CalculatorsHubRoute />} />
             <Route
               path={ROUTES.CALCULATORS_NET_SALARY_URL}

@@ -16,6 +16,7 @@ import RecentTransactions from '@/pages/Overview/RecentTransactions';
 import RecurringSetupBanner from '@/pages/Overview/RecurringSetupBanner';
 import ReviewTransactionsBanner from '@/pages/Overview/ReviewTransactionsBanner';
 import TopSpendingCategories from '@/pages/Overview/TopSpendingCategories';
+import YearWrapBanner from '@/pages/Overview/YearWrapBanner';
 
 const OverviewDashboard = () => {
   const [isCreateDialogOpen, openCreateDialog, closeCreateDialog] = useOpen();
@@ -34,6 +35,7 @@ const OverviewDashboard = () => {
     <Column height={'100%'} minHeight={0} spacing={2} sx={{ flex: 1 }}>
       <OverviewHeader />
       <Column height={'100%'} minHeight={0} spacing={4} sx={{ flex: 1 }}>
+        <YearWrapBanner />
         <ReviewTransactionsBanner />
         <RecurringSetupBanner />
         <Grid container spacing={4} size={{ xs: 12 }}>

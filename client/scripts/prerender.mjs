@@ -24,6 +24,7 @@ const ROUTES = [
   '/blog/free-expense-apps-comparison',
   '/blog/credit-card-billing-cycle',
   '/blog/couples-money',
+  '/year-wrap',
   '/calculators',
   '/calculators/net-salary',
   '/calculators/compound-interest',

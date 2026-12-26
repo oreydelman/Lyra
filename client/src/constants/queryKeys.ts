@@ -2,6 +2,8 @@ import { AccountDto } from '@/types/Account';
 
 export const queryKeys = {
   allTransactions: () => ['transactions'],
+  // Nested under 'transactions' so every change to a purchase refreshes the wrap.
+  yearWrap: (year: number) => ['transactions', 'yearWrap', year],
   storageUsage: () => ['storageUsage'],
   transactions: (filters?: {
     year?: number;

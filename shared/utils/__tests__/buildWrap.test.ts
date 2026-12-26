@@ -157,6 +157,24 @@ describe('buildWrap: screens', () => {
     }
   });
 
+  it.each([
+    [
+      'a busy week',
+      [1, 2, 3, 4, 5, 6, 7].flatMap((day) => Array(3).fill(buy(dayOf(6, day)))),
+      'day',
+      3,
+    ],
+    ['a year of card use', YEAR_OF_CARD_USE, 'week', 2],
+    [
+      'two purchases a month',
+      ALL_YEAR.flatMap((m) => [buy(dayOf(m, 3)), buy(dayOf(m, 20))]),
+      'month',
+      2,
+    ],
+  ])('gives %s a rate that fits it', (_who, entries, unit, purchases) => {
+    expect(screenOf(entries, 'count')?.pace).toEqual({ unit, purchases });
+  });
+
   it('treats branches and spellings of one shop as one place', () => {
     const visits = [1, 5, 9, 13].flatMap((day) => [
       buy(dayOf(3, day), { name: 'Super-Pharm 101' }),

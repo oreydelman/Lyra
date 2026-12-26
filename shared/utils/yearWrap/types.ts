@@ -33,10 +33,17 @@ export interface MonthTotal {
   total: number;
 }
 
+export interface WrapPace {
+  unit: 'day' | 'week' | 'month';
+  purchases: number;
+}
+
 export interface CountScreen {
   kind: 'count';
   purchases: number;
   options: number[];
+  /** Null when purchases were too rare to give a rate. */
+  pace: WrapPace | null;
 }
 
 export interface PlaceScreen {
@@ -102,6 +109,11 @@ export interface NotEnoughWrap {
 }
 
 export type Wrap = ReadyWrap | NotEnoughWrap;
+
+export interface YearWrapResponse {
+  year: number;
+  wrap: Wrap;
+}
 
 export interface WrapMinimum {
   purchases: number;

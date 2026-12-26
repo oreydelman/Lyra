@@ -49,6 +49,10 @@ const Footer = () => {
       href: ROUTES.CALCULATORS_URL,
     },
     {
+      label: t('common:nav.yearWrap'),
+      href: ROUTES.YEAR_WRAP_URL,
+    },
+    {
       label: t('common:legal.termsOfService'),
       href: ROUTES.TERMS_OF_SERVICE_URL,
       newTab: true,

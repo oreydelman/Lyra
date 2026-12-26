@@ -281,6 +281,21 @@ export const findAllByWorkspace = async (workspaceId: string) =>
     .lean<ITransaction[]>()
     .exec();
 
+export type YearWrapRow = Pick<
+  ITransaction,
+  'name' | 'type' | 'amount' | 'templateId' | 'isAwaitingApproval' | 'isBalancingEntry'
+> & { date: Date };
+
+export const findForYearWrap = async (workspaceId: string, from: Date, to: Date) =>
+  Transaction.find({
+    workspaceId: new Types.ObjectId(workspaceId),
+    type: 'Expense',
+    date: { $gte: from, $lt: to },
+  })
+    .select('name type amount date templateId isAwaitingApproval isBalancingEntry')
+    .lean<YearWrapRow[]>()
+    .exec();
+
 export interface TemplateRowsFrom {
   date: Date;
   occurrenceMonth?: string;

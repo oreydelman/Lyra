@@ -123,7 +123,6 @@ const VerifyEmailStep = ({ state, update, goTo, finishSignIn }: EmailFlowActions
       >
         {t('verify.changeEmail')}
       </Link>
-      <AuthErrorAlert error={error} />
       <CodeInput
         value={state.code}
         onChange={changeCode}
@@ -133,6 +132,7 @@ const VerifyEmailStep = ({ state, update, goTo, finishSignIn }: EmailFlowActions
         isAccepted={isAccepted}
         autoFocus
       />
+      <AuthErrorAlert error={error} />
       <Typography variant="body2" color="text.secondary" textAlign="center">
         {t('verify.validFor')}
       </Typography>

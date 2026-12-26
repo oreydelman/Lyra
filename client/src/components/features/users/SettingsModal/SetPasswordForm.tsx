@@ -54,7 +54,6 @@ const SetPasswordForm = ({ onSaved, isFullPage = false }: SetPasswordFormProps) 
               {t('settingsModal.security.sheetSubtitle')}
             </Typography>
           )}
-          <AuthErrorAlert error={error} />
           <Column spacing={2} sx={{ pt: 1 }}>
             <TextInput
               name="password"
@@ -84,6 +83,7 @@ const SetPasswordForm = ({ onSaved, isFullPage = false }: SetPasswordFormProps) 
               />
             </Column>
           )}
+          <AuthErrorAlert error={error} />
         </ScrollableColumn>
         <Column sx={getPasswordActionStyle(isFullPage)}>
           <Button

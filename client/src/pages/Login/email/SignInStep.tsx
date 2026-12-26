@@ -75,7 +75,6 @@ const SignInStep = ({ state, update, goTo, exitToStart, finishSignIn }: EmailFlo
         </>
       }
     >
-      {!hasFailedCredentials && <AuthErrorAlert error={error} />}
       <FormProvider {...form}>
         <form id={FORM_ID} noValidate onSubmit={form.handleSubmit(submitLogin)}>
           <Column spacing={2}>
@@ -97,6 +96,7 @@ const SignInStep = ({ state, update, goTo, exitToStart, finishSignIn }: EmailFlo
           </Column>
         </form>
       </FormProvider>
+      {!hasFailedCredentials && <AuthErrorAlert error={error} />}
       <Link
         component="button"
         type="button"

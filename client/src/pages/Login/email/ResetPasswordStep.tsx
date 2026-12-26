@@ -12,8 +12,8 @@ import { z } from 'zod';
 import { requestPasswordReset, resetPassword } from '@/api/passwordAuth';
 import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
 import CodeInput, { CODE_LENGTH } from '@/components/features/auth/CodeInput';
-import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import PasswordRuleHint from '@/components/features/auth/PasswordRuleHint';
+import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
 
@@ -103,7 +103,6 @@ const ResetPasswordStep = ({ state, update, goTo, finishSignIn }: EmailFlowActio
         </PrimaryActionButton>
       }
     >
-      <AuthErrorAlert error={error} />
       <CodeInput
         value={state.code}
         onChange={code => update({ code })}
@@ -111,6 +110,7 @@ const ResetPasswordStep = ({ state, update, goTo, finishSignIn }: EmailFlowActio
         isAccepted={isAccepted}
         autoFocus
       />
+      <AuthErrorAlert error={error} />
       <ResendCodeLine
         resendAt={state.resendAt}
         onResend={() => resend.mutate()}

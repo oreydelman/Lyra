@@ -51,7 +51,6 @@ const ForgotPasswordStep = ({ state, update, goTo }: EmailFlowActions) => {
         </PrimaryActionButton>
       }
     >
-      <AuthErrorAlert error={error} />
       <FormProvider {...form}>
         <form id={FORM_ID} noValidate onSubmit={form.handleSubmit(submitEmail)}>
           <TextInput
@@ -64,6 +63,7 @@ const ForgotPasswordStep = ({ state, update, goTo }: EmailFlowActions) => {
           />
         </form>
       </FormProvider>
+      <AuthErrorAlert error={error} />
     </AuthFlowLayout>
   );
 };

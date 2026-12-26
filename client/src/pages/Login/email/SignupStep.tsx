@@ -86,7 +86,6 @@ const SignupStep = ({ state, update, goTo, exitToStart }: EmailFlowActions) => {
         </>
       }
     >
-      <AuthErrorAlert error={error} />
       <FormProvider {...form}>
         <form id={FORM_ID} noValidate onSubmit={form.handleSubmit(submitSignup)}>
           <Column spacing={2}>
@@ -121,6 +120,7 @@ const SignupStep = ({ state, update, goTo, exitToStart }: EmailFlowActions) => {
           <PasswordRuleHint password={password} />
         </form>
       </FormProvider>
+      <AuthErrorAlert error={error} />
     </AuthFlowLayout>
   );
 };

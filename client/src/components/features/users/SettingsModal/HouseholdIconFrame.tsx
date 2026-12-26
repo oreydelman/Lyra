@@ -14,11 +14,7 @@ interface HouseholdIconFrameProps {
 const resolveIcon = (icon?: string): ElementType =>
   (icon && householdIconMap[icon]) || householdIconMap[DEFAULT_HOUSEHOLD_ICON];
 
-const HouseholdIconFrame = ({
-  icon,
-  size = 40,
-  shape = 'rounded',
-}: HouseholdIconFrameProps) => {
+const HouseholdIconFrame = ({ icon, size = 40, shape = 'rounded' }: HouseholdIconFrameProps) => {
   const theme = useTheme();
   const IconComponent = resolveIcon(icon);
   const iconSize = Math.round(size * 0.5);

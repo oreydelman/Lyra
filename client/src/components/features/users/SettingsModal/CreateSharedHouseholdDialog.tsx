@@ -59,10 +59,7 @@ const CreateSharedHouseholdDialog = ({
     },
   });
 
-  const createWorkspace = useApiMutation<
-    CreateWorkspaceResponseDto,
-    CreateWorkspacePayload
-  >({
+  const createWorkspace = useApiMutation<CreateWorkspaceResponseDto, CreateWorkspacePayload>({
     method: 'post',
     url: API_ROUTES.WORKSPACES,
     queryKeysToInvalidate: [queryKeys.workspaces()],
@@ -73,9 +70,7 @@ const CreateSharedHouseholdDialog = ({
         closeDialog();
       },
       onError: error => {
-        const code = isAxiosError<{ error?: string }>(error)
-          ? error.response?.data?.error
-          : null;
+        const code = isAxiosError<{ error?: string }>(error) ? error.response?.data?.error : null;
 
         if (code === 'WORKSPACE_CAP_REACHED') {
           alertError(t('sharedHousehold.create.capReached'));
@@ -125,20 +120,13 @@ const CreateSharedHouseholdDialog = ({
     });
   };
 
-  const title = isEdit
-    ? t('sharedHousehold.edit.title')
-    : t('sharedHousehold.create.title');
+  const title = isEdit ? t('sharedHousehold.edit.title') : t('sharedHousehold.create.title');
   const submitLabel = isEdit
     ? t('sharedHousehold.edit.submit')
     : t('sharedHousehold.create.submit');
 
   return (
-    <AppDialog
-      isOpen={isOpen}
-      closeDialog={closeDialog}
-      title={title}
-      maxWidth="xs"
-    >
+    <AppDialog isOpen={isOpen} closeDialog={closeDialog} title={title} maxWidth="xs">
       <FormProvider {...methods}>
         <form onSubmit={methods.handleSubmit(submit)} noValidate>
           <DialogContent sx={{ py: 1 }}>

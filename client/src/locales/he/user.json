@@ -139,6 +139,7 @@
     },
     "security": {
       "title": "התחברות ואבטחה",
+      "email": "אימייל",
       "google": "Google",
       "googleConnected": "מחובר",
       "password": "סיסמה",
@@ -151,8 +152,7 @@
       "notSetValue": "לא הוגדרה",
       "setValue": "הוגדרה",
       "notSetHint": "הוסף סיסמה כדי להתחבר גם בלי Google",
-      "setHint": "אפשר להתחבר גם בלי Google",
-      "emailOnlyHint": "להתחברות עם אימייל וסיסמה"
+      "setHint": "אפשר להתחבר גם בלי Google"
     },
     "sharing": "שיתוף וחיבורים",
     "back": "חזרה",

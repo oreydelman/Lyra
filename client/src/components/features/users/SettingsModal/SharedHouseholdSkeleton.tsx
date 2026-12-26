@@ -1,7 +1,6 @@
 import { Skeleton } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 
-
 const SharedHouseholdSkeleton = () => (
   <Column spacing={2}>
     <Skeleton variant="rounded" height={28} width="40%" />

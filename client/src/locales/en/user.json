@@ -139,6 +139,7 @@
     },
     "security": {
       "title": "Sign-in and security",
+      "email": "Email",
       "google": "Google",
       "googleConnected": "Connected",
       "password": "Password",
@@ -151,8 +152,7 @@
       "notSetValue": "Not set",
       "setValue": "Set",
       "notSetHint": "Add a password to sign in without Google too",
-      "setHint": "You can sign in without Google too",
-      "emailOnlyHint": "For signing in with email and password"
+      "setHint": "You can sign in without Google too"
     },
     "sharing": "Sharing and connections",
     "back": "Back",

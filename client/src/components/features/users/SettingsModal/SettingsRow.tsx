@@ -10,6 +10,8 @@ interface SettingsRowProps {
   icon: ReactNode;
   label: string;
   helper?: string;
+  // An address: one line, read left to right, cut with "…" when too long.
+  email?: string;
   value?: string;
   isDestructive?: boolean;
   onClick?: (event: MouseEvent<HTMLElement>) => void;
@@ -21,6 +23,7 @@ const SettingsRow = ({
   icon,
   label,
   helper,
+  email,
   value,
   isDestructive,
   onClick,
@@ -44,6 +47,17 @@ const SettingsRow = ({
         {helper && (
           <Typography variant="caption" color="text.secondary">
             {helper}
+          </Typography>
+        )}
+        {email && (
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            dir="ltr"
+            noWrap
+            style={{ textAlign: direction === 'rtl' ? 'right' : 'left' }}
+          >
+            {email}
           </Typography>
         )}
       </Column>

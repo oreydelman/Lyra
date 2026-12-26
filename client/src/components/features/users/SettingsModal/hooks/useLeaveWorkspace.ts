@@ -14,11 +14,7 @@ interface UseLeaveWorkspaceParams {
   onError: () => void;
 }
 
-export const useLeaveWorkspace = ({
-  workspaceId,
-  onSuccess,
-  onError,
-}: UseLeaveWorkspaceParams) => {
+export const useLeaveWorkspace = ({ workspaceId, onSuccess, onError }: UseLeaveWorkspaceParams) => {
   const queryClient = useQueryClient();
 
   return useApiMutation<ApiResponse<LeaveWorkspaceResponseDto>, void>({

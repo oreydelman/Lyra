@@ -1,4 +1,5 @@
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
+import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import { Avatar, Chip } from '@mui/material';
 import { IconFrame } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +17,7 @@ const SignInSecurityGroup = ({ openPassword }: { openPassword: () => void }) => 
 
   const getPasswordHint = () => {
     if (!hasGoogle) {
-      return t('settingsModal.security.emailOnlyHint');
+      return undefined;
     }
 
     return hasPassword
@@ -26,6 +27,13 @@ const SignInSecurityGroup = ({ openPassword }: { openPassword: () => void }) => 
 
   return (
     <SettingsGroup title={t('settingsModal.security.title')}>
+      {!hasGoogle && (
+        <SettingsRow
+          icon={<IconFrame icon={MailOutlineIcon} />}
+          label={t('settingsModal.security.email')}
+          email={user?.email}
+        />
+      )}
       {hasGoogle && (
         <SettingsRow
           icon={
@@ -34,7 +42,7 @@ const SignInSecurityGroup = ({ openPassword }: { openPassword: () => void }) => 
             </Avatar>
           }
           label={t('settingsModal.security.google')}
-          helper={user?.email}
+          email={user?.email}
         >
           <Chip
             label={t('settingsModal.security.googleConnected')}

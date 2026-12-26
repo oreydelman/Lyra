@@ -54,11 +54,7 @@ const SharedHouseholdCard = ({ item }: SharedHouseholdCardProps) => {
         >
           <Row spacing={1} alignItems="center" sx={{ gap: 1, minWidth: 0 }}>
             <HouseholdIconFrame icon={item.workspace.icon} size={44} />
-            <Typography
-              variant="h6"
-              fontWeight={600}
-              sx={{ minWidth: 0, wordBreak: 'break-word' }}
-            >
+            <Typography variant="h6" fontWeight={600} sx={{ minWidth: 0, wordBreak: 'break-word' }}>
               {item.workspace.name}
             </Typography>
             <EditOutlinedIcon

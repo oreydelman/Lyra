@@ -57,24 +57,30 @@ const fillPasswords = async (user: User, password = 'Settings-Pass-55', confirm 
 describe('sign-in and security settings', () => {
   beforeEach(() => vi.resetAllMocks());
 
+  it('shows an email row and no Google row for a password only account', () => {
+    renderGroup({ ...googleUser, providers: [], hasPassword: true });
+
+    expect(screen.getByText(t('user:settingsModal.security.email'))).toBeInTheDocument();
+    expect(screen.getByText(googleUser.email)).toBeInTheDocument();
+    expect(screen.queryByText(t('user:settingsModal.security.google'))).not.toBeInTheDocument();
+    expect(screen.getByText(t('user:settingsModal.security.setValue'))).toBeInTheDocument();
+    expect(screen.queryByText(t('user:settingsModal.security.setHint'))).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+  });
+
   it.each([
-    ['Google only', googleUser, { google: true, hint: 'notSetHint', value: 'notSetValue' }],
+    ['Google only', googleUser, { hint: 'notSetHint', value: 'notSetValue' }],
     [
       'Google and a password',
       { ...googleUser, hasPassword: true },
-      { google: true, hint: 'setHint', value: 'setValue' },
+      { hint: 'setHint', value: 'setValue' },
     ],
-    [
-      'a password only',
-      { ...googleUser, providers: [], hasPassword: true },
-      { google: false, hint: 'emailOnlyHint', value: 'setValue' },
-    ],
-  ] as const)('shows the rows for %s', (_label, account, expected) => {
+  ] as const)('shows the Google row and no email row for %s', (_label, account, expected) => {
     renderGroup(account as typeof googleUser);
 
-    expect(!!screen.queryByText(t('user:settingsModal.security.googleConnected'))).toBe(
-      expected.google
-    );
+    expect(screen.getByText(t('user:settingsModal.security.googleConnected'))).toBeInTheDocument();
+    expect(screen.queryByText(t('user:settingsModal.security.email'))).not.toBeInTheDocument();
+    expect(screen.getAllByText(googleUser.email)).toHaveLength(1);
     expect(screen.getByText(t(`user:settingsModal.security.${expected.hint}`))).toBeInTheDocument();
     expect(
       screen.getByText(t(`user:settingsModal.security.${expected.value}`))

@@ -1,7 +1,9 @@
 import { screen, waitFor } from '@testing-library/react';
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as api from '@/api/passwordAuth';
+import DesktopGeneralSection from '@/components/features/users/SettingsModal/DesktopGeneralSection';
 import SignInSecurityGroup from '@/components/features/users/SettingsModal/SignInSecurityGroup';
 import { apiError } from '@/pages/Login/email/__tests__/flowHarness';
 import { useAuth } from '@/providers/AuthProvider';
@@ -21,10 +23,27 @@ const googleUser = {
 
 const updateUser = vi.fn();
 
-const renderGroup = (user = googleUser) => {
+const signInAs = (user: typeof googleUser) =>
   vi.mocked(useAuth).mockReturnValue({ user, updateUser } as never);
 
-  return renderWithProviders(<SignInSecurityGroup />);
+const renderGroup = (user = googleUser) => {
+  signInAs(user);
+
+  return renderWithProviders(<SignInSecurityGroup openPassword={vi.fn()} />);
+};
+
+const PasswordInDialog = () => {
+  const [isPasswordOpen, setIsPasswordOpen] = useState(true);
+
+  return (
+    <DesktopGeneralSection isPasswordOpen={isPasswordOpen} setIsPasswordOpen={setIsPasswordOpen} />
+  );
+};
+
+const renderForm = () => {
+  signInAs(googleUser);
+
+  return renderWithProviders(<PasswordInDialog />);
 };
 
 type User = ReturnType<typeof renderWithProviders>['user'];
@@ -39,16 +58,16 @@ describe('sign-in and security settings', () => {
   beforeEach(() => vi.resetAllMocks());
 
   it.each([
-    ['Google only', googleUser, { google: true, helper: 'passwordNotSet', button: 'set' }],
+    ['Google only', googleUser, { google: true, hint: 'notSetHint', value: 'notSetValue' }],
     [
       'Google and a password',
       { ...googleUser, hasPassword: true },
-      { google: true, helper: 'passwordSet', button: 'change' },
+      { google: true, hint: 'setHint', value: 'setValue' },
     ],
     [
       'a password only',
       { ...googleUser, providers: [], hasPassword: true },
-      { google: false, helper: 'passwordSet', button: 'change' },
+      { google: false, hint: 'emailOnlyHint', value: 'setValue' },
     ],
   ] as const)('shows the rows for %s', (_label, account, expected) => {
     renderGroup(account as typeof googleUser);
@@ -56,18 +75,15 @@ describe('sign-in and security settings', () => {
     expect(!!screen.queryByText(t('user:settingsModal.security.googleConnected'))).toBe(
       expected.google
     );
+    expect(screen.getByText(t(`user:settingsModal.security.${expected.hint}`))).toBeInTheDocument();
     expect(
-      screen.getByText(t(`user:settingsModal.security.${expected.helper}`))
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: t(`user:settingsModal.security.${expected.button}`) })
+      screen.getByText(t(`user:settingsModal.security.${expected.value}`))
     ).toBeInTheDocument();
   });
 
   it('refuses mismatched passwords without sending', async () => {
-    const { user } = renderGroup();
+    const { user } = renderForm();
 
-    await user.click(screen.getByRole('button', { name: t('user:settingsModal.security.set') }));
     await fillPasswords(user, 'Settings-Pass-55', 'Settings-Pass-56');
 
     expect(
@@ -80,9 +96,8 @@ describe('sign-in and security settings', () => {
     vi.mocked(api.setPassword).mockResolvedValue({
       user: { ...googleUser, hasPassword: true },
     } as never);
-    const { user } = renderGroup();
+    const { user } = renderForm();
 
-    await user.click(screen.getByRole('button', { name: t('user:settingsModal.security.set') }));
     await fillPasswords(user);
 
     await waitFor(() =>
@@ -100,9 +115,8 @@ describe('sign-in and security settings', () => {
       status: 'code_sent',
       resendInSeconds: 60,
     } as never);
-    const { user } = renderGroup();
+    const { user } = renderForm();
 
-    await user.click(screen.getByRole('button', { name: t('user:settingsModal.security.set') }));
     await fillPasswords(user);
 
     expect(

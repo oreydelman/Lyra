@@ -4,3 +4,5 @@ export type SettingsTabKey =
   | 'applePay'
   | 'googlePay'
   | 'connectedApps';
+
+export type SettingsDestination = SettingsTabKey | 'password';

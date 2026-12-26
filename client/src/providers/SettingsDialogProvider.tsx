@@ -1,35 +1,56 @@
 import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import SettingsModal from '@/components/features/users/SettingsModal';
-import { SettingsTabKey } from '@/components/features/users/SettingsModal/types';
+import { getSettingsPath } from '@/components/features/users/SettingsModal/settingsSections';
+import { SettingsDestination } from '@/components/features/users/SettingsModal/types';
+import { ROUTES } from '@/constants/Routes';
+import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 
 interface SettingsDialogContextValue {
   isSettingsOpen: boolean;
-  openSettings: (tab?: SettingsTabKey) => void;
+  openSettings: (destination?: SettingsDestination) => void;
 }
 
 const SettingsDialogContext = createContext<SettingsDialogContextValue | undefined>(undefined);
 
-// Settings lives above the sidebar so other features (like a What's New tour) can open it on a
-// specific tab, and so it survives the mobile drawer that opens it closing.
+// Phones open a settings page and desktop opens a dialog. Both sit above the layout so other
+// features (like a What's New tour) can open them on a specific section.
 export const SettingsDialogProvider = ({ children }: { children: ReactNode }) => {
-  const [openTab, setOpenTab] = useState<SettingsTabKey | null>(null);
+  const [openDestination, setOpenDestination] = useState<SettingsDestination | null>(null);
+  const isSmallScreen = useIsSmallScreen();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isOnSettingsPage = pathname.startsWith(ROUTES.SETTINGS_URL);
 
   const value = useMemo(
     () => ({
-      isSettingsOpen: openTab !== null,
-      openSettings: (tab: SettingsTabKey = 'general') => setOpenTab(tab),
+      isSettingsOpen: openDestination !== null || isOnSettingsPage,
+      openSettings: (destination: SettingsDestination = 'general') => {
+        if (isSmallScreen) {
+          navigate(getSettingsPath(destination));
+
+          return;
+        }
+
+        setOpenDestination(destination);
+      },
     }),
-    [openTab]
+    [openDestination, isOnSettingsPage, isSmallScreen, navigate]
   );
 
-  const closeSettings = () => setOpenTab(null);
+  const closeSettings = () => setOpenDestination(null);
 
   return (
     <SettingsDialogContext.Provider value={value}>
       {children}
-      {openTab && (
-        <SettingsModal key={openTab} isOpen closeDialog={closeSettings} initialTab={openTab} />
+      {openDestination && (
+        <SettingsModal
+          key={openDestination}
+          isOpen
+          closeDialog={closeSettings}
+          initialDestination={openDestination}
+        />
       )}
     </SettingsDialogContext.Provider>
   );

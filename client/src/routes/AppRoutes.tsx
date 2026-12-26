@@ -6,6 +6,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import lyraIcon from '@/assets/lyraIconNoBg.webp';
 import AuthenticatedLayout from '@/components/shared/layout/AuthenticatedLayout';
+import AuthenticatedShell from '@/components/shared/layout/AuthenticatedShell';
 import PublicLayout from '@/components/shared/layout/PublicLayout';
 import { ROUTES } from '@/constants/Routes';
 import { useMinLoadingDuration } from '@/hooks/common/useMinLoadingDuration';
@@ -40,6 +41,8 @@ import CalculatorsHubRoute from '@/pages/PublicCalculators/CalculatorsHubRoute';
 import CompoundInterestPublicPage from '@/pages/PublicCalculators/CompoundInterestPublicPage';
 import NetSalaryPublicPage from '@/pages/PublicCalculators/NetSalaryPublicPage';
 import PublicCalculatorRoute from '@/pages/PublicCalculators/PublicCalculatorRoute';
+import Settings from '@/pages/Settings';
+import SettingsSubPage from '@/pages/Settings/SettingsSubPage';
 import ShortcutAuthPage from '@/pages/ShortcutAuth';
 import { Transactions } from '@/pages/Transactions';
 import TransactionsReview from '@/pages/Transactions/Review';
@@ -140,10 +143,14 @@ const AppRoutes = () => {
           <Route
             element={
               <RequireAuth>
-                <AuthenticatedLayout />
+                <AuthenticatedShell />
               </RequireAuth>
             }
           >
+            <Route path={ROUTES.SETTINGS_URL} element={<Settings />}>
+              <Route path=":section" element={<SettingsSubPage />} />
+            </Route>
+            <Route element={<AuthenticatedLayout />}>
             <Route path={ROUTES.OVERVIEW_URL} element={<Overview />} />
             <Route path={ROUTES.TRANSACTIONS_URL} element={<Transactions />} />
             <Route path={ROUTES.CATEGORY_TRENDS_URL} element={<CategoryTrends />} />
@@ -184,6 +191,7 @@ const AppRoutes = () => {
                 </RequireAdmin>
               }
             />
+            </Route>
           </Route>
         </Routes>
       </Suspense>

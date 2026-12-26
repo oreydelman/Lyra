@@ -166,18 +166,20 @@
       "google": "Google",
       "googleConnected": "Connected",
       "password": "Password",
-      "passwordNotSet": "Not set. Add one to sign in without Google too.",
-      "passwordSet": "Set. You can sign in without Google too.",
-      "set": "Set",
-      "change": "Change",
       "sheetTitle": "Set a password",
       "sheetSubtitle": "Your email is already verified through Google, so you can set a password right away.",
       "changeTitle": "Change password",
       "codeNeeded": "To protect your account, we sent a code to {{email}}. Enter it to save.",
-      "cancel": "Cancel",
       "save": "Save password",
-      "saved": "Password saved. You can now sign in with email too."
-    }
+      "saved": "Password saved. You can now sign in with email too.",
+      "notSetValue": "Not set",
+      "setValue": "Set",
+      "notSetHint": "Add a password to sign in without Google too",
+      "setHint": "You can sign in without Google too",
+      "emailOnlyHint": "For signing in with email and password"
+    },
+    "sharing": "Sharing and connections",
+    "back": "Back"
   },
   "shortcutAuth": {
     "title": "Connect Apple Pay to Lyra",

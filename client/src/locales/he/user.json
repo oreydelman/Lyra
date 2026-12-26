@@ -166,18 +166,20 @@
       "google": "Google",
       "googleConnected": "מחובר",
       "password": "סיסמה",
-      "passwordNotSet": "לא הוגדרה. אפשר להוסיף כדי להתחבר גם בלי Google.",
-      "passwordSet": "הוגדרה. אפשר להתחבר גם בלי Google.",
-      "set": "הגדר",
-      "change": "שינוי",
       "sheetTitle": "הגדרת סיסמה",
       "sheetSubtitle": "האימייל שלך כבר אומת דרך Google, אז אפשר להגדיר סיסמה ישר.",
       "changeTitle": "שינוי סיסמה",
       "codeNeeded": "כדי להגן על החשבון, שלחנו קוד אל {{email}}. הזן אותו כדי לשמור.",
-      "cancel": "ביטול",
       "save": "שמור סיסמה",
-      "saved": "הסיסמה נשמרה. עכשיו אפשר להתחבר גם עם אימייל."
-    }
+      "saved": "הסיסמה נשמרה. עכשיו אפשר להתחבר גם עם אימייל.",
+      "notSetValue": "לא הוגדרה",
+      "setValue": "הוגדרה",
+      "notSetHint": "הוסף סיסמה כדי להתחבר גם בלי Google",
+      "setHint": "אפשר להתחבר גם בלי Google",
+      "emailOnlyHint": "להתחברות עם אימייל וסיסמה"
+    },
+    "sharing": "שיתוף וחיבורים",
+    "back": "חזרה"
   },
   "shortcutAuth": {
     "title": "חיבור Apple Pay ל-Lyra",

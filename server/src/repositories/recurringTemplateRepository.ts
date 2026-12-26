@@ -114,6 +114,32 @@ export const replaceFixedExpenseDetails = async (
     .exec();
 };
 
+// Mongoose drops undefined values from updates, so removing an end date needs an explicit $unset.
+export const setSeriesEnd = async (
+  id: string,
+  { endDate, lastGeneratedDate }: { endDate: Date | null; lastGeneratedDate?: Date | null },
+  workspaceId: string
+) =>
+  RecurringTemplate.findOneAndUpdate(
+    { _id: id, workspaceId: new Types.ObjectId(workspaceId) },
+    {
+      $set: { lastGeneratedDate, ...(endDate && { endDate }) },
+      ...(!endDate && { $unset: { endDate: 1 } }),
+    },
+    { new: true, runValidators: true }
+  )
+    .lean<IRecurringTemplate>()
+    .exec();
+
+export const findActiveStartingOn = async (startDate: Date, workspaceId: string) =>
+  RecurringTemplate.find({
+    workspaceId: new Types.ObjectId(workspaceId),
+    isActive: true,
+    startDate,
+  })
+    .lean<IRecurringTemplate[]>()
+    .exec();
+
 export const insert = async (data: Omit<IRecurringTemplate, '_id'>) => {
   const template = new RecurringTemplate(data);
 

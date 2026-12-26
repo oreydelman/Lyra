@@ -4,6 +4,7 @@ import {
   fromCents,
   getLastInstallmentDay,
   MaterializeRecurringOccurrenceDTO,
+  SetSeriesEndDTO,
   SkipRecurringOccurrenceDTO,
   SplitRecurringTemplateDTO,
   toCents,
@@ -37,6 +38,7 @@ import {
   isRecordedBeforeItsDay,
 } from './bills/billApproval';
 import { buildFixedExpenses } from './recurring/buildFixedExpenses';
+import { getContinuationStart, isContinuationOf } from './recurring/continuation';
 import { normalizeFixedExpenseDetails } from './recurring/fixedExpenseDetails';
 import { getInstallment, getOccurrenceMonth } from './recurring/installments';
 import { isOccurrenceMonth } from './recurring/occurrence';
@@ -147,7 +149,28 @@ export const getById = async (id: string, workspaceId: string) => {
     throw ApiError.notFound('Recurring template not found');
   }
 
-  return { ...template, amount: fromCents(template.amount) };
+  const continuation = await findContinuation(template, workspaceId);
+
+  return {
+    ...template,
+    amount: fromCents(template.amount),
+    continuedFrom: continuation?.startDate ?? null,
+  };
+};
+
+const findContinuation = async (template: IRecurringTemplate, workspaceId: string) => {
+  const continuationStart = getContinuationStart(template.endDate);
+
+  if (!continuationStart) {
+    return undefined;
+  }
+
+  const candidates = await recurringTemplateRepository.findActiveStartingOn(
+    continuationStart,
+    workspaceId
+  );
+
+  return candidates.find(candidate => isContinuationOf(template, candidate));
 };
 
 export const create = async (
@@ -369,6 +392,70 @@ export const deactivateFrom = async (
   const updated = await recurringTemplateRepository.findById(templateId, workspaceId);
 
   return updated ? { ...updated, amount: fromCents(updated.amount) } : null;
+};
+
+// Changes only when the series ends: its payments, and what was edited on each, stay as they are.
+export const setSeriesEnd = async (
+  id: string,
+  { endDate }: SetSeriesEndDTO,
+  workspaceId: string
+) => {
+  const existing = await findExistingTemplate(id, workspaceId);
+
+  await assertEndCanChange(existing, workspaceId);
+
+  const lastDay = endDate ? toLastChargedMonth(new Date(endDate), existing.dayOfMonth) : null;
+
+  if (lastDay && dayjs.utc(lastDay).isBefore(dayjs.utc(existing.startDate).startOf('month'))) {
+    throw ApiError.badRequest('validation.endDateAfterStart');
+  }
+
+  await recurringTemplateRepository.setSeriesEnd(
+    id,
+    { endDate: lastDay, lastGeneratedDate: generatedUpTo(existing, lastDay) },
+    workspaceId
+  );
+
+  if (lastDay) {
+    const firstMonthAfter = dayjs.utc(lastDay).startOf('month').add(1, 'month');
+
+    await deleteTemplateTransactionsFrom(
+      id,
+      { date: firstMonthAfter.toDate(), occurrenceMonth: firstMonthAfter.format('YYYY-MM') },
+      workspaceId
+    );
+  }
+
+  // A later end can bring back months that already passed.
+  await generatePendingTransactions(existing.userId.toString());
+  await syncAllAccountsForWorkspace(workspaceId);
+
+  return getById(id, workspaceId);
+};
+
+const assertEndCanChange = async (existing: IRecurringTemplate, workspaceId: string) => {
+  if (existing.installmentCount) {
+    throw ApiError.badRequest('The number of installments decides when they end');
+  }
+
+  if (!existing.isActive) {
+    throw ApiError.badRequest('A cancelled series has no end date to change');
+  }
+
+  if (await findContinuation(existing, workspaceId)) {
+    throw ApiError.conflict('This series continues as a separate one');
+  }
+};
+
+// Months after the new end no longer count as generated, so a later end can bring them back.
+const generatedUpTo = ({ lastGeneratedDate, dayOfMonth }: IRecurringTemplate, lastDay: Date | null) => {
+  if (!lastGeneratedDate || !lastDay || !dayjs.utc(lastGeneratedDate).isAfter(lastDay, 'month')) {
+    return lastGeneratedDate;
+  }
+
+  const lastMonth = dayjs.utc(lastDay);
+
+  return clampedDate(lastMonth.year(), lastMonth.month(), dayOfMonth);
 };
 
 export const splitTemplate = async (

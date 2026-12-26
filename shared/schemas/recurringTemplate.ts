@@ -73,6 +73,16 @@ export const SplitRecurringTemplateSchema = BaseRecurringTemplateSchema.partial(
 
 export type SplitRecurringTemplateDTO = z.infer<typeof SplitRecurringTemplateSchema>;
 
+// Null means the series goes on with no end.
+export const SetSeriesEndSchema = z.object({
+  endDate: z
+    .string()
+    .refine(value => !Number.isNaN(Date.parse(value)), 'validation.invalidDate')
+    .nullable(),
+});
+
+export type SetSeriesEndDTO = z.infer<typeof SetSeriesEndSchema>;
+
 export const SkipRecurringOccurrenceSchema = z.object({
   occurrenceDate: z.string().min(1),
 });

@@ -31,5 +31,5 @@ export const useUploadPendingFiles = (attachments: AttachmentsController) => {
     }
   };
 
-  return { uploadToTransaction, uploadToOccurrence };
+  return { hasPending, uploadToTransaction, uploadToOccurrence };
 };

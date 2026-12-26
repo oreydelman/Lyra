@@ -46,6 +46,16 @@ describe('buildYearWrapProfile', () => {
     expect(profileOf(entries).kind).toBe('monthly');
   });
 
+  it('does not let recurring bills hide that someone left', () => {
+    const bills = onDays(ALL_YEAR, [1], { isRecurring: true });
+
+    expect(profileOf(bills).isQuietLately).toBe(true);
+    expect(profileOf([...bills, ...onDays([2, 6], [3])])).toMatchObject({
+      isQuietLately: true,
+      hasLongGap: true,
+    });
+  });
+
   it('ignores other years, the future, transfers and entries nobody made', () => {
     const entries = [
       expense('2025-12-31'),

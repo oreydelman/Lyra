@@ -221,6 +221,28 @@ const printReport = (
     profiles.map(p => p.kind)
   );
 
+  const billHouseholds = households.filter(h => h.profile.kind === 'bills');
+
+  printTitle(`THE ${billHouseholds.length} "BILLS" HOUSEHOLDS: EVERYDAY EXPENSES THEY ADDED`);
+  [
+    ['None, only recurring bills', 0, 0],
+    ['1-9', 1, 9],
+    ['10 or more', 10, Infinity],
+  ].forEach(([label, from, to]) =>
+    printLine(
+      String(label),
+      billHouseholds.filter(
+        h => h.profile.everydayExpenses >= Number(from) && h.profile.everydayExpenses <= Number(to)
+      ).length,
+      billHouseholds.length
+    )
+  );
+  printLine(
+    'Nothing of their own in the last 90 days',
+    billHouseholds.filter(h => h.profile.isQuietLately).length,
+    billHouseholds.length
+  );
+
   const withStory = households.filter(h => !['empty', 'tooLittle'].includes(h.profile.kind));
   const flags: [string, (h: Household) => boolean][] = [
     ['Shared (2+ members)', h => h.isShared],

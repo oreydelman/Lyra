@@ -59,6 +59,8 @@ export const buildYearWrapProfile = (
   const recurring = expenses.filter(entry => entry.isRecurring);
   const days = distinctSorted(expenses.map(entry => entry.day));
   const months = distinctSorted(days.map(toMonth));
+  // Recurring bills keep being recorded after someone leaves, so only their own entries show they were here.
+  const ownDays = distinctSorted(everyday.map(entry => entry.day));
   const incomeMonths = distinctSorted(
     counted.filter(entry => entry.type === 'Income').map(entry => toMonth(entry.day))
   );
@@ -71,12 +73,13 @@ export const buildYearWrapProfile = (
     spendingMonths: months.length,
     joinedMidYear:
       days.length > 0 && Number(days[0].slice(5, 7)) >= YEAR_WRAP_RULES.midYearFirstMonth,
-    hasLongGap: days.some(
-      (day, i) => i > 0 && daysBetween(days[i - 1], day) >= YEAR_WRAP_RULES.longGapDays
+    hasLongGap: ownDays.some(
+      (day, i) => i > 0 && daysBetween(ownDays[i - 1], day) >= YEAR_WRAP_RULES.longGapDays
     ),
     isQuietLately:
       days.length > 0 &&
-      daysBetween(days[days.length - 1], asOf) >= YEAR_WRAP_RULES.quietLatelyDays,
+      (ownDays.length === 0 ||
+        daysBetween(ownDays[ownDays.length - 1], asOf) >= YEAR_WRAP_RULES.quietLatelyDays),
     hasImport: counted.some(entry => entry.isImported),
     hasRegularIncome: months.length > 0 && incomeMonths.length > months.length / 2,
   };

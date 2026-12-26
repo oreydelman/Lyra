@@ -85,7 +85,8 @@ const ResetPasswordStep = ({ state, update, goTo, finishSignIn }: EmailFlowActio
             fontWeight={700}
             color="text.primary"
             dir="ltr"
-            sx={{ overflowWrap: 'anywhere' }}
+            // Read left to right, but placed where the line above it starts.
+            sx={{ overflowWrap: 'anywhere', alignSelf: 'flex-start' }}
           >
             {state.email}
           </Typography>

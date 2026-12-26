@@ -1,31 +1,32 @@
-import { Skeleton, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
-import { useTranslation } from 'react-i18next';
+import { Skeleton } from '@mui/material';
 
+import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
+import { FIT_ROW_ATTRIBUTE } from '@/hooks/common/useFittingRowCount';
 import RecentTransactionsCard from '@/pages/Overview/RecentTransactions/RecentTransactionsCard';
+import RecentTransactionsHeader from '@/pages/Overview/RecentTransactions/RecentTransactionsHeader';
+import RecentTransactionsList from '@/pages/Overview/RecentTransactions/RecentTransactionsList';
+import { getRecentRowStyle, RECENT_ICON_SIZE } from '@/pages/Overview/RecentTransactions/styles';
+import { useRecentRowCount } from '@/pages/Overview/RecentTransactions/useRecentRowCount';
 
-interface RecentTransactionsSkeletonProps {
-  rows: number;
-}
-
-const RecentTransactionsSkeleton = ({ rows }: RecentTransactionsSkeletonProps) => {
-  const { t } = useTranslation('overview');
+const RecentTransactionsSkeleton = () => {
+  const { containerRef, count, isFitMode } = useRecentRowCount();
 
   return (
-    <RecentTransactionsCard>
-      <Typography variant="h5" color="text.primary">
-        {t('recentTransactions.title')}
-      </Typography>
-      {Array.from({ length: rows }, (_, index) => (
-        <Row key={index} spacing={1.5} alignItems="center" sx={{ px: 1, py: 0.75 }}>
-          <Skeleton variant="rounded" width={36} height={36} sx={{ flexShrink: 0 }} />
-          <Column sx={{ flex: 1 }}>
-            <Skeleton variant="text" width="60%" />
-            <Skeleton variant="text" width="40%" />
-          </Column>
-          <Skeleton variant="text" width={56} />
-        </Row>
-      ))}
+    <RecentTransactionsCard inert>
+      <RecentTransactionsHeader hasSeeAll />
+      <RecentTransactionsList viewportRef={containerRef} isFitMode={isFitMode}>
+        {Array.from({ length: count }, (_, index) => (
+          <ListRowSkeleton
+            key={index}
+            {...{ [FIT_ROW_ATTRIBUTE]: true }}
+            sx={getRecentRowStyle()}
+            icon={<Skeleton variant="rounded" width={RECENT_ICON_SIZE} height={RECENT_ICON_SIZE} />}
+            titleWidth={72}
+            subtitleWidth={140}
+            valueWidth={48}
+          />
+        ))}
+      </RecentTransactionsList>
     </RecentTransactionsCard>
   );
 };

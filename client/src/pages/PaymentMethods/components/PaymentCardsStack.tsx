@@ -4,6 +4,7 @@ import TileMenuButton from '@/components/shared/management/TileMenuButton';
 import CardStack, { CardStackItem } from '@/pages/PaymentMethods/components/CardStack';
 import LyraCardMark from '@/pages/PaymentMethods/components/LyraCardMark';
 import PaymentMethodCardMenu from '@/pages/PaymentMethods/components/PaymentMethodCard/PaymentMethodCardMenu';
+import { getPaymentCardsStackStyle } from '@/pages/PaymentMethods/components/styles';
 import { PaymentMethodDto } from '@/types/PaymentMethod';
 import { getPaymentMethodDisplayName } from '@/utils/entities/paymentMethod';
 
@@ -45,9 +46,7 @@ const PaymentCardsStack = ({ cards, editPaymentMethod }: PaymentCardsStackProps)
     ),
   }));
 
-  return (
-    <CardStack items={items} mark={<LyraCardMark />} sx={{ maxWidth: { xs: 420, md: 'none' } }} />
-  );
+  return <CardStack items={items} mark={<LyraCardMark />} sx={getPaymentCardsStackStyle()} />;
 };
 
 export default PaymentCardsStack;

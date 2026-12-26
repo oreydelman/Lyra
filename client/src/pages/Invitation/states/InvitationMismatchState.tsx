@@ -8,11 +8,10 @@ import { ROUTES } from '@/constants/Routes';
 import InvitationActionablePersonHeader from '@/pages/Invitation/InvitationActionablePersonHeader';
 import InvitationFooterStrip from '@/pages/Invitation/InvitationFooterStrip';
 import InvitationLandingShell from '@/pages/Invitation/InvitationLandingShell';
+import { getAcceptButtonStyle } from '@/pages/Invitation/styles';
 import { maskEmail } from '@/pages/Invitation/utils/maskEmail';
 import { useAuth } from '@/providers/AuthProvider';
 import { InvitationPublicView } from '@/types/Workspace';
-
-const LYRA_PURPLE = '#534AB7';
 
 interface InvitationMismatchStateProps {
   invitation: InvitationPublicView;
@@ -51,12 +50,7 @@ const InvitationMismatchState = ({
           size="large"
           onClick={switchAccount}
           startIcon={<LogoutRoundedIcon />}
-          sx={{
-            width: '100%',
-            borderRadius: 2,
-            backgroundColor: LYRA_PURPLE,
-            '&:hover': { backgroundColor: LYRA_PURPLE },
-          }}
+          sx={getAcceptButtonStyle()}
         >
           {t('sharedHousehold.landing.mismatch.switchAccount')}
         </Button>

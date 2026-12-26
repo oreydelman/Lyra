@@ -1,5 +1,6 @@
 import { Avatar } from '@mui/material';
 
+import { INVITER_AVATAR_SIZE } from '@/pages/Invitation/styles';
 import { getInitials } from '@/pages/Invitation/utils/nameUtils';
 
 const LYRA_PURPLE = '#534AB7';
@@ -10,7 +11,7 @@ interface InviterAvatarProps {
   size?: number;
 }
 
-const InviterAvatar = ({ name, picture, size = 64 }: InviterAvatarProps) => (
+const InviterAvatar = ({ name, picture, size = INVITER_AVATAR_SIZE }: InviterAvatarProps) => (
   <Avatar
     src={picture}
     alt={name}

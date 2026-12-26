@@ -22,52 +22,47 @@ const SharedHouseholdTab = () => {
     queryKey: queryKeys.workspaces(),
   });
 
-  const sharedHouseholds =
-    data?.filter(item => item.workspace.type === 'shared') ?? [];
+  const sharedHouseholds = data?.filter(item => item.workspace.type === 'shared') ?? [];
   const hasSharedHouseholds = sharedHouseholds.length > 0;
+
+  const isListShown = isLoading || (!isError && hasSharedHouseholds);
 
   return (
     <>
       <Column spacing={2} sx={{ height: '100%', minHeight: 380 }}>
-        {isLoading && <SharedHouseholdSkeleton />}
-
         {!isLoading && isError && <SharedHouseholdLoadError onRetry={() => refetch()} />}
 
         {!isLoading && !isError && !hasSharedHouseholds && (
           <SharedHouseholdEmptyState openCreateDialog={openCreateDialog} />
         )}
 
-        {!isLoading && !isError && hasSharedHouseholds && (
+        {isListShown && (
           <Column spacing={2} sx={{ minHeight: 0, flex: 1 }}>
-            <Row
-              sx={{
-                justifyContent: 'flex-end',
-                display: { xs: 'none', sm: 'flex' },
-              }}
-            >
-              <Button variant="contained" size="small" onClick={openCreateDialog}>
+            <Row sx={{ justifyContent: 'flex-end', display: { xs: 'none', sm: 'flex' } }}>
+              <Button
+                variant="contained"
+                size="small"
+                onClick={openCreateDialog}
+                disabled={isLoading}
+              >
                 {t('sharedHousehold.empty.createButton')}
               </Button>
             </Row>
             <ScrollableColumn
               spacing={2}
-              sx={{
-                flex: 1,
-                minHeight: 0,
-                maxHeight: { xs: 'calc(92dvh - 200px)', sm: 480 },
-              }}
+              sx={{ flex: 1, minHeight: 0, maxHeight: { xs: 'calc(92dvh - 200px)', sm: 480 } }}
             >
-              <SharedHouseholdList items={sharedHouseholds} />
-              <Row
-                sx={{
-                  justifyContent: 'flex-end',
-                  display: { xs: 'flex', sm: 'none' },
-                }}
-              >
+              {isLoading ? (
+                <SharedHouseholdSkeleton />
+              ) : (
+                <SharedHouseholdList items={sharedHouseholds} />
+              )}
+              <Row sx={{ justifyContent: 'flex-end', display: { xs: 'flex', sm: 'none' } }}>
                 <Button
                   variant="contained"
                   size="small"
                   onClick={openCreateDialog}
+                  disabled={isLoading}
                   fullWidth
                 >
                   {t('sharedHousehold.empty.createButton')}
@@ -79,10 +74,7 @@ const SharedHouseholdTab = () => {
       </Column>
 
       {isCreateDialogOpen && (
-        <CreateSharedHouseholdDialog
-          isOpen={isCreateDialogOpen}
-          closeDialog={closeCreateDialog}
-        />
+        <CreateSharedHouseholdDialog isOpen={isCreateDialogOpen} closeDialog={closeCreateDialog} />
       )}
     </>
   );

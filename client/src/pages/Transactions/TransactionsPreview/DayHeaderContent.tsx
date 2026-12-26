@@ -1,8 +1,8 @@
-import { Typography } from '@mui/material';
-import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CurrencyText from '@/components/shared/ui/CurrencyText';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
+import { DAY_HEADER_ROW } from '@/pages/Transactions/TransactionsPreview/styles';
 import { formatDayLabel, TransactionDayGroup } from '@/utils/entities/transactionDays';
 
 interface DayHeaderContentProps {
@@ -22,19 +22,11 @@ const DayHeaderContent = ({
     group.expenseTotal > 0 && !(isTotalHiddenForSingleTransaction && group.transactionCount === 1);
 
   return (
-    <Row alignItems="center" justifyContent="space-between" sx={{ gap: 2 }}>
-      <Typography variant="caption" color="text.secondary" fontWeight={700} noWrap>
-        {label}
-      </Typography>
-      {isTotalShown && (
-        <CurrencyText
-          variant="caption"
-          color="text.secondary"
-          fontWeight={700}
-          value={group.expenseTotal}
-        />
-      )}
-    </Row>
+    <ListRowLayout
+      {...DAY_HEADER_ROW}
+      title={label}
+      value={isTotalShown && <CurrencyText variant="inherit" value={group.expenseTotal} />}
+    />
   );
 };
 

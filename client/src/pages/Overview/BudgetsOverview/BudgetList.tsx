@@ -1,17 +1,13 @@
 import { ScrollableColumn } from '@oreydelman/myui/layout';
-
-import BudgetProgressRow from '@/components/features/budgets/BudgetProgressRow';
-import { BudgetCategoryItem } from '@/utils/entities/budget';
+import { ReactNode } from 'react';
 
 interface BudgetListProps {
-  budgets: BudgetCategoryItem[];
+  children: ReactNode;
 }
 
-const BudgetList = ({ budgets }: BudgetListProps) => (
+const BudgetList = ({ children }: BudgetListProps) => (
   <ScrollableColumn spacing={2} flex={1} minHeight={0}>
-    {budgets.map(budget => (
-      <BudgetProgressRow key={budget.id} budget={budget} />
-    ))}
+    {children}
   </ScrollableColumn>
 );
 

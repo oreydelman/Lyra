@@ -1,5 +1,11 @@
 import { useTheme } from '@mui/material';
 
+import {
+  NAME_DOT_OFFSET,
+  NAME_DOT_RADIUS,
+  NAME_TEXT_OFFSET,
+} from '@/pages/Overview/TopSpendingCategories/chartGeometry';
+
 export interface CategoryTickCaption {
   text: string;
   color: string;
@@ -14,9 +20,6 @@ interface CategoryAxisTickProps {
   captions: (CategoryTickCaption | null)[];
 }
 
-const DOT_RADIUS = 4;
-const DOT_OFFSET = 8;
-const TEXT_OFFSET = 18;
 const NAME_LIFT = 7;
 const CAPTION_DROP = 9;
 
@@ -31,9 +34,9 @@ const CategoryAxisTick = ({ x = 0, y = 0, payload, colors, captions }: CategoryA
 
   return (
     <g transform={`translate(${Number(x)},${Number(y)})`}>
-      <circle cx={-DOT_OFFSET} cy={0} r={DOT_RADIUS} fill={colors[payload.index]} />
+      <circle cx={-NAME_DOT_OFFSET} cy={0} r={NAME_DOT_RADIUS} fill={colors[payload.index]} />
       <text
-        x={-TEXT_OFFSET}
+        x={-NAME_TEXT_OFFSET}
         y={caption ? -NAME_LIFT : 0}
         textAnchor="end"
         dominantBaseline="central"
@@ -44,7 +47,7 @@ const CategoryAxisTick = ({ x = 0, y = 0, payload, colors, captions }: CategoryA
       </text>
       {caption && (
         <text
-          x={-TEXT_OFFSET}
+          x={-NAME_TEXT_OFFSET}
           y={CAPTION_DROP}
           textAnchor="end"
           dominantBaseline="central"

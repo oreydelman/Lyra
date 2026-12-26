@@ -4,7 +4,8 @@ import { KeyboardEvent, ReactNode } from 'react';
 import { getEntityTileStyle } from '@/components/shared/management/styles';
 
 type EntityTileProps = Omit<BoxProps, 'onClick' | 'children'> & {
-  onClick: () => void;
+  // Without it the tile only holds its place, for a tile that is still loading.
+  onClick?: () => void;
   isHighlighted?: boolean;
   children: ReactNode;
 };
@@ -25,18 +26,21 @@ const EntityTile = ({
 
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      onClick();
+      onClick?.();
     }
   };
 
   return (
     <Box
-      role="button"
-      tabIndex={0}
+      role={onClick && 'button'}
+      tabIndex={onClick && 0}
       {...props}
       onClick={onClick}
-      onKeyDown={openOnActivationKey}
-      sx={[getEntityTileStyle(isHighlighted), ...(Array.isArray(sx) ? sx : [sx])]}
+      onKeyDown={onClick && openOnActivationKey}
+      sx={[
+        getEntityTileStyle({ isHighlighted, isClickable: !!onClick }),
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
     >
       {children}
     </Box>

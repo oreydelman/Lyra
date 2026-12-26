@@ -43,7 +43,7 @@ const AttachmentPdfFirstPage = ({ blob, name }: AttachmentPdfFirstPageProps) => 
 
   return (
     <Column spacing={1}>
-      {status === 'loading' && <AttachmentPreviewSkeleton />}
+      {status === 'loading' && <AttachmentPreviewSkeleton mime={blob.type} />}
       <canvas
         ref={canvasRef}
         role="img"

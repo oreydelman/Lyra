@@ -3,7 +3,7 @@ import { Link, Typography } from '@mui/material';
 interface AuthSwitchLineProps {
   prompt: string;
   linkLabel: string;
-  onSwitch: () => void;
+  onSwitch?: () => void;
   align?: 'start' | 'center';
 }
 
@@ -18,6 +18,7 @@ const AuthSwitchLine = ({ prompt, linkLabel, onSwitch, align = 'center' }: AuthS
       component="button"
       type="button"
       onClick={onSwitch}
+      disabled={!onSwitch}
       sx={{ verticalAlign: 'baseline', fontWeight: 700 }}
     >
       {linkLabel}

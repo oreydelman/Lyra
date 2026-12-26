@@ -3,6 +3,8 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 
 dayjs.extend(relativeTime);
 
+export const USER_AVATAR_SIZE = 28;
+
 export const getInitials = (name: string): string => {
   const parts = name.trim().split(/\s+/);
 

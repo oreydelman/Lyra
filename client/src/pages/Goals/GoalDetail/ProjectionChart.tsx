@@ -13,6 +13,8 @@ import {
   YAxis,
 } from 'recharts';
 
+import GoalSectionCard from '@/pages/Goals/GoalDetail/GoalSectionCard';
+import { PROJECTION_CHART_HEIGHT } from '@/pages/Goals/GoalDetail/styles';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import type { GoalProjectionDto, GoalProjectionPoint } from '@/types/Goal';
 
@@ -66,7 +68,10 @@ const formatTooltipValue = (value: unknown): string =>
 
 const ProjectionChart = ({ projection, goalColor, targetAmount }: ProjectionChartProps) => {
   const { t } = useTranslation('goals');
-  const data = useMemo(() => mergePointsByDate(projection.projectionPoints), [projection.projectionPoints]);
+  const data = useMemo(
+    () => mergePointsByDate(projection.projectionPoints),
+    [projection.projectionPoints]
+  );
 
   if (data.length === 0) {
     return (
@@ -81,53 +86,48 @@ const ProjectionChart = ({ projection, goalColor, targetAmount }: ProjectionChar
   }
 
   return (
-    <Card sx={{ borderRadius: 2 }}>
-      <CardContent>
-        <Typography variant="subtitle2" sx={{ mb: 1.5 }}>
-          {t('chart.title')}
-        </Typography>
-        <Box sx={{ height: 280 }}>
-          <ResponsiveContainer width="100%" height="100%" style={{ direction: 'ltr' }}>
-            <LineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
-              <XAxis dataKey="date" tick={{ fontSize: 11 }} />
-              <YAxis
-                tick={{ fontSize: 11 }}
-                tickFormatter={value => formatGoalAmount(value as number)}
-                width={64}
-              />
-              <Tooltip formatter={formatTooltipValue} labelStyle={{ direction: 'ltr' }} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-              <ReferenceLine
-                y={targetAmount}
-                stroke="#888"
-                strokeDasharray="4 4"
-                label={{ value: t('chart.target'), position: 'right', fontSize: 11 }}
-              />
-              <Line
-                type="monotone"
-                dataKey="actual"
-                name={t('chart.actual')}
-                stroke={goalColor}
-                strokeWidth={2}
-                dot={{ r: 3 }}
-                connectNulls
-              />
-              <Line
-                type="monotone"
-                dataKey="projected"
-                name={t('chart.projected')}
-                stroke={goalColor}
-                strokeWidth={2}
-                strokeDasharray="6 4"
-                dot={false}
-                connectNulls
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </Box>
-      </CardContent>
-    </Card>
+    <GoalSectionCard title={t('chart.title')}>
+      <Box sx={{ height: PROJECTION_CHART_HEIGHT }}>
+        <ResponsiveContainer width="100%" height="100%" style={{ direction: 'ltr' }}>
+          <LineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
+            <XAxis dataKey="date" tick={{ fontSize: 11 }} />
+            <YAxis
+              tick={{ fontSize: 11 }}
+              tickFormatter={value => formatGoalAmount(value as number)}
+              width={64}
+            />
+            <Tooltip formatter={formatTooltipValue} labelStyle={{ direction: 'ltr' }} />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
+            <ReferenceLine
+              y={targetAmount}
+              stroke="#888"
+              strokeDasharray="4 4"
+              label={{ value: t('chart.target'), position: 'right', fontSize: 11 }}
+            />
+            <Line
+              type="monotone"
+              dataKey="actual"
+              name={t('chart.actual')}
+              stroke={goalColor}
+              strokeWidth={2}
+              dot={{ r: 3 }}
+              connectNulls
+            />
+            <Line
+              type="monotone"
+              dataKey="projected"
+              name={t('chart.projected')}
+              stroke={goalColor}
+              strokeWidth={2}
+              strokeDasharray="6 4"
+              dot={false}
+              connectNulls
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </Box>
+    </GoalSectionCard>
   );
 };
 

@@ -1,11 +1,12 @@
 import { Paper, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import BalancingEntryChip from '@/components/features/reconcile/BalancingEntryChip';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 import SwipeableCard from '@/components/shared/ui/SwipeableCard';
 import RecurrenceBadge from '@/pages/Transactions/components/RecurrenceBadge';
+import { TRANSACTION_ROW } from '@/pages/Transactions/TransactionsPreview/styles';
 import TransactionAttachmentIcon from '@/pages/Transactions/TransactionsPreview/TransactionAttachmentIcon';
 import TransactionCategoryIcon from '@/pages/Transactions/TransactionsPreview/TransactionCategoryIcon';
 import TransactionNoteIcon from '@/pages/Transactions/TransactionsPreview/TransactionNoteIcon';
@@ -36,31 +37,31 @@ const TransactionCard = ({ transaction, columns }: TransactionCardProps) => {
         onClick={row.clickRow}
         sx={getCardStyle(row.needsReview, isTodayTransaction, row.isPendingDelete)}
       >
-        <TransactionCategoryIcon Icon={row.Icon} color={row.iconColor} />
-        <Column flex={1} minWidth={0}>
-          <Row alignItems="center" spacing={1} minWidth={0}>
-            <Typography variant="body2" fontWeight={600} noWrap>
-              {row.title}
-            </Typography>
-            <RecurrenceBadge transaction={transaction} />
-            {transaction.isBalancingEntry && <BalancingEntryChip />}
-            {transaction.note && <TransactionNoteIcon note={transaction.note} />}
-            {!!transaction.attachments?.length && (
-              <TransactionAttachmentIcon
-                transactionId={transaction.originalId ?? transaction._id}
-                attachments={transaction.attachments}
-              />
-            )}
-          </Row>
+        <ListRowLayout
+          {...TRANSACTION_ROW}
+          flex={1}
+          minWidth={0}
+          icon={<TransactionCategoryIcon Icon={row.Icon} color={row.iconColor} />}
+          title={row.title}
+          badge={
+            <>
+              <RecurrenceBadge transaction={transaction} />
+              {transaction.isBalancingEntry && <BalancingEntryChip />}
+              {transaction.note && <TransactionNoteIcon note={transaction.note} />}
+              {!!transaction.attachments?.length && (
+                <TransactionAttachmentIcon
+                  transactionId={transaction.originalId ?? transaction._id}
+                  attachments={transaction.attachments}
+                />
+              )}
+            </>
+          }
+          value={
+            <CurrencyText variant="inherit" value={transaction.amount} color={row.amountColor} />
+          }
+        >
           <TransactionSecondaryLine row={row} columns={columns} />
-        </Column>
-        <CurrencyText
-          variant="body1"
-          fontWeight={700}
-          value={transaction.amount}
-          color={row.amountColor}
-          sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
-        />
+        </ListRowLayout>
         {row.canUndoDelete && (
           <Typography className="undo-label" variant="body2" fontWeight={600} color="primary">
             {t('common:buttons.undo')}

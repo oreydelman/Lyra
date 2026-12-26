@@ -1,53 +1,36 @@
-import {
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-} from '@mui/material';
-import { useTranslation } from 'react-i18next';
+import { TextInput } from '@oreydelman/myui/inputs';
+import dayjs from 'dayjs';
 
-import ReviewTableRow from './ReviewTableRow';
+import CurrencyText from '@/components/shared/ui/CurrencyText';
+
+import ReviewApplyCheckbox from './ReviewApplyCheckbox';
+import ReviewCategorySelect from './ReviewCategorySelect';
+import ReviewTable from './ReviewTable';
 import { ReviewViewProps } from './reviewTypes';
 
-const ReviewTableView = ({ fields, categories, transactionById }: ReviewViewProps) => {
-  const { t } = useTranslation('transactions');
+const ReviewTableView = ({ fields, categories, transactionById }: ReviewViewProps) => (
+  <ReviewTable
+    rows={fields.flatMap((field, index) => {
+      const transaction = transactionById.get(field.txId);
 
-  return (
-    <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
-      <Table>
-        <TableHead>
-          <TableRow>
-            <TableCell>{t('review.columns.date')}</TableCell>
-            <TableCell>{t('review.columns.name')}</TableCell>
-            <TableCell align="center">{t('review.columns.amount')}</TableCell>
-            <TableCell>{t('review.columns.category')}</TableCell>
-            <TableCell align="center">{t('review.columns.applyToFuture')}</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {fields.map((field, index) => {
-            const transaction = transactionById.get(field.txId);
+      if (!transaction) {
+        return [];
+      }
 
-            if (!transaction) {
-              return null;
-            }
-
-            return (
-              <ReviewTableRow
-                key={field.id}
-                index={index}
-                transaction={transaction}
-                categories={categories}
-              />
-            );
-          })}
-        </TableBody>
-      </Table>
-    </TableContainer>
-  );
-};
+      return {
+        id: field.id,
+        cells: {
+          date: dayjs(transaction.date).format('DD/MM/YYYY'),
+          name: <TextInput name={`items.${index}.name`} required hiddenLabel size="small" />,
+          amount: <CurrencyText value={-transaction.amount} hasColor fontWeight={700} />,
+          category: (
+            <ReviewCategorySelect name={`items.${index}.categoryId`} categories={categories} />
+          ),
+          applyToFuture: <ReviewApplyCheckbox name={`items.${index}.applyToFuture`} />,
+        },
+      };
+    })}
+  />
+);
 
 export default ReviewTableView;

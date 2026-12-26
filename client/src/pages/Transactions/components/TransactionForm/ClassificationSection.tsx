@@ -1,9 +1,10 @@
 import { TransactionFormValues } from '@lyra/shared';
-import { Grid, Skeleton } from '@mui/material';
+import { Grid } from '@mui/material';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 import CategoriesSelect from '@/components/features/categories/CategoriesSelect';
 import CreateCategoryBottomSheet from '@/components/features/categories/CreateCategoryBottomSheet';
+import FieldSkeleton from '@/components/shared/ui/FieldSkeleton';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useCategories } from '@/hooks/entities/useCategories';
@@ -51,7 +52,7 @@ const ClassificationSection = () => {
         </Grid>
       ) : (
         <Grid size={gridSize}>
-          <Skeleton variant="rectangular" height={52} sx={{ borderRadius: 1 }} />
+          <FieldSkeleton />
         </Grid>
       )}
       {isSmallScreen

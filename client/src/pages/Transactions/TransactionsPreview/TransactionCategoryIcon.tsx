@@ -1,6 +1,8 @@
-import { Column } from '@oreydelman/myui/layout';
 import { ElementType } from 'react';
 
+import TransactionIconFrame from '@/pages/Transactions/TransactionsPreview/TransactionIconFrame';
+
+export const TRANSACTION_ICON_SIZE = 22;
 
 interface TransactionCategoryIconProps {
   Icon: ElementType;
@@ -8,13 +10,9 @@ interface TransactionCategoryIconProps {
 }
 
 const TransactionCategoryIcon = ({ Icon, color }: TransactionCategoryIconProps) => (
-  <Column
-    alignItems="center"
-    justifyContent="center"
-    sx={{ width: 40, height: 40, borderRadius: '10px', bgcolor: 'action.selected', flexShrink: 0 }}
-  >
-    <Icon sx={{ color, fontSize: 22 }} />
-  </Column>
+  <TransactionIconFrame>
+    <Icon sx={{ color, fontSize: TRANSACTION_ICON_SIZE }} />
+  </TransactionIconFrame>
 );
 
 export default TransactionCategoryIcon;

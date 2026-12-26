@@ -1,32 +1,31 @@
 import { Skeleton } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
 
-import { getPurchaseCardStyle } from '@/pages/Investments/styles';
+import SkeletonText from '@/components/shared/ui/SkeletonText';
+import FundBadge from '@/pages/Investments/FundBadge';
+import PillSkeleton from '@/pages/Investments/PillSkeleton';
+import PurchaseCardLayout from '@/pages/Investments/PurchaseCardLayout';
+import PurchaseMoneySkeleton from '@/pages/Investments/PurchaseMoneySkeleton';
+import { PURCHASE_PROFIT_STYLE, SPARKLINE_HEIGHT } from '@/pages/Investments/styles';
+import { OTHER_FUND_COLOR } from '@/theme/investmentColors';
 
 const PurchaseCardSkeleton = () => (
-  <Column sx={getPurchaseCardStyle(false)}>
-    <Column spacing={2} sx={{ width: '100%' }}>
-      <Row justifyContent="space-between" alignItems="flex-start" spacing={1}>
-        <Skeleton variant="rounded" width={53} height={21.2} />
-        <Skeleton variant="rounded" width={70} height={19.5} />
-      </Row>
-      <Row justifyContent="space-between" alignItems="flex-start" spacing={1.5}>
-        <Column spacing={0.25} alignItems="flex-start">
-          <Skeleton variant="rounded" width={72} height={19.5} />
-          <Skeleton variant="rounded" width={95} height={45} />
-        </Column>
-        <Column spacing={0.75} alignItems="flex-start">
-          <Skeleton variant="rounded" width={86} height={25.5} />
-          <Skeleton variant="rounded" width={70} height={27.5} />
-        </Column>
-      </Row>
-      <Row spacing={0.75} alignItems="baseline">
-        <Skeleton variant="rounded" width={40} height={19.5} />
-        <Skeleton variant="rounded" width={51} height={24} />
-      </Row>
-      <Skeleton variant="rounded" width="100%" height={40} />
-    </Column>
-  </Column>
+  <PurchaseCardLayout
+    badge={
+      <Skeleton variant="rounded" sx={{ borderRadius: '8px' }}>
+        <FundBadge label="S&P 500" color={OTHER_FUND_COLOR} />
+      </Skeleton>
+    }
+    date={<Skeleton width={70} />}
+    valueToday={<PurchaseMoneySkeleton width={96} />}
+    profit={
+      <>
+        <SkeletonText sx={PURCHASE_PROFIT_STYLE} width={80} />
+        <PillSkeleton width={72} />
+      </>
+    }
+    invested={<PurchaseMoneySkeleton width={56} />}
+    sparkline={<Skeleton variant="rounded" height={SPARKLINE_HEIGHT} />}
+  />
 );
 
 export default PurchaseCardSkeleton;

@@ -1,20 +1,11 @@
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import {
-  alpha,
-  Badge,
-  ButtonBase,
-  Checkbox,
-  Divider,
-  FormControlLabel,
-  Popover,
-  Typography,
-} from '@mui/material';
+import { Badge, Checkbox, Divider, FormControlLabel, Popover, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useOpen } from '@/hooks/common/useOpen';
 import FundBadge from '@/pages/Investments/FundBadge';
+import FundFilterTrigger from '@/pages/Investments/FundFilterTrigger';
 import { FundColor, OTHER_FUND_COLOR } from '@/theme/investmentColors';
 import type { InvestmentFundDto } from '@/types/Investment';
 
@@ -26,8 +17,6 @@ interface FundFilterDropdownProps {
   onSelectAll: () => void;
   onToggleFund: (symbol: string) => void;
 }
-
-const TRIGGER_HEIGHT = 36;
 
 const FundFilterDropdown = ({
   funds,
@@ -50,30 +39,20 @@ const FundFilterDropdown = ({
 
   return (
     <>
-      <ButtonBase
+      <FundFilterTrigger
         ref={anchorRef}
         onClick={openMenu}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        sx={theme => ({
-          height: TRIGGER_HEIGHT,
-          px: 1.5,
-          gap: 1,
-          borderRadius: '12px',
-          bgcolor: alpha(theme.palette.text.secondary, 0.08),
-          maxWidth: 220,
-        })}
-      >
-        <Typography noWrap dir="ltr" sx={{ fontSize: '0.8125rem', fontWeight: 600 }}>
-          {label}
-        </Typography>
-        <Badge
-          badgeContent={selectedSymbols.length}
-          color="primary"
-          sx={{ '& .MuiBadge-badge': { position: 'static', transform: 'none' } }}
-        />
-        <ExpandMoreIcon fontSize="small" />
-      </ButtonBase>
+        label={label}
+        count={
+          <Badge
+            badgeContent={selectedSymbols.length}
+            color="primary"
+            sx={{ '& .MuiBadge-badge': { position: 'static', transform: 'none' } }}
+          />
+        }
+      />
       <Popover
         open={isOpen}
         anchorEl={anchorRef.current}
@@ -99,7 +78,10 @@ const FundFilterDropdown = ({
               }
               label={
                 <Row spacing={1} alignItems="center">
-                  <FundBadge label={fund.badge} color={colors.get(fund.yahooSymbol) ?? OTHER_FUND_COLOR} />
+                  <FundBadge
+                    label={fund.badge}
+                    color={colors.get(fund.yahooSymbol) ?? OTHER_FUND_COLOR}
+                  />
                   <Typography noWrap sx={{ fontSize: '0.8125rem', maxWidth: 160 }}>
                     {fund.displayName}
                   </Typography>

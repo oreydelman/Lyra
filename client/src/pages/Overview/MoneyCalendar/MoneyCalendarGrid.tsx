@@ -1,5 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import dayjs, { Dayjs } from 'dayjs';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import CalendarDayCell from '@/pages/Overview/MoneyCalendar/CalendarDayCell';
@@ -14,6 +15,8 @@ interface MoneyCalendarGridProps {
   selectedDate?: string;
   hasTooltips?: boolean;
   selectDay?: (date: string) => void;
+  // Stands in for every day's own dots while the events load.
+  dots?: ReactNode;
 }
 
 const SUNDAY = dayjs('2023-01-01');
@@ -33,6 +36,7 @@ const MoneyCalendarGrid = ({
   selectedDate,
   hasTooltips = false,
   selectDay,
+  dots,
 }: MoneyCalendarGridProps) => {
   const { i18n } = useTranslation();
 
@@ -62,6 +66,7 @@ const MoneyCalendarGrid = ({
             isSelected={date === selectedDate}
             hasTooltip={hasTooltips}
             selectDay={selectDay}
+            dots={dots}
           />
         );
       })}

@@ -1,15 +1,15 @@
 import { Box, Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
-
+import { ReactNode } from 'react';
 
 interface BadgeConfig {
-  text: string;
+  text: ReactNode;
   color: string;
 }
 
-interface AdminStatCardProps {
+export interface AdminStatCardProps {
   label: string;
-  value: number | string;
+  value: ReactNode;
   sub?: string;
   badge?: BadgeConfig;
 }
@@ -31,7 +31,7 @@ const AdminStatCard = ({ label, value, sub, badge }: AdminStatCardProps) => (
         {label}
       </Typography>
 
-      <Typography sx={{ fontSize: 26, fontWeight: 500, lineHeight: 1.2 }}>
+      <Typography component="div" sx={{ fontSize: 26, fontWeight: 500, lineHeight: 1.2 }}>
         {value}
       </Typography>
 
@@ -55,11 +55,7 @@ const AdminStatCard = ({ label, value, sub, badge }: AdminStatCardProps) => (
             </Box>
           )}
 
-          {sub && (
-            <Typography sx={{ fontSize: 11, color: 'text.disabled' }}>
-              {sub}
-            </Typography>
-          )}
+          {sub && <Typography sx={{ fontSize: 11, color: 'text.disabled' }}>{sub}</Typography>}
         </Box>
       )}
     </Column>

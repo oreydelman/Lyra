@@ -1,37 +1,34 @@
 import { ButtonBase, Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { ReactNode } from 'react';
 
-import { getNotificationRowStyle } from '@/components/features/notifications/styles';
+import {
+  getNotificationRowStyle,
+  NOTIFICATION_ROW,
+} from '@/components/features/notifications/styles';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 
 dayjs.extend(relativeTime);
 
 interface NotificationRowProps {
   icon: ReactNode;
-  title: string;
+  title: ReactNode;
   detail: ReactNode;
   createdAt?: string;
-  onOpen: () => void;
+  // Without it the row can't be pressed, for one that is still loading.
+  onOpen?: () => void;
 }
 
 const NotificationRow = ({ icon, title, detail, createdAt, onOpen }: NotificationRowProps) => (
-  <ButtonBase onClick={onOpen} sx={getNotificationRowStyle()}>
-    {icon}
-    <Column sx={{ flex: 1, minWidth: 0 }}>
-      <Typography variant="body2" fontWeight={600} sx={{ overflowWrap: 'anywhere' }}>
-        {title}
-      </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
-        {detail}
-      </Typography>
+  <ButtonBase onClick={onOpen} disabled={!onOpen} sx={getNotificationRowStyle()}>
+    <ListRowLayout {...NOTIFICATION_ROW} icon={icon} title={title} subtitle={detail}>
       {createdAt && (
         <Typography variant="caption" color="text.disabled">
           {dayjs(createdAt).fromNow()}
         </Typography>
       )}
-    </Column>
+    </ListRowLayout>
   </ButtonBase>
 );
 

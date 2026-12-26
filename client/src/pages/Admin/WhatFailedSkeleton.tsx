@@ -1,16 +1,41 @@
-import { Skeleton } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Divider, Skeleton } from '@mui/material';
+import { Column, Row } from '@oreydelman/myui/layout';
+import { useTranslation } from 'react-i18next';
 
-const WhatFailedSkeleton = () => (
-  <Column spacing={2}>
-    {Array.from({ length: 3 }).map((_, group) => (
-      <Column key={group} spacing={0.75}>
-        <Skeleton width={140} height={20} />
-        <Skeleton variant="rectangular" height={18} />
-        <Skeleton variant="rectangular" height={18} />
+import SkeletonText from '@/components/shared/ui/SkeletonText';
+
+import FailureGroup from './FailureGroup';
+
+const GROUPS = [
+  { titleKey: 'failures.imports.title', rowCount: 2 },
+  { titleKey: 'failures.firstTransaction.title', rowCount: 2 },
+  { titleKey: 'failures.crashes.title', rowCount: 1 },
+];
+
+const WhatFailedSkeleton = () => {
+  const { t } = useTranslation('admin');
+
+  return (
+    <Column spacing={2}>
+      <SkeletonText variant="caption" width={240} />
+      <Column spacing={2} divider={<Divider />}>
+        {GROUPS.map(({ titleKey, rowCount }) => (
+          <FailureGroup key={titleKey} title={t(titleKey)}>
+            {Array.from({ length: rowCount }, (_, index) => (
+              <Row
+                key={index}
+                justifyContent="space-between"
+                sx={{ fontSize: 13, lineHeight: 1.5 }}
+              >
+                <Skeleton width={144} />
+                <Skeleton width={96} />
+              </Row>
+            ))}
+          </FailureGroup>
+        ))}
       </Column>
-    ))}
-  </Column>
-);
+    </Column>
+  );
+};
 
 export default WhatFailedSkeleton;

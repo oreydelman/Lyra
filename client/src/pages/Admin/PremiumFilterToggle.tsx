@@ -12,8 +12,8 @@ export type UserFilter = 'all' | 'premium';
 
 interface PremiumFilterToggleProps {
   value: UserFilter;
-  onChange: (filter: UserFilter) => void;
-  premiumCount: number;
+  onChange?: (filter: UserFilter) => void;
+  premiumCount?: number;
 }
 
 const FILTERS: UserFilter[] = ['all', 'premium'];
@@ -26,13 +26,14 @@ const PremiumFilterToggle = ({ value, onChange, premiumCount }: PremiumFilterTog
 
   const chooseFilter = (_: MouseEvent<HTMLElement>, filter: UserFilter | null) => {
     if (filter) {
-      onChange(filter);
+      onChange?.(filter);
     }
   };
 
   return (
     <ToggleButtonGroup
       exclusive
+      disabled={!onChange}
       value={value}
       onChange={chooseFilter}
       aria-label={t('allUsers.filterLabel')}
@@ -44,7 +45,7 @@ const PremiumFilterToggle = ({ value, onChange, premiumCount }: PremiumFilterTog
           value={filter}
           sx={{ ...getToggleButtonStyles(value === filter, color), width: 130 }}
         >
-          {t(`allUsers.filter.${filter}`, { count: premiumCount })}
+          {t(`allUsers.filter.${filter}`, { count: premiumCount ?? '…' })}
         </ToggleButton>
       ))}
     </ToggleButtonGroup>

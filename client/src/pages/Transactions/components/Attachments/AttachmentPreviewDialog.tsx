@@ -67,10 +67,12 @@ const AttachmentPreviewDialog = ({
     }
 
     if (isLoading || !url || !blob || !selected) {
-      return <AttachmentPreviewSkeleton />;
+      return <AttachmentPreviewSkeleton mime={selected?.mime ?? ''} />;
     }
 
-    return <AttachmentPreviewContent url={url} blob={blob} mime={selected.mime} name={selected.name} />;
+    return (
+      <AttachmentPreviewContent url={url} blob={blob} mime={selected.mime} name={selected.name} />
+    );
   };
 
   return (

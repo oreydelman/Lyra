@@ -11,7 +11,8 @@ export interface TileMenuProps {
 }
 
 interface TileMenuButtonProps {
-  renderMenu: (menu: TileMenuProps) => ReactNode;
+  // Without it the dots are shown but do nothing, for a tile that is still loading.
+  renderMenu?: (menu: TileMenuProps) => ReactNode;
 }
 
 const keepPressInsideMenu = (event: MouseEvent) => event.stopPropagation();
@@ -29,13 +30,14 @@ const TileMenuButton = ({ renderMenu }: TileMenuButtonProps) => {
     <Row onClick={keepPressInsideMenu} sx={{ flexShrink: 0, marginInlineStart: { xs: -1, md: 0 } }}>
       <IconButton
         onClick={openMenu}
+        disabled={!renderMenu}
         aria-label={t('actions.more')}
         aria-haspopup="menu"
         sx={{ width: 44, height: 44, color: 'text.secondary' }}
       >
         <MoreVertIcon fontSize="small" />
       </IconButton>
-      {renderMenu({ anchorEl, open: Boolean(anchorEl), handleMenuClose: closeMenu })}
+      {renderMenu?.({ anchorEl, open: Boolean(anchorEl), handleMenuClose: closeMenu })}
     </Row>
   );
 };

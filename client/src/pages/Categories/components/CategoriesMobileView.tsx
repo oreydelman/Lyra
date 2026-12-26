@@ -3,31 +3,28 @@ import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { Typography } from '@mui/material';
 import { ToggleGroup } from '@oreydelman/myui/inputs';
 import { Column } from '@oreydelman/myui/layout';
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CategoryTilesGrid from '@/pages/Categories/components/CategoryTilesGrid';
-import { CategoryDto, CreatableCategoryType } from '@/types/Category';
+import { CreatableCategoryType } from '@/types/Category';
 
 interface CategoriesMobileViewProps {
-  expenseCategories: CategoryDto[];
-  incomeCategories: CategoryDto[];
-  selectCategory: (category: CategoryDto) => void;
-  openCreateDialog: (type: CreatableCategoryType) => void;
+  // Unknown while the categories load.
+  counts?: Record<CreatableCategoryType, number>;
+  countPlaceholder?: ReactNode;
+  renderGrid: (type: CreatableCategoryType) => ReactNode;
 }
 
 const CategoriesMobileView = ({
-  expenseCategories,
-  incomeCategories,
-  selectCategory,
-  openCreateDialog,
+  counts,
+  countPlaceholder,
+  renderGrid,
 }: CategoriesMobileViewProps) => {
   const { t } = useTranslation('categories');
   const [type, setType] = useState<CreatableCategoryType>('Expense');
-  const categories = type === 'Expense' ? expenseCategories : incomeCategories;
 
   return (
-    <Column spacing={2}>
+    <Column spacing={2} inert={!counts}>
       <ToggleGroup
         value={type}
         onChange={setType}
@@ -37,17 +34,12 @@ const CategoriesMobileView = ({
         ]}
       />
       <Column spacing={1.25}>
-        <Typography variant="body2" fontWeight={600} color="text.secondary">
-          {t(`count.${type}`, { count: categories.length })}
+        <Typography variant="body2" component="div" fontWeight={600} color="text.secondary">
+          {counts ? t(`count.${type}`, { count: counts[type] }) : countPlaceholder}
         </Typography>
-        <CategoryTilesGrid
-          type={type}
-          categories={categories}
-          selectCategory={selectCategory}
-          openCreateDialog={openCreateDialog}
-        />
+        {renderGrid(type)}
       </Column>
-      {categories.length > 0 && (
+      {counts?.[type] !== 0 && (
         <Typography variant="caption" color="text.secondary" textAlign="center">
           {t('tapToEdit')}
         </Typography>

@@ -1,51 +1,72 @@
-import { Box, Card, Divider, Skeleton, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Card, Divider, Skeleton, useMediaQuery, useTheme } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
-import { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 
+import CategoryIconFrameSkeleton from '@/components/features/categories/CategoryIconFrameSkeleton';
+import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
+import SectionLayout from '@/components/shared/ui/SectionLayout';
+import SkeletonText from '@/components/shared/ui/SkeletonText';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
-import ChargeRowSkeleton from '@/pages/FixedExpenses/ChargeRowSkeleton';
 import CompactSummarySkeleton from '@/pages/FixedExpenses/CompactSummarySkeleton';
-import GroupCardSkeleton from '@/pages/FixedExpenses/GroupCardSkeleton';
-import { getChargeListStyle, getGroupGridStyle } from '@/pages/FixedExpenses/styles';
+import GroupsSection from '@/pages/FixedExpenses/GroupsSection';
+import {
+  CHARGE_ICON_SIZE,
+  CHARGE_ROW_HEIGHT,
+  EXPENSE_ROW,
+  getChargeListStyle,
+  getGroupCardStyle,
+  GROUP_ICON_SIZE,
+  ROWS_ON_SMALL_SCREENS,
+} from '@/pages/FixedExpenses/styles';
 import WideSummarySkeleton from '@/pages/FixedExpenses/WideSummarySkeleton';
 
-const GROUP_CARDS = 3;
-const CHARGE_ROWS = { small: 3, large: 6 };
+const GROUP_COUNT = 3;
+const ROWS_ON_LARGE_SCREENS = 6;
 
-// Mirrors the loaded page section by section. The classify prompt is left out: it's only
-// shown when something is still unclassified.
+// The classify prompt is left out: it's only shown when something is still unclassified.
 const FixedExpensesSkeleton = () => {
+  const { t } = useTranslation('fixedExpenses');
   const theme = useTheme();
   const isWide = useMediaQuery(theme.breakpoints.up('lg'));
   const isSmallScreen = useIsSmallScreen();
-  const chargeRows = isSmallScreen ? CHARGE_ROWS.small : CHARGE_ROWS.large;
+  const rowCount = isSmallScreen ? ROWS_ON_SMALL_SCREENS : ROWS_ON_LARGE_SCREENS;
 
   return (
     <>
-      {isWide ? <WideSummarySkeleton /> : <CompactSummarySkeleton />}
-      <Column spacing={1.5}>
-        <Typography variant="h6">
-          <Skeleton width={90} />
-        </Typography>
-        <Box sx={getGroupGridStyle()}>
-          {Array.from({ length: GROUP_CARDS }, (_, index) => (
-            <GroupCardSkeleton key={index} />
-          ))}
-        </Box>
-      </Column>
-      <Column spacing={1.5}>
-        <Typography variant="h6">
-          <Skeleton width={150} />
-        </Typography>
+      {isWide ? <WideSummarySkeleton groupCount={GROUP_COUNT} /> : <CompactSummarySkeleton />}
+      <GroupsSection>
+        {Array.from({ length: GROUP_COUNT }, (_, index) => (
+          <Box key={index} sx={getGroupCardStyle()}>
+            <ListRowSkeleton
+              {...EXPENSE_ROW}
+              icon={
+                <Skeleton variant="circular" width={GROUP_ICON_SIZE} height={GROUP_ICON_SIZE} />
+              }
+              titleWidth="40%"
+              subtitleWidth="55%"
+            >
+              <SkeletonText variant="h6" width={104} />
+            </ListRowSkeleton>
+          </Box>
+        ))}
+      </GroupsSection>
+      <SectionLayout title={t('upcoming.title')}>
         <Card sx={getChargeListStyle()}>
-          {Array.from({ length: chargeRows }, (_, index) => (
-            <Fragment key={index}>
-              {index > 0 && <Divider />}
-              <ChargeRowSkeleton />
-            </Fragment>
-          ))}
+          <Column divider={<Divider />}>
+            {Array.from({ length: rowCount }, (_, index) => (
+              <ListRowSkeleton
+                key={index}
+                {...EXPENSE_ROW}
+                minHeight={CHARGE_ROW_HEIGHT}
+                icon={<CategoryIconFrameSkeleton slotWidth={CHARGE_ICON_SIZE} />}
+                titleWidth={110}
+                subtitleWidth={70}
+                valueWidth={56}
+              />
+            ))}
+          </Column>
         </Card>
-      </Column>
+      </SectionLayout>
     </>
   );
 };

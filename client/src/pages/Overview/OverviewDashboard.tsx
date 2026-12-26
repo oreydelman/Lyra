@@ -1,4 +1,3 @@
-import { Grid } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { usePrimaryAction } from '@oreydelman/myui/shell';
 import { ActionFab } from '@oreydelman/myui/ui';
@@ -10,6 +9,8 @@ import { useOpen } from '@/hooks/common/useOpen';
 import BudgetsOverview from '@/pages/Overview/BudgetsOverview';
 import MoneyCalendar from '@/pages/Overview/MoneyCalendar';
 import MonthlyFinancialOverview from '@/pages/Overview/MonthlyFinancialOverview';
+import OverviewCardsLayout from '@/pages/Overview/OverviewCardsLayout';
+import OverviewCardsSkeleton from '@/pages/Overview/OverviewCardsSkeleton';
 import { useOverviewFilters } from '@/pages/Overview/OverviewFiltersProvider';
 import OverviewHeader from '@/pages/Overview/OverviewHeader';
 import RecentTransactions from '@/pages/Overview/RecentTransactions';
@@ -17,7 +18,7 @@ import RecurringSetupBanner from '@/pages/Overview/RecurringSetupBanner';
 import ReviewTransactionsBanner from '@/pages/Overview/ReviewTransactionsBanner';
 import TopSpendingCategories from '@/pages/Overview/TopSpendingCategories';
 
-const OverviewDashboard = () => {
+const OverviewDashboard = ({ isLoading }: { isLoading: boolean }) => {
   const [isCreateDialogOpen, openCreateDialog, closeCreateDialog] = useOpen();
   const [initialAccountId, setInitialAccountId] = useState<string | undefined>();
   const { account } = useOverviewFilters();
@@ -28,29 +29,28 @@ const OverviewDashboard = () => {
     openCreateDialog();
   }, [account?._id, openCreateDialog]);
 
-  usePrimaryAction(openCreateTransaction);
+  // The screen already has its final shape while it loads, but nothing on it reacts yet.
+  usePrimaryAction(isLoading ? null : openCreateTransaction);
 
   return (
-    <Column height={'100%'} minHeight={0} spacing={2} sx={{ flex: 1 }}>
-      <OverviewHeader />
+    <Column height={'100%'} minHeight={0} spacing={2} sx={{ flex: 1 }} inert={isLoading}>
+      <OverviewHeader isLoading={isLoading} />
       <Column height={'100%'} minHeight={0} spacing={4} sx={{ flex: 1 }}>
-        <ReviewTransactionsBanner />
-        <RecurringSetupBanner />
-        <Grid container spacing={4} size={{ xs: 12 }}>
-          <MonthlyFinancialOverview />
-          <MoneyCalendar />
-        </Grid>
-        <Grid
-          container
-          size={{ xs: 12 }}
-          spacing={4}
-          alignItems={'stretch'}
-          sx={{ flex: 1, minHeight: 0 }}
-        >
-          <BudgetsOverview />
-          <TopSpendingCategories />
-          <RecentTransactions onAddTransaction={openCreateTransaction} />
-        </Grid>
+        {isLoading ? (
+          <OverviewCardsSkeleton />
+        ) : (
+          <>
+            <ReviewTransactionsBanner />
+            <RecurringSetupBanner />
+            <OverviewCardsLayout
+              balance={<MonthlyFinancialOverview />}
+              calendar={<MoneyCalendar />}
+              budgets={<BudgetsOverview />}
+              topCategories={<TopSpendingCategories />}
+              recentTransactions={<RecentTransactions onAddTransaction={openCreateTransaction} />}
+            />
+          </>
+        )}
       </Column>
       {!isSmallScreen && <ActionFab onClick={openCreateTransaction} />}
       {isCreateDialogOpen && (

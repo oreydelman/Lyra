@@ -2,6 +2,8 @@ import { alpha, SxProps, Theme } from '@mui/material';
 
 export const CARD_HEIGHT = 60;
 
+export const getDayHeaderStyle = (): SxProps<Theme> => ({ px: 1, pt: 1.5, pb: 0.75 });
+
 export const getDayCardStyle = (followsApprovalGroup = false): SxProps<Theme> => ({
   mt: followsApprovalGroup ? 0.75 : 0,
   border: '1px solid',

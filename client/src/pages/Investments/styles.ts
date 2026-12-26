@@ -1,5 +1,7 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
+import { ListRowLayoutProps } from '@/components/shared/ui/ListRowLayout';
+import { SectionLayoutProps } from '@/components/shared/ui/SectionLayout';
 import type { FundColor } from '@/theme/investmentColors';
 
 const CARD_RADIUS = 2;
@@ -94,3 +96,61 @@ export const getFundBadgeStyle = (color: FundColor): SxProps<Theme> => ({
   lineHeight: 1.2,
   flexShrink: 0,
 });
+
+export const PRICES_DATE_STYLE = { fontSize: '0.75rem' };
+
+export const SUMMARY_VALUE_STYLE = {
+  fontSize: { xs: '2.5rem', md: '3rem' },
+  fontWeight: 700,
+  lineHeight: 1.1,
+};
+
+export const SUMMARY_STAT_STYLE = { fontSize: '1.125rem', fontWeight: 700 };
+
+export const PILL_TEXT_STYLE = { fontSize: '0.8125rem' };
+
+export const SMALL_TEXT_STYLE = { fontSize: '0.8125rem' };
+
+export const INVESTMENT_SECTION = {
+  titleProps: { variant: 'body1', sx: { fontSize: '1.125rem' } },
+  subtitleProps: { variant: 'body1', sx: SMALL_TEXT_STYLE },
+} satisfies Partial<SectionLayoutProps>;
+
+export const ALLOCATION_SECTION = {
+  spacing: 2,
+  titleProps: {
+    variant: 'body1',
+    fontWeight: 400,
+    color: 'text.secondary',
+    sx: { fontSize: '0.875rem' },
+  },
+} satisfies Partial<SectionLayoutProps>;
+
+export const ALLOCATION_ROW = {
+  spacing: 1,
+  titleProps: {
+    variant: 'body1',
+    dir: 'ltr',
+    fontWeight: 600,
+    // A fund's name reads left to right, but it still sits next to its dot.
+    sx: { fontSize: '0.875rem', alignSelf: 'flex-start', maxWidth: '100%' },
+  },
+} satisfies Partial<ListRowLayoutProps>;
+
+export const ORIGINAL_AMOUNT_STYLE = { fontSize: '0.6875rem' };
+
+export const PURCHASE_PROFIT_STYLE = { fontSize: '1.0625rem', fontWeight: 700 };
+
+export const ALLOCATION_DONUT = { size: 96, strokeWidth: 10 };
+
+export const SPARKLINE_HEIGHT = 40;
+
+// A ring rather than a disc, so the placeholder has the donut's shape.
+export const getDonutSkeletonStyle = (): SxProps<Theme> => {
+  const holeRadius = ALLOCATION_DONUT.size / 2 - ALLOCATION_DONUT.strokeWidth;
+
+  return {
+    flexShrink: 0,
+    mask: `radial-gradient(circle, transparent ${holeRadius - 0.5}px, #000 ${holeRadius + 0.5}px)`,
+  };
+};

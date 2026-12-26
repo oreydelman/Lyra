@@ -6,7 +6,6 @@ import { useAccounts } from '@/hooks/entities/useAccounts';
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
 import OnBoardingPage from '@/pages/OnBoarding';
 import OverviewDashboard from '@/pages/Overview/OverviewDashboard';
-import OverviewDashboardSkeleton from '@/pages/Overview/OverviewDashboardSkeleton';
 import { OverviewFiltersProvider } from '@/pages/Overview/OverviewFiltersProvider';
 
 const Overview = () => {
@@ -23,22 +22,13 @@ const Overview = () => {
   const isLoading = loadingAccounts || loadingPaymentMethods || loadingTransactions;
 
   // The first save completes the setup, but its form can stay open for another transaction.
-  const isSetupComplete =
-    hasAccount && hasPaymentMethod && hasAnyTransaction && !isQuickAddOpen;
-
-  if (isLoading) {
-    return (
-      <PageLayout>
-        <OverviewDashboardSkeleton />
-      </PageLayout>
-    );
-  }
+  const isSetupComplete = hasAccount && hasPaymentMethod && hasAnyTransaction && !isQuickAddOpen;
 
   return (
     <PageLayout>
-      {isSetupComplete ? (
+      {isLoading || isSetupComplete ? (
         <OverviewFiltersProvider>
-          <OverviewDashboard />
+          <OverviewDashboard isLoading={isLoading} />
         </OverviewFiltersProvider>
       ) : (
         <OnBoardingPage

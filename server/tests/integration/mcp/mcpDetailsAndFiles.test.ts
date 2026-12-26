@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs';
+import path from 'path';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
@@ -70,6 +72,22 @@ describe('what a connection may read', () => {
       mimeType: 'image/jpeg',
       data: jpegBytes().toString('base64'),
     });
+  });
+
+  it('reads the text of an attached PDF', async () => {
+    const world = await createPremiumWorld();
+    const transactionId = await createTransactionFor(world);
+    const bill = readFileSync(path.join(__dirname, '../../attachments/files/bill.pdf'));
+    const uploaded = await uploadAttachment(world.id, transactionId, bill);
+    const token = await createToken(world, { includeFiles: true });
+
+    const opened = await callTool(token, 'readFile', {
+      transactionId,
+      fileId: uploaded.body.data.fileId,
+    });
+
+    expect(opened.isError).toBeFalsy();
+    expect(opened.content[1].text).toContain('חשבון חשמל');
   });
 
   it('refuses the same file when files were not allowed', async () => {

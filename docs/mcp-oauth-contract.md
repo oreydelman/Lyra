@@ -45,6 +45,20 @@ The user's choice is stored as scopes on the connection, and the server checks t
   the client.
 - Never shared: account numbers, card digits and billing days, member email addresses.
 
+### How files are read
+
+Claude's apps drop PDF files that a tool returns and cut answers at about 150,000 characters, so
+`readFile` answers with text or a small copy instead of the file itself.
+
+- PDF with text: the text of up to 30 pages, then `nextPage`. Scanned page: one page at a time as a
+  JPEG.
+- Photo over 100 KB: an upright, reduced JPEG of at most 100 KB. A long receipt comes as several cuts
+  within the same limit.
+- Refused with a plain message: password-protected or damaged files, photos over 24 megapixels and
+  scans over 13 megapixels per page.
+- Conversion runs in a process of its own, one file at a time, for up to 120 seconds. It needs about
+  250 MB at its peak, which the app's own process should not hold.
+
 ## Connected apps (Settings)
 
 ### GET /api/mcp/connections

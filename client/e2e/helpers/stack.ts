@@ -142,4 +142,13 @@ export const openSignedIn = async (
   await page.goto(path);
 };
 
+/**
+ * Ends the browser's session. It leaves the app first: a running app without its token gets a 401 on its
+ * next request and redirects to the login page, which can cancel the test's own next navigation.
+ */
+export const endBrowserSession = async (page: import('@playwright/test').Page) => {
+  await page.goto('/robots.txt');
+  await page.evaluate(() => localStorage.clear());
+};
+
 export { postJson };

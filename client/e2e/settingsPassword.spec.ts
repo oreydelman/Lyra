@@ -4,6 +4,7 @@ import {
   closeDb,
   db,
   emailsTo,
+  endBrowserSession,
   finishSetupViaApi,
   googleSignIn,
   openSignedIn,
@@ -47,7 +48,7 @@ const fillNewPassword = async (page: Page) => {
 };
 
 const signInWithPassword = async (page: Page, email: string) => {
-  await page.evaluate(() => localStorage.clear());
+  await endBrowserSession(page);
   await page.goto('/login?flow=signin');
   await page.getByLabel('אימייל').fill(email);
   await page.getByLabel('סיסמה', { exact: true }).fill(NEW_PASSWORD);

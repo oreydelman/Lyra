@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 import {
   closeDb,
   db,
+  endBrowserSession,
   finishSetupViaApi,
   googleSignIn,
   latestCodeFor,
@@ -82,7 +83,7 @@ test('a Google-only account gets the generic answer, then adds a password throug
   expect(user._id.toString()).toBe(google.user._id);
   await expectNotStoredAnywhere(NEW_PASSWORD);
 
-  await page.evaluate(() => localStorage.clear());
+  await endBrowserSession(page);
   await signIn(page, email, NEW_PASSWORD);
   await page.waitForURL(/\/overview/);
 });

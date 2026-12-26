@@ -27,7 +27,11 @@ const PendingInvitationsList = ({
       </Typography>
       <Column spacing={0.75}>
         {pendingInvitations.map(inv => (
-          <PendingInvitationRow key={inv._id} workspaceId={workspaceId} invitation={inv} />
+          <PendingInvitationRow
+            key={inv._id}
+            workspaceId={workspaceId}
+            invitation={inv}
+          />
         ))}
       </Column>
     </Column>

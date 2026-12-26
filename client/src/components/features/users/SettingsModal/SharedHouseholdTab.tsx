@@ -22,7 +22,8 @@ const SharedHouseholdTab = () => {
     queryKey: queryKeys.workspaces(),
   });
 
-  const sharedHouseholds = data?.filter(item => item.workspace.type === 'shared') ?? [];
+  const sharedHouseholds =
+    data?.filter(item => item.workspace.type === 'shared') ?? [];
   const hasSharedHouseholds = sharedHouseholds.length > 0;
 
   return (
@@ -63,7 +64,12 @@ const SharedHouseholdTab = () => {
                   display: { xs: 'flex', sm: 'none' },
                 }}
               >
-                <Button variant="contained" size="small" onClick={openCreateDialog} fullWidth>
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={openCreateDialog}
+                  fullWidth
+                >
                   {t('sharedHousehold.empty.createButton')}
                 </Button>
               </Row>
@@ -73,7 +79,10 @@ const SharedHouseholdTab = () => {
       </Column>
 
       {isCreateDialogOpen && (
-        <CreateSharedHouseholdDialog isOpen={isCreateDialogOpen} closeDialog={closeCreateDialog} />
+        <CreateSharedHouseholdDialog
+          isOpen={isCreateDialogOpen}
+          closeDialog={closeCreateDialog}
+        />
       )}
     </>
   );

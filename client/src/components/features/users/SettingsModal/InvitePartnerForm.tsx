@@ -54,7 +54,9 @@ const InvitePartnerForm = ({ workspaceId, isFull }: InvitePartnerFormProps) => {
         methods.reset();
       },
       onError: error => {
-        const code = isAxiosError<{ error?: string }>(error) ? error.response?.data?.error : null;
+        const code = isAxiosError<{ error?: string }>(error)
+          ? error.response?.data?.error
+          : null;
 
         switch (code) {
           case 'SELF_INVITE':
@@ -121,7 +123,8 @@ const InvitePartnerForm = ({ workspaceId, isFull }: InvitePartnerFormProps) => {
                     >
                       <SendIcon
                         sx={{
-                          transform: theme => (theme.direction === 'rtl' ? 'scaleX(-1)' : 'none'),
+                          transform: theme =>
+                            theme.direction === 'rtl' ? 'scaleX(-1)' : 'none',
                         }}
                       />
                     </IconButton>

@@ -3,6 +3,7 @@ import { Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+
 const ConnectedAppsEmptyState = () => {
   const { t } = useTranslation('mcp');
 

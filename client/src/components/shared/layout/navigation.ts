@@ -12,6 +12,7 @@ import SavingsIcon from '@mui/icons-material/Savings';
 import ShowChartIcon from '@mui/icons-material/ShowChart';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import TrackChangesIcon from '@mui/icons-material/TrackChanges';
+import UploadFileIcon from '@mui/icons-material/UploadFile';
 import type { AppNavigation, NavItem, NavSection } from '@oreydelman/myui/shell';
 import { TFunction } from 'i18next';
 
@@ -45,6 +46,7 @@ const buildItems = (t: TFunction<'sidebar'>, reviewCount: number) => ({
     route: ROUTES.TOOLS_NET_SALARY_URL,
     matchPrefix: ROUTES.TOOLS_URL,
   },
+  importFile: { title: t('importFile'), icon: UploadFileIcon, route: ROUTES.IMPORT_URL },
   chat: { title: t('chat'), icon: SmartToyIcon, route: ROUTES.CHAT_URL, badge: 'NEW' },
 });
 
@@ -89,7 +91,10 @@ export const buildNavigation = ({
       ...(isAdminUser ? [adminSidebarSection] : []),
     ],
     drawer: [
-      { id: 'main', items: [items.fixedExpenses, items.investments, items.calculators] },
+      {
+        id: 'main',
+        items: [items.importFile, items.fixedExpenses, items.investments, items.calculators],
+      },
       { id: 'manage', title: t('manage'), items: manageItems },
       ...(isAdminUser ? [adminDrawerSection] : []),
     ],

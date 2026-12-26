@@ -8,6 +8,7 @@ import ImportPrivacyNote from '@/components/features/transactions/ImportPrivacyN
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { FileFormat } from '@/pages/Import/types/importWizard';
 
+import SupportedSources from './SupportedSources';
 import UploadSuccessCompact from './UploadSuccessCompact';
 
 interface UploadDropzoneProps {
@@ -74,7 +75,7 @@ const UploadDropzone = ({
       onDragLeave={() => onDragStateChange(false)}
       onDrop={onDrop}
       sx={{
-        height: '300px',
+        minHeight: '300px',
         border: `2px dashed ${dropzoneBorder}`,
         borderRadius: 3,
         backgroundColor: dropzoneBg,
@@ -106,6 +107,7 @@ const UploadDropzone = ({
         <Typography variant="caption" color="text.secondary">
           {t('importWizard.upload.dropzoneSub')}
         </Typography>
+        {!file && <SupportedSources />}
         <ImportPrivacyNote />
         {!isDragging && (
           <Button

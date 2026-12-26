@@ -128,9 +128,10 @@
     "createAndAddAnother": "Create & add another"
   },
   "dataTransfer": {
-    "title": "Data Transfer",
-    "import": "Import from Excel",
-    "export": "Export to Excel"
+    "title": "Import and export",
+    "import": "Import a bank file",
+    "export": "Export to Excel",
+    "nothingToExport": "No transactions this month"
   },
   "importWizard": {
     "pageTitle": "Import Transactions",
@@ -151,6 +152,14 @@
       "dropzoneMobile": "Choose a file to import",
       "dropzoneActive": "Drop it!",
       "dropzoneSub": "Supports xlsx and csv files, up to 5 MB",
+      "sources": {
+        "cards": "Credit cards: Cal, Max, Isracard, American Express",
+        "banks": "Banks: Discount, Leumi"
+      },
+      "otherBank": {
+        "title": "Don't see your bank?",
+        "text": "Try it anyway. Lyra reads xlsx and csv files with a header row of date, description and amount, or date, description, debit and credit."
+      },
       "dropzonePrivacy": "The file is parsed on the server for import only. Only transactions you confirm are saved.",
       "browse": "Browse file",
       "browseChange": "Change file",

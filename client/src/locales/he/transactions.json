@@ -128,9 +128,10 @@
     "createAndAddAnother": "צור והוסף עוד"
   },
   "dataTransfer": {
-    "title": "העברת נתונים",
-    "import": "ייבוא מ-Excel",
-    "export": "ייצוא ל-Excel"
+    "title": "ייבוא וייצוא",
+    "import": "ייבוא קובץ מהבנק",
+    "export": "ייצוא ל-Excel",
+    "nothingToExport": "אין עסקאות בחודש הזה"
   },
   "importWizard": {
     "pageTitle": "ייבוא עסקאות",
@@ -151,6 +152,14 @@
       "dropzoneMobile": "בחרו קובץ לייבוא",
       "dropzoneActive": "שחרר!",
       "dropzoneSub": "תומך בקבצי xlsx ו-csv, עד 5 MB",
+      "sources": {
+        "cards": "כרטיסי אשראי: כאל, מקס, ישראכרט, אמריקן אקספרס",
+        "banks": "בנקים: דיסקונט, לאומי"
+      },
+      "otherBank": {
+        "title": "הבנק שלכם לא ברשימה?",
+        "text": "נסו בכל זאת. Lyra קוראת קובץ xlsx או csv עם שורת כותרות של תאריך, תיאור וסכום, או תאריך, תיאור, חובה וזכות."
+      },
       "dropzonePrivacy": "הקובץ מנותח בשרת לצורך ייבוא בלבד. רק התנועות שתאשר נשמרות.",
       "browse": "בחר קובץ",
       "browseChange": "החלף קובץ",

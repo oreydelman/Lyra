@@ -7,6 +7,7 @@ import { useImportFailureTracking } from '@/hooks/analytics/useImportFailureTrac
 import { ALLOWED_EXTENSIONS, MAX_FILE_SIZE } from '@/pages/Import/constants/upload';
 import ImportProblemAlert from '@/pages/Import/ImportProblemAlert';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
+import OtherBankNote from '@/pages/Import/steps/upload/OtherBankNote';
 import UploadDropzone from '@/pages/Import/steps/upload/UploadDropzone';
 import UploadPreview from '@/pages/Import/steps/upload/UploadPreview';
 import UploadPreviewSkeleton from '@/pages/Import/steps/upload/UploadPreviewSkeleton';
@@ -129,6 +130,7 @@ const UploadStep = () => {
       />
       {isLoading && <UploadPreviewSkeleton />}
       {!isLoading && preview && preview.rowCount > 0 && <UploadPreview preview={preview} />}
+      {!file && <OtherBankNote />}
     </Column>
   );
 };

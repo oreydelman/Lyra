@@ -31,7 +31,8 @@
     "stats:adoption": "ts-node scripts/adoption-stats.ts",
     "verify:catalog": "ts-node scripts/verify-catalog.ts",
     "seed:bill-alerts": "ts-node scripts/seed-bill-alerts.ts",
-    "sweep:attachments": "ts-node scripts/sweep-orphan-attachments.ts"
+    "sweep:attachments": "ts-node scripts/sweep-orphan-attachments.ts",
+    "email:examples": "cross-env ENV_FILE=.env.claude ts-node --transpile-only scripts/send-example-emails.ts"
   },
   "keywords": [],
   "author": "",

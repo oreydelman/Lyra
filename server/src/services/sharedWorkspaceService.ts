@@ -314,7 +314,6 @@ export const createInvitation = async (
     to: dto.invitedEmail,
     inviterName: inviter.name,
     workspaceName: workspace.name,
-    workspaceIcon: workspace.icon,
     token,
   });
 

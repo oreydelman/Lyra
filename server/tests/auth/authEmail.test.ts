@@ -36,9 +36,9 @@ describe('auth code email', () => {
       await sendAuthCodeEmail({ to: 'a@b.co', code: '000123', purpose, locale });
 
       const sent = send.mock.calls[0][0];
-      expect(sent.html).toContain(`dir="${dir}" lang="${locale}"`);
+      expect(sent.html).toContain(`lang="${locale}" dir="${dir}"`);
       expect(sent.html).toContain('000123');
-      expect(sent.subject).toMatch(/Lyra/);
+      expect(sent.subject).toContain('000123');
     }
   });
 

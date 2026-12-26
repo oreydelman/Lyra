@@ -58,9 +58,7 @@ export const approveShortcut = async (code: string): Promise<void> => {
   await api.post(API_ROUTES.SHORTCUT.APPROVE, { code });
 };
 
-export const pollShortcutToken = (
-  code: string
-): Promise<AxiosResponse<ShortcutTokenResult>> =>
+export const pollShortcutToken = (code: string): Promise<AxiosResponse<ShortcutTokenResult>> =>
   api.get(`${API_ROUTES.SHORTCUT.TOKEN}?code=${encodeURIComponent(code)}`);
 
 export const revokeShortcut = async (): Promise<void> => {
@@ -73,28 +71,4 @@ export const getShortcutConnectionState = async (): Promise<ShortcutConnectionSt
   );
 
   return response.data.data;
-};
-
-const MACRO_FALLBACK_FILENAME = 'Lyra.macrodroid';
-
-const parseMacroFilename = (disposition: string): string => {
-  const asciiMatch = /filename="([^"]+)"/.exec(disposition);
-
-  return asciiMatch?.[1] ?? MACRO_FALLBACK_FILENAME;
-};
-
-const triggerDownload = (blob: Blob, filename: string): void => {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
-};
-
-export const downloadShortcutMacro = async (): Promise<void> => {
-  const response = await api.get(API_ROUTES.SHORTCUT.MACRO, { responseType: 'blob' });
-  const filename = parseMacroFilename(response.headers['content-disposition'] ?? '');
-
-  triggerDownload(response.data, filename);
 };

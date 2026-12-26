@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import SettingsModal from '@/components/features/users/SettingsModal';
@@ -39,12 +39,20 @@ export const SettingsDialogProvider = ({ children }: { children: ReactNode }) =>
     [openDestination, isOnSettingsPage, isSmallScreen, navigate]
   );
 
+  // A dialog left open while the screen narrows would turn into a sheet, so the page takes over.
+  useEffect(() => {
+    if (isSmallScreen && openDestination) {
+      setOpenDestination(null);
+      navigate(getSettingsPath(openDestination));
+    }
+  }, [isSmallScreen, openDestination, navigate]);
+
   const closeSettings = () => setOpenDestination(null);
 
   return (
     <SettingsDialogContext.Provider value={value}>
       {children}
-      {openDestination && (
+      {openDestination && !isSmallScreen && (
         <SettingsModal
           key={openDestination}
           isOpen

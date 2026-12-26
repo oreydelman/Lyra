@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import CurrencySetting from '@/components/features/users/SettingsModal/CurrencySetting';
 import DangerZone from '@/components/features/users/SettingsModal/DangerZone';
+import GoogleWalletRow from '@/components/features/users/SettingsModal/GoogleWalletRow';
 import LanguageSetting from '@/components/features/users/SettingsModal/LanguageSetting';
 import PremiumSettingsGroup from '@/components/features/users/SettingsModal/PremiumSettingsGroup';
 import PrivacyGroup from '@/components/features/users/SettingsModal/PrivacyGroup';
@@ -27,6 +28,7 @@ const GeneralSettings = ({ openPassword, sharingGroup }: GeneralSettingsProps) =
       <SettingsGroup title={t('settingsModal.general')}>
         <LanguageSetting />
         <CurrencySetting />
+        <GoogleWalletRow />
       </SettingsGroup>
       {user?.isPremium && <PremiumSettingsGroup />}
       <PrivacyGroup />

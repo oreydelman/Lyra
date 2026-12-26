@@ -21,6 +21,7 @@ const SharingGroup = () => {
           key={section.key}
           icon={<IconFrame icon={section.icon} />}
           label={t(section.labelKey)}
+          helper={section.helperKey && t(section.helperKey)}
           onClick={() => navigate(getSettingsPath(section.key))}
         />
       ))}

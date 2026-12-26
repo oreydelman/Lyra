@@ -4,14 +4,12 @@ import { Row } from '@oreydelman/myui/layout';
 import { ReactNode, useState } from 'react';
 
 import SettingsRow from '@/components/features/users/SettingsModal/SettingsRow';
-
-interface PickerOption {
-  value: string;
-  label: string;
-  adornment?: ReactNode;
-}
+import SettingsSelectRow from '@/components/features/users/SettingsModal/SettingsSelectRow';
+import { PickerOption } from '@/components/features/users/SettingsModal/types';
+import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 
 interface PickerRowProps {
+  name: string;
   icon: ReactNode;
   label: string;
   helper?: string;
@@ -21,6 +19,7 @@ interface PickerRowProps {
 }
 
 const PickerRow = ({
+  name,
   icon,
   label,
   helper,
@@ -31,12 +30,28 @@ const PickerRow = ({
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const selected = options.find(option => option.value === selectedValue);
 
+  const isSmallScreen = useIsSmallScreen();
+
   const closeMenu = () => setAnchor(null);
 
   const pickValue = (value: string) => {
     closeMenu();
     selectValue(value);
   };
+
+  if (isSmallScreen) {
+    return (
+      <SettingsSelectRow
+        name={name}
+        icon={icon}
+        label={label}
+        helper={helper}
+        options={options}
+        selectedValue={selectedValue}
+        selectValue={selectValue}
+      />
+    );
+  }
 
   return (
     <>

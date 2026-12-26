@@ -42,6 +42,7 @@ const googleAccount = async (page: Page, label: string) => {
 const header = (page: Page, title: string) => page.getByRole('heading', { level: 1, name: title });
 
 const fillNewPassword = async (page: Page) => {
+  await expect(page.getByLabel('סיסמה חדשה')).toHaveCSS('text-align', 'right');
   await page.getByLabel('סיסמה חדשה').fill(NEW_PASSWORD);
   await page.getByLabel('אימות סיסמה').fill(NEW_PASSWORD);
   await page.getByRole('button', { name: 'שמור סיסמה' }).click();
@@ -96,7 +97,7 @@ test('every Settings row opens its page, and back returns one level with the scr
 
   for (const [title, slug] of [
     ['משק בית משותף', 'household'],
-    ['אפליקציות מחוברות', 'connected-apps'],
+    ['חיבור ל-AI', 'connected-apps'],
   ]) {
     await page.getByRole('button', { name: title }).click();
     await expect(page).toHaveURL(new RegExp(`/settings/${slug}$`));
@@ -125,16 +126,26 @@ test('the language and currency pickers mark the current choice', async ({ page 
   await googleAccount(page, 'settings.pickers');
   await openSecuritySettings(page, 'Maya');
 
-  await page.getByRole('button', { name: /^שפה/ }).click();
-  await expect(page.getByRole('menuitem', { name: 'עברית' })).toHaveAttribute(
-    'aria-current',
+  const language = page.getByRole('combobox', { name: /^שפה/ });
+  const currency = page.getByRole('combobox', { name: /^מטבע תצוגה/ });
+
+  await language.click();
+  await expect(page.getByRole('option', { name: 'עברית' })).toHaveAttribute(
+    'aria-selected',
     'true'
   );
-  await page.keyboard.press('Escape');
+  await page.goBack();
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await expect(page).toHaveURL(/\/settings$/);
 
-  await page.getByRole('button', { name: /^מטבע תצוגה/ }).click();
-  await page.getByRole('menuitem', { name: '$ USD' }).click();
-  await expect(page.getByRole('button', { name: /^מטבע תצוגה/ })).toContainText('$ USD');
+  await page.getByText('מטבע תצוגה', { exact: true }).click();
+  const menu = await page.getByRole('listbox').boundingBox();
+  const select = await currency.boundingBox();
+  const overlaps =
+    !!menu && !!select && menu.y < select.y + select.height && select.y < menu.y + menu.height;
+  expect(overlaps).toBe(false);
+  await page.getByRole('option', { name: '$ USD' }).click();
+  await expect(currency).toContainText('$ USD');
 });
 
 test('a Settings page opens directly by its address, and back goes to Settings', async ({
@@ -143,7 +154,7 @@ test('a Settings page opens directly by its address, and back goes to Settings',
   await googleAccount(page, 'settings.direct');
 
   await page.goto('/settings/connected-apps');
-  await expect(header(page, 'אפליקציות מחוברות')).toBeVisible();
+  await expect(header(page, 'חיבור ל-AI')).toBeVisible();
   await page.getByRole('button', { name: 'חזרה' }).click();
   await expect(page).toHaveURL(/\/settings$/);
   await page.getByRole('button', { name: 'חזרה' }).click();

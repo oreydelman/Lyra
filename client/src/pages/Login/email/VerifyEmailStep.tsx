@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { startSignup, verifySignup } from '@/api/passwordAuth';
 import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
 import CodeInput, { CODE_LENGTH } from '@/components/features/auth/CodeInput';
+import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
 
 import AuthFlowLayout from './AuthFlowLayout';
@@ -19,9 +20,14 @@ const VerifyEmailStep = ({ state, update, goTo, finishSignIn }: EmailFlowActions
   const { t } = useTranslation('login');
   const [error, setError] = useState<AuthErrorInfo | null>(null);
 
+  const [isAccepted, setIsAccepted] = useState(false);
+
   const verify = useMutation({
     mutationFn: verifySignup,
-    onSuccess: result => {
+    onSuccess: async result => {
+      setIsAccepted(true);
+      await waitForCodeSweep();
+
       if (result.status === 'signed_in') {
         finishSignIn(result);
         return;
@@ -124,6 +130,7 @@ const VerifyEmailStep = ({ state, update, goTo, finishSignIn }: EmailFlowActions
         onComplete={submitCode}
         hasError={!!error}
         disabled={verify.isPending}
+        isAccepted={isAccepted}
         autoFocus
       />
       <Typography variant="body2" color="text.secondary" textAlign="center">

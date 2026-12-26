@@ -8,6 +8,7 @@ import { z } from 'zod';
 
 import { requestSetPasswordCode, setPassword } from '@/api/passwordAuth';
 import { CODE_LENGTH } from '@/components/features/auth/CodeInput';
+import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
@@ -29,6 +30,7 @@ export const useSetPassword = (onSaved: () => void) => {
   const [error, setError] = useState<AuthErrorInfo | null>(null);
   const [isCodeNeeded, setIsCodeNeeded] = useState(false);
   const [code, setCode] = useState('');
+  const [isAccepted, setIsAccepted] = useState(false);
 
   const form = useForm<SetPasswordValues>({
     resolver: zodResolver(setPasswordFormSchema),
@@ -44,7 +46,12 @@ export const useSetPassword = (onSaved: () => void) => {
 
   const save = useMutation({
     mutationFn: setPassword,
-    onSuccess: ({ user: updated }) => {
+    onSuccess: async ({ user: updated }) => {
+      if (isCodeNeeded) {
+        setIsAccepted(true);
+        await waitForCodeSweep();
+      }
+
       updateUser(updated);
       alertSuccess(t('settingsModal.security.saved'));
       onSaved();
@@ -85,6 +92,7 @@ export const useSetPassword = (onSaved: () => void) => {
     isCodeNeeded,
     code,
     setCode,
+    isAccepted,
     isSaving: save.isPending,
     isSaveDisabled,
   };

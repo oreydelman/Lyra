@@ -13,6 +13,7 @@ interface CodeInputProps {
   onComplete?: (code: string) => void;
   hasError?: boolean;
   disabled?: boolean;
+  isAccepted?: boolean;
   autoFocus?: boolean;
 }
 
@@ -25,6 +26,7 @@ const CodeInput = ({
   onComplete,
   hasError = false,
   disabled = false,
+  isAccepted = false,
   autoFocus = false,
 }: CodeInputProps) => {
   const { t } = useTranslation('login');
@@ -92,6 +94,8 @@ const CodeInput = ({
   return (
     <Row
       spacing={1}
+      // Margin spacing is mirrored in Hebrew, while this row stays left to right.
+      useFlexGap
       justifyContent="center"
       dir="ltr"
       onPaste={pasteCode}
@@ -102,7 +106,8 @@ const CodeInput = ({
         <TextField
           key={index}
           value={digit}
-          disabled={disabled}
+          // A disabled box would override the green border.
+          disabled={disabled && !isAccepted}
           error={hasError}
           autoFocus={autoFocus && index === 0}
           inputRef={element => {
@@ -111,7 +116,7 @@ const CodeInput = ({
           onChange={event => typeDigits(index, event.target.value.slice(-CODE_LENGTH))}
           onKeyDown={event => handleKey(index, event)}
           onFocus={() => focusBox(Math.min(index, latestValue.current.length))}
-          sx={getCodeBoxStyle(index === value.length && !disabled, hasError)}
+          sx={getCodeBoxStyle(index, index === value.length && !disabled, hasError, isAccepted)}
           slotProps={{
             htmlInput: {
               inputMode: 'numeric',

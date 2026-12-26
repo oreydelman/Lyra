@@ -1,18 +1,21 @@
 import { SvgIconComponent } from '@mui/icons-material';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
-import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
-import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
 import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
+import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 import TuneIcon from '@mui/icons-material/Tune';
 
-import { SettingsDestination, SettingsTabKey } from '@/components/features/users/SettingsModal/types';
+import {
+  SettingsDestination,
+  SettingsTabKey,
+} from '@/components/features/users/SettingsModal/types';
 import { ROUTES } from '@/constants/Routes';
-import { isAndroidDevice, isIosDevice } from '@/utils/device';
+import { isIosDevice } from '@/utils/device';
 
 export interface SettingsSectionConfig {
   key: SettingsTabKey;
   slug: string;
   labelKey: string;
+  helperKey?: string;
   icon: SvgIconComponent;
 }
 
@@ -37,18 +40,12 @@ const applePay: SettingsSectionConfig = {
   icon: PhoneIphoneIcon,
 };
 
-const googlePay: SettingsSectionConfig = {
-  key: 'googlePay',
-  slug: 'google-wallet',
-  labelKey: 'settingsModal.tabs.googlePay',
-  icon: PhoneAndroidIcon,
-};
-
 const connectedApps: SettingsSectionConfig = {
   key: 'connectedApps',
   slug: 'connected-apps',
   labelKey: 'settingsModal.tabs.connectedApps',
-  icon: LinkOutlinedIcon,
+  helperKey: 'settingsModal.connectAiHelper',
+  icon: SmartToyOutlinedIcon,
 };
 
 export const PASSWORD_SLUG = 'password';
@@ -59,7 +56,6 @@ export const getSettingsSections = () => [
   general,
   household,
   ...(isIosDevice() ? [applePay] : []),
-  ...(isAndroidDevice() ? [googlePay] : []),
   connectedApps,
 ];
 

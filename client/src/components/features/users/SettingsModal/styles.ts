@@ -26,9 +26,7 @@ export const getPasswordFormStyle = (isFullPage: boolean): SxProps<Theme> => ({
 });
 
 export const getPasswordActionStyle = (isFullPage: boolean): SxProps<Theme> =>
-  isFullPage
-    ? { px: 3, py: 2, borderTop: 1, borderColor: 'divider' }
-    : { alignItems: 'flex-end' };
+  isFullPage ? { px: 3, py: 2, borderTop: 1, borderColor: 'divider' } : { alignItems: 'flex-end' };
 
 // Every side is named: ScrollableColumn sets its own `pr`, which would override a shorthand.
 export const getPasswordBodyPadding = (isFullPage: boolean) => {
@@ -36,3 +34,9 @@ export const getPasswordBodyPadding = (isFullPage: boolean) => {
 
   return { pt: padding, pb: padding, pl: padding, pr: padding };
 };
+
+export const getSettingsSelectStyle = (): SxProps<Theme> => ({
+  width: 140,
+  flexShrink: 0,
+  '& .MuiSelect-select': { py: 0.75, fontSize: '0.875rem' },
+});

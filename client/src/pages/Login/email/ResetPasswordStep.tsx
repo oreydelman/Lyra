@@ -12,6 +12,7 @@ import { z } from 'zod';
 import { requestPasswordReset, resetPassword } from '@/api/passwordAuth';
 import AuthErrorAlert from '@/components/features/auth/AuthErrorAlert';
 import CodeInput, { CODE_LENGTH } from '@/components/features/auth/CodeInput';
+import { waitForCodeSweep } from '@/components/features/auth/waitForCodeSweep';
 import PasswordRuleHint from '@/components/features/auth/PasswordRuleHint';
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
@@ -37,9 +38,15 @@ const ResetPasswordStep = ({ state, update, goTo, finishSignIn }: EmailFlowActio
   });
   const password = form.watch('password') ?? '';
 
+  const [isAccepted, setIsAccepted] = useState(false);
+
   const reset = useMutation({
     mutationFn: resetPassword,
-    onSuccess: finishSignIn,
+    onSuccess: async result => {
+      setIsAccepted(true);
+      await waitForCodeSweep();
+      finishSignIn(result);
+    },
     onError: err => {
       const info = readAuthError(err);
 
@@ -101,6 +108,7 @@ const ResetPasswordStep = ({ state, update, goTo, finishSignIn }: EmailFlowActio
         value={state.code}
         onChange={code => update({ code })}
         hasError={!!error}
+        isAccepted={isAccepted}
         autoFocus
       />
       <ResendCodeLine

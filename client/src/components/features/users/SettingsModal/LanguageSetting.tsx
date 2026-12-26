@@ -18,6 +18,7 @@ const LanguageSetting = () => {
 
   return (
     <PickerRow
+      name="language"
       icon={<IconFrame icon={LanguageIcon} />}
       label={t('settingsModal.language')}
       options={languageOptions}

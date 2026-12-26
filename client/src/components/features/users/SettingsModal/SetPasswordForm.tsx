@@ -26,8 +26,17 @@ const SetPasswordForm = ({ onSaved, isFullPage = false }: SetPasswordFormProps) 
   const { user } = useAuth();
   const passwordProps = usePasswordVisibility();
   const confirmProps = usePasswordVisibility();
-  const { form, submitPassword, error, isCodeNeeded, code, setCode, isSaving, isSaveDisabled } =
-    useSetPassword(onSaved);
+  const {
+    form,
+    submitPassword,
+    error,
+    isCodeNeeded,
+    code,
+    setCode,
+    isAccepted,
+    isSaving,
+    isSaveDisabled,
+  } = useSetPassword(onSaved);
 
   return (
     <FormProvider {...form}>
@@ -36,7 +45,10 @@ const SetPasswordForm = ({ onSaved, isFullPage = false }: SetPasswordFormProps) 
         onSubmit={form.handleSubmit(submitPassword)}
         sx={getPasswordFormStyle(isFullPage)}
       >
-        <ScrollableColumn spacing={2} sx={{ flex: 1, minHeight: 0, ...getPasswordBodyPadding(isFullPage) }}>
+        <ScrollableColumn
+          spacing={2}
+          sx={{ flex: 1, minHeight: 0, ...getPasswordBodyPadding(isFullPage) }}
+        >
           {!user?.hasPassword && (
             <Typography variant="body2" color="text.secondary">
               {t('settingsModal.security.sheetSubtitle')}
@@ -63,7 +75,13 @@ const SetPasswordForm = ({ onSaved, isFullPage = false }: SetPasswordFormProps) 
               <Typography variant="body2" color="text.secondary">
                 {t('settingsModal.security.codeNeeded', { email: user?.email })}
               </Typography>
-              <CodeInput value={code} onChange={setCode} hasError={!!error} autoFocus />
+              <CodeInput
+                value={code}
+                onChange={setCode}
+                hasError={!!error}
+                isAccepted={isAccepted}
+                autoFocus
+              />
             </Column>
           )}
         </ScrollableColumn>

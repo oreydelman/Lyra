@@ -138,9 +138,10 @@ test('the language and currency pickers mark the current choice', async ({ page 
   await expect(page.getByRole('listbox')).toHaveCount(0);
   await expect(page).toHaveURL(/\/settings$/);
 
+  // An open menu hides the field from role queries, so it is measured first.
+  const select = await currency.boundingBox();
   await page.getByText('מטבע תצוגה', { exact: true }).click();
   const menu = await page.getByRole('listbox').boundingBox();
-  const select = await currency.boundingBox();
   const overlaps =
     !!menu && !!select && menu.y < select.y + select.height && select.y < menu.y + menu.height;
   expect(overlaps).toBe(false);

@@ -15,7 +15,6 @@ vi.mock('@/api/axios', () => ({ default: { post: (...args: unknown[]) => post(..
 vi.mock('@/providers/AuthProvider', () => ({ useAuth: () => ({ user: { _id: 'u1', analyticsConsent: 'accepted' } }) }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('@/pages/Import/ImportWizardContext', () => ({ useImportWizard: () => wizard }));
-vi.mock('@/components/features/transactions/ImportPrivacyNote', () => ({ default: () => null }));
 vi.mock('@/providers/SnackbarProvider', () => ({ useSnackbar: () => ({ alertError: vi.fn() }) }));
 
 const isAnalytics = (url: string) => url.startsWith('/api/analytics/');
@@ -28,7 +27,7 @@ const pick = (name: string) => {
 const previewOf = (rowCount: number) => ({
   data: {
     success: true,
-    data: { rowCount, rows: [{ date: '2026-12-01', name: 'Coffee', amount: -14 }], cards: [], format: 'credit_card' },
+    data: { rowCount, rows: [{ date: '2026-12-01', name: 'Coffee', amount: -14 }], sample: [], cards: [], warnings: [], format: 'credit_card' },
   },
 });
 
@@ -51,7 +50,7 @@ describe('the import upload step when recording a failure fails', () => {
 
     pick('statement.pdf');
 
-    expect(await screen.findByText('importWizard.problem.pdf.title')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'importWizard.problem.pdf.title' })).toBeTruthy();
     expect(post).toHaveBeenCalledWith('/api/analytics/import-failed', { reason: 'wrong_type_pdf' });
   });
 
@@ -67,7 +66,7 @@ describe('the import upload step when recording a failure fails', () => {
 
     pick('statement.csv');
 
-    expect(await screen.findByText('importWizard.problem.mixedFormats.title')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'importWizard.problem.mixedFormats.title' })).toBeTruthy();
     expect(post).toHaveBeenCalledWith('/api/analytics/import-failed', { reason: 'mixed_formats' });
   });
 
@@ -86,7 +85,7 @@ describe('the import upload step when recording a failure fails', () => {
 
     pick('statement.xlsx');
 
-    expect(await screen.findByText(messageKey)).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: messageKey })).toBeTruthy();
     expect(post.mock.calls.filter(([url]) => isAnalytics(url))).toEqual([
       ['/api/analytics/import-failed', { reason }],
     ]);
@@ -104,7 +103,7 @@ describe('the import upload step when recording a failure fails', () => {
 
     pick('statement.csv');
 
-    expect(await screen.findByText('importWizard.problem.unknownColumns.title')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'importWizard.problem.unknownColumns.title' })).toBeTruthy();
     expect(wizard.setFile).toHaveBeenLastCalledWith(null);
     expect(wizard.setPreview).toHaveBeenLastCalledWith(null);
     expect(wizard.setCanProceed).toHaveBeenLastCalledWith(false);
@@ -116,7 +115,7 @@ describe('the import upload step when recording a failure fails', () => {
 
     pick('statement.csv');
 
-    expect(await screen.findByText('importWizard.problem.noConnection.title')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'importWizard.problem.noConnection.title' })).toBeTruthy();
   });
 
   it('still loads a good file and records nothing', async () => {

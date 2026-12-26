@@ -1,5 +1,7 @@
 import { ImportFailureReason } from '@lyra/shared';
 
+import { ALLOWED_EXTENSIONS, MAX_FILE_SIZE } from '@/pages/Import/constants/upload';
+
 export const reasonForRejectedExtension = (extension: string): ImportFailureReason => {
   if (extension === '.pdf') {
     return 'wrong_type_pdf';
@@ -48,3 +50,13 @@ export const reasonForServerMessage = (message: string): ImportFailureReason => 
 // The server answers with success even when the database refused every row.
 export const isFailedSave = ({ inserted, failed }: { inserted: number; failed: number }): boolean =>
   inserted === 0 && failed > 0;
+
+export const reasonForRejectedFile = (file: File): ImportFailureReason | null => {
+  const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+
+  if (!ALLOWED_EXTENSIONS.includes(extension)) {
+    return reasonForRejectedExtension(extension);
+  }
+
+  return file.size > MAX_FILE_SIZE ? 'too_big' : null;
+};

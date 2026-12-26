@@ -1,137 +1,117 @@
-import { Column } from '@oreydelman/myui/layout';
-import { useEffect, useState } from 'react';
+import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
+import { ChangeEvent, ReactNode, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import api from '@/api/axios';
-import { API_ROUTES } from '@/constants/Routes';
-import { useImportFailureTracking } from '@/hooks/analytics/useImportFailureTracking';
-import { ALLOWED_EXTENSIONS, MAX_FILE_SIZE } from '@/pages/Import/constants/upload';
-import ImportProblemAlert from '@/pages/Import/ImportProblemAlert';
 import { useImportWizard } from '@/pages/Import/ImportWizardContext';
-import OtherBankNote from '@/pages/Import/steps/upload/OtherBankNote';
-import UploadDropzone from '@/pages/Import/steps/upload/UploadDropzone';
-import UploadPreview from '@/pages/Import/steps/upload/UploadPreview';
-import UploadPreviewSkeleton from '@/pages/Import/steps/upload/UploadPreviewSkeleton';
-import {
-  ImportPreview,
-  SINGLE_CARD_KEY,
-  UNKNOWN_CARD_KEY,
-  WizardRow,
-} from '@/pages/Import/types/importWizard';
-import {
-  reasonForRejectedExtension,
-  reasonForServerMessage,
-} from '@/pages/Import/utils/importFailureReason';
-import {
-  ImportProblem,
-  problemForFailedPreview,
-  problemForReason,
-  serverMessageOf,
-} from '@/pages/Import/utils/importProblem';
+
+import DoneContent from './DoneContent';
+import ErrorContent from './ErrorContent';
+import ReadingContent from './ReadingContent';
+import StartContent from './StartContent';
+import { BOX_WIDTH, UploadTone } from './styles';
+import SupportedBanks from './SupportedBanks';
+import SupportLink from './SupportLink';
+import UploadAnnouncer from './UploadAnnouncer';
+import UploadBox from './UploadBox';
+import UploadPreview from './UploadPreview';
+import { useFilePreview } from './useFilePreview';
+import { usePageFileDrop } from './usePageFileDrop';
 
 const UploadStep = () => {
-  const { setFile, setPreview, setRows, setCanProceed, file, preview } = useImportWizard();
-  const [isDragging, setIsDragging] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [problem, setProblem] = useState<ImportProblem | null>(null);
-  const trackImportFailure = useImportFailureTracking();
+  const { t } = useTranslation('transactions');
+  const { file, preview } = useImportWizard();
+  const { readFile, readingName, problem } = useFilePreview();
+  const isDragging = usePageFileDrop(readFile);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    if (preview && preview.rowCount > 0) {
-      setCanProceed(true);
+  const openPicker = () => inputRef.current?.click();
+
+  const readPickedFile = (event: ChangeEvent<HTMLInputElement>) => {
+    const picked = event.target.files?.[0];
+    // Without this, picking the same file again after an error fires no change event.
+    event.target.value = '';
+
+    if (picked) {
+      readFile(picked);
     }
-  }, [preview, setCanProceed]);
-
-  const clearFile = () => {
-    setFile(null);
-    setPreview(null);
-    setCanProceed(false);
   };
 
-  const processFile = async (picked: File) => {
-    const ext = picked.name.slice(picked.name.lastIndexOf('.')).toLowerCase();
+  const renderBox = (tone: UploadTone, contentKey: string, content: ReactNode) => (
+    <UploadBox tone={tone} contentKey={contentKey} onPick={openPicker}>
+      {content}
+    </UploadBox>
+  );
 
-    if (!ALLOWED_EXTENSIONS.includes(ext)) {
-      const reason = reasonForRejectedExtension(ext);
+  const start = <StartContent isDragging={isDragging} onPick={openPicker} />;
+  const isReading = readingName !== null;
+  const done = !problem && file && preview ? { file, preview } : null;
 
-      setProblem(problemForReason(reason));
-      trackImportFailure(reason);
-      return;
+  const box = () => {
+    if (isDragging) {
+      return renderBox('dragging', 'start', start);
     }
 
-    if (picked.size > MAX_FILE_SIZE) {
-      setProblem('tooBig');
-      trackImportFailure('too_big');
-      return;
+    if (isReading) {
+      return renderBox('idle', 'reading', <ReadingContent fileName={readingName} />);
     }
 
-    setFile(picked);
-    setProblem(null);
-    setIsLoading(true);
-    setCanProceed(false);
+    if (problem) {
+      return renderBox('error', problem, <ErrorContent problem={problem} onPick={openPicker} />);
+    }
 
-    try {
-      const body = new FormData();
-      body.append('file', picked);
-
-      const { data: res } = await api.post<{
-        success: boolean;
-        data: ImportPreview;
-        error?: string;
-      }>(API_ROUTES.IMPORT_PREVIEW, body);
-
-      const result = res.data;
-
-      if (result.rowCount === 0) {
-        clearFile();
-        setProblem('noRows');
-        trackImportFailure('no_rows');
-        return;
-      }
-
-      setPreview(result);
-
-      const hasCardColumn = result.cards.length > 0;
-
-      setRows(
-        result.rows.map(
-          (row): WizardRow => ({
-            date: row.date,
-            name: row.name,
-            amount: row.amount,
-            card: hasCardColumn ? row.card ?? UNKNOWN_CARD_KEY : SINGLE_CARD_KEY,
-            selected: false,
-            categoryId: null,
-          })
-        )
+    if (done) {
+      return renderBox(
+        'done',
+        `done-${done.file.name}`,
+        <DoneContent
+          rowCount={done.preview.rowCount}
+          fileName={done.file.name}
+          onPick={openPicker}
+        />
       );
-      setCanProceed(true);
-    } catch (err: unknown) {
-      const reason = reasonForServerMessage(serverMessageOf(err));
-
-      clearFile();
-      setProblem(problemForFailedPreview(err, reason));
-      trackImportFailure(reason);
-    } finally {
-      setIsLoading(false);
     }
+
+    return renderBox('idle', 'start', start);
+  };
+
+  const announcement = () => {
+    if (isReading) {
+      return `${t('importWizard.upload.reading')} ${readingName}`;
+    }
+
+    return done
+      ? `${t('importWizard.upload.rowCount', { count: done.preview.rowCount })} ${done.file.name}`
+      : '';
   };
 
   return (
-    <Column spacing={3} flex={1}>
-      {problem && <ImportProblemAlert problem={problem} onClose={() => setProblem(null)} />}
-      <UploadDropzone
-        file={file}
-        isDragging={isDragging}
-        isLoading={isLoading}
-        detectedFormat={preview?.format ?? null}
-        onProcessFile={processFile}
-        onDragStateChange={setIsDragging}
-        onClear={clearFile}
+    <ScrollableColumn
+      flex={1}
+      minHeight={0}
+      alignItems="center"
+      sx={{ pl: 0, pr: 0, pt: 0, pb: 1, scrollbarGutter: 'stable both-edges' }}
+    >
+      <Column spacing={3} width="100%" maxWidth={BOX_WIDTH} flexShrink={0}>
+        <input
+          ref={inputRef}
+          type="file"
+          accept=".xlsx,.csv"
+          hidden
+          onChange={readPickedFile}
+        />
+        {box()}
+        {problem && !isReading && <SupportLink problem={problem} />}
+        {done && !isReading ? <UploadPreview preview={done.preview} /> : <SupportedBanks />}
+      </Column>
+      <UploadAnnouncer
+        status={announcement()}
+        alert={
+          problem && !isReading
+            ? `${t(`importWizard.problem.${problem}.title`)}. ${t(`importWizard.problem.${problem}.tip`)}`
+            : ''
+        }
       />
-      {isLoading && <UploadPreviewSkeleton />}
-      {!isLoading && preview && preview.rowCount > 0 && <UploadPreview preview={preview} />}
-      {!file && <OtherBankNote />}
-    </Column>
+    </ScrollableColumn>
   );
 };
 

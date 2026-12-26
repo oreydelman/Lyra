@@ -148,34 +148,26 @@
       "confirm": "Import"
     },
     "upload": {
-      "dropzone": "Drag & drop your bank export here",
-      "dropzoneMobile": "Choose a file to import",
-      "dropzoneActive": "Drop it!",
-      "dropzoneSub": "Supports xlsx and csv files, up to 5 MB",
-      "sources": {
-        "cards": "Credit cards: Cal, Max, Isracard, American Express",
-        "banks": "Banks: Discount, Leumi"
-      },
-      "otherBank": {
-        "title": "Don't see your bank?",
-        "text": "Try it anyway. Lyra reads xlsx and csv files with a header row of date, description and amount, or date, description, debit and credit."
-      },
-      "dropzonePrivacy": "The file is parsed on the server for import only. Only transactions you confirm are saved.",
-      "browse": "Browse file",
-      "browseChange": "Change file",
-      "fileReady": "File ready",
-      "fileReadySize": "{{size}} KB",
-      "previewTitle": "Preview",
+      "dropzone": "Drag your file here",
+      "dropzoneActive": "Drop it here",
+      "dropzonePrivacy": "Your file isn't saved, only the transactions you approve.",
+      "browse": "Choose a file",
       "rowCount": "{{count}} transactions found",
       "dateRange": "Date range: {{from}} – {{to}}",
       "dateRangeLabel": "Date range",
-      "sampleRows": "Sample rows",
-      "warnings": "Warnings",
       "col.date": "Date",
       "col.name": "Description",
       "col.amount": "Amount",
       "detectedFormatCreditCard": "Identified as credit-card statement",
-      "detectedFormatBankStatement": "Identified as bank statement"
+      "detectedFormatBankStatement": "Identified as bank statement",
+      "browseAnother": "Choose another file",
+      "reading": "Reading your file",
+      "replace": "Replace",
+      "rowCount_one": "{{count}} transaction found",
+      "banks": "Cal · Max · Isracard · American Express · Discount · Leumi",
+      "otherBankLink": "Another bank?",
+      "otherBankText": "You can try. The file needs columns for date, description and amount.",
+      "supportLink": "Still not working? Write to us"
     },
     "settings": {
       "account": "Account",

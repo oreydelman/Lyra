@@ -46,7 +46,8 @@ const AuthFlowLayout = ({
               <IconButton
                 onClick={onBack}
                 aria-label={t('back')}
-                sx={{ alignSelf: 'flex-start', marginInlineStart: '-8px' }}
+                // Pulls the arrow glyph, not the button's padding, onto the content's edge.
+                sx={{ alignSelf: 'flex-start', position: 'relative', insetInlineStart: '-12px' }}
               >
                 {isRtl ? <ArrowForwardIcon /> : <ArrowBackIcon />}
               </IconButton>

@@ -1,5 +1,7 @@
-import { Link, Typography } from '@mui/material';
+import { Link } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
+
+import EmailAddress from './EmailAddress';
 
 interface SentToEmailProps {
   lead: string;
@@ -12,15 +14,7 @@ const SentToEmail = ({ lead, email, changeLabel, onChangeEmail }: SentToEmailPro
   <Column component="span" spacing={0.5}>
     <span>{lead}</span>
     <Row component="span" flexWrap="wrap" useFlexGap columnGap={1.5} alignItems="baseline">
-      <Typography
-        component="span"
-        fontWeight={700}
-        color="text.primary"
-        dir="ltr"
-        sx={{ overflowWrap: 'anywhere', minWidth: 0 }}
-      >
-        {email}
-      </Typography>
+      <EmailAddress email={email} />
       {onChangeEmail && (
         <Link
           component="button"

@@ -1,6 +1,6 @@
 import CheckIcon from '@mui/icons-material/Check';
 import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined';
-import { Avatar, Button, Typography } from '@mui/material';
+import { Avatar, Button } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -13,6 +13,7 @@ import IconText from '@/components/shared/ui/IconText';
 import { AuthErrorInfo, readAuthError } from '@/utils/authErrors';
 
 import AuthFlowLayout from './AuthFlowLayout';
+import EmailAddress from './EmailAddress';
 import PrimaryActionButton from './PrimaryActionButton';
 import { getPrimaryActionStyle } from './styles';
 import { EmailFlowActions } from './types';
@@ -85,9 +86,7 @@ const ExistingAccountStep = ({ state, update, goTo, finishSignIn }: EmailFlowAct
         </>
       }
     >
-      <Typography fontWeight={700} dir="ltr" sx={{ alignSelf: 'flex-start' }}>
-        {state.email}
-      </Typography>
+      <EmailAddress email={state.email} />
       <IconText
         icon={<ShieldOutlinedIcon color="primary" fontSize="small" />}
         variant="body2"

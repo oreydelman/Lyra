@@ -37,3 +37,4 @@ export * from './utils/calculators/rates';
 export * from './utils/crashReport';
 export * from './utils/installments';
 export * from './utils/money';
+export * from './utils/yearWrap';

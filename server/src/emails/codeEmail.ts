@@ -79,7 +79,7 @@ const COPY: Readonly<Record<EmailLocale, LocaleCopy>> = {
 // Letter spacing, never spaces, so that copying the code gives the digits alone.
 const renderCodeBlock = (code: string, validity: string) =>
   `<tr><td align="center" class="tint" bgcolor="${COLORS.tint}" style="background-color:${COLORS.tint};border-radius:14px;padding:26px 8px 22px;text-align:center;">
-<div dir="ltr" class="accent-text" style="${FONT}direction:ltr;white-space:nowrap;font-size:40px;line-height:48px;font-weight:700;letter-spacing:10px;padding-left:10px;color:${COLORS.accentText};">${escapeHtml(code)}</div>
+<div dir="ltr" class="accent-text" style="${FONT}direction:ltr;white-space:nowrap;-webkit-user-select:all;user-select:all;font-size:40px;line-height:48px;font-weight:700;letter-spacing:10px;padding-left:10px;color:${COLORS.accentText};">${escapeHtml(code)}</div>
 <div class="muted" style="${FONT}font-size:15px;line-height:23px;padding-top:8px;color:${COLORS.muted};">${escapeHtml(validity)}</div>
 </td></tr>`;
 

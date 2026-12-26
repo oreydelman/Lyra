@@ -11,11 +11,11 @@ const McpSignedInAs = ({ user }: { user: UserDto }) => {
     <Row spacing={1.5} alignItems="center">
       <Avatar src={user.picture} alt={user.name} sx={{ width: 36, height: 36 }} />
       <Column sx={{ minWidth: 0 }}>
-        <Typography variant="caption" color="text.secondary">
-          {t('consent.signedInAs')}
-        </Typography>
-        <Typography variant="body2" fontWeight={600} noWrap>
-          {user.name || user.email}
+        <Typography variant="body2" color="text.secondary" noWrap>
+          {t('consent.signedInAs')}{' '}
+          <Typography component="bdi" variant="body2" fontWeight={600} color="text.primary">
+            {user.name || user.email}
+          </Typography>
         </Typography>
         {user.name && (
           <Typography variant="caption" color="text.secondary" noWrap>

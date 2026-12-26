@@ -38,13 +38,17 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
   }
 
   return (
-    <Column spacing={3}>
-      <Column alignItems="center" sx={{ textAlign: 'center' }}>
-        <LyraIcon size={64} />
-        <Typography variant="h6" fontWeight={700} sx={{ overflowWrap: 'anywhere' }}>
+    <Column spacing={{ xs: 2, sm: 3 }}>
+      <Row spacing={1.5} alignItems="center">
+        <LyraIcon size={48} />
+        <Typography
+          variant="h6"
+          fontWeight={700}
+          sx={{ flex: 1, minWidth: 0, lineHeight: 1.35, overflowWrap: 'anywhere' }}
+        >
           {t('consent.title', { clientName: request.clientName })}
         </Typography>
-      </Column>
+      </Row>
 
       <McpScopeList />
 

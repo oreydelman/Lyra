@@ -16,7 +16,7 @@ const SettingsHomePage = ({ isHidden }: { isHidden: boolean }) => {
 
   return (
     <SettingsPageFrame title={t('settingsModal.title')} goBack={goBack} isHidden={isHidden}>
-      <ScrollableColumn sx={{ flex: 1, minHeight: 0, p: 2 }}>
+      <ScrollableColumn sx={{ flex: 1, minHeight: 0, pt: 2, pb: 2, pl: 2, pr: 2 }}>
         <GeneralSettings
           openPassword={() => navigate(getSettingsPath('password'))}
           sharingGroup={<SharingGroup />}

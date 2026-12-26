@@ -18,7 +18,7 @@ export const getStartHeaderStyle: SxProps<Theme> = {
   pt: { xs: 1, md: 2 },
 };
 
-export const getStartScrollStyle: SxProps<Theme> = { flex: 1, minHeight: 0, px: 3 };
+export const getStartScrollStyle: SxProps<Theme> = { flex: 1, minHeight: 0, pl: 3, pr: 3 };
 
 export const getStartGroupStyle: SxProps<Theme> = {
   width: '100%',

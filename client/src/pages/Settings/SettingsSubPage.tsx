@@ -28,7 +28,7 @@ const SettingsSubPage = () => {
 
   return (
     <SettingsPageFrame title={t(section.labelKey)} goBack={goBack}>
-      <ScrollableColumn sx={{ flex: 1, minHeight: 0, p: 2 }}>
+      <ScrollableColumn sx={{ flex: 1, minHeight: 0, pt: 2, pb: 2, pl: 2, pr: 2 }}>
         <SettingsTabContent activeTab={section.key} />
       </ScrollableColumn>
     </SettingsPageFrame>

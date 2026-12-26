@@ -7,7 +7,7 @@ export const getDialogPaperStyle = (isMobile: boolean): SxProps<Theme> => ({
   height: isMobile ? '100%' : 'min(640px, 90dvh)',
 });
 
-export const getStepScrollStyle: SxProps<Theme> = { flex: 1, minHeight: 0, px: 3, pt: 3, pb: 2 };
+export const getStepScrollStyle: SxProps<Theme> = { flex: 1, minHeight: 0, pl: 3, pr: 3, pt: 3, pb: 2 };
 
 export const getStepFooterStyle: SxProps<Theme> = {
   flexShrink: 0,

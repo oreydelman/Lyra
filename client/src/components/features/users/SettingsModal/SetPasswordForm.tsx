@@ -10,6 +10,7 @@ import PasswordRuleHint from '@/components/features/auth/PasswordRuleHint';
 import { useSetPassword } from '@/components/features/users/SettingsModal/hooks/useSetPassword';
 import {
   getPasswordActionStyle,
+  getPasswordBodyPadding,
   getPasswordFormStyle,
 } from '@/components/features/users/SettingsModal/styles';
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility';
@@ -35,7 +36,7 @@ const SetPasswordForm = ({ onSaved, isFullPage = false }: SetPasswordFormProps) 
         onSubmit={form.handleSubmit(submitPassword)}
         sx={getPasswordFormStyle(isFullPage)}
       >
-        <ScrollableColumn spacing={2} sx={{ flex: 1, minHeight: 0, p: isFullPage ? 3 : 0 }}>
+        <ScrollableColumn spacing={2} sx={{ flex: 1, minHeight: 0, ...getPasswordBodyPadding(isFullPage) }}>
           {!user?.hasPassword && (
             <Typography variant="body2" color="text.secondary">
               {t('settingsModal.security.sheetSubtitle')}

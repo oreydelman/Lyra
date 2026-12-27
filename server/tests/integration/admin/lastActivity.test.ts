@@ -6,7 +6,7 @@ import User from '../../../src/models/User';
 import { getAllUsers, getAnalytics } from '../../../src/services/adminService';
 import * as analyticsService from '../../../src/services/analyticsService';
 import { asUser } from '../helpers/api';
-import { createUser, createWorld, TestUser } from '../helpers/factories';
+import { createUser, createWorld, seedTransaction, TestUser } from '../helpers/factories';
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -115,6 +115,37 @@ describe('last activity in the admin users list', () => {
 
     expect(await lastActiveOf(withdrawn)).toBeUndefined();
     expect(await lastActiveOf(quiet)).toBeUndefined();
+  });
+});
+
+describe('monthly active people who have transactions', () => {
+  it('leaves out active people without transactions and people who stopped', async () => {
+    const adding = await createWorld();
+    const stopped = await createWorld();
+    const onlyLooking = await createConsentedUser();
+    await Promise.all(
+      [adding, stopped].map(({ id, workspaceId, accountId }) =>
+        seedTransaction({
+          userId: id,
+          workspaceId,
+          accountId,
+          type: 'Expense',
+          amountCents: 1000,
+          date: '2026-01-01',
+        })
+      )
+    );
+    await setLastTransactionAt(adding, ago(DAY_MS));
+    await setLastTransactionAt(stopped, ago(40 * DAY_MS));
+    await insertEvent(onlyLooking.id, ago(DAY_MS));
+
+    const { mau, monthlyActiveWithTransactions, usersWithTransactions } = await getAnalytics();
+
+    expect({ mau, monthlyActiveWithTransactions, usersWithTransactions }).toEqual({
+      mau: 2,
+      monthlyActiveWithTransactions: 1,
+      usersWithTransactions: 2,
+    });
   });
 });
 

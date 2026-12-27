@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 
 import { downloadFullBackup } from '@/api/admin';
 
+import { getQuietButtonStyle } from './styles';
+
 type BackupStatus = 'idle' | 'loading' | 'error';
 
 const ERROR_REVERT_DELAY_MS = 3000;
@@ -61,6 +63,7 @@ const DownloadBackupButton = () => {
           variant="outlined"
           color={status === 'error' ? 'error' : 'inherit'}
           size="small"
+          sx={getQuietButtonStyle()}
           startIcon={statusIcon(status)}
           onClick={downloadBackup}
           disabled={status === 'loading'}

@@ -1,26 +1,39 @@
 import { Skeleton } from '@mui/material';
 
-import PremiumFilterToggle from './PremiumFilterToggle';
-import { USER_AVATAR_SIZE } from './userDisplay';
-import { DEFAULT_SORT } from './usersSort';
+import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
+
+import { DEFAULT_USER_SORT } from './sortUsers';
+import { ACTIVITY_AVATAR_SIZE, USER_IDENTITY_ROW } from './styles';
 import UsersTableLayout from './UsersTableLayout';
 
-// Enough rows to fill the table's full height.
-const ROW_COUNT = 14;
+interface UsersTableSkeletonProps {
+  rowCount: number;
+}
 
-const UsersTableSkeleton = () => (
+const UsersTableSkeleton = ({ rowCount }: UsersTableSkeletonProps) => (
   <UsersTableLayout
-    count={<Skeleton width={96} />}
-    filterToggle={<PremiumFilterToggle value="all" />}
-    sort={DEFAULT_SORT}
-    rows={Array.from({ length: ROW_COUNT }, (_, index) => ({
+    sort={DEFAULT_USER_SORT}
+    rows={Array.from({ length: rowCount }, (_, index) => ({
       id: String(index),
-      avatar: <Skeleton variant="circular" width={USER_AVATAR_SIZE} height={USER_AVATAR_SIZE} />,
-      name: <Skeleton width={96} />,
-      email: <Skeleton width={144} />,
-      registered: <Skeleton width={64} />,
-      transactions: <Skeleton width={24} sx={{ mx: 'auto' }} />,
-      lastActive: <Skeleton width={56} />,
+      cells: {
+        user: (
+          <ListRowSkeleton
+            {...USER_IDENTITY_ROW}
+            icon={
+              <Skeleton
+                variant="circular"
+                width={ACTIVITY_AVATAR_SIZE}
+                height={ACTIVITY_AVATAR_SIZE}
+                sx={{ flexShrink: 0 }}
+              />
+            }
+            subtitleWidth={144}
+          />
+        ),
+        createdAt: <Skeleton width={72} />,
+        totalTransactions: <Skeleton width={24} />,
+        lastActiveAt: <Skeleton width={56} />,
+      },
     }))}
   />
 );

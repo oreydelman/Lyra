@@ -1,5 +1,5 @@
 import { USER_ROLES, UserRole } from '@lyra/shared';
-import { isValidObjectId } from 'mongoose';
+import { isValidObjectId, Types } from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
 import { ANALYTICS_EVENT_TYPES, AnalyticsEventType } from '../models/AnalyticsEvent';
@@ -74,6 +74,7 @@ export interface AnalyticsOverview {
   dau: number;
   wau: number;
   mau: number;
+  monthlyActiveWithTransactions: number;
   activatedUsers: number;
   activationRate: number;
   usersWithTransactions: number;
@@ -283,7 +284,7 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     wau,
     mau,
     activatedUsers,
-    usersWithTransactions,
+    userIdsWithTransactions,
     usersWithRecurring,
     usersWithImports,
     usersWithCustomCategories,
@@ -297,7 +298,7 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     countActiveUsersSince(since7d),
     countActiveUsersSince(since30d),
     userRepository.countActivated(),
-    transactionRepository.countDistinctUsers(),
+    transactionRepository.findDistinctUserIds(),
     recurringTemplateRepository.countDistinctUsers(),
     transactionRepository.countDistinctImporters(),
     categoryRepository.countDistinctCustomCategoryCreators(),
@@ -307,6 +308,11 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
   const eventCounts = Object.fromEntries(
     ANALYTICS_EVENT_TYPES.map((event, i) => [event, eventCountValues[i]])
   ) as Record<AnalyticsEventType, number>;
+
+  const monthlyActiveWithTransactions = await countActiveUsersAmong(
+    userIdsWithTransactions,
+    since30d
+  );
 
   const activationRate = totalUsers > 0 ? Math.round((activatedUsers / totalUsers) * 100) / 100 : 0;
 
@@ -318,9 +324,10 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     dau,
     wau,
     mau,
+    monthlyActiveWithTransactions,
     activatedUsers,
     activationRate,
-    usersWithTransactions,
+    usersWithTransactions: userIdsWithTransactions.length,
     usersWithRecurring,
     usersWithImports,
     usersWithCustomCategories,
@@ -334,6 +341,12 @@ const countActiveUsersSince = async (since: Date): Promise<number> => {
   const userIdsWithEvents = await analyticsEventRepository.findUserIdsSince(since);
 
   return userRepository.countActiveSinceOrIn(since, userIdsWithEvents);
+};
+
+const countActiveUsersAmong = async (candidateIds: Types.ObjectId[], since: Date) => {
+  const userIdsWithEvents = await analyticsEventRepository.findUserIdsSince(since);
+
+  return userRepository.countActiveSinceOrInAmong(candidateIds, since, userIdsWithEvents);
 };
 
 export const recordLoginEvent = async (user: { id: string; email: string; name: string }) => {

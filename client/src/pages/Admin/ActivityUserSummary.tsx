@@ -1,9 +1,9 @@
-import { Avatar, ListItemAvatar, ListItemText, Typography } from '@mui/material';
+import { ListItemAvatar, ListItemText, Typography } from '@mui/material';
 import { ReactNode } from 'react';
 
 import { formatTimeAgo } from './activityTime';
-import { LAZY_AVATAR_SLOT_PROPS } from './avatarImageProps';
-import { getInitials } from './getInitials';
+import { NAME_TEXT } from './styles';
+import UserAvatar from './UserAvatar';
 
 interface ActivityUserSummaryProps {
   userName: string;
@@ -20,32 +20,20 @@ const ActivityUserSummary = ({
 }: ActivityUserSummaryProps) => (
   <>
     <ListItemAvatar sx={{ minWidth: 44 }}>
-      <Avatar
-        src={userAvatar || undefined}
-        slotProps={LAZY_AVATAR_SLOT_PROPS}
-        sx={{
-          width: 32,
-          height: 32,
-          fontSize: 13,
-          fontWeight: 600,
-          bgcolor: 'primary.main',
-          color: 'primary.contrastText',
-        }}
-      >
-        {getInitials(userName)}
-      </Avatar>
+      <UserAvatar name={userName} picture={userAvatar} />
     </ListItemAvatar>
 
     <ListItemText
       disableTypography
+      sx={{ mr: 1.5 }}
       primary={
-        <Typography noWrap sx={{ fontSize: 14, fontWeight: 600 }}>
+        <Typography noWrap {...NAME_TEXT} fontSize={14} fontWeight={600}>
           {userName}
         </Typography>
       }
       secondary={
         <>
-          <Typography noWrap sx={{ fontSize: 12, color: 'text.disabled' }}>
+          <Typography noWrap sx={{ fontSize: 12, color: 'text.secondary' }}>
             {formatTimeAgo(latestAt)}
           </Typography>
           {children}

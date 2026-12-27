@@ -189,11 +189,8 @@ export const countGroupedByUser = async (): Promise<{ userId: string; count: num
   return rows.map(row => ({ userId: row._id.toString(), count: row.count }));
 };
 
-export const countDistinctUsers = async (): Promise<number> => {
-  const userIds = await Transaction.distinct('userId');
-
-  return userIds.length;
-};
+export const findDistinctUserIds = async (): Promise<Types.ObjectId[]> =>
+  Transaction.distinct('userId');
 
 export const countDistinctImporters = async (): Promise<number> => {
   const userIds = await Transaction.distinct('userId', { importBatchId: { $ne: null } });

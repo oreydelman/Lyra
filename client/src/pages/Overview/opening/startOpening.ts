@@ -19,7 +19,6 @@ import { getTransactionsPageRequest } from '@/hooks/entities/useTransactions';
 import { getTransactionSummaryRequest } from '@/hooks/entities/useTransactionSummary';
 import { getAccountTransactionsCountRequest } from '@/hooks/reconcile/useHasAccountTransactions';
 import { AccountDto } from '@/types/Account';
-import { isRunningStandalone } from '@/utils/device';
 import { sortPrimaryFirst } from '@/utils/entities/account';
 import { MONTHS_NEEDED_FOR_DELTA, toMonthKey } from '@/utils/entities/categoryTrends';
 
@@ -78,7 +77,7 @@ const load = (queryClient: QueryClient, { url, queryKey }: OpeningRequest) => {
 const opensOnOverview = () => {
   const { pathname } = window.location;
 
-  return pathname === ROUTES.OVERVIEW_URL || (pathname === ROUTES.HOME_URL && isRunningStandalone());
+  return pathname === ROUTES.OVERVIEW_URL || pathname === ROUTES.HOME_URL;
 };
 
 const getMonthRequests = (month: Dayjs): OpeningRequest[] => [

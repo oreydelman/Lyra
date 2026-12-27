@@ -78,6 +78,12 @@ describe('opening the app on the overview', () => {
     expect(sent().some(url => url.includes(savings._id))).toBe(false);
   });
 
+  it('loads the overview from the home address too, which sends signed in people there', () => {
+    open('/');
+
+    expect(sentPaths()).toEqual([...ESSENTIALS, ...MONTH_DATA]);
+  });
+
   it('asks only for the essentials during first run and when another screen opens', async () => {
     open('/overview', false);
     releaseAccounts();

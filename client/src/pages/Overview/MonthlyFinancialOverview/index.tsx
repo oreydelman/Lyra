@@ -6,13 +6,11 @@ import BalanceCheckButton from '@/components/features/reconcile/BalanceCheckButt
 import BalanceCheckPrompt from '@/components/features/reconcile/BalanceCheckPrompt';
 import { getBalanceCheckStatus } from '@/components/features/reconcile/getBalanceCheckStatus';
 import ReconcileDialog from '@/components/features/reconcile/ReconcileDialog';
-import { queryKeys } from '@/constants/queryKeys';
-import { API_ROUTES } from '@/constants/Routes';
-import { useFetch } from '@/hooks/common/useFetch';
 import { useNavBarMonth } from '@/hooks/common/useNavBarMonth';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useBalanceForecast } from '@/hooks/entities/useBalanceForecast';
+import { useTransactionSummary } from '@/hooks/entities/useTransactionSummary';
 import { useHasAccountTransactions } from '@/hooks/reconcile/useHasAccountTransactions';
 import AccountSelect from '@/pages/Overview/MonthlyFinancialOverview/AccountSelect';
 import BalanceCard from '@/pages/Overview/MonthlyFinancialOverview/BalanceCard';
@@ -21,7 +19,6 @@ import MonthBalance from '@/pages/Overview/MonthlyFinancialOverview/MonthBalance
 import RetrospectiveOverview from '@/pages/Overview/MonthlyFinancialOverview/RetrospectiveOverview';
 import { useOverviewFilters } from '@/pages/Overview/OverviewFiltersProvider';
 import { useAuth } from '@/providers/AuthProvider';
-import { TransactionSummaryDto } from '@/types/Transaction';
 import { formatCurrency } from '@/utils/currency';
 
 const MonthlyFinancialOverview = () => {
@@ -29,11 +26,7 @@ const MonthlyFinancialOverview = () => {
   const { user } = useAuth();
   const { year, month, account, date, setDate, setAccount } = useOverviewFilters();
 
-  const { data, isLoading } = useFetch<TransactionSummaryDto>({
-    url: API_ROUTES.TRANSACTION_SUMMARY(year, month + 1, account?._id),
-    queryKey: queryKeys.transactionSummary(year, month + 1, account?._id || ''),
-    enabled: !!year && month >= 0 && !!account?._id,
-  });
+  const { data, isLoading } = useTransactionSummary(year, month + 1, account?._id);
 
   const isPastMonth = date.isBefore(dayjs().startOf('month'));
 

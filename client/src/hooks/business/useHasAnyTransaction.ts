@@ -3,12 +3,21 @@ import { API_ROUTES } from '@/constants/Routes';
 import { useFetch } from '@/hooks/common/useFetch';
 import { useAuth } from '@/providers/AuthProvider';
 
+export interface TransactionsCountDto {
+  total: number;
+  recurringTemplates: number;
+}
+
+export const TRANSACTIONS_COUNT_REQUEST = {
+  url: `${API_ROUTES.TRANSACTIONS}/count`,
+  queryKey: queryKeys.transactionsCount(),
+};
+
 export const useHasAnyTransaction = () => {
   const { user } = useAuth();
 
-  const query = useFetch<{ total: number; recurringTemplates: number }>({
-    url: `${API_ROUTES.TRANSACTIONS}/count`,
-    queryKey: queryKeys.transactionsCount(),
+  const query = useFetch<TransactionsCountDto>({
+    ...TRANSACTIONS_COUNT_REQUEST,
     enabled: !!user,
   });
 

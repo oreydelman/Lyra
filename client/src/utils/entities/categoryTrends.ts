@@ -9,6 +9,8 @@ export type TrendSort = 'amount' | 'date';
 
 export const DEFAULT_RANGE: TrendRange = 6;
 
+export const MONTHS_NEEDED_FOR_DELTA = 2;
+
 export interface TrendChartRow {
   period: string;
   label: string;

@@ -36,6 +36,7 @@ import LoginPage from '@/pages/Login';
 import McpConsentPage from '@/pages/McpConsent';
 import NotFoundPage from '@/pages/NotFoundPage';
 import Overview from '@/pages/Overview';
+import { useStartOpening } from '@/pages/Overview/opening/useStartOpening';
 import PaymentMethods from '@/pages/PaymentMethods';
 import CalculatorsHubRoute from '@/pages/PublicCalculators/CalculatorsHubRoute';
 import CompoundInterestPublicPage from '@/pages/PublicCalculators/CompoundInterestPublicPage';
@@ -66,6 +67,7 @@ const isExcludedEmail = (email: string | undefined) =>
 
 const AppRoutes = () => {
   const { user, isLoadingUser } = useAuth();
+  useStartOpening();
 
   const hasStoredToken =
     !!localStorage.getItem('token') || import.meta.env.VITE_DEV_AUTH_BYPASS === 'true';

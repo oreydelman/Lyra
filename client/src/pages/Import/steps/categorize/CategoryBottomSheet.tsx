@@ -1,13 +1,5 @@
-import {
-  alpha,
-  Box,
-  Drawer,
-  List,
-  ListItemButton,
-  ListItemText,
-  Typography,
-  useTheme,
-} from '@mui/material';
+import { alpha, List, ListItemButton, ListItemText, Typography } from '@mui/material';
+import { AppDialog } from '@oreydelman/myui/dialogs';
 import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
@@ -28,37 +20,18 @@ const CategoryBottomSheet = ({
   onClose,
 }: CategoryBottomSheetProps) => {
   const { t } = useTranslation('transactions');
-  const theme = useTheme();
 
   return (
-    <Drawer
-      anchor="bottom"
-      open={open}
-      onClose={onClose}
-      PaperProps={{
-        sx: {
-          borderTopLeftRadius: 16,
-          borderTopRightRadius: 16,
-          maxHeight: '70vh',
-          pb: 2,
-        },
-      }}
+    <AppDialog
+      isOpen={open}
+      closeDialog={onClose}
+      title={t('fields.category')}
+      sheetSx={{ maxHeight: '70vh' }}
     >
-      <Box
-        sx={{
-          width: 36,
-          height: 4,
-          bgcolor: theme.palette.divider,
-          borderRadius: 2,
-          mx: 'auto',
-          mt: 1.5,
-          mb: 2,
-        }}
-      />
-      <Typography variant="subtitle2" fontWeight={600} px={2} pb={1}>
+      <Typography variant="subtitle2" fontWeight={600} pb={1}>
         {t('fields.category')}
       </Typography>
-      <List disablePadding>
+      <List disablePadding sx={{ mx: -2 }}>
         {categories.map(cat => (
           <ListItemButton
             key={cat._id}
@@ -79,7 +52,7 @@ const CategoryBottomSheet = ({
           </ListItemButton>
         ))}
       </List>
-    </Drawer>
+    </AppDialog>
   );
 };
 

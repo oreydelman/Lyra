@@ -1,5 +1,5 @@
 /* Temporary: times the opening on the built app, main against this branch. Removed before merging. */
-import { execSync, spawn, type ChildProcess } from 'node:child_process';
+import { type ChildProcess, execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -17,6 +17,7 @@ const old = path.join(repo, 'client-before');
 const VARIANTS = {
   before: { port: 3181, dist: '/tmp/opening/before' },
   after: { port: 3182, dist: '/tmp/opening/after' },
+  split: { port: 3183, dist: '/tmp/opening/split' },
 };
 type Variant = keyof typeof VARIANTS;
 
@@ -48,6 +49,33 @@ const serve = ({ port, dist }: { port: number; dist: string }) => {
       })
       .listen(port)
   );
+};
+
+// The same branch with every page but the overview in its own file, only to see what that would save.
+const split = path.join(repo, 'client-split');
+const makeSplitCopy = () => {
+  fs.rmSync(split, { recursive: true, force: true });
+  fs.mkdirSync(split);
+  sh('git archive HEAD client | tar -x --strip-components=1 -C client-split');
+  if (fs.existsSync(path.join(client, 'node_modules'))) {
+    fs.symlinkSync(path.join(client, 'node_modules'), path.join(split, 'node_modules'));
+  }
+  const file = path.join(split, 'src/routes/AppRoutes.tsx');
+  const source = fs.readFileSync(file, 'utf-8');
+  const pages: string[] = [];
+  const rest = source
+    .replace(/^import (\w+) from '(@\/pages\/(?!Overview')[^']+)';\n/gm, (_, name, from) => {
+      pages.push(`const ${name} = lazy(() => import('${from}'));`);
+      return '';
+    })
+    .replace(/^import \{ (AdminDashboard|Transactions) \} from '([^']+)';\n/gm, (_, name, from) => {
+      pages.push(`const ${name} = lazy(() => import('${from}').then(m => ({ default: m.${name} })));`);
+      return '';
+    })
+    .replace("import { Suspense } from 'react';", "import { lazy, Suspense } from 'react';")
+    .replace('const BASELINE_EXCLUDED_EMAILS', `${pages.join('\n')}\nconst BASELINE_EXCLUDED_EMAILS`);
+  fs.writeFileSync(file, rest);
+  log('split pages', pages.length);
 };
 
 const startApi = async () => {
@@ -158,7 +186,8 @@ test.describe('opening times', () => {
       sh('npx tsc --noEmit -p client');
       log('types clean');
     } catch (e) {
-      log('types', String((e as { stdout?: Buffer }).stdout).slice(0, 6000));
+      const errors = String((e as { stdout?: Buffer }).stdout).split('\n').filter(line => !line.includes('__tests__'));
+      log('types outside tests', JSON.stringify(errors));
     }
     sh('git fetch --depth 1 origin main');
     fs.rmSync(old, { recursive: true, force: true });
@@ -169,6 +198,8 @@ test.describe('opening times', () => {
     }
     build(old, VARIANTS.before.dist);
     build(client, VARIANTS.after.dist);
+    makeSplitCopy();
+    build(split, VARIANTS.split.dist);
     for (const v of Object.values(VARIANTS)) {
       const [js] = fs.readdirSync(path.join(v.dist, 'assets')).filter(f => /^index-.*\.js$/.test(f)).map(f => path.join(v.dist, 'assets', f)).sort((a, b) => fs.statSync(b).size - fs.statSync(a).size);
       log('script', path.basename(js), fs.statSync(js).size, 'gzip', sh(`gzip -c ${js} | wc -c`).trim(), 'brotli', brotliCompressSync(fs.readFileSync(js)).length);
@@ -186,10 +217,11 @@ test.describe('opening times', () => {
       api?.kill();
     }
     fs.rmSync(old, { recursive: true, force: true });
+    fs.rmSync(split, { recursive: true, force: true });
     await closeDb();
   });
 
-  for (const cpu of [15, 50]) {
+  for (const cpu of [8]) {
     test(`API at ${cpu}% of a core`, async ({ browser }) => {
       test.setTimeout(900_000);
       limitApi(cpu);
@@ -212,9 +244,9 @@ test.describe('opening times', () => {
         pages[variant] = page;
         log(cpu, variant, 'first open', JSON.stringify(await openOnce(page, variant)));
       }
-      const results = { before: [], after: [] } as Record<Variant, Awaited<ReturnType<typeof openOnce>>[]>;
+      const results = { before: [], after: [], split: [] } as Record<Variant, Awaited<ReturnType<typeof openOnce>>[]>;
       for (let round = 0; round < 7; round += 1) {
-        const order: Variant[] = round % 2 ? ['before', 'after'] : ['after', 'before'];
+        const order: Variant[] = round % 2 ? ['before', 'after', 'split'] : ['split', 'after', 'before'];
         for (const variant of order) {
           results[variant].push(await openOnce(pages[variant], variant, round === 1));
         }

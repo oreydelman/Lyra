@@ -6,6 +6,7 @@ import { CSSProperties, FormEvent, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
+import { useBackgroundSave } from '@/components/features/transactions/backgroundSaveContext';
 import CreateTransactionActions from '@/components/features/transactions/CreateTransactionActions';
 import { useCreateTransaction } from '@/components/features/transactions/useCreateTransaction';
 import { useFirstTransactionStartedTracking } from '@/hooks/analytics/useFirstTransactionStartedTracking';
@@ -78,6 +79,7 @@ const CreateTransactionDialog = ({
   const isSmallScreen = useIsSmallScreen();
   const attachments = useAttachmentItems({});
   const saveTransaction = useCreateTransaction(attachments);
+  const saveInBackground = useBackgroundSave();
   const [isSaving, setIsSaving] = useState(false);
   const [entryNumber, setEntryNumber] = useState(0);
   // A second tap can arrive before the disabled buttons are drawn.
@@ -124,10 +126,24 @@ const CreateTransactionDialog = ({
     amountInput.current?.focus();
   };
 
+  const saveAndClose = (data: TransactionFormValues) => {
+    const canCloseFirst = data.recurrence === 'None' && attachments.items.length === 0;
+
+    if (!saveInBackground || !canCloseFirst) {
+      return saveOnce(data, closeDialog);
+    }
+
+    if (!isSavingNow.current) {
+      isSavingNow.current = true;
+      closeDialog();
+      void saveInBackground(data);
+    }
+  };
+
   const createAndClose = (event: FormEvent) => {
     // The dialog can be opened from inside another form, which must not be submitted too.
     event.stopPropagation();
-    void methods.handleSubmit(data => saveOnce(data, closeDialog))(event);
+    void methods.handleSubmit(saveAndClose)(event);
   };
 
   const createAndAddAnother = () => {

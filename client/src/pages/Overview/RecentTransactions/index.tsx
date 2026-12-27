@@ -1,3 +1,4 @@
+import { RowEntrance } from '@oreydelman/myui/ui';
 import { useState } from 'react';
 
 import { useRecentTransactions } from '@/hooks/entities/useRecentTransactions';
@@ -15,6 +16,7 @@ import {
 } from '@/pages/Overview/RecentTransactions/useRecentRowCount';
 import EditTransactionDialog from '@/pages/Transactions/components/EditTransactionDialog';
 import { ExpandedTransactionDto } from '@/types/Transaction';
+import { isJustAdded } from '@/utils/entities/justAddedTransactions';
 
 interface RecentTransactionsProps {
   onAddTransaction: () => void;
@@ -46,11 +48,9 @@ const RecentTransactions = ({ onAddTransaction }: RecentTransactionsProps) => {
     return (
       <RecentTransactionsList viewportRef={containerRef} isFitMode={isFitMode}>
         {transactions.slice(0, count).map(transaction => (
-          <RecentTransactionRow
-            key={transaction._id}
-            transaction={transaction}
-            onSelect={setSelected}
-          />
+          <RowEntrance key={transaction._id} isNew={isJustAdded(transaction)}>
+            <RecentTransactionRow transaction={transaction} onSelect={setSelected} />
+          </RowEntrance>
         ))}
       </RecentTransactionsList>
     );

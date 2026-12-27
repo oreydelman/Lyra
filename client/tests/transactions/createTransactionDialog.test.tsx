@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { BackgroundSaveContext } from '@/components/features/transactions/backgroundSaveContext';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import { API_ROUTES } from '@/constants/Routes';
 
@@ -191,6 +192,45 @@ describe('saving', () => {
 
     await waitFor(() => expect(post).toHaveBeenCalledOnce());
     expect(post.mock.calls[0][1].kind).toBeUndefined();
+  });
+});
+
+describe('saving in the background', () => {
+  const saveInBackground = vi.fn();
+
+  const renderInApp = () =>
+    render(
+      <BackgroundSaveContext.Provider value={saveInBackground}>
+        <QueryClientProvider client={new QueryClient()}>
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <CreateTransactionDialog isOpen closeDialog={closeDialog} />
+          </LocalizationProvider>
+        </QueryClientProvider>
+      </BackgroundSaveContext.Provider>
+    );
+
+  it('closes at once and hands a one-time expense over, once on a double tap', async () => {
+    renderInApp();
+    fillWithChip(/Coffee/);
+    press('buttons.create');
+    press('buttons.create');
+
+    await waitFor(() => expect(closeDialog).toHaveBeenCalledOnce());
+    expect(saveInBackground).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ name: 'Coffee', amount: 15 })
+    );
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('waits for the server before closing a fixed expense', async () => {
+    renderInApp();
+    fillWithChip(/Coffee/);
+    press('fixed.button');
+    press('buttons.create');
+
+    await waitFor(() => expect(closeDialog).toHaveBeenCalledOnce());
+    expect(saveInBackground).not.toHaveBeenCalled();
+    expect(post).toHaveBeenCalledOnce();
   });
 });
 

@@ -12,9 +12,8 @@ import {
 } from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/styles';
 
 const TransactionCardSkeleton = () => (
-  // The class is the one the card style looks for to drop the last row's border.
-  <Box className="swipeable-wrapper" sx={{ minHeight: CARD_HEIGHT }}>
-    <Paper sx={getCardStyle(false, false, true)}>
+  <Box className="transaction-card" sx={{ minHeight: CARD_HEIGHT }}>
+    <Paper sx={getCardStyle(false, false, false)}>
       <ListRowSkeleton
         {...TRANSACTION_ROW}
         flex={1}

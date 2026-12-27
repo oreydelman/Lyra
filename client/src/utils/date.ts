@@ -1,3 +1,5 @@
+import { Dayjs } from 'dayjs';
+
 export const isToday = (date: string | Date) => {
   const d = new Date(date);
   const now = new Date();
@@ -7,3 +9,5 @@ export const isToday = (date: string | Date) => {
     d.getDate() === now.getDate()
   );
 };
+
+export const getMonthPosition = (date: Dayjs) => date.year() * 12 + date.month();

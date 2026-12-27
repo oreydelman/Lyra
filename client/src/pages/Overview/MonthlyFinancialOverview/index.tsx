@@ -79,6 +79,7 @@ const MonthlyFinancialOverview = () => {
             <RetrospectiveOverview income={income} expenses={expenses} />
           ) : (
             <MonthBalance
+              key={`${account._id}-${year}-${month}`}
               account={account}
               income={income}
               expenses={expenses}

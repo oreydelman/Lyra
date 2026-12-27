@@ -1,9 +1,13 @@
-import type { ThemeOptions } from '@mui/material/styles';
+import { alpha, type Theme, type ThemeOptions } from '@mui/material/styles';
 import {} from '@mui/x-date-pickers/themeAugmentation';
 
 import { MAX_SELECTABLE_DATE, MIN_SELECTABLE_DATE } from '@/constants/dateRange';
 
 export const COLOR_MODE_STORAGE_KEY = 'lyra:colorMode';
+
+// MUI's own highlight is a faint tint of the brand color, too weak to see on either theme.
+const getSkeletonHighlight = ({ palette }: Theme) =>
+  alpha(palette.common.white, palette.mode === 'light' ? 0.5 : 0.12);
 
 // Lyra's month pickers hide the day grid and share one selectable range; MyUI's theme stays generic.
 export const lyraThemeOptions: ThemeOptions = {
@@ -34,6 +38,21 @@ export const lyraThemeOptions: ThemeOptions = {
             },
           },
         },
+      },
+    },
+    MuiSkeleton: {
+      defaultProps: { animation: 'wave' },
+      styleOverrides: {
+        wave: ({ theme }) => ({
+          // `hidden` would move the baseline of a skeleton that sits inside a line of text.
+          overflow: 'clip',
+          '&::after': {
+            background: `linear-gradient(90deg, transparent, ${getSkeletonHighlight(theme)}, transparent)`,
+          },
+          '@media (prefers-reduced-motion: reduce)': {
+            '&::after': { animation: 'none' },
+          },
+        }),
       },
     },
   },

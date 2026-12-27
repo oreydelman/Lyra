@@ -3,6 +3,7 @@ import { AxiosError } from 'axios';
 import { useEffect } from 'react';
 
 import api from '@/api/axios';
+import { openingStaleTime } from '@/hooks/common/openingData';
 
 export interface PaginationMeta {
   total: number;
@@ -52,7 +53,7 @@ export const useFetch = <TData, TError = AxiosError>({
     queryFn: () => fetchApi<TData>(url),
     enabled,
     refetchInterval,
-    staleTime,
+    staleTime: staleTime ?? openingStaleTime,
   });
 
   const pagination = query.data?.pagination;

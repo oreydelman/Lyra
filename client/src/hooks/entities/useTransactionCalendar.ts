@@ -6,14 +6,20 @@ import { useFetch } from '@/hooks/common/useFetch';
 import { TransactionCalendarDto } from '@/types/TransactionCalendar';
 import { getVisibleRange } from '@/utils/entities/calendar';
 
-export const useTransactionCalendar = (month: Dayjs, accountId?: string) => {
+export const getTransactionCalendarRequest = (month: Dayjs, accountId?: string) => {
   const { start, end } = getVisibleRange(month);
   const from = start.format('YYYY-MM-DD');
   const to = end.format('YYYY-MM-DD');
 
-  const query = useFetch<TransactionCalendarDto>({
+  return {
     url: API_ROUTES.TRANSACTION_CALENDAR(from, to, accountId),
     queryKey: queryKeys.transactionCalendar(from, to, accountId ?? ''),
+  };
+};
+
+export const useTransactionCalendar = (month: Dayjs, accountId?: string) => {
+  const query = useFetch<TransactionCalendarDto>({
+    ...getTransactionCalendarRequest(month, accountId),
     enabled: !!accountId,
   });
 

@@ -11,10 +11,8 @@ import EmptyCategoriesChart from '@/pages/Overview/TopSpendingCategories/EmptyCa
 import TopCategoriesChart from '@/pages/Overview/TopSpendingCategories/TopCategoriesChart';
 import TopCategoriesChartSkeleton from '@/pages/Overview/TopSpendingCategories/TopCategoriesChartSkeleton';
 import { getTopSpendingCategories } from '@/utils/entities/category';
-import { toMonthKey } from '@/utils/entities/categoryTrends';
+import { MONTHS_NEEDED_FOR_DELTA, toMonthKey } from '@/utils/entities/categoryTrends';
 import { buildCategoryTrendsUrl } from '@/utils/navigation/categoryTrendsUrl';
-
-const MONTHS_NEEDED_FOR_DELTA = 2;
 
 const TopSpendingCategories = () => {
   const { date, year, month } = useOverviewFilters();

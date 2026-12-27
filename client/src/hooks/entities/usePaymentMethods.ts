@@ -4,12 +4,16 @@ import { useFetch } from '@/hooks/common/useFetch';
 import { useAuth } from '@/providers/AuthProvider';
 import { PaymentMethodDto } from '@/types/PaymentMethod';
 
+export const PAYMENT_METHODS_REQUEST = {
+  url: API_ROUTES.PAYMENT_METHODS,
+  queryKey: queryKeys.paymentMethods(),
+};
+
 export const usePaymentMethods = () => {
   const { user } = useAuth();
 
   const query = useFetch<PaymentMethodDto[]>({
-    url: API_ROUTES.PAYMENT_METHODS,
-    queryKey: queryKeys.paymentMethods(),
+    ...PAYMENT_METHODS_REQUEST,
     enabled: !!user,
   });
 

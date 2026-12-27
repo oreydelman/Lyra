@@ -15,7 +15,7 @@ export const useYearBudgets = (year: number) => {
   };
 };
 
-export const useBudgets =(year: number, month: number, categoryId?: string) => {
+export const getBudgetsRequest = (year: number, month: number, categoryId?: string) => {
   const params = new URLSearchParams();
 
   if (year !== undefined) {
@@ -30,11 +30,15 @@ export const useBudgets =(year: number, month: number, categoryId?: string) => {
     params.append('categoryId', categoryId);
   }
 
-  const url = `${API_ROUTES.BUDGETS}?${params.toString()}`;
-
-  const query = useFetch<BudgetDto[]>({
-    url,
+  return {
+    url: `${API_ROUTES.BUDGETS}?${params.toString()}`,
     queryKey: queryKeys.budgets(year, month + 1, categoryId),
+  };
+};
+
+export const useBudgets = (year: number, month: number, categoryId?: string) => {
+  const query = useFetch<BudgetDto[]>({
+    ...getBudgetsRequest(year, month, categoryId),
     enabled: year !== undefined && month !== undefined,
   });
 

@@ -21,10 +21,14 @@ export interface ReviewItemPayload {
   applyToFuture: boolean;
 }
 
+export const REVIEW_COUNT_REQUEST = {
+  url: API_ROUTES.TRANSACTIONS_REVIEW_COUNT,
+  queryKey: queryKeys.transactionsReviewCount(),
+};
+
 export const useReviewCount = (enabled = true) =>
   useFetch<ReviewCountResponse>({
-    url: API_ROUTES.TRANSACTIONS_REVIEW_COUNT,
-    queryKey: queryKeys.transactionsReviewCount(),
+    ...REVIEW_COUNT_REQUEST,
     enabled,
   });
 

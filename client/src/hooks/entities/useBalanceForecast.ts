@@ -5,6 +5,11 @@ import { AccountDto } from '@/types/Account';
 import { BalanceForecastDto } from '@/types/BalanceForecast';
 
 // `month` is 1-based, matching the API.
+export const getBalanceForecastRequest = (year: number, month: number, account: AccountDto) => ({
+  url: API_ROUTES.ACCOUNT_FORECAST(account._id, year, month),
+  queryKey: queryKeys.balanceForecast(year, month, account),
+});
+
 export const useBalanceForecast = (
   year: number,
   month: number,
@@ -12,7 +17,8 @@ export const useBalanceForecast = (
   enabled: boolean
 ) =>
   useFetch<BalanceForecastDto>({
-    url: account ? API_ROUTES.ACCOUNT_FORECAST(account._id, year, month) : '',
-    queryKey: account ? queryKeys.balanceForecast(year, month, account) : ['transactionSummary'],
+    ...(account
+      ? getBalanceForecastRequest(year, month, account)
+      : { url: '', queryKey: ['transactionSummary'] }),
     enabled: enabled && !!account,
   });

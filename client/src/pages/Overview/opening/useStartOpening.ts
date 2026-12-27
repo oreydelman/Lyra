@@ -9,13 +9,13 @@ import { useAuth } from '@/providers/AuthProvider';
 export const useStartOpening = () => {
   const { user, isLoadingUser } = useAuth();
   const queryClient = useQueryClient();
-  const rowLimit = useRecentRowLimit();
+  const recentRowLimit = useRecentRowLimit();
   const isOpening = isLoadingUser && !!user;
-  const workspaceId = user?.activeWorkspaceId ?? '';
+  const hasCompletedOnboarding = !!user?.hasCompletedOnboarding;
 
   useEffect(() => {
     if (isOpening) {
-      startOpening(queryClient, workspaceId, rowLimit);
+      startOpening(queryClient, { hasCompletedOnboarding, recentRowLimit });
     }
-  }, [isOpening, queryClient, workspaceId, rowLimit]);
+  }, [isOpening, queryClient, hasCompletedOnboarding, recentRowLimit]);
 };

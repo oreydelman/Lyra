@@ -3,10 +3,7 @@ import dayjs, { Dayjs } from 'dayjs';
 
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES, ROUTES } from '@/constants/Routes';
-import {
-  TRANSACTIONS_COUNT_REQUEST,
-  TransactionsCountDto,
-} from '@/hooks/business/useHasAnyTransaction';
+import { TRANSACTIONS_COUNT_REQUEST } from '@/hooks/business/useHasAnyTransaction';
 import { markAsOpeningData } from '@/hooks/common/openingData';
 import { ApiResponse, fetchApi } from '@/hooks/common/useFetch';
 import { ACCOUNTS_REQUEST } from '@/hooks/entities/useAccounts';
@@ -21,9 +18,7 @@ import { REVIEW_COUNT_REQUEST } from '@/hooks/entities/useTransactionReview';
 import { getTransactionsPageRequest } from '@/hooks/entities/useTransactions';
 import { getTransactionSummaryRequest } from '@/hooks/entities/useTransactionSummary';
 import { getAccountTransactionsCountRequest } from '@/hooks/reconcile/useHasAccountTransactions';
-import { recallAccountId, rememberAccount } from '@/pages/Overview/opening/rememberedAccount';
 import { AccountDto } from '@/types/Account';
-import { BalanceForecastDto } from '@/types/BalanceForecast';
 import { isRunningStandalone } from '@/utils/device';
 import { sortPrimaryFirst } from '@/utils/entities/account';
 import { MONTHS_NEEDED_FOR_DELTA, toMonthKey } from '@/utils/entities/categoryTrends';
@@ -33,60 +28,51 @@ interface OpeningRequest {
   queryKey: unknown[];
 }
 
+interface OpeningOptions {
+  hasCompletedOnboarding: boolean;
+  recentRowLimit: number;
+}
+
 const USER_REQUEST: OpeningRequest = { url: API_ROUTES.AUTH.ME, queryKey: queryKeys.user() };
 
 /**
- * Sends everything the first screen needs at once, instead of the user first, then the accounts, and the
- * overview's own data only after that. The screens find the answers, or the requests still on their way,
- * under the keys their own hooks use.
+ * Loads the overview while the opening animation is on, instead of the user first, then the accounts,
+ * and the overview's own data only once the animation is gone. The screens find the answers, or the
+ * requests still on their way, under the keys their own hooks use.
  */
-export const startOpening = (queryClient: QueryClient, workspaceId: string, rowLimit: number) => {
+export const startOpening = (
+  queryClient: QueryClient,
+  { hasCompletedOnboarding, recentRowLimit }: OpeningOptions
+) => {
+  const month = dayjs();
+
   void load(queryClient, USER_REQUEST);
-
   const accountsLoaded = load(queryClient, ACCOUNTS_REQUEST);
-  const essentialsLoaded = Promise.all([
-    accountsLoaded,
-    load(queryClient, PAYMENT_METHODS_REQUEST),
-    load(queryClient, TRANSACTIONS_COUNT_REQUEST),
-  ]);
+  void load(queryClient, PAYMENT_METHODS_REQUEST);
+  void load(queryClient, TRANSACTIONS_COUNT_REQUEST);
 
-  if (!opensOnOverview()) {
+  // Someone still in first run doesn't see the overview, so nothing is loaded for it.
+  if (!hasCompletedOnboarding || !opensOnOverview()) {
     return;
   }
 
-  const month = dayjs();
-  const rememberedId = recallAccountId(workspaceId);
+  getMonthRequests(month).forEach(request => void load(queryClient, request));
 
-  if (rememberedId) {
-    loadOverview(queryClient, month, rememberedId, rowLimit);
-    void loadForecastEarly(queryClient, month, rememberedId, accountsLoaded);
-  }
+  void accountsLoaded.then(() => {
+    const account = findPrimaryAccount(queryClient);
 
-  // The first time on a device, or after the main account changed, the account is only known here.
-  void essentialsLoaded.then(() => {
-    const account = findOverviewAccount(queryClient);
-
-    if (!account) {
-      return;
-    }
-
-    rememberAccount({ workspaceId, accountId: account._id });
-
-    if (account._id !== rememberedId) {
-      loadOverview(queryClient, month, account._id, rowLimit);
-      void load(queryClient, getForecastRequest(month, account));
+    if (account) {
+      getAccountRequests(month, account, recentRowLimit).forEach(
+        request => void load(queryClient, request)
+      );
     }
   });
 };
 
-const load = (
-  queryClient: QueryClient,
-  { url, queryKey }: OpeningRequest,
-  queryFn: () => Promise<ApiResponse<unknown>> = () => fetchApi(url)
-) => {
+const load = (queryClient: QueryClient, { url, queryKey }: OpeningRequest) => {
   markAsOpeningData(queryKey);
 
-  return queryClient.prefetchQuery({ queryKey, queryFn });
+  return queryClient.prefetchQuery({ queryKey, queryFn: () => fetchApi(url) });
 };
 
 const opensOnOverview = () => {
@@ -95,64 +81,28 @@ const opensOnOverview = () => {
   return pathname === ROUTES.OVERVIEW_URL || (pathname === ROUTES.HOME_URL && isRunningStandalone());
 };
 
-const loadOverview = (
-  queryClient: QueryClient,
+const getMonthRequests = (month: Dayjs): OpeningRequest[] => [
+  getTransactionsPageRequest({ year: month.year(), month: month.month() }, 1),
+  CATEGORIES_REQUEST,
+  getBudgetsRequest(month.year(), month.month()),
+  REVIEW_COUNT_REQUEST,
+  getCategoryTrendsRequest(toMonthKey(month), MONTHS_NEEDED_FOR_DELTA),
+];
+
+const getAccountRequests = (
   month: Dayjs,
-  accountId: string,
-  rowLimit: number
-) => {
-  const year = month.year();
-  const monthIndex = month.month();
+  account: AccountDto,
+  recentRowLimit: number
+): OpeningRequest[] => [
+  getBalanceForecastRequest(month.year(), month.month() + 1, account),
+  getTransactionSummaryRequest(month.year(), month.month() + 1, account._id),
+  getTransactionCalendarRequest(month, account._id),
+  getRecentTransactionsRequest(account._id, recentRowLimit),
+  getAccountTransactionsCountRequest(account._id),
+];
 
-  [
-    getTransactionSummaryRequest(year, monthIndex + 1, accountId),
-    getTransactionCalendarRequest(month, accountId),
-    getTransactionsPageRequest({ year, month: monthIndex }, 1),
-    CATEGORIES_REQUEST,
-    getBudgetsRequest(year, monthIndex),
-    getRecentTransactionsRequest(accountId, rowLimit),
-    getAccountTransactionsCountRequest(accountId),
-    REVIEW_COUNT_REQUEST,
-    getCategoryTrendsRequest(toMonthKey(month), MONTHS_NEEDED_FOR_DELTA),
-  ].forEach(request => void load(queryClient, request));
-};
+const findPrimaryAccount = (queryClient: QueryClient): AccountDto | undefined => {
+  const accounts = queryClient.getQueryData<ApiResponse<AccountDto[]>>(ACCOUNTS_REQUEST.queryKey);
 
-const getForecastRequest = (month: Dayjs, account: AccountDto) =>
-  getBalanceForecastRequest(month.year(), month.month() + 1, account);
-
-// The forecast is stored under the account's balance, which only the accounts list tells. Its request
-// needs just the id, so it leaves now and its answer is stored once the list is here.
-const loadForecastEarly = async (
-  queryClient: QueryClient,
-  month: Dayjs,
-  accountId: string,
-  accountsLoaded: Promise<void>
-) => {
-  const url = API_ROUTES.ACCOUNT_FORECAST(accountId, month.year(), month.month() + 1);
-  const earlyAnswer = fetchApi<BalanceForecastDto>(url).catch(() => undefined);
-
-  await accountsLoaded;
-
-  const account = readAccounts(queryClient).find(({ _id }) => _id === accountId);
-
-  if (account) {
-    await load(
-      queryClient,
-      getForecastRequest(month, account),
-      async () => (await earlyAnswer) ?? fetchApi(url)
-    );
-  }
-};
-
-const readAccounts = (queryClient: QueryClient) =>
-  queryClient.getQueryData<ApiResponse<AccountDto[]>>(ACCOUNTS_REQUEST.queryKey)?.data ?? [];
-
-// Someone still in first run doesn't see the overview, so nothing is loaded for it.
-const findOverviewAccount = (queryClient: QueryClient) => {
-  const count = queryClient.getQueryData<ApiResponse<TransactionsCountDto>>(
-    TRANSACTIONS_COUNT_REQUEST.queryKey
-  )?.data;
-  const hasAnyTransaction = !!count && count.total + count.recurringTemplates > 0;
-
-  return hasAnyTransaction ? sortPrimaryFirst(readAccounts(queryClient))[0] : undefined;
+  return sortPrimaryFirst(accounts?.data ?? [])[0];
 };

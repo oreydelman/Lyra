@@ -3,8 +3,6 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 
 dayjs.extend(relativeTime);
 
-export const USER_AVATAR_SIZE = 28;
-
 export const getInitials = (name: string): string => {
   const parts = name.trim().split(/\s+/);
 
@@ -21,6 +19,12 @@ export const formatDate = (iso: string | undefined): string => {
   }
 
   return dayjs(iso).format('DD MMM YYYY');
+};
+
+export const formatShortDate = (iso: string): string => {
+  const date = dayjs(iso);
+
+  return date.format(date.isSame(dayjs(), 'year') ? 'D MMM' : 'D MMM YYYY');
 };
 
 export const formatRelative = (iso: string | undefined): string => {

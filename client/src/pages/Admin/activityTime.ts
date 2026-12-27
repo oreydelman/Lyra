@@ -10,7 +10,7 @@ dayjs.extend(timezone);
 const ISRAEL_TIME_ZONE = 'Asia/Jerusalem';
 const DATE_TIME_FORMAT = 'DD MMM · HH:mm';
 
-const toIsraelTime = (date: string | Date) => dayjs(date).tz(ISRAEL_TIME_ZONE);
+export const toIsraelTime = (date: string | Date) => dayjs(date).tz(ISRAEL_TIME_ZONE);
 
 export const formatTimeAgo = (isoDate: string, now: Date = new Date()): string => {
   if (dayjs(now).diff(isoDate, 'hour') < 24) {

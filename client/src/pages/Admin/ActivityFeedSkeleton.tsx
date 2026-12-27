@@ -10,13 +10,20 @@ import {
 
 import SkeletonText from '@/components/shared/ui/SkeletonText';
 
-import { ACTIVITY_AVATAR_SIZE, getActivityDividerStyle, getActivityRowStyle } from './styles';
+import {
+  ACTIVITY_AVATAR_SIZE,
+  getActivityDividerStyle,
+  getActivityListStyle,
+  getActivityRowStyle,
+} from './styles';
 
-const ROW_COUNT = 5;
+interface ActivityFeedSkeletonProps {
+  rowCount: number;
+}
 
-const ActivityFeedSkeleton = () => (
-  <List disablePadding>
-    {Array.from({ length: ROW_COUNT }, (_, index) => (
+const ActivityFeedSkeleton = ({ rowCount }: ActivityFeedSkeletonProps) => (
+  <List disablePadding sx={getActivityListStyle()} aria-busy>
+    {Array.from({ length: rowCount }, (_, index) => (
       <Box key={index}>
         <ListItem sx={getActivityRowStyle()}>
           <ListItemAvatar sx={{ minWidth: 44 }}>
@@ -33,7 +40,7 @@ const ActivityFeedSkeleton = () => (
           />
           <Skeleton variant="rounded" width={80} height={24} sx={{ borderRadius: '12px' }} />
         </ListItem>
-        {index < ROW_COUNT - 1 && (
+        {index < rowCount - 1 && (
           <Divider variant="inset" component="li" sx={getActivityDividerStyle()} />
         )}
       </Box>

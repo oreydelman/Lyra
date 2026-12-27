@@ -16,7 +16,7 @@ export interface ActivityGroupAnchor {
 }
 
 // Analytics events carry no user id, so name + avatar is the closest thing to an identity.
-const getUserKey = ({ userName, userAvatar }: RecentActivityDto) =>
+export const getUserKey = ({ userName, userAvatar }: RecentActivityDto) =>
   JSON.stringify([userName, userAvatar]);
 
 const toTime = (isoDate: string) => new Date(isoDate).getTime();

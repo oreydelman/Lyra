@@ -48,6 +48,8 @@ export const lyraThemeOptions: ThemeOptions = {
           overflow: 'clip',
           '&::after': {
             background: `linear-gradient(90deg, transparent, ${getSkeletonHighlight(theme)}, transparent)`,
+            // The RTL plugin mirrors the sweep, and it should run left to right in Hebrew too.
+            scale: theme.direction === 'rtl' ? '-1 1' : 'none',
           },
           '@media (prefers-reduced-motion: reduce)': {
             '&::after': { animation: 'none' },

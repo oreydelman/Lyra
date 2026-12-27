@@ -33,6 +33,20 @@ export const countByEvent = async (event: AnalyticsEventType, since?: Date): Pro
 export const existsForUser = async (event: AnalyticsEventType, userId: string): Promise<boolean> =>
   !!(await AnalyticsEvent.exists({ event, userId: new Types.ObjectId(userId) }));
 
+export const findUserIdsSince = async (since: Date): Promise<Types.ObjectId[]> =>
+  AnalyticsEvent.distinct('userId', { createdAt: { $gte: since }, userId: { $ne: null } });
+
+export interface LatestEventRow {
+  _id: Types.ObjectId;
+  latestAt: Date;
+}
+
+export const findLatestGroupedByUser = async (): Promise<LatestEventRow[]> =>
+  AnalyticsEvent.aggregate<LatestEventRow>([
+    { $match: { userId: { $ne: null } } },
+    { $group: { _id: '$userId', latestAt: { $max: '$createdAt' } } },
+  ]);
+
 export interface SubjectCountRow {
   subjectId: string | null;
   events: number;

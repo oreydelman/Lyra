@@ -52,8 +52,13 @@ export const countAll = async (): Promise<number> => User.countDocuments();
 export const countCreatedSince = async (since: Date): Promise<number> =>
   User.countDocuments({ createdAt: { $gte: since } });
 
-export const countActiveSince = async (since: Date): Promise<number> =>
-  User.countDocuments({ 'activity.lastActiveAt': { $gte: since } });
+export const countActiveSinceOrIn = async (
+  since: Date,
+  userIds: Types.ObjectId[]
+): Promise<number> =>
+  User.countDocuments({
+    $or: [{ 'activity.lastActiveAt': { $gte: since } }, { _id: { $in: userIds } }],
+  });
 
 export const countActivated = async (): Promise<number> =>
   User.countDocuments({ 'activity.activatedAt': { $exists: true, $ne: null } });

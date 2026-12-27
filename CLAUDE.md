@@ -55,7 +55,7 @@ openChipMenu, closeChipMenu, toggleSidebar, submitBudgetForm
 
 `@oreydelman/myui` is our component library (public repo, never commit secrets to it) (web MUI + React Native), extracted from Lyra.
 - Local repo: `C:\Users\orhar\Desktop\Projects\MyUI` · GitHub: `oreydelman/MyUI` (use the oreydelman account)
-- Install form: `"@oreydelman/myui": "github:oreydelman/MyUI#vX.Y.Z"`. Installed in `client/`; the version there is the source of truth.
+- Install form: `"@oreydelman/myui": "https://github.com/oreydelman/MyUI/releases/download/vX.Y.Z/myui.tgz"`, the ready-made file of a MyUI release, the same in every app. Never `github:oreydelman/MyUI#…`, which builds it from source. Installed in `client/`; the version there is the source of truth.
 - Imports: root `@oreydelman/myui`, or subpaths `/layout`, `/inputs`, `/ui`, `/dialogs`, `/hooks`. `/theme`, `/shell`, `/date`, `/motion` need extra peers.
 - **Before building any UI, read `MyUI/COMPONENTS.md`** ("what to use when").
 
@@ -67,7 +67,7 @@ Rules:
    - Update the story, tests, `COMPONENTS.md` and `CHANGELOG.md` (what and why).
    - Run `npm run check`.
    - Release per the MyUI README (bump version, tag `vX.Y.Z`, push).
-   - Bump the version Lyra installs. npm can keep the old git commit on a bump, so check `package-lock.json` shows the new version; if not, uninstall and reinstall.
+   - Bump the version in the URL Lyra installs, run `npm install`, and check `package-lock.json` shows the new version.
 4. **What belongs in MyUI.** Only what passes all four; if unsure, keep it in Lyra. Full rules: `MyUI/CLAUDE.md`, "What belongs in MyUI".
    - No app words: you can describe it without saying budget, bill or transaction.
    - Two apps need it. With one, it stays in that app.

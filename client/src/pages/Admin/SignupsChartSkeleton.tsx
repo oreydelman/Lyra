@@ -3,18 +3,38 @@ import { Column, Row } from '@oreydelman/myui/layout';
 
 import SkeletonText from '@/components/shared/ui/SkeletonText';
 
-import { SIGNUP_DAY_COUNT } from './signupDays';
-import { getSignupsRowStyle, SIGNUP_CHART_HEIGHT } from './styles';
+import SignupDayLayout from './SignupDayLayout';
+import SignupsChartLayout from './SignupsChartLayout';
+import { getSignupBarShape, getSignupDayStyle, getSignupDetailStyle } from './styles';
+import { useSignupWindowSize } from './useSignupWindowSize';
 
-const SignupsChartSkeleton = () => (
-  <Column spacing={1} sx={{ flex: 1, minWidth: 0 }}>
-    <Row alignItems="flex-end" sx={[getSignupsRowStyle(), { height: SIGNUP_CHART_HEIGHT, pb: 3 }]}>
-      {Array.from({ length: SIGNUP_DAY_COUNT }, (_, index) => (
-        <Skeleton key={index} variant="rounded" height={20} sx={{ flex: 1, borderRadius: '4px' }} />
+const DAY_NAME_WIDTH = 32;
+const DATE_WIDTH = 28;
+const BAR_SHARE = 0.4;
+
+const SignupsChartSkeleton = () => {
+  const dayCount = useSignupWindowSize();
+
+  return (
+    <SignupsChartLayout
+      range={<Skeleton width={112} />}
+      days={Array.from({ length: dayCount }, (_, index) => (
+        <Column key={index} sx={getSignupDayStyle()}>
+          <SignupDayLayout
+            bar={<Skeleton variant="rectangular" sx={getSignupBarShape(BAR_SHARE)} />}
+            name={<Skeleton width={DAY_NAME_WIDTH} />}
+            date={<Skeleton width={DATE_WIDTH} />}
+          />
+        </Column>
       ))}
-    </Row>
-    <SkeletonText variant="body2" width={160} />
-  </Column>
-);
+      detail={
+        <Row sx={getSignupDetailStyle()}>
+          <SkeletonText width={176} sx={{ fontSize: 15 }} />
+          <SkeletonText width={72} sx={{ fontSize: 15 }} />
+        </Row>
+      }
+    />
+  );
+};
 
 export default SignupsChartSkeleton;

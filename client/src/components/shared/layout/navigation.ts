@@ -6,7 +6,6 @@ import CategoryIcon from '@mui/icons-material/Category';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import EventRepeatIcon from '@mui/icons-material/EventRepeat';
-import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import SavingsIcon from '@mui/icons-material/Savings';
 import ShowChartIcon from '@mui/icons-material/ShowChart';
@@ -70,15 +69,16 @@ export const buildNavigation = ({
   const manageItems = buildManageItems(t);
   const adminItems = [...buildAdminItems(t), items.chat];
 
-  const adminSidebarSection: NavSection = {
-    id: 'admin',
-    title: t('admin'),
-    icon: AdminPanelSettingsIcon,
-    items: adminItems,
+  const manageSection: NavSection = {
+    id: 'manage',
+    title: t('manage'),
+    collapsible: true,
+    items: manageItems,
   };
-  const adminDrawerSection: NavSection = {
+  const adminSection: NavSection = {
     id: 'admin',
     title: t('admin'),
+    collapsible: true,
     items: adminItems,
   };
 
@@ -87,16 +87,16 @@ export const buildNavigation = ({
       { id: 'daily', items: [items.overview, items.transactions, items.fixedExpenses] },
       { id: 'plan', title: t('plan'), items: [items.budgets, items.goals] },
       { id: 'growth', title: t('growth'), items: [items.investments, items.calculators] },
-      { id: 'manage', title: t('manage'), icon: ManageAccountsIcon, items: manageItems },
-      ...(isAdminUser ? [adminSidebarSection] : []),
+      manageSection,
+      ...(isAdminUser ? [adminSection] : []),
     ],
     drawer: [
       {
         id: 'main',
         items: [items.importFile, items.fixedExpenses, items.investments, items.calculators],
       },
-      { id: 'manage', title: t('manage'), items: manageItems },
-      ...(isAdminUser ? [adminDrawerSection] : []),
+      manageSection,
+      ...(isAdminUser ? [adminSection] : []),
     ],
     bottom: [items.overview, items.transactions, items.budgets, items.goals],
   };

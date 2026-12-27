@@ -1,5 +1,5 @@
 import { Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
 interface UserTotalProps {
@@ -8,20 +8,12 @@ interface UserTotalProps {
 }
 
 const UserTotal = ({ value, label }: UserTotalProps) => (
-  <Column
-    sx={{
-      px: 1.75,
-      '&:first-of-type': { paddingInlineStart: 0 },
-      '&:last-of-type': { paddingInlineEnd: 0 },
-    }}
-  >
-    <Typography component="div" sx={{ fontSize: '1.5rem', fontWeight: 700, lineHeight: 1.15 }}>
+  <Row alignItems="baseline" sx={{ gap: 0.75, whiteSpace: 'nowrap' }}>
+    <Typography component="div" sx={{ fontSize: 26, fontWeight: 700, lineHeight: 1.2 }}>
       {value}
     </Typography>
-    <Typography sx={{ fontSize: 13, color: 'text.secondary', whiteSpace: 'nowrap' }}>
-      {label}
-    </Typography>
-  </Column>
+    <Typography sx={{ fontSize: 14, color: 'text.secondary' }}>{label}</Typography>
+  </Row>
 );
 
 export default UserTotal;

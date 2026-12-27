@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { addSignups } from '@/pages/Admin/addSignups';
-import { buildSignupDays, SIGNUP_DAY_COUNT } from '@/pages/Admin/signupDays';
+import {
+  buildSignupDays,
+  countSignups,
+  DAYS_IN_MONTH,
+  DAYS_IN_WEEK,
+  getSignupWindow,
+} from '@/pages/Admin/signupDays';
 import { countUserGroups, getUserGroup } from '@/pages/Admin/userGroups';
 import { AdminUserDto, RecentActivityDto } from '@/types/Admin';
 
@@ -30,12 +36,46 @@ const buildEvent = (overrides: Partial<RecentActivityDto>): RecentActivityDto =>
 });
 
 describe('sign-ups per day', () => {
-  it('ends with today and covers every day once', () => {
+  it('covers every day once, from the first sign-up until today', () => {
+    // The range crosses the change to winter time on October 25.
+    const days = buildSignupDays([{ name: 'Dana', createdAt: '2026-10-20T10:00:00Z' }], NOW);
+
+    expect(days[0]).toEqual({ key: '2026-10-20', names: ['Dana'] });
+    expect(days.at(-1)?.key).toBe('2026-12-23');
+    expect(days).toHaveLength(65);
+    expect(new Set(days.map(day => day.key)).size).toBe(65);
+  });
+
+  it('covers a full month when nobody joined yet', () => {
+    expect(buildSignupDays([], NOW)).toHaveLength(DAYS_IN_MONTH);
+  });
+
+  it('counts the week by the same seven days the chart shows', () => {
+    const days = buildSignupDays(
+      [
+        { name: 'In', createdAt: '2026-12-17T01:00:00Z' },
+        { name: 'Out', createdAt: '2026-12-16T21:00:00Z' },
+      ],
+      NOW
+    );
+    const { days: shownDays } = getSignupWindow(days, DAYS_IN_WEEK, 0);
+
+    expect(countSignups(days, DAYS_IN_WEEK)).toBe(1);
+    expect(countSignups(shownDays, DAYS_IN_WEEK)).toBe(1);
+    expect(countSignups(days, DAYS_IN_MONTH)).toBe(2);
+  });
+
+  it('moves back window by window and keeps the oldest one full', () => {
     const days = buildSignupDays([], NOW);
 
-    expect(days).toHaveLength(SIGNUP_DAY_COUNT);
-    expect(days.at(-1)?.key).toBe('2026-12-23');
-    expect(new Set(days.map(day => day.key)).size).toBe(SIGNUP_DAY_COUNT);
+    expect(getSignupWindow(days, 14, 0).days.at(-1)?.key).toBe('2026-12-23');
+    expect(getSignupWindow(days, 14, 14).days.at(-1)?.key).toBe('2026-12-09');
+
+    const oldest = getSignupWindow(days, 14, 28);
+
+    expect(oldest.days).toHaveLength(14);
+    expect(oldest.days[0].key).toBe(days[0].key);
+    expect(oldest.hasOlder).toBe(false);
   });
 
   it('counts a late-evening UTC sign-up on the next day in Israel', () => {

@@ -10,6 +10,7 @@ import {
   GOAL_BAR_SIZE,
   GOAL_IMPORTANCE_CHIP_STYLE,
 } from '@/pages/Goals/components/GoalsList/styles';
+import { getGoalColor } from '@/pages/Goals/utils/goalColor';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import {
   monthsBetweenUtc,
@@ -17,12 +18,11 @@ import {
   startOfTodayUtc,
 } from '@/pages/Goals/utils/goalPreview';
 import type { GoalListItemDto } from '@/types/Goal';
+import { morphIntoPage } from '@/utils/morphIntoPage';
 
 interface GoalCardProps {
   goal: GoalListItemDto;
 }
-
-const FALLBACK_COLOR = '#9ca3af';
 
 const computeProgressPercent = (current: number, target: number): number => {
   if (target <= 0) {
@@ -66,13 +66,15 @@ const GoalCard = ({ goal }: GoalCardProps) => {
     monthsRemaining,
     goal.expectedAnnualReturn
   );
-  const goalColor = goal.color ?? goal.category?.color ?? FALLBACK_COLOR;
+  const goalColor = getGoalColor(goal);
   const statusText = resolveStatusText(goal, monthsRemaining, required, t);
 
-  const goToDetail = () => navigate(`/goals/${goal._id}`);
+  const goToDetail = () =>
+    morphIntoPage({ id: goal._id, changePage: () => navigate(`/goals/${goal._id}`) });
 
   return (
     <GoalCardLayout
+      goalId={goal._id}
       hoverColor={goalColor}
       onClick={goToDetail}
       icon={<CategoryIconFrame icon={goal.icon ?? undefined} color={goalColor} />}

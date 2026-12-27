@@ -39,7 +39,7 @@ const TransactionsCardsView = () => {
 
   const isSmallScreen = useIsSmallScreen();
   const {
-    transactions,
+    transactions: loadedTransactions,
     pagination,
     isLoading,
     error,
@@ -51,6 +51,10 @@ const TransactionsCardsView = () => {
   const loadMoreRef = useInViewTrigger(
     () => fetchNextPage?.(),
     isSmallScreen && !!hasNextPage && !isFetchingNextPage
+  );
+  const transactions = useMemo(
+    () => loadedTransactions.filter(transaction => !transaction.isPendingDelete),
+    [loadedTransactions]
   );
   const dayGroups = useTransactionDayGroups(transactions);
   const columns = useTransactionListColumns();

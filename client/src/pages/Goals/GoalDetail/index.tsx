@@ -16,10 +16,10 @@ import GoalDetailSkeleton from '@/pages/Goals/GoalDetail/GoalDetailSkeleton';
 import GoalNumbersStrip from '@/pages/Goals/GoalDetail/GoalNumbersStrip';
 import NarrativeHeadline from '@/pages/Goals/GoalDetail/NarrativeHeadline';
 import ProjectionChart from '@/pages/Goals/GoalDetail/ProjectionChart';
+import { getGoalColor } from '@/pages/Goals/utils/goalColor';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import { useSnackbar } from '@/providers/SnackbarProvider';
-
-const FALLBACK_COLOR = '#9ca3af';
+import { getMorphProps } from '@/utils/morphIntoPage';
 
 const GoalDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -35,7 +35,7 @@ const GoalDetail = () => {
   if (isLoadingGoal || isLoadingProjection) {
     return (
       <PageLayout>
-        <GoalDetailSkeleton />
+        <GoalDetailSkeleton goal={goal} />
       </PageLayout>
     );
   }
@@ -48,7 +48,7 @@ const GoalDetail = () => {
     );
   }
 
-  const goalColor = goal.color ?? goal.category?.color ?? FALLBACK_COLOR;
+  const goalColor = getGoalColor(goal);
   const categoryName = goal.category?.name ?? goal.name;
 
   const markAchieved = async () => {
@@ -63,8 +63,9 @@ const GoalDetail = () => {
 
   return (
     <PageLayout>
-      <Column spacing={2}>
+      <Column spacing={2} {...getMorphProps(goal._id)}>
         <GoalDetailHeader
+          goalId={goal._id}
           icon={<CategoryIconFrame icon={goal.icon ?? undefined} color={goalColor} />}
           name={goal.name}
           menu={<GoalDetailMenu onEdit={openEdit} onDelete={openDelete} />}

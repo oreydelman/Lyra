@@ -2,6 +2,7 @@ import { AppLayout, BrandLogo } from '@oreydelman/myui/shell';
 
 import lyraIcon from '@/assets/lyraIcon.webp';
 import { PRIMARY_ACTION_TOUR_ID } from '@/components/features/tour/tourTargets';
+import BackgroundSaveProvider from '@/components/features/transactions/BackgroundSaveProvider';
 import NavBarControls from '@/components/shared/layout/NavBar/NavBarControls';
 import SidebarFooter from '@/components/shared/layout/sidebar/SidebarFooter';
 import WorkspaceSwitcher from '@/components/shared/layout/sidebar/WorkspaceSwitcher';
@@ -27,14 +28,16 @@ const AuthenticatedLayout = () => {
 
   return (
     <BillApprovalProvider>
-      {/* The theme toggle stays Lyra's until the theme itself comes from MyUI. */}
-      <AppLayout
-        navigation={navigation}
-        sidebar={sidebar}
-        navBarEnd={<NavBarControls />}
-        showThemeToggle={false}
-        createButtonProps={createButtonProps}
-      />
+      <BackgroundSaveProvider>
+        {/* The theme toggle stays Lyra's until the theme itself comes from MyUI. */}
+        <AppLayout
+          navigation={navigation}
+          sidebar={sidebar}
+          navBarEnd={<NavBarControls />}
+          showThemeToggle={false}
+          createButtonProps={createButtonProps}
+        />
+      </BackgroundSaveProvider>
     </BillApprovalProvider>
   );
 };

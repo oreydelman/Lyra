@@ -1,5 +1,5 @@
 import { Typography, TypographyProps } from '@mui/material';
-import CountUp from 'react-countup';
+import { RollingNumber } from '@oreydelman/myui/ui';
 
 import { useAuth } from '@/providers/AuthProvider';
 import { formatCurrency } from '@/utils/currency';
@@ -28,8 +28,7 @@ const CurrencyText = ({
   const formattedCurrency = formatCurrency(value, resolvedCurrency, locale);
 
   const color = value >= 0 ? 'success.main' : 'error.main';
-  const suffix = formattedCurrency.replace(/[\d,.\s\-\u200f\u200e\u202a-\u202e]/g, '').trim();
-  const decimalPlaces = Number.isInteger(value) ? 0 : 2;
+  const text = `${hasSign && value > 0 ? '+' : ''}${formattedCurrency}`;
 
   return (
     <Typography
@@ -38,12 +37,7 @@ const CurrencyText = ({
       {...typographyProps}
       color={hasColor ? color : typographyProps.color}
     >
-      {hasSign && value > 0 && '+'}
-      {isAnimated ? (
-        <CountUp end={value} duration={1.5} decimals={decimalPlaces} suffix={suffix} />
-      ) : (
-        formattedCurrency
-      )}
+      {isAnimated ? <RollingNumber text={text} /> : text}
     </Typography>
   );
 };

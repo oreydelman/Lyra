@@ -26,6 +26,7 @@ const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
         cancel: t('common:buttons.cancel'),
         delete: t('common:buttons.delete'),
         close: t('common:buttons.close'),
+        swipeToDelete: t('common:buttons.delete'),
         required: field => t('common:validation.required', { field }),
         minValue: (field, value) => t('common:validation.min', { field, value }),
         maxValue: (field, value) => t('common:validation.max', { field, value }),

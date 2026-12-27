@@ -16,6 +16,7 @@ import { AttachmentsController } from '@/pages/Transactions/components/Attachmen
 import { useUploadPendingFiles } from '@/pages/Transactions/components/Attachments/useUploadPendingFiles';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { RecurringTemplateCreationResult, TransactionMutationResult } from '@/types/Transaction';
+import { markJustAdded } from '@/utils/entities/justAddedTransactions';
 import { mapToCreatePayload, mapToRecurringTemplatePayload } from '@/utils/entities/transaction';
 
 export const useCreateTransaction = (attachments: AttachmentsController) => {
@@ -39,6 +40,7 @@ export const useCreateTransaction = (attachments: AttachmentsController) => {
     ],
     options: {
       onSuccess: response => {
+        markJustAdded(response.data.transaction._id);
         queryClient.setQueryData(queryKeys.accounts(), {
           success: true,
           data: response.data.accounts,

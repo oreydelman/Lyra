@@ -10,6 +10,13 @@ export const getBalanceForecastRequest = (year: number, month: number, account: 
   queryKey: queryKeys.balanceForecast(year, month, account),
 });
 
+const isForecastOf = (
+  queryKey: readonly unknown[] | undefined,
+  year: number,
+  month: number,
+  accountId: string
+) => queryKey?.[2] === year && queryKey[3] === month && queryKey[4] === accountId;
+
 export const useBalanceForecast = (
   year: number,
   month: number,
@@ -21,4 +28,8 @@ export const useBalanceForecast = (
       ? getBalanceForecastRequest(year, month, account)
       : { url: '', queryKey: ['transactionSummary'] }),
     enabled: enabled && !!account,
+    placeholderData: (previous, previousQuery) =>
+      account && isForecastOf(previousQuery?.queryKey, year, month, account._id)
+        ? previous
+        : undefined,
   });

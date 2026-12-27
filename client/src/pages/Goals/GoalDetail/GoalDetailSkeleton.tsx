@@ -3,6 +3,7 @@ import { Box, Divider, IconButton, Skeleton } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
 import CategoryIconFrameSkeleton from '@/components/features/categories/CategoryIconFrameSkeleton';
 import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 import SkeletonText from '@/components/shared/ui/SkeletonText';
@@ -10,17 +11,30 @@ import GoalDetailHeader from '@/pages/Goals/GoalDetail/GoalDetailHeader';
 import GoalNumbersStrip from '@/pages/Goals/GoalDetail/GoalNumbersStrip';
 import GoalSectionCard from '@/pages/Goals/GoalDetail/GoalSectionCard';
 import { CONTRIBUTION_ROW, PROJECTION_CHART_HEIGHT } from '@/pages/Goals/GoalDetail/styles';
+import { getGoalColor } from '@/pages/Goals/utils/goalColor';
+import type { GoalDto } from '@/types/Goal';
+import { getMorphProps } from '@/utils/morphIntoPage';
 
 const MONTH_ROWS = 3;
 
-const GoalDetailSkeleton = () => {
+interface GoalDetailSkeletonProps {
+  goal?: GoalDto;
+}
+
+const GoalDetailSkeleton = ({ goal }: GoalDetailSkeletonProps) => {
   const { t } = useTranslation('goals');
 
   return (
-    <Column spacing={2} inert>
+    <Column spacing={2} inert {...(goal && getMorphProps(goal._id))}>
       <GoalDetailHeader
-        icon={<CategoryIconFrameSkeleton />}
-        name={<Skeleton width={144} />}
+        icon={
+          goal ? (
+            <CategoryIconFrame icon={goal.icon ?? undefined} color={getGoalColor(goal)} />
+          ) : (
+            <CategoryIconFrameSkeleton />
+          )
+        }
+        name={goal?.name ?? <Skeleton width={144} />}
         menu={
           <IconButton disabled>
             <MoreVertIcon />

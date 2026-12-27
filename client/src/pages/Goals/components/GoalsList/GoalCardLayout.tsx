@@ -3,8 +3,10 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
 import { getEllipsisStyle } from '@/pages/Goals/components/GoalsList/styles';
+import { getMorphPartProps, getMorphProps } from '@/utils/morphIntoPage';
 
 interface GoalCardLayoutProps {
+  goalId?: string;
   icon: ReactNode;
   name: ReactNode;
   importance: ReactNode;
@@ -19,6 +21,7 @@ interface GoalCardLayoutProps {
 }
 
 const GoalCardLayout = ({
+  goalId,
   icon,
   name,
   importance,
@@ -32,6 +35,7 @@ const GoalCardLayout = ({
   onClick,
 }: GoalCardLayoutProps) => (
   <Card
+    {...(goalId && getMorphProps(goalId))}
     sx={{
       borderRadius: 2,
       border: '1px solid',
@@ -43,13 +47,14 @@ const GoalCardLayout = ({
       <CardContent sx={{ p: { xs: 2, sm: 2.5 } }}>
         <Column spacing={1.5}>
           <Row spacing={1.5} alignItems="center">
-            {icon}
+            <Row {...getMorphPartProps('icon')}>{icon}</Row>
             <Column flex={1} spacing={0.25} sx={{ minWidth: 0 }}>
               <Row alignItems="center" spacing={1} sx={{ minWidth: 0 }}>
                 <Typography
                   variant="subtitle1"
                   component="div"
                   fontWeight={600}
+                  {...getMorphPartProps('name')}
                   sx={getEllipsisStyle()}
                 >
                   {name}

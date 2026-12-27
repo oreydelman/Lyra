@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryOptions } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { useEffect } from 'react';
 
@@ -27,6 +27,7 @@ interface UseFetchProps<TData, TError = AxiosError> {
   enabled?: boolean;
   refetchInterval?: number | false;
   staleTime?: number;
+  placeholderData?: UseQueryOptions<ApiResponse<TData>, TError>['placeholderData'];
 }
 
 export const fetchApi = async <TData>(url: string) => {
@@ -47,6 +48,7 @@ export const useFetch = <TData, TError = AxiosError>({
   enabled = true,
   refetchInterval,
   staleTime,
+  placeholderData,
 }: UseFetchProps<TData, TError>) => {
   const query = useQuery<ApiResponse<TData>, TError>({
     queryKey,
@@ -54,6 +56,7 @@ export const useFetch = <TData, TError = AxiosError>({
     enabled,
     refetchInterval,
     staleTime: staleTime ?? openingStaleTime,
+    placeholderData,
   });
 
   const pagination = query.data?.pagination;

@@ -1,6 +1,6 @@
 import { Column } from '@oreydelman/myui/layout';
 import { usePrimaryAction } from '@oreydelman/myui/shell';
-import { ActionFab } from '@oreydelman/myui/ui';
+import { ActionFab, SlideOnChange } from '@oreydelman/myui/ui';
 import { useCallback, useState } from 'react';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
@@ -17,12 +17,16 @@ import RecentTransactions from '@/pages/Overview/RecentTransactions';
 import RecurringSetupBanner from '@/pages/Overview/RecurringSetupBanner';
 import ReviewTransactionsBanner from '@/pages/Overview/ReviewTransactionsBanner';
 import TopSpendingCategories from '@/pages/Overview/TopSpendingCategories';
+import { usePrefetchAdjacentOverviews } from '@/pages/Overview/usePrefetchAdjacentOverviews';
+import { getMonthPosition } from '@/utils/date';
 
 const OverviewDashboard = ({ isLoading }: { isLoading: boolean }) => {
   const [isCreateDialogOpen, openCreateDialog, closeCreateDialog] = useOpen();
   const [initialAccountId, setInitialAccountId] = useState<string | undefined>();
-  const { account } = useOverviewFilters();
+  const { account, date } = useOverviewFilters();
   const isSmallScreen = useIsSmallScreen();
+
+  usePrefetchAdjacentOverviews(!isLoading);
 
   const openCreateTransaction = useCallback(() => {
     setInitialAccountId(account?._id);
@@ -42,13 +46,15 @@ const OverviewDashboard = ({ isLoading }: { isLoading: boolean }) => {
           <>
             <ReviewTransactionsBanner />
             <RecurringSetupBanner />
-            <OverviewCardsLayout
-              balance={<MonthlyFinancialOverview />}
-              calendar={<MoneyCalendar />}
-              budgets={<BudgetsOverview />}
-              topCategories={<TopSpendingCategories />}
-              recentTransactions={<RecentTransactions onAddTransaction={openCreateTransaction} />}
-            />
+            <SlideOnChange position={getMonthPosition(date)} sx={{ flex: 1, minHeight: 0, gap: 4 }}>
+              <OverviewCardsLayout
+                balance={<MonthlyFinancialOverview />}
+                calendar={<MoneyCalendar />}
+                budgets={<BudgetsOverview />}
+                topCategories={<TopSpendingCategories />}
+                recentTransactions={<RecentTransactions onAddTransaction={openCreateTransaction} />}
+              />
+            </SlideOnChange>
           </>
         )}
       </Column>

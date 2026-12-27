@@ -41,6 +41,10 @@ const getCardBackground = (theme: Theme, needsReview: boolean, isToday: boolean)
   return isToday ? TODAY_BACKGROUND : theme.palette.background.paper;
 };
 
+// Opaque, unlike MyUI's row tint: the red delete layer sits under the row.
+const getPressedBackground = ({ palette }: Theme) =>
+  `color-mix(in srgb, ${palette.primary.main} 16%, ${palette.background.paper})`;
+
 export const getCardStyle =
   (needsReview: boolean, isToday: boolean, isPendingDelete: boolean): SxProps<Theme> =>
   theme => ({
@@ -57,6 +61,10 @@ export const getCardStyle =
     borderBottom: `1px solid ${theme.palette.divider}`,
     borderLeft: needsReview ? `3px solid ${theme.palette.primary.main}` : 0,
     backgroundColor: getCardBackground(theme, needsReview, isToday),
+    transition: 'background-color 200ms ease-in-out',
+    '&:active:not(:has(button:active))': isPendingDelete
+      ? {}
+      : { backgroundColor: getPressedBackground(theme), transitionDuration: '90ms' },
     '.swipeable-wrapper:last-of-type &': { borderBottom: 0 },
     '& > :not(.undo-label)': { opacity: isPendingDelete ? 0.45 : 1 },
   });

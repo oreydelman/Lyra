@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CreateCategoryDTO, CreateCategorySchema, PRESET_COLORS } from '@lyra/shared';
 import RemoveIcon from '@mui/icons-material/Remove';
-import { Box, Button, Drawer, IconButton, Typography, useTheme } from '@mui/material';
+import { Button, IconButton, Typography } from '@mui/material';
+import { AppDialog } from '@oreydelman/myui/dialogs';
 import { TextInput } from '@oreydelman/myui/inputs';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
@@ -53,7 +54,6 @@ const CreateCategoryBottomSheet = ({
   onCreated,
 }: CreateCategoryBottomSheetProps) => {
   const { t } = useTranslation('categories');
-  const theme = useTheme();
   const [showFullColors, setShowFullColors] = useState(false);
   const [showFullIcons, setShowFullIcons] = useState(false);
 
@@ -122,34 +122,7 @@ const CreateCategoryBottomSheet = ({
   };
 
   return (
-    <Drawer
-      anchor="bottom"
-      open={open}
-      onClose={dismissSheet}
-      slotProps={{
-        paper: {
-          sx: {
-            borderTopLeftRadius: 20,
-            borderTopRightRadius: 20,
-            pb: 3,
-            px: 2.5,
-          },
-        },
-      }}
-      sx={{ zIndex: theme.zIndex.modal + 1 }}
-    >
-      <Box
-        sx={{
-          width: 36,
-          height: 4,
-          bgcolor: 'divider',
-          borderRadius: 2,
-          mx: 'auto',
-          mt: 1.5,
-          mb: 2,
-        }}
-      />
-
+    <AppDialog isOpen={open} closeDialog={dismissSheet} title={t('actions.create')}>
       <FormProvider {...methods}>
         <form onSubmit={methods.handleSubmit(submitCategory)} noValidate>
           <Column spacing={2.5}>
@@ -218,7 +191,7 @@ const CreateCategoryBottomSheet = ({
           </Column>
         </form>
       </FormProvider>
-    </Drawer>
+    </AppDialog>
   );
 };
 

@@ -26,7 +26,7 @@
     "@mui/styled-engine": "^7.2.0",
     "@mui/x-charts": "^8.11.2",
     "@mui/x-date-pickers": "^8.11.2",
-    "@oreydelman/myui": "github:oreydelman/MyUI#1e81122143093142e4b6c3f6692f369ca76b900d",
+    "@oreydelman/myui": "github:oreydelman/MyUI#a5d2031e1d18e0e1197b3aab731dbd3633129218",
     "@react-oauth/google": "^0.12.2",
     "@sparticuz/chromium": "147.0.0",
     "@tanstack/react-query": "^5.89.0",

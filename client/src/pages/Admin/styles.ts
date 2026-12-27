@@ -83,44 +83,90 @@ export const getShowMoreButtonStyle = (): SxProps<Theme> => ({
   ml: offsetFromRowStart(AVATAR_COLUMN_WIDTH - SMALL_TEXT_BUTTON_PADDING_X),
 });
 
-export const SIGNUP_CHART_HEIGHT = 104;
-const MAX_BAR_HEIGHT = 56;
-const EMPTY_BAR_HEIGHT = 3;
+const MAX_BAR_HEIGHT = 84;
+const COUNT_HEIGHT = 28;
 
 export const getOverviewCardStyle = (): SxProps<Theme> => ({
   display: 'flex',
   flexDirection: { xs: 'column', lg: 'row' },
   alignItems: { lg: 'center' },
-  gap: { xs: 2.5, lg: 5 },
-  p: { xs: 2, sm: 2.5 },
+  gap: { xs: 2.75, lg: '5%' },
+  p: { xs: 2.5, lg: 3.5 },
 });
 
-export const getSignupsRowStyle = () => ({ gap: { xs: '3px', sm: 1 } });
+export const getUserTotalsStyle = (): SxProps<Theme> => ({
+  flex: { lg: '0 0 32%' },
+  maxWidth: { lg: 330 },
+  gap: { xs: 1.75, lg: 2.5 },
+});
 
-export const getSignupDayStyle = (isSelected: boolean, isToday: boolean): SxProps<Theme> => ({
-  // Phone columns are narrower than the word "Today".
-  flex: { xs: isToday ? 1.8 : 1, sm: 1 },
-  minWidth: 0,
-  height: SIGNUP_CHART_HEIGHT,
+export const getUserTotalsRowStyle = (): SxProps<Theme> => ({
+  justifyContent: 'space-between',
+  gap: 1,
+  py: 1.25,
+  borderBlock: '1px solid',
+  borderColor: 'divider',
+});
+
+// The arrow itself, not the empty area around it, lines up with the edge of the chart.
+export const getSignupsArrowStyle = (): SxProps<Theme> => ({ mx: -1, color: 'text.primary' });
+
+export const getSignupDayStyle = (): SxProps<Theme> => ({
+  display: 'flex',
   flexDirection: 'column',
-  justifyContent: 'flex-end',
+  alignItems: 'stretch',
+  flex: 1,
+  minWidth: 0,
+  containerType: 'inline-size',
   borderRadius: 2,
-  px: '2px',
-  transition: 'background-color 0.2s',
-  bgcolor: isSelected ? theme => alpha(theme.palette.primary.main, 0.14) : 'transparent',
-  '&:hover, &.Mui-focusVisible': {
-    bgcolor: isSelected ? theme => alpha(theme.palette.primary.main, 0.2) : 'action.hover',
-  },
+  '&:hover .signup-day-label:not([data-selected])': { bgcolor: 'action.hover' },
+  '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
 });
 
-export const getSignupBarStyle = (count: number, maxCount: number): SxProps<Theme> => ({
-  width: '100%',
-  maxWidth: { xs: 18, sm: 28 },
-  height: count > 0 ? (count / maxCount) * MAX_BAR_HEIGHT : EMPTY_BAR_HEIGHT,
-  borderRadius: '4px',
-  bgcolor: count > 0 ? 'primary.main' : 'action.disabled',
+export const getSignupBarAreaStyle = (): SxProps<Theme> => ({
+  height: MAX_BAR_HEIGHT + COUNT_HEIGHT,
+  alignItems: 'center',
+  justifyContent: 'flex-end',
+  borderBottom: '1px solid',
+  borderColor: theme => alpha(theme.palette.text.secondary, 0.3),
+});
+
+// `share` is the part of the chart's height that the bar fills, from 0 to 1.
+export const getSignupBarShape = (share: number) => ({
+  width: '52%',
+  maxWidth: 32,
+  height: share * MAX_BAR_HEIGHT,
+  borderRadius: '4px 4px 0 0',
+});
+
+export const getSignupBarStyle = (share: number): SxProps<Theme> => ({
+  ...getSignupBarShape(share),
+  bgcolor: 'primary.main',
   transition: 'height 0.25s ease',
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+});
+
+export const getSignupDayLabelStyle = (isSelected: boolean): SxProps<Theme> => ({
+  alignItems: 'center',
+  alignSelf: 'center',
+  width: '100%',
+  maxWidth: 56,
+  mt: 1,
+  py: 0.5,
+  borderRadius: 2,
+  fontSize: 13,
+  // Below this the names of neighboring days would touch.
+  '@container (max-width: 40px)': { fontSize: 11 },
+  transition: 'background-color 0.2s, color 0.2s',
+  bgcolor: isSelected ? 'primary.main' : 'transparent',
+  color: isSelected ? 'primary.contrastText' : 'text.primary',
+});
+
+export const getSignupDetailStyle = (): SxProps<Theme> => ({
+  flexDirection: { xs: 'column', md: 'row' },
+  flexWrap: { md: 'wrap' },
+  columnGap: 1.25,
+  mt: 1.5,
 });
 
 const USER_GROUP_COLOR: Record<UserGroupKey, string> = {

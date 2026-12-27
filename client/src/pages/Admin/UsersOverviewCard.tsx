@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AnalyticsOverviewDto } from '@/types/Admin';
 
-import { buildSignupDays } from './signupDays';
+import { buildSignupDays, countSignups, DAYS_IN_MONTH, DAYS_IN_WEEK } from './signupDays';
 import SignupsChart from './SignupsChart';
 import { getOverviewCardStyle } from './styles';
 import { useAdminUsers } from './useAdminUsers';
@@ -29,16 +29,18 @@ const UsersOverviewCard = ({ overview }: UsersOverviewCardProps) => {
     return <UsersOverviewSkeleton />;
   }
 
-  // The server counts "today" on its own clock; the chart uses Israel's day, and both must agree.
-  const newToday = signupDays?.at(-1)?.names.length ?? overview.newUsersToday;
+  // The server counts back from this minute on its own clock; the chart uses Israel's days, and the
+  // numbers beside it must agree with its bars.
+  const countNewUsers = (dayCount: number, serverCount: number) =>
+    signupDays ? countSignups(signupDays, dayCount) : serverCount;
 
   return (
     <Card sx={getOverviewCardStyle()}>
       <UserTotals
         total={overview.totalUsers}
-        today={newToday}
-        thisWeek={overview.newUsersThisWeek}
-        thisMonth={overview.newUsersThisMonth}
+        today={countNewUsers(1, overview.newUsersToday)}
+        thisWeek={countNewUsers(DAYS_IN_WEEK, overview.newUsersThisWeek)}
+        thisMonth={countNewUsers(DAYS_IN_MONTH, overview.newUsersThisMonth)}
       />
       {signupDays ? (
         <SignupsChart days={signupDays} />

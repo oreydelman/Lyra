@@ -45,21 +45,23 @@ Post only what is in Or's message. Never comment, reply, or message anyone.
 
 **One pain, one thing Lyra does, one number.** Never a tour of features.
 
-### Length: 20 to 25 seconds
+### Length: what the script needs
 
-Never under 18 for a new script. A rushed video reads cheap. The time goes to holds, not to more content: still one question, one mechanism, one number.
+There is no fixed length. The daily Reels are usually short, because people don't watch for long. Around 10 seconds is often enough. Go longer only when the story needs it, like a question with a wrong answer first ("You asked", 23 seconds).
 
-Write the script for this length, about 35 to 50 spoken words. Don't stretch a short script with silence. A script that was approved and recorded before December 28, 2026 keeps its length: give it holds and the closing, about 13 to 15 seconds in all.
+- The hook decides whether anyone sees the rest, so it gets the most work.
+- The voice sets the length. Don't stretch a short script with silence or a long ending.
+- Short doesn't mean rushed. If it feels crowded, take a move out. Don't make it faster.
 
 | Part | What happens |
 | --- | --- |
-| 1. Hook, first 2 s | A real question or a tense number, already on screen in the very first frame. Not a statement. No logo first, no fade from black. Scripts approved before this rule stay as they are |
+| 1. Hook, the first 2 s at most | A real question or a tense number, already on screen in the very first frame. Not a statement. No logo first, no fade from black. Scripts approved before this rule stay as they are |
 | 2. Mechanism | Objects land, a number changes, and the viewer sees why |
 | 3. The real Lyra screen | The captured app does one thing, with made up numbers |
 | 4. The question | Something viewers can argue about, like "מי אתם מהשניים?". Never "comment and get a link" |
-| 5. Closing, last 2 s | The Lyra mark, lyra-il.com, completely free, no bank connection. It holds, with a slow drift |
+| 5. Closing | The Lyra mark, lyra-il.com, completely free, no bank connection, with a slow drift. About 2 seconds in a long Reel. In a short one it can come in while the last words are spoken |
 
-After every beat, hold for 0.8 to 1.2 seconds with only a slow drift, so people can read.
+After every beat, hold with only a slow drift, long enough to read what is on screen: about half a second in a short Reel, up to 1.2 seconds in a long one.
 
 ### What makes a hook work
 
@@ -199,7 +201,7 @@ The project (Remotion, React):
 
 To start a new Reel:
 
-1. Copy `src/check` to `src/<name>`. In `story.ts` put the new word times, and set `RATE` to 1 (it exists only because that voice was recorded again later) and `SECONDS` to the voice length plus the holds and the 2 second closing that the voice doesn't cover (section 3).
+1. Copy `src/check` to `src/<name>`. In `story.ts` put the new word times, and set `RATE` to 1 (it exists only because that voice was recorded again later) and `SECONDS` to the voice length plus about 0.4, and more only if the last hold or the closing needs it (section 3).
 2. Keep the light, the headlines and the lyra-il.com button. The phone moves as in section 5, and the closing is the one in section 3. Replace the number cards, the object and the screens. `src/check/Screens.tsx` only fades between whole pictures, so build the new screens from parts (section 6). New pieces go in `src/<name>`, not in the shared files.
 3. Add it to `src/Root.tsx`, next to `BalanceCheck`.
 
@@ -226,7 +228,8 @@ The draft takes about a minute and the final about 5. The final has motion blur,
 - [ ] The phone looks solid in every still, and its screen is never empty.
 - [ ] One object can be followed from its first moment to its last.
 - [ ] Without sound the story is still clear. With sound, every headline comes in with its words.
-- [ ] The closing holds for 2 seconds with the Lyra mark, lyra-il.com, completely free and no bank connection.
+- [ ] The closing shows the Lyra mark, lyra-il.com, completely free and no bank connection, long enough to read.
+- [ ] The length fits the script. Nothing is stretched and nothing is rushed.
 - [ ] Next to "Balance check" it has the same look. Next to the reference frames, the phone and the movement hold up. If they don't, say so to Or.
 - [ ] `tools/check.py` on the final: 1080x1920, about -14.3 LUFS, no black frames, no sudden jumps. A draft may report the phone's turn. The final must not.
 - [ ] `tools/voice_quality.py take.mp3 public/audio/<name>.flac "out/...mp4"` says ok on every line.

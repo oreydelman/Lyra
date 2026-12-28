@@ -7,7 +7,6 @@ import { McpConsentWorkspace } from '@/types/McpConnection';
 
 interface McpWorkspacePickerProps {
   workspaces: McpConsentWorkspace[];
-  clientName: string;
   selectedWorkspaceId: string | null;
   selectWorkspace: (workspaceId: string) => void;
   disabled: boolean;
@@ -15,7 +14,6 @@ interface McpWorkspacePickerProps {
 
 const McpWorkspacePicker = ({
   workspaces,
-  clientName,
   selectedWorkspaceId,
   selectWorkspace,
   disabled,
@@ -23,10 +21,7 @@ const McpWorkspacePicker = ({
   const { t } = useTranslation('mcp');
 
   return (
-    <McpWorkspacePickerLayout
-      disabled={disabled}
-      helper={t('consent.workspaceHelper', { clientName })}
-    >
+    <McpWorkspacePickerLayout disabled={disabled}>
       <RadioGroup
         value={selectedWorkspaceId ?? ''}
         onChange={(_, value) => selectWorkspace(value)}

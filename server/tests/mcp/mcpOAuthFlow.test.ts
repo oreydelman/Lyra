@@ -202,7 +202,7 @@ const startAuthorization = async (clientId: string, challenge: string) => {
   return new URL(res.headers.location).searchParams.get('request') as string;
 };
 
-const authorizeAndExchange = async () => {
+const authorizeAndExchange = async (choice: { includeFiles?: boolean } = {}) => {
   const user = seedUser();
   const clientId = await registerClient();
   const { verifier, challenge } = pkcePair();
@@ -211,7 +211,7 @@ const authorizeAndExchange = async () => {
   const approve = await request(app)
     .post(`/api/mcp/oauth/requests/${requestId}/approve`)
     .set('Authorization', user.webToken)
-    .send({ workspaceId: user.workspaceId });
+    .send({ workspaceId: user.workspaceId, ...choice });
   const callback = new URL(approve.body.data.redirectUrl);
 
   const tokenRes = await request(app)
@@ -312,6 +312,33 @@ describe('OAuth authorization code flow', () => {
 
     expect(res.status).toBe(200);
     expect(res.text).toContain('getOverview');
+  });
+
+  it.each([
+    [{ includeFiles: false }, 'mcp:read mcp:details', false],
+    [{ includeFiles: true }, 'mcp:read mcp:details mcp:files', true],
+    // An older cached approval screen sends no choice, so it grants only what it listed.
+    [{}, 'mcp:read', false],
+  ])('grants what the user approved with %o', async (choice, scope, canOpenFiles) => {
+    const { user, clientId, tokenRes } = await authorizeAndExchange(choice);
+
+    expect(tokenRes.body.scope).toBe(scope);
+    expect((await callMcp(bearer(tokenRes.body.access_token))).text.includes('readFile')).toBe(
+      canOpenFiles
+    );
+
+    const list = await request(app).get('/api/mcp/connections').set('Authorization', user.webToken);
+
+    expect(list.body.data[0].access.files).toBe(canOpenFiles);
+
+    const refreshed = await request(app).post('/token').type('form').send({
+      grant_type: 'refresh_token',
+      client_id: clientId,
+      refresh_token: tokenRes.body.refresh_token,
+      scope: 'mcp:read mcp:details mcp:files',
+    });
+
+    expect(refreshed.body.scope).toBe(scope);
   });
 
   it('refuses to approve a workspace the session user is not a member of', async () => {

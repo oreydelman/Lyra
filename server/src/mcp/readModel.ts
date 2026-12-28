@@ -1,15 +1,20 @@
 import { ApiError } from '../errors/ApiError';
+import type { IRecurringTemplate } from '../models/RecurringTemplate';
 import * as categoryRepository from '../repositories/categoryRepository';
 import * as purchaseRepository from '../repositories/investmentPurchaseRepository';
 import * as paymentMethodRepository from '../repositories/paymentMethodRepository';
 import * as workspaceRepository from '../repositories/workspaceRepository';
+import * as attachmentService from '../services/attachmentService';
 import { findAccountsWithoutSaving } from '../services/balanceService';
 import * as goalService from '../services/goalService';
 import {
   createInvestmentService,
   marketDataGateway,
 } from '../services/investments/investmentService';
+import { findNextOccurrence } from '../services/recurring/buildFixedExpenses';
+import { getInstallment } from '../services/recurring/installments';
 import * as recurringTemplateService from '../services/recurringTemplateService';
+import * as sharedWorkspaceService from '../services/sharedWorkspaceService';
 import * as categoryTrendsService from '../services/transactions/categoryTrendsService';
 import * as transactionService from '../services/transactions/transactionService';
 
@@ -52,6 +57,23 @@ export const loadReferenceData = async (workspaceId: string) => {
   return { accounts, categories, paymentMethods };
 };
 
+export const findMembers = async (workspaceId: string) => {
+  const members = await sharedWorkspaceService.listMembers(workspaceId);
+
+  return members.map(({ userId, name, role }) => ({ userId, name, role }));
+};
+
+export const findNextPayment = (template: IRecurringTemplate, today: Date) => {
+  const date = findNextOccurrence(template, today);
+
+  return {
+    date,
+    installment: date ? getInstallment(template, date.toISOString().slice(0, 7)) : undefined,
+  };
+};
+
+export const openAttachment = attachmentService.openAttachment;
+export { toReadableFile } from '../services/attachments/readableFile';
 export const findTransactions = transactionService.findAll;
 export const getMonthSummary = transactionService.getTransactionSummary;
 export const getCashflowCalendar = transactionService.getTransactionCalendar;
@@ -61,3 +83,4 @@ export const listGoals = goalService.findAll;
 export const getGoalProjection = goalService.getGoalProjection;
 export const getInvestmentSummary = readOnlyInvestments.getSummary;
 export const getInvestmentHistory = readOnlyInvestments.getHistory;
+export const listInvestmentPurchases = readOnlyInvestments.listPurchases;

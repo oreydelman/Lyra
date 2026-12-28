@@ -3,10 +3,10 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
 import LyraIcon from '@/pages/Login/LyraIcon';
-import McpScopeList from '@/pages/McpConsent/McpScopeList';
 
 interface McpConsentLayoutProps {
   title: ReactNode;
+  scopeList: ReactNode;
   workspacePicker: ReactNode;
   signedInAs: ReactNode;
   redirectNotice: ReactNode;
@@ -16,6 +16,7 @@ interface McpConsentLayoutProps {
 
 const McpConsentLayout = ({
   title,
+  scopeList,
   workspacePicker,
   signedInAs,
   redirectNotice,
@@ -35,7 +36,7 @@ const McpConsentLayout = ({
       </Typography>
     </Row>
 
-    <McpScopeList />
+    {scopeList}
 
     {workspacePicker}
 

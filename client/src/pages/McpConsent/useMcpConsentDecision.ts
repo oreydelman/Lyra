@@ -5,7 +5,7 @@ import {
   useApproveMcpConsent,
   useDenyMcpConsent,
 } from '@/hooks/entities/useMcpConnections';
-import { McpRedirect } from '@/types/McpConnection';
+import { ApproveMcpConsentInput, McpRedirect } from '@/types/McpConnection';
 
 export const useMcpConsentDecision = (requestId: string) => {
   const approve = useApproveMcpConsent();
@@ -17,9 +17,9 @@ export const useMcpConsentDecision = (requestId: string) => {
     window.location.assign(redirectUrl);
   };
 
-  const allow = (workspaceId: string) => {
+  const allow = (approval: Omit<ApproveMcpConsentInput, 'requestId'>) => {
     deny.reset();
-    approve.mutate({ requestId, workspaceId }, { onSuccess: followRedirect });
+    approve.mutate({ requestId, ...approval }, { onSuccess: followRedirect });
   };
 
   const reject = () => {

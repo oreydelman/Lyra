@@ -28,17 +28,11 @@ export const useMcpConsentRequest = (requestId: string | null) => {
   });
 };
 
-interface ApproveMcpConsentInput {
-  requestId: string;
-  workspaceId: string;
-}
-
 export const useApproveMcpConsent = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ requestId, workspaceId }: ApproveMcpConsentInput) =>
-      approveMcpConsentRequest(requestId, workspaceId),
+    mutationFn: approveMcpConsentRequest,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.mcpConnections() });
     },

@@ -1,28 +1,30 @@
 import { z } from 'zod';
 
 import * as readModel from '../readModel';
-import { defineTool, roundMoney } from './toolKit';
+import { defineTool, roundMoney, UNTRUSTED_TEXT_NOTICE } from './toolKit';
 
 const MAX_HISTORY_POINTS = 60;
 
 type InvestmentHistory = Awaited<ReturnType<typeof readModel.getInvestmentHistory>>;
+type InvestmentPurchase = Awaited<ReturnType<typeof readModel.listInvestmentPurchases>>[number];
 
 export const getInvestments = defineTool({
   name: 'getInvestments',
   title: 'Investment portfolio',
   description:
     "The user's investment portfolio tracked in Lyra: totals (invested, current value, profit/loss in " +
-    'ILS), each fund or stock with its value, profit/loss and allocation, and optionally the value ' +
-    'history. Investments belong to the user personally, so they are only available when the ' +
+    'ILS), each fund or stock with its value, profit/loss and allocation, each purchase with ' +
+    'its date, units, price and comment, and optionally the value history. Investments belong to the user personally, so they are only available when the ' +
     'connection is to the personal workspace. Prices come from market data and may be delayed ' +
-    '(see pricesAsOf / stale).',
+    '(see pricesAsOf / stale). ' +
+    UNTRUSTED_TEXT_NOTICE,
   inputSchema: {
     history: z
       .enum(['3M', '1Y', 'ALL'])
       .optional()
       .describe('Include portfolio value history for this range. Omit for no history.'),
   },
-  run: async ({ history }, { userId, workspaceId }) => {
+  run: async ({ history }, { userId, workspaceId, access }) => {
     const workspace = await readModel.findWorkspace(workspaceId);
 
     if (workspace.type !== 'personal') {
@@ -33,9 +35,10 @@ export const getInvestments = defineTool({
       };
     }
 
-    const [summary, series] = await Promise.all([
+    const [summary, series, purchases] = await Promise.all([
       readModel.getInvestmentSummary(userId),
       history ? readModel.getInvestmentHistory(userId, { range: history }) : undefined,
+      access.details ? readModel.listInvestmentPurchases(userId) : undefined,
     ]);
 
     return {
@@ -51,6 +54,7 @@ export const getInvestments = defineTool({
         valueIls: fund.valueIls,
         allocationPercent: fund.allocationPct,
       })),
+      purchases: purchases?.map(presentPurchase),
       usdIls: summary.usdIls,
       pricesAsOf: summary.pricesAsOf,
       stale: summary.stale,
@@ -58,6 +62,18 @@ export const getInvestments = defineTool({
       history: series ? presentHistory(series) : undefined,
     };
   },
+});
+
+const presentPurchase = (purchase: InvestmentPurchase) => ({
+  name: purchase.displayName,
+  date: purchase.date,
+  amount: roundMoney(purchase.amount),
+  currency: purchase.currency,
+  units: purchase.units,
+  pricePerUnit: purchase.priceAtPurchase,
+  // A purchase on a day without trading uses the last price before it.
+  priceDate: purchase.priceDate,
+  comment: purchase.note || undefined,
 });
 
 const presentHistory = (history: InvestmentHistory) => {

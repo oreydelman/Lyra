@@ -4,6 +4,7 @@ import { MCP_CONFIG } from '../../config/mcp';
 import { ApiError } from '../../errors/ApiError';
 import { IMcpAuthorizationRequest } from '../../models/McpAuthorizationRequest';
 import * as mcpOAuthRepository from '../../repositories/mcpOAuthRepository';
+import { scopesForApproval } from './mcpAccess';
 import * as mcpConnectionService from './mcpConnectionService';
 import * as mcpTokenService from './mcpTokenService';
 
@@ -129,13 +130,18 @@ const buildRedirect = (request: IMcpAuthorizationRequest, params: Record<string,
 };
 
 // The code is bound to the session user who clicked Allow — never to anything in the URL.
-export const approveRequest = async (requestId: string, userId: string, workspaceId: string) => {
+export const approveRequest = async (
+  requestId: string,
+  userId: string,
+  { workspaceId, includeFiles }: { workspaceId: string; includeFiles?: boolean }
+) => {
   const workspaceObjectId = await mcpConnectionService.assertWorkspaceMember(userId, workspaceId);
   const code = mcpTokenService.generateSecret();
 
   const approved = await mcpOAuthRepository.approvePendingRequest(requestId, {
     userId,
     workspaceId: workspaceObjectId,
+    scopes: scopesForApproval(includeFiles),
     codeHash: mcpTokenService.hashSecret(code),
     codeExpiresAt: new Date(Date.now() + MCP_CONFIG.authorizationCodeTtlMs),
   });

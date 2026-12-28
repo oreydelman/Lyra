@@ -1,3 +1,4 @@
+import { CategoryDto } from '@/types/Category';
 import { FixedExpenseDto } from '@/types/FixedExpense';
 
 export type FixedExpenseGroupId =
@@ -16,7 +17,10 @@ export interface FixedExpenseGroup {
 
 // What the user chose wins; otherwise the category decides. Everything else that is paid
 // regularly, installments included, sits with the loans and payments.
-export const getFixedExpenseGroupId = (item: FixedExpenseDto): FixedExpenseGroupId => {
+export const getFixedExpenseGroupId = (
+  item: FixedExpenseDto,
+  categories: CategoryDto[] = []
+): FixedExpenseGroupId => {
   if (item.installment) {
     return 'loans';
   }
@@ -29,7 +33,7 @@ export const getFixedExpenseGroupId = (item: FixedExpenseDto): FixedExpenseGroup
     return 'subscriptions';
   }
 
-  switch (item.category?.key) {
+  switch (findDefaultKey(item.category, categories)) {
     case 'housing':
       return 'housing';
     case 'insurance':
@@ -43,11 +47,25 @@ export const getFixedExpenseGroupId = (item: FixedExpenseDto): FixedExpenseGroup
   }
 };
 
-export const buildFixedExpenseGroups = (items: FixedExpenseDto[]): FixedExpenseGroup[] => {
+// A sub made by the user has no default key, so it belongs where its umbrella does.
+const findDefaultKey = (category: CategoryDto | null, categories: CategoryDto[]) => {
+  if (!category || category.key) {
+    return category?.key;
+  }
+
+  const { parentId } = categories.find(({ _id }) => _id === category._id) ?? category;
+
+  return categories.find(({ _id }) => _id === parentId)?.key;
+};
+
+export const buildFixedExpenseGroups = (
+  items: FixedExpenseDto[],
+  categories: CategoryDto[] = []
+): FixedExpenseGroup[] => {
   const itemsByGroup = new Map<FixedExpenseGroupId, FixedExpenseDto[]>();
 
   for (const item of items) {
-    const id = getFixedExpenseGroupId(item);
+    const id = getFixedExpenseGroupId(item, categories);
     itemsByGroup.set(id, [...(itemsByGroup.get(id) ?? []), item]);
   }
 

@@ -4,7 +4,9 @@ import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
+import { useCategoryPath } from '@/hooks/entities/useCategoryPath';
 import { CategoryDto } from '@/types/Category';
+import { keepSubsTogether } from '@/utils/entities/categoryTree';
 
 interface CategoryBottomSheetProps {
   open: boolean;
@@ -20,6 +22,7 @@ const CategoryBottomSheet = ({
   onClose,
 }: CategoryBottomSheetProps) => {
   const { t } = useTranslation('transactions');
+  const getCategoryPath = useCategoryPath();
 
   return (
     <AppDialog
@@ -32,7 +35,7 @@ const CategoryBottomSheet = ({
         {t('fields.category')}
       </Typography>
       <List disablePadding sx={{ mx: -2 }}>
-        {categories.map(cat => (
+        {keepSubsTogether(categories).map(cat => (
           <ListItemButton
             key={cat._id}
             onClick={() => {
@@ -47,7 +50,7 @@ const CategoryBottomSheet = ({
           >
             <Row spacing={1.5} alignItems="center">
               <CategoryIconFrame color={cat.color} icon={cat.icon} />
-              <ListItemText primary={cat.name} primaryTypographyProps={{ variant: 'body2' }} />
+              <ListItemText primary={getCategoryPath(cat)} primaryTypographyProps={{ variant: 'body2' }} />
             </Row>
           </ListItemButton>
         ))}

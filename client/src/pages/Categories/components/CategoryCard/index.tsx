@@ -5,21 +5,26 @@ import { IconFrame } from '@oreydelman/myui/ui';
 import TileMenuButton from '@/components/shared/management/TileMenuButton';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
+import { OpenCategoryDialog } from '@/pages/Categories/categoryDialog';
 import CategoryCardMenu from '@/pages/Categories/components/CategoryCard/CategoryCardMenu';
 import CategoryTileLayout from '@/pages/Categories/components/CategoryTileLayout';
+import { CategoryMoves } from '@/pages/Categories/useCategoryMoves';
 import { CategoryDto } from '@/types/Category';
 
 interface CategoryCardProps {
   category: CategoryDto;
-  selectCategory: (category: CategoryDto) => void;
+  isFrameless?: boolean;
+  openDialog: OpenCategoryDialog;
+  moves: CategoryMoves;
 }
 
-const CategoryCard = ({ category, selectCategory }: CategoryCardProps) => {
+const CategoryCard = ({ category, isFrameless, openDialog, moves }: CategoryCardProps) => {
   const getCategoryName = useCategoryName();
 
   return (
     <CategoryTileLayout
-      onClick={() => selectCategory(category)}
+      isFrameless={isFrameless}
+      onClick={() => openDialog({ kind: 'edit', category })}
       // categoryIconMap is typed as ElementType but only holds MUI icons.
       icon={
         <IconFrame
@@ -29,7 +34,11 @@ const CategoryCard = ({ category, selectCategory }: CategoryCardProps) => {
       }
       name={getCategoryName(category)}
       menu={
-        <TileMenuButton renderMenu={menu => <CategoryCardMenu category={category} {...menu} />} />
+        <TileMenuButton
+          renderMenu={menu => (
+            <CategoryCardMenu category={category} openDialog={openDialog} moves={moves} {...menu} />
+          )}
+        />
       }
     />
   );

@@ -6,6 +6,7 @@ import {
   CATEGORY_TILE_MIN_HEIGHT,
   getCategoryNameStyle,
   getCategoryTileContentStyle,
+  getFramelessTileStyle,
 } from '@/pages/Categories/components/styles';
 
 interface CategoryTileLayoutProps {
@@ -13,17 +14,28 @@ interface CategoryTileLayoutProps {
   name: ReactNode;
   menu: ReactNode;
   onClick?: () => void;
+  // Without a frame of its own, for a tile that heads a card.
+  isFrameless?: boolean;
 }
 
-const CategoryTileLayout = ({ icon, name, menu, onClick }: CategoryTileLayoutProps) => (
+const CategoryTileLayout = ({
+  icon,
+  name,
+  menu,
+  onClick,
+  isFrameless = false,
+}: CategoryTileLayoutProps) => (
   <EntityTile
     onClick={onClick}
-    sx={{
-      minHeight: CATEGORY_TILE_MIN_HEIGHT,
-      paddingInlineStart: 1.25,
-      py: 0.5,
-      display: 'flex',
-    }}
+    sx={[
+      {
+        minHeight: CATEGORY_TILE_MIN_HEIGHT,
+        paddingInlineStart: 1.25,
+        py: 0.5,
+        display: 'flex',
+      },
+      isFrameless && getFramelessTileStyle(),
+    ]}
   >
     <Box sx={getCategoryTileContentStyle()}>
       {icon}

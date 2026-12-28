@@ -76,6 +76,7 @@ import {
   MenuBook,
   MonetizationOn,
   MonitorHeart,
+  MoreHoriz,
   MusicNote,
   Nightlight,
   Paid,
@@ -251,4 +252,5 @@ export const categoryIconMap: Record<string, ElementType> = {
   WbSunny,
   Nightlight,
   TrackChanges,
+  MoreHoriz,
 };

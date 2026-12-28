@@ -16,6 +16,7 @@ export const ROUTES = {
   TRANSACTIONS_URL: '/transactions',
   CATEGORY_TRENDS_URL: '/category-trends',
   CATEGORIES_URL: '/categories',
+  MOVE_EXPENSES_URL: '/categories/:id/move-expenses',
   PAYMENT_METHODS_URL: '/payment-methods',
   BUDGETS_URL: '/budget',
   FIXED_EXPENSES_URL: '/fixed-expenses',
@@ -38,6 +39,9 @@ export const ROUTES = {
   SHORTCUT_AUTH_URL: '/shortcut-auth',
   MCP_CONSENT_URL: '/oauth/consent',
 } as const;
+
+export const buildMoveExpensesUrl = (categoryId: string) =>
+  `/categories/${categoryId}/move-expenses`;
 
 export const buildInvitationUrl = (token: string) => `/invitations/${token}`;
 
@@ -118,6 +122,13 @@ export const API_ROUTES = {
     `/api/accounts/${accountId}/forecast?${new URLSearchParams({ year: String(year), month: String(month) })}`,
 
   CATEGORIES: '/api/categories',
+  CATEGORY_BY_ID: (id: string, query?: Record<string, string>) =>
+    `/api/categories/${id}${query ? `?${new URLSearchParams(query)}` : ''}`,
+  CATEGORY_IMPACT: (id: string) => `/api/categories/${id}/impact`,
+  CATEGORY_SUBS: (id: string) => `/api/categories/${id}/subs`,
+  CATEGORY_PARENT: (id: string) => `/api/categories/${id}/parent`,
+  CATEGORY_EXPENSES: (id: string, skip: number) => `/api/categories/${id}/expenses?skip=${skip}`,
+  CATEGORY_EXPENSES_MOVE: (id: string) => `/api/categories/${id}/expenses/move`,
 
   PAYMENT_METHODS: '/api/payment-methods',
   PAYMENT_METHODS_DEFAULT_BANK_TRANSFER: '/api/payment-methods/defaults/bank-transfer',

@@ -4,7 +4,7 @@ import { ElementType } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { categoryIconMap } from '@/constants/categoryIconMap';
-import { useCategoryName } from '@/hooks/entities/useCategoryName';
+import { useCategoryPath } from '@/hooks/entities/useCategoryPath';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import { ExpandedTransactionDto } from '@/types/Transaction';
 import { getAccountDisplayName } from '@/utils/entities/account';
@@ -15,7 +15,7 @@ export const useTransactionRow = (transaction: ExpandedTransactionDto) => {
   const { t } = useTranslation('transactions');
   const { t: tAccounts } = useTranslation('accounts');
   const { t: tPaymentMethods } = useTranslation('paymentMethods');
-  const getCategoryName = useCategoryName();
+  const getCategoryPath = useCategoryPath();
   const {
     setSelectedTransaction,
     setTransactionAction,
@@ -59,7 +59,7 @@ export const useTransactionRow = (transaction: ExpandedTransactionDto) => {
     Icon,
     iconColor: isTransfer ? 'info.main' : transaction.category?.color,
     title: isTransfer ? t('types.transfer') : transaction.name,
-    categoryName: isTransfer ? t('types.transfer') : getCategoryName(transaction.category),
+    categoryName: isTransfer ? t('types.transfer') : getCategoryPath(transaction.category),
     accountName: getAccountDisplayName(transaction.account, tAccounts),
     fromAccountName: getAccountDisplayName(transaction.fromAccount, tAccounts),
     toAccountName: getAccountDisplayName(transaction.toAccount, tAccounts),

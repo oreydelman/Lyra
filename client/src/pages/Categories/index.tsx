@@ -5,31 +5,21 @@ import { useTranslation } from 'react-i18next';
 import ManagementPage from '@/components/shared/management/ManagementPage';
 import CategoriesDialogManager from '@/pages/Categories/CategoriesDialogManager';
 import CategoriesPageContent from '@/pages/Categories/CategoriesPageContent';
-import { CategoryDto, CreatableCategoryType } from '@/types/Category';
+import { CategoryDialog } from '@/pages/Categories/categoryDialog';
+import { useCategoryMoves } from '@/pages/Categories/useCategoryMoves';
 
 const Categories = () => {
   const { t } = useTranslation('categories');
-  const [createType, setCreateType] = useState<CreatableCategoryType>();
-  const [selectedCategory, setSelectedCategory] = useState<CategoryDto>();
+  const [dialog, setDialog] = useState<CategoryDialog>();
+  const moves = useCategoryMoves(setDialog);
 
   usePageHeader(t('pageTitle'));
-  usePrimaryAction(() => setCreateType('Expense'));
-
-  const closeCreateDialog = () => setCreateType(undefined);
-  const closeEditDialog = () => setSelectedCategory(undefined);
+  usePrimaryAction(() => setDialog({ kind: 'create', type: 'Expense' }));
 
   return (
     <ManagementPage title={t('pageTitle')}>
-      <CategoriesPageContent
-        selectCategory={setSelectedCategory}
-        openCreateDialog={setCreateType}
-      />
-      <CategoriesDialogManager
-        createType={createType}
-        selectedCategory={selectedCategory}
-        onCloseCreate={closeCreateDialog}
-        onCloseEdit={closeEditDialog}
-      />
+      <CategoriesPageContent openDialog={setDialog} moves={moves} />
+      <CategoriesDialogManager dialog={dialog} closeDialog={() => setDialog(undefined)} />
     </ManagementPage>
   );
 };

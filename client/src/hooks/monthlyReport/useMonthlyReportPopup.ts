@@ -13,6 +13,8 @@ export interface CategorySummary {
   color: string;
   amount: number;
   budget: number | null;
+  // Umbrellas only: spending of subs without a budget, which the budget doesn't cover.
+  outsideBudget?: number;
 }
 
 export interface MonthlyReportSummary {

@@ -373,6 +373,22 @@ export const reassignCategory = (
     { $set: { category: new Types.ObjectId(newId) } }
   ).session(session ?? null);
 
+export const findCategoriesInUse = async (
+  workspaceId: string,
+  categoryIds: string[]
+): Promise<Set<string>> => {
+  if (categoryIds.length === 0) {
+    return new Set();
+  }
+
+  const inUse = await Transaction.distinct('category', {
+    workspaceId: new Types.ObjectId(workspaceId),
+    category: { $in: categoryIds.map(id => new Types.ObjectId(id)) },
+  });
+
+  return new Set(inUse.map(String));
+};
+
 const expensesOfCategory = (workspaceId: string, categoryId: string) => ({
   workspaceId: new Types.ObjectId(workspaceId),
   category: new Types.ObjectId(categoryId),

@@ -10,7 +10,7 @@ import { TrendSort } from '@/utils/entities/categoryTrends';
 const PAGE_SIZE = 20;
 
 export const useCategoryTransactions = (
-  categoryId: string | undefined,
+  categoryIds: string[],
   month: string,
   sort: TrendSort
 ) => {
@@ -24,13 +24,13 @@ export const useCategoryTransactions = (
     unknown[],
     number
   >({
-    queryKey: queryKeys.categoryTransactions(categoryId ?? '', month, sort),
+    queryKey: queryKeys.categoryTransactions(categoryIds, month, sort),
     initialPageParam: 1,
-    enabled: !!user && !!categoryId,
+    enabled: !!user && categoryIds.length > 0,
     // Only a sort change may reuse the previous list; another category or month must show a skeleton
     // so the list never disagrees with the chart.
     placeholderData: (previousData, previousQuery) =>
-      previousQuery?.queryKey[3] === categoryId && previousQuery?.queryKey[4] === month
+      previousQuery?.queryKey[3] === categoryIds.join(',') && previousQuery?.queryKey[4] === month
         ? previousData
         : undefined,
     queryFn: async ({ pageParam }) => {
@@ -38,7 +38,7 @@ export const useCategoryTransactions = (
         {
           year,
           month: monthNumber - 1,
-          categoryIds: categoryId ? [categoryId] : undefined,
+          categoryIds,
           type: 'Expense',
           sortBy: sort,
         },

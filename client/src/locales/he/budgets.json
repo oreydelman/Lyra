@@ -50,5 +50,11 @@
   "editBudget": "ערוך תקציב",
   "deleteBudget": "מחק תקציב",
   "noBudget": "לא הוגדר תקציב",
-  "vsLastMonth": "לעומת חודש קודם"
+  "vsLastMonth": "לעומת חודש קודם",
+  "left": "נשארו {{amount}}",
+  "over": "חריגה של {{amount}}",
+  "withoutBudget": "ועוד {{amount}} בלי תקציב ({{names}})",
+  "overIn": "חריגה ב{{names}}",
+  "sumOfSubs": "סכום תתי־הקטגוריות",
+  "setBudget": "הגדר תקציב"
 }

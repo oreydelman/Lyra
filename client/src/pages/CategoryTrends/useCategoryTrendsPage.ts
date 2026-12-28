@@ -1,4 +1,10 @@
-import { CategoryTrend, CategoryTrendsResponse, TrendDelta } from '@lyra/shared';
+import {
+  CategoryTrend,
+  CategoryTrendsResponse,
+  expandUmbrellaIds,
+  joinCategoryPath,
+  TrendDelta,
+} from '@lyra/shared';
 import { usePageHeader } from '@oreydelman/myui/shell';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,11 +20,16 @@ import {
   clampMonth,
   defaultRangeFor,
   findMonthEntry,
+  findTrend,
   sortCategoriesForMonth,
   TrendRange,
 } from '@/utils/entities/categoryTrends';
 
 const TRENDS_MONTHS = 12;
+const NO_DELTA: TrendDelta = { kind: 'none', absolute: 0, basis: 'fullMonth' };
+
+// The pill that stands for a whole umbrella has no category of its own.
+const WHOLE_UMBRELLA_PILL = '';
 
 export interface TrendPill {
   id: string;
@@ -35,15 +46,25 @@ const buildView = (
 ) => {
   const { periods } = data;
   const ordered = sortCategoriesForMonth(data.categories, clampMonth(state.orderMonth, periods));
-  const selectedId = state.categoryId ?? ordered[0]?.categoryId;
-  const selected =
-    ordered.find(category => category.categoryId === selectedId) ?? fallbackCategory;
+  const wantedId = state.categoryId ?? ordered[0]?.categoryId;
+  const { top = fallbackCategory, sub } = findTrend(ordered, wantedId, state.subId);
   const month = clampMonth(state.month, periods);
   const range: TrendRange = state.range ?? defaultRangeFor(month, periods);
   const visiblePeriods = periods.slice(-range);
   const selectedMonth = clampMonth(month, visiblePeriods);
 
-  return { ordered, selectedId, selected, selectedMonth, range, visiblePeriods, periods };
+  return {
+    ordered,
+    selectedId: top?.categoryId ?? wantedId,
+    top,
+    sub,
+    // What the chart, the figures and the list are about.
+    selected: sub ?? top,
+    selectedMonth,
+    range,
+    visiblePeriods,
+    periods,
+  };
 };
 
 export const useCategoryTrendsPage = () => {
@@ -77,23 +98,39 @@ export const useCategoryTrendsPage = () => {
 
     return buildView(trends.data, state, fallbackCategory);
     // state is rebuilt on every render; its primitives are the real dependencies.
-  }, [trends.data, categories, state.categoryId, state.month, state.range, state.orderMonth]);
+  }, [
+    trends.data,
+    categories,
+    state.categoryId,
+    state.subId,
+    state.month,
+    state.range,
+    state.orderMonth,
+  ]);
 
-  const pills: TrendPill[] = useMemo(
-    () =>
-      view?.ordered.map(category => ({
-        id: category.categoryId,
-        name: getCategoryDisplayName(category, tCategories),
-        color: category.color,
-        icon: category.icon,
-        delta: findMonthEntry(category, view.selectedMonth)?.delta ?? {
-          kind: 'none',
-          absolute: 0,
-          basis: 'fullMonth',
-        },
-      })) ?? [],
-    [view, tCategories]
-  );
+  const nameOf = (category: CategoryTrend) =>
+    category.isGeneral ? tCategories('general') : getCategoryDisplayName(category, tCategories);
+
+  const toPill = (category: CategoryTrend): TrendPill => ({
+    id: category.categoryId,
+    name: nameOf(category),
+    color: category.color,
+    icon: category.isGeneral ? 'MoreHoriz' : category.icon,
+    delta: findMonthEntry(category, view?.selectedMonth ?? '')?.delta ?? NO_DELTA,
+  });
+
+  const pills = useMemo(() => view?.ordered.map(toPill) ?? [], [view, tCategories]);
+
+  const subPills = useMemo(() => {
+    if (!view?.top?.subs) {
+      return [];
+    }
+
+    return [
+      { ...toPill(view.top), id: WHOLE_UMBRELLA_PILL, name: t('pills.whole') },
+      ...view.top.subs.map(toPill),
+    ];
+  }, [view, t, tCategories]);
 
   const chartRows = useMemo(
     () => (view?.selected ? buildChartRows(view.selected, view.visiblePeriods) : []),
@@ -105,6 +142,14 @@ export const useCategoryTrendsPage = () => {
     : undefined;
   const hasAnySpend = (trends.data?.categories.length ?? 0) > 0;
   const selectedHasSpend = view?.selected?.months.some(entry => entry.total > 0) ?? false;
+
+  const selectedCategoryIds = useMemo(() => {
+    if (view?.sub) {
+      return [view.sub.categoryId];
+    }
+
+    return view?.selectedId ? expandUmbrellaIds(categories, [view.selectedId]) : [];
+  }, [view, categories]);
 
   useEffect(() => {
     if (!state.categoryId && view?.selectedId) {
@@ -118,16 +163,23 @@ export const useCategoryTrendsPage = () => {
     state.selectRange(next, clampMonth(view?.selectedMonth ?? state.month, nextPeriods));
   };
 
+  const topName = view?.top ? nameOf(view.top) : '';
+
   return {
     state,
     trends,
     view,
     pills,
+    subPills,
+    selectedSubPillId: view?.sub?.categoryId ?? WHOLE_UMBRELLA_PILL,
+    selectSubPill: (id: string) => state.selectSub(id === WHOLE_UMBRELLA_PILL ? null : id),
     chartRows,
     selectedEntry,
+    selectedCategoryIds,
     hasAnySpend,
     selectedHasSpend,
-    selectedName: view?.selected ? getCategoryDisplayName(view.selected, tCategories) : '',
+    isWholeUmbrella: !!view?.top?.subs && !view.sub,
+    selectedName: view?.sub ? joinCategoryPath(topName, nameOf(view.sub)) : topName,
     selectRange,
   };
 };

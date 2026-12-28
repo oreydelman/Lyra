@@ -6,6 +6,8 @@ import { CategoryDto } from '@/types/Category';
 interface BudgetDialogManagerProps {
   selectedCategory: CategoryDto | null;
   selectedBudget: BudgetDto | null;
+  // Set when the budget is created from a sub-category's own row.
+  newBudgetCategoryId?: string;
   isCreateOpen: boolean;
   isEditOpen: boolean;
   year: number;
@@ -17,6 +19,7 @@ interface BudgetDialogManagerProps {
 const BudgetDialogManager = ({
   selectedCategory,
   selectedBudget,
+  newBudgetCategoryId,
   isCreateOpen,
   isEditOpen,
   year,
@@ -29,6 +32,7 @@ const BudgetDialogManager = ({
       <CreateBudgetDialog
         isOpen={isCreateOpen}
         closeDialog={closeCreateDialog}
+        categoryId={newBudgetCategoryId}
         year={year}
         month={month}
       />

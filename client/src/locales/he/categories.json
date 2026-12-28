@@ -58,7 +58,12 @@
     "create": "צור קטגוריה",
     "createNew": "קטגוריה חדשה",
     "edit": "ערוך קטגוריה",
-    "delete": "מחק קטגוריה"
+    "delete": "מחק קטגוריה",
+    "addSub": "תת־קטגוריה",
+    "addSubs": "הוספת תת־קטגוריה",
+    "moveUnder": "העברה תחת…",
+    "takeOut": "הפיכה לקטגוריה רגילה",
+    "moveExpenses": "העברת הוצאות"
   },
   "messages": {
     "createSuccess": "הקטגוריה נוצרה בהצלחה",
@@ -68,7 +73,15 @@
     "updateError": "עדכון הקטגוריה נכשל",
     "deleteSuccess": "הקטגוריה נמחקה בהצלחה",
     "deleteError": "מחיקת הקטגוריה נכשלה",
-    "deleteHasTransactions": "בקטגוריה זו יש עסקאות. יש להעביר או למחוק אותן ואז לנסות שוב."
+    "deleteHasTransactions": "בקטגוריה זו יש עסקאות. יש להעביר או למחוק אותן ואז לנסות שוב.",
+    "subsAdded_one": "תת־הקטגוריה נוספה",
+    "subsAdded_two": "{{count}} תתי־קטגוריות נוספו",
+    "subsAdded_other": "{{count}} תתי־קטגוריות נוספו",
+    "movedUnder": "{{name}} עברה תחת {{umbrella}}",
+    "tookOut": "{{name}} היא עכשיו קטגוריה רגילה",
+    "nameTaken": "כבר יש כאן תת־קטגוריה בשם הזה",
+    "nameReserved": "השם הזה שמור להוצאות שנרשמות על הקטגוריה עצמה",
+    "changeError": "השינוי לא נשמר. אפשר לנסות שוב."
   },
   "defaults": {
     "salary": "משכורת",
@@ -103,5 +116,74 @@
   },
   "preview": {
     "newCategory": "קטגוריה חדשה"
+  },
+  "general": "כללי",
+  "countSubs_one": "תת־קטגוריה אחת",
+  "countSubs_two": "{{count}} תתי־קטגוריות",
+  "countSubs_other": "{{count}} תתי־קטגוריות",
+  "budgetFromNow": {
+    "same": "{{amount}} לחודש, מ{{month}} והלאה.",
+    "single": "{{amount}} ב{{month}}.",
+    "varies": "{{amount}} ב{{month}}, והתקציבים של החודשים הבאים.",
+    "pastStays": "חודשים קודמים לא משתנים."
+  },
+  "subs": {
+    "title": "תתי־קטגוריות של {{name}}",
+    "why": "אפשר לתת תקציב לאחת בלי להגביל את השאר, ועדיין לראות כמה יצא על {{name}} ביחד.",
+    "another": "עוד אחת",
+    "remove": "הסרת השורה",
+    "chooseIcon": "בחירת אייקון",
+    "budgetTitle": "מי מקבל את התקציב של {{name}}?",
+    "budgetTitleSingle": "התקציב של {{name}} יעבור ל{{sub}}",
+    "giveBudget": "העבר ל{{name}}",
+    "offerTitle": "להעביר הוצאות קודמות?",
+    "offerText_one": "הוצאה אחת של {{name}} נשארה תחת כללי. אפשר לבחור לאיזו תת־קטגוריה היא שייכת.",
+    "offerText_two": "{{count}} הוצאות של {{name}} נשארו תחת כללי. אפשר לבחור מה מהן שייך לתתי־הקטגוריות.",
+    "offerText_other": "{{count}} הוצאות של {{name}} נשארו תחת כללי. אפשר לבחור מה מהן שייך לתתי־הקטגוריות.",
+    "offerSkip": "לא עכשיו",
+    "offerChoose": "בחירת הוצאות"
+  },
+  "moveUnder": {
+    "title": "להעביר את {{name}} תחת {{umbrella}}?",
+    "takesBudget": "התקציב של {{umbrella}} יעבור ל{{name}}:",
+    "addsUp": "עם התקציב שכבר יש ל{{name}}, הסכום ל{{month}} יהיה {{total}}.",
+    "confirm": "העבר"
+  },
+  "deleteDialog": {
+    "title": "למחוק את {{name}}?",
+    "empty": "אין בה הוצאות.",
+    "expensesMove_one": "ההוצאה שבה תעבור לכללי של {{umbrella}}.",
+    "expensesMove_two": "{{count}} ההוצאות שבה יעברו לכללי של {{umbrella}}.",
+    "expensesMove_other": "{{count}} ההוצאות שבה יעברו לכללי של {{umbrella}}.",
+    "recurringMove": "ההוצאות הקבועות שלה יעברו לכללי של {{umbrella}}.",
+    "budgetGone": "התקציב שלה יימחק:",
+    "subsStay_one": "{{names}} תהפוך לקטגוריה רגילה, עם ההוצאות והתקציב שלה.",
+    "subsStay_two": "{{names}} יהפכו לקטגוריות רגילות, עם ההוצאות והתקציבים שלהן.",
+    "subsStay_other": "{{names}} יהפכו לקטגוריות רגילות, עם ההוצאות והתקציבים שלהן.",
+    "whereTo_zero": "לאן להעביר את ההוצאות הקבועות שבכללי?",
+    "whereTo_one": "לאן להעביר את ההוצאה שבכללי?",
+    "whereTo_two": "לאן להעביר את {{count}} ההוצאות שבכללי?",
+    "whereTo_other": "לאן להעביר את {{count}} ההוצאות שבכללי?",
+    "otherCategory": "קטגוריה אחרת…",
+    "confirm": "מחק",
+    "confirmAndMove": "מחק והעבר",
+    "loadError": "לא הצלחנו לבדוק מה יש בקטגוריה."
+  },
+  "moveExpenses": {
+    "back": "קטגוריות",
+    "choose": "אילו הוצאות להעביר?",
+    "selectAll": "בחירת הכול",
+    "clear": "ניקוי הבחירה",
+    "unnamed": "ללא שם",
+    "to_one": "העברת הוצאה אחת אל",
+    "to_two": "העברת {{count}} הוצאות אל",
+    "to_other": "העברת {{count}} הוצאות אל",
+    "moved_one": "הוצאה אחת עברה ל{{name}}",
+    "moved_two": "{{count}} הוצאות עברו ל{{name}}",
+    "moved_other": "{{count}} הוצאות עברו ל{{name}}",
+    "emptyTitle": "אין כאן הוצאות להעברה",
+    "emptyDescription": "כל ההוצאות של {{name}} כבר במקום אחר.",
+    "loadError": "לא הצלחנו לטעון את ההוצאות.",
+    "notFound": "הקטגוריה הזאת כבר לא קיימת."
   }
 }

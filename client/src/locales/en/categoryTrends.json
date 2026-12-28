@@ -1,7 +1,9 @@
 {
   "pageTitle": "Category trends",
   "pills": {
-    "ariaLabel": "Categories"
+    "ariaLabel": "Categories",
+    "whole": "All",
+    "subsLabel": "Sub-categories"
   },
   "delta": {
     "higher": "{{percent}}% higher",
@@ -17,7 +19,9 @@
   "chart": {
     "title": "Monthly spending",
     "spent": "Spent",
-    "budget": "Budget"
+    "budget": "Budget",
+    "sumOfSubs": "sum of its sub-categories",
+    "outsideBudget": "{{amount}} of it has no budget"
   },
   "range": {
     "label": "Range",

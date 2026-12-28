@@ -147,6 +147,23 @@ describe('adding subs', () => {
   });
 });
 
+describe('general expenses of an umbrella', () => {
+  it('are reported only for umbrellas, and only while there are any', async () => {
+    const { id, subIds } = await createUmbrella(world, 'ליסה', ['דייטים']);
+    await spend(world, subIds[0], 10);
+    const readFlag = async () => (await listCategories()).find(c => c._id === id);
+
+    expect(await readFlag()).toMatchObject({ hasGeneralExpenses: false });
+
+    await spend(world, id, 10, '2024-01-01');
+
+    expect(await readFlag()).toMatchObject({ hasGeneralExpenses: true });
+    expect((await listCategories()).find(c => c._id === subIds[0])).not.toHaveProperty(
+      'hasGeneralExpenses'
+    );
+  });
+});
+
 describe('moving a category in and out of an umbrella', () => {
   it('keeps its id, expenses, budgets and recurring items', async () => {
     const lisaId = await addCategory(world, 'ליסה');

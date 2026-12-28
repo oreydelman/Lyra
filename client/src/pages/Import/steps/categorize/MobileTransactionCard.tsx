@@ -3,7 +3,7 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useCategoryName } from '@/hooks/entities/useCategoryName';
+import { useCategoryPath } from '@/hooks/entities/useCategoryPath';
 import InlineNameEditor from '@/pages/Import/steps/categorize/InlineNameEditor';
 import useInlineRename from '@/pages/Import/steps/categorize/useInlineRename';
 import { WizardRow } from '@/pages/Import/types/importWizard';
@@ -34,7 +34,7 @@ const MobileTransactionCard = ({
 }: MobileTransactionCardProps) => {
   const theme = useTheme();
   const { t, i18n } = useTranslation('transactions');
-  const getCategoryName = useCategoryName();
+  const getCategoryPath = useCategoryPath();
   const isRefund = row.amount < 0;
   const category = categories.find(c => c._id === row.categoryId);
   const { isEditing, editedName, setEditedName, startEdit, commitEdit, handleKeyDown } =
@@ -135,7 +135,7 @@ const MobileTransactionCard = ({
           </Typography>
           {!isSelectionMode && (
             <Chip
-              label={category ? getCategoryName(category) : t('importWizard.categorize.addCategory')}
+              label={category ? getCategoryPath(category) : t('importWizard.categorize.addCategory')}
               size="small"
               onClick={onChipClick}
               sx={

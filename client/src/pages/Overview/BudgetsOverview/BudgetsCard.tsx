@@ -23,13 +23,14 @@ const BudgetsCard = ({ children }: BudgetsCardProps) => {
             display: 'flex',
             flex: 1,
             minHeight: 0,
+            minWidth: 0,
             p: DASHBOARD_CARD_PADDING,
             '&:last-child': {
               pb: DASHBOARD_CARD_PADDING,
             },
           }}
         >
-          <Column height={'100%'} spacing={2} sx={{ flex: 1, minHeight: 0 }}>
+          <Column height={'100%'} spacing={2} sx={{ flex: 1, minHeight: 0, minWidth: 0 }}>
             <Typography variant="h5" color="text.primary" align={isMobile ? 'center' : undefined}>
               {t('budgetWatch.title')}
             </Typography>

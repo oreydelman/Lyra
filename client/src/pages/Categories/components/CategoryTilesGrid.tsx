@@ -15,15 +15,23 @@ interface CategoryTilesGridProps {
   type: CreatableCategoryType;
   // Left out while loading: then nothing in the grid reacts yet.
   openCreateDialog?: (type: CreatableCategoryType) => void;
+  // Full-width cards above the tiles.
+  umbrellas?: ReactNode[];
   children: ReactNode;
 }
 
-const CategoryTilesGrid = ({ type, openCreateDialog, children }: CategoryTilesGridProps) => {
+const CategoryTilesGrid = ({
+  type,
+  openCreateDialog,
+  umbrellas = [],
+  children,
+}: CategoryTilesGridProps) => {
   const { t } = useTranslation('categories');
   const isNarrowPhone = useMediaQuery(NARROW_PHONE);
 
   return (
     <Column spacing={1.5} inert={!openCreateDialog}>
+      {umbrellas}
       <Box sx={getCategoryGridStyle()}>
         {children}
         <AddTile
@@ -33,7 +41,7 @@ const CategoryTilesGrid = ({ type, openCreateDialog, children }: CategoryTilesGr
           sx={{ minHeight: CATEGORY_TILE_MIN_HEIGHT }}
         />
       </Box>
-      {Children.count(children) === 0 && (
+      {Children.count(children) + umbrellas.length === 0 && (
         <Typography variant="body2" color="text.secondary">
           {t(`emptySection.${type}`)}
         </Typography>

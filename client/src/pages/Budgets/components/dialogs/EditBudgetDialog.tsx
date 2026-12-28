@@ -4,6 +4,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import { useUpdateBudget } from '@/hooks/entities/useBudgetMutations';
+import { useCategoryPath } from '@/hooks/entities/useCategoryPath';
 import BudgetForm from '@/pages/Budgets/components/BudgetForm';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { BudgetDto } from '@/types/Budget';
@@ -18,6 +19,7 @@ const EditBudgetDialog = ({ isOpen, closeDialog, category, budget }: EditBudgetD
   const { t } = useTranslation('budgets');
   const { alertSuccess, alertError } = useSnackbar();
   const updateBudget = useUpdateBudget();
+  const getCategoryPath = useCategoryPath();
 
   const methods = useForm<BudgetFormValues>({
     defaultValues: {
@@ -41,7 +43,7 @@ const EditBudgetDialog = ({ isOpen, closeDialog, category, budget }: EditBudgetD
       <FormDialog
         isOpen={isOpen}
         closeDialog={closeDialog}
-        title={`${t('dialog.editTitle')} - ${category.name}`}
+        title={`${t('dialog.editTitle')} - ${getCategoryPath(category)}`}
         onSubmit={update}
         isUpdateForm
       >

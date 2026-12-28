@@ -32,6 +32,9 @@ export const findAll = async (workspaceId: string, userId: string) => {
   }));
 
   const umbrellaIds = collectUmbrellaIds(categories);
+  const umbrellasWithGeneral = await transactionRepository.findCategoriesInUse(workspaceId, [
+    ...umbrellaIds,
+  ]);
   const frequentIds = new Set(
     withCounts
       .filter(c => c.usageCount >= FREQUENT_MIN_USES && !umbrellaIds.has(c._id.toString()))
@@ -41,7 +44,13 @@ export const findAll = async (workspaceId: string, userId: string) => {
   );
 
   return withCounts
-    .map(c => ({ ...c, isFrequent: frequentIds.has(c._id.toString()) }))
+    .map(c => ({
+      ...c,
+      isFrequent: frequentIds.has(c._id.toString()),
+      ...(umbrellaIds.has(c._id.toString()) && {
+        hasGeneralExpenses: umbrellasWithGeneral.has(c._id.toString()),
+      }),
+    }))
     .sort((a, b) => {
       if (a.isFrequent !== b.isFrequent) {
         return a.isFrequent ? -1 : 1;

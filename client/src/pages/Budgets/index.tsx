@@ -14,11 +14,17 @@ const Budgets = () => {
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs().startOf('month'));
   const [selectedCategory, setSelectedCategory] = useState<CategoryDto | null>(null);
   const [selectedBudget, setSelectedBudget] = useState<BudgetDto | null>(null);
-  const [isCreateDialogOpen, openCreateDialog, closeCreateDialog] = useOpen();
+  const [newBudgetCategoryId, setNewBudgetCategoryId] = useState<string>();
+  const [isCreateDialogOpen, openCreate, closeCreateDialog] = useOpen();
   const [isEditDialogOpen, openEditDialog, closeEditDialogOpen] = useOpen();
 
   const currentYear = selectedDate.year();
   const currentMonth = selectedDate.month();
+
+  const openCreateDialog = (categoryId?: string) => {
+    setNewBudgetCategoryId(categoryId);
+    openCreate();
+  };
 
   const selectBudget = (category: CategoryDto, budget: BudgetDto) => {
     setSelectedCategory(category);
@@ -32,14 +38,14 @@ const Budgets = () => {
     setSelectedBudget(null);
   };
 
-  usePrimaryAction(openCreateDialog);
+  usePrimaryAction(() => openCreateDialog());
 
   return (
     <PageLayout>
       <BudgetHeader
         date={selectedDate}
         onDateChange={setSelectedDate}
-        onCreateBudget={openCreateDialog}
+        onCreateBudget={() => openCreateDialog()}
       />
       <BudgetsPageContent
         year={currentYear}
@@ -50,6 +56,7 @@ const Budgets = () => {
       <BudgetDialogManager
         selectedCategory={selectedCategory}
         selectedBudget={selectedBudget}
+        newBudgetCategoryId={newBudgetCategoryId}
         isCreateOpen={isCreateDialogOpen}
         isEditOpen={isEditDialogOpen}
         year={currentYear}

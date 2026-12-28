@@ -1,11 +1,15 @@
 import {
+  CategoryTrend,
   CategoryTrendsResponse,
   DefaultCategoryKey,
+  getParentId,
+  totalUmbrella,
   TrendDelta,
   TrendDeltaBasis,
 } from '@lyra/shared';
 
 import { IBudget } from '../../models/Budget';
+import { ICategory } from '../../models/Category';
 import { ITransactionPopulated } from '../../types/Transaction';
 import { getEffectiveMonth } from '../../utils/transaction';
 
@@ -30,11 +34,16 @@ interface CategoryInfo {
   key?: DefaultCategoryKey;
   color?: string;
   icon?: string;
+  parentId: string | null;
 }
+
+type SpendByPeriod = Map<string, MonthSpend>;
 
 export interface BuildCategoryTrendsInput {
   transactions: ITransactionPopulated[];
   budgets: IBudget[];
+  // Needed for umbrellas: one without expenses of its own is on no transaction.
+  categories?: ICategory[];
   endYear: number;
   endMonth: number;
   months: number;
@@ -126,12 +135,20 @@ const isTrackedExpense = (tx: ITransactionPopulated, accountId?: string) => {
 const dayNumberInEffectiveMonth = (tx: ITransactionPopulated, { year, month }: MonthRef) =>
   Math.floor((new Date(tx.date!).getTime() - Date.UTC(year, month, 1)) / MS_PER_DAY) + 1;
 
+const describeCategory = (category: ICategory): CategoryInfo => ({
+  name: category.name,
+  key: category.key,
+  color: category.color,
+  icon: category.icon,
+  parentId: getParentId(category),
+});
+
 const collectSpend = (
   transactions: ITransactionPopulated[],
   todayNumber: number,
   accountId?: string
 ) => {
-  const spend = new Map<string, Map<string, MonthSpend>>();
+  const spend = new Map<string, SpendByPeriod>();
   const categories = new Map<string, CategoryInfo>();
 
   for (const tx of transactions) {
@@ -143,7 +160,7 @@ const collectSpend = (
     const categoryId = category._id.toString();
     const effective = getEffectiveMonth(tx);
     const periodKey = toPeriodKey(effective);
-    const byPeriod = spend.get(categoryId) ?? new Map<string, MonthSpend>();
+    const byPeriod = spend.get(categoryId) ?? (new Map() as SpendByPeriod);
     const entry = byPeriod.get(periodKey) ?? { full: 0, toDate: 0 };
 
     entry.full += tx.amount;
@@ -154,12 +171,7 @@ const collectSpend = (
 
     byPeriod.set(periodKey, entry);
     spend.set(categoryId, byPeriod);
-    categories.set(categoryId, {
-      name: category.name,
-      key: category.key,
-      color: category.color,
-      icon: category.icon,
-    });
+    categories.set(categoryId, describeCategory(category));
   }
 
   return { spend, categories };
@@ -173,9 +185,30 @@ const indexBudgets = (budgets: IBudget[]) =>
     ])
   );
 
+const addSpend = (parts: SpendByPeriod[]): SpendByPeriod => {
+  const total: SpendByPeriod = new Map();
+
+  for (const [period, { full, toDate }] of parts.flatMap(part => [...part])) {
+    const current = total.get(period) ?? { full: 0, toDate: 0 };
+
+    total.set(period, { full: current.full + full, toDate: current.toDate + toDate });
+  }
+
+  return total;
+};
+
+const windowTotal = ({ months }: CategoryTrend) =>
+  months.reduce((sum, month) => sum + month.total, 0);
+
+const endTotal = ({ months }: CategoryTrend) => months[months.length - 1].total;
+
+const bySpendAtEnd = (a: CategoryTrend, b: CategoryTrend) =>
+  endTotal(b) - endTotal(a) || windowTotal(b) - windowTotal(a);
+
 export const buildCategoryTrends = ({
   transactions,
   budgets,
+  categories = [],
   endYear,
   endMonth,
   months,
@@ -186,39 +219,85 @@ export const buildCategoryTrends = ({
   const currentKey = toPeriodKey({ year: now.getUTCFullYear(), month: now.getUTCMonth() });
   const todayNumber = now.getUTCDate();
   const budgetByKey = indexBudgets(budgets);
-  const { spend, categories } = collectSpend(transactions, todayNumber, accountId);
+  const { spend, categories: spentOn } = collectSpend(transactions, todayNumber, accountId);
+  const known = new Map([
+    ...spentOn,
+    ...categories
+      .filter(category => category.type === 'Expense')
+      .map(category => [String(category._id), describeCategory(category)] as const),
+  ]);
 
-  const trends = [...spend.entries()].map(([categoryId, byPeriod]) => {
-    const monthEntries = periods.map(period => {
-      const key = toPeriodKey(period);
-      const isCurrent = key === currentKey;
-      const basis: TrendDeltaBasis = isCurrent ? 'monthToDate' : 'fullMonth';
-      const entry = byPeriod.get(key);
-      const previous = byPeriod.get(toPeriodKey(shiftMonth(period, -1)));
-      const pick = (s?: MonthSpend) => (isCurrent ? (s?.toDate ?? 0) : (s?.full ?? 0));
+  const buildTrend = (categoryId: string, byPeriod: SpendByPeriod): CategoryTrend => {
+    const { parentId: _, ...info } = known.get(categoryId)!;
 
-      return {
-        period: key,
-        total: entry?.full ?? 0,
-        budget: budgetByKey.get(`${categoryId}:${key}`) ?? null,
-        delta: computeTrendDelta({
-          current: pick(entry),
-          previous: pick(previous),
-          basis,
-          dayOfMonth: todayNumber,
-        }),
-      };
+    return {
+      categoryId,
+      ...info,
+      months: periods.map(period => {
+        const key = toPeriodKey(period);
+        const isCurrent = key === currentKey;
+        const basis: TrendDeltaBasis = isCurrent ? 'monthToDate' : 'fullMonth';
+        const entry = byPeriod.get(key);
+        const previous = byPeriod.get(toPeriodKey(shiftMonth(period, -1)));
+        const pick = (s?: MonthSpend) => (isCurrent ? (s?.toDate ?? 0) : (s?.full ?? 0));
+
+        return {
+          period: key,
+          total: entry?.full ?? 0,
+          budget: budgetByKey.get(`${categoryId}:${key}`) ?? null,
+          delta: computeTrendDelta({
+            current: pick(entry),
+            previous: pick(previous),
+            basis,
+            dayOfMonth: todayNumber,
+          }),
+        };
+      }),
+    };
+  };
+
+  const buildOwnTrend = (categoryId: string) =>
+    buildTrend(categoryId, spend.get(categoryId) ?? new Map());
+
+  const buildUmbrellaTrend = (umbrellaId: string, subIds: string[]): CategoryTrend => {
+    const general = { ...buildOwnTrend(umbrellaId), isGeneral: true };
+    const subs = subIds.map(buildOwnTrend).sort(bySpendAtEnd);
+    const together = buildTrend(
+      umbrellaId,
+      addSpend([umbrellaId, ...subIds].map(id => spend.get(id) ?? new Map()))
+    );
+
+    return {
+      ...together,
+      months: together.months.map((month, index) => {
+        const toFigures = ({ months: own }: CategoryTrend) => ({
+          spent: own[index].total,
+          budget: own[index].budget,
+        });
+        const totals = totalUmbrella(toFigures(general), subs.map(toFigures));
+
+        return { ...month, budget: totals.budget, outsideBudget: totals.spentOutsideBudget };
+      }),
+      subs: windowTotal(general) > 0 ? [...subs, general] : subs,
+    };
+  };
+
+  const isInsideKnownUmbrella = ({ parentId }: CategoryInfo) =>
+    parentId !== null && known.has(parentId);
+
+  const trends = [...known]
+    .filter(([, info]) => !isInsideKnownUmbrella(info))
+    .map(([categoryId]) => {
+      const subIds = [...known]
+        .filter(([, info]) => info.parentId === categoryId)
+        .map(([subId]) => subId);
+
+      return subIds.length > 0
+        ? buildUmbrellaTrend(categoryId, subIds)
+        : buildOwnTrend(categoryId);
     });
 
-    return { categoryId, ...categories.get(categoryId)!, months: monthEntries };
-  });
-
-  const windowTotal = (c: (typeof trends)[number]) => c.months.reduce((s, m) => s + m.total, 0);
-  const endTotal = (c: (typeof trends)[number]) => c.months[c.months.length - 1].total;
-
-  const withSpend = trends
-    .filter(c => windowTotal(c) > 0)
-    .sort((a, b) => endTotal(b) - endTotal(a) || windowTotal(b) - windowTotal(a));
+  const withSpend = trends.filter(trend => windowTotal(trend) > 0).sort(bySpendAtEnd);
 
   return { periods: periods.map(toPeriodKey), asOf: now.toISOString(), categories: withSpend };
 };

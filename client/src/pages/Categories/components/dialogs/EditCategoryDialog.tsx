@@ -6,11 +6,14 @@ import { useTranslation } from 'react-i18next';
 
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
+import { useCategories } from '@/hooks/entities/useCategories';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import CategoryForm from '@/pages/Categories/components/CategoryForm';
+import { useCategoryErrorAlert } from '@/pages/Categories/useCategoryErrorAlert';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { CategoryDto } from '@/types/Category';
+import { isUmbrella } from '@/utils/entities/categoryTree';
 
 interface EditCategoryDialogProps extends BaseDialogProps {
   category: CategoryDto;
@@ -18,8 +21,12 @@ interface EditCategoryDialogProps extends BaseDialogProps {
 
 const EditCategoryDialog = ({ isOpen, closeDialog, category }: EditCategoryDialogProps) => {
   const { t } = useTranslation('categories');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertSuccess } = useSnackbar();
+  const alertCategoryError = useCategoryErrorAlert();
   const getCategoryName = useCategoryName();
+  const { categories } = useCategories();
+  // Only expenses have sub-categories, so neither side of the pair can change its type.
+  const isTypeLocked = !!category.parentId || isUmbrella(categories, category._id);
 
   const methods = useForm<UpdateCategoryDTO>({
     resolver: zodResolver(UpdateCategorySchema),
@@ -43,8 +50,7 @@ const EditCategoryDialog = ({ isOpen, closeDialog, category }: EditCategoryDialo
       await updateCategory.mutateAsync(data);
       alertSuccess(t('messages.updateSuccess'));
     } catch (err) {
-      alertError(t('messages.updateError'));
-      console.error(err);
+      alertCategoryError(err, 'messages.updateError');
     }
   };
 
@@ -57,7 +63,7 @@ const EditCategoryDialog = ({ isOpen, closeDialog, category }: EditCategoryDialo
         onSubmit={update}
         isUpdateForm
       >
-        <CategoryForm />
+        <CategoryForm hideTypeToggle={isTypeLocked} />
       </FormDialog>
     </FormProvider>
   );

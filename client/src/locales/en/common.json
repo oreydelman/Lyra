@@ -8,7 +8,8 @@
     "continue": "Continue",
     "delete": "Delete",
     "send": "Send",
-    "close": "Close"
+    "close": "Close",
+    "save": "Save"
   },
   "actions": {
     "search": "Search...",

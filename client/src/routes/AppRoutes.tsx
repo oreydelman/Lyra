@@ -22,6 +22,7 @@ import RiseUpReview from '@/pages/Blog/RiseUpReview';
 import Budgets from '@/pages/Budgets';
 import Calculators from '@/pages/Calculators';
 import Categories from '@/pages/Categories';
+import MoveExpenses from '@/pages/Categories/MoveExpenses';
 import CategoryTrends from '@/pages/CategoryTrends';
 import Chat from '@/pages/Chat';
 import FixedExpenses from '@/pages/FixedExpenses';
@@ -152,6 +153,7 @@ const AppRoutes = () => {
             <Route path={ROUTES.IMPORT_URL} element={<ImportWizardPage />} />
             <Route path={ROUTES.ACCOUNTS_URL} element={<Accounts />} />
             <Route path={ROUTES.CATEGORIES_URL} element={<Categories />} />
+            <Route path={ROUTES.MOVE_EXPENSES_URL} element={<MoveExpenses />} />
             <Route path={ROUTES.PAYMENT_METHODS_URL} element={<PaymentMethods />} />
             <Route
               path={ROUTES.ADMIN_KPIS_URL}

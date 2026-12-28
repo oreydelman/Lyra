@@ -15,6 +15,8 @@ export interface CategoryTrendMonth {
   period: string;
   total: number;
   budget: number | null;
+  // Umbrellas only: spending of subs without a budget, which the budget doesn't cover.
+  outsideBudget?: number;
   delta: TrendDelta;
 }
 
@@ -25,6 +27,10 @@ export interface CategoryTrend {
   color?: string;
   icon?: string;
   months: CategoryTrendMonth[];
+  // Umbrellas only, whose own months already add up everything in here.
+  subs?: CategoryTrend[];
+  // The umbrella's own expenses, listed among its subs under the umbrella's id.
+  isGeneral?: boolean;
 }
 
 export interface CategoryTrendsResponse {

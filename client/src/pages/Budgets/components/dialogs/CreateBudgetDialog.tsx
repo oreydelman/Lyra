@@ -11,11 +11,18 @@ import { useSelectedBudgetMonths } from '@/pages/Budgets/components/useSelectedB
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
 interface CreateBudgetDialogProps extends BaseDialogProps {
+  categoryId?: string;
   year: number;
   month: number;
 }
 
-const CreateBudgetDialog = ({ isOpen, closeDialog, year, month }: CreateBudgetDialogProps) => {
+const CreateBudgetDialog = ({
+  isOpen,
+  closeDialog,
+  categoryId = '',
+  year,
+  month,
+}: CreateBudgetDialogProps) => {
   const { t } = useTranslation('budgets');
   const { alertSuccess, alertError } = useSnackbar();
   const createBudgetForMonths = useCreateBudgetForMonths();
@@ -23,7 +30,7 @@ const CreateBudgetDialog = ({ isOpen, closeDialog, year, month }: CreateBudgetDi
 
   const methods = useForm<BudgetFormValues>({
     resolver: zodResolver(BudgetFormSchema),
-    defaultValues: { category: '', monthsMode: 'currentMonth', customMonths: [] },
+    defaultValues: { category: categoryId, monthsMode: 'currentMonth', customMonths: [] },
     mode: 'all',
   });
   const selectedMonths = useSelectedBudgetMonths(methods.control, currentMonth);

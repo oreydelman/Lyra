@@ -23,5 +23,12 @@ export const upsert = (
     { new: true, upsert: true }
   );
 
+// Rules belong to people, but a category lives in one workspace, so its id alone finds them all.
+export const reassignCategory = (oldId: string, newId: string, session?: ClientSession) =>
+  MerchantRule.updateMany(
+    { categoryId: new Types.ObjectId(oldId) },
+    { $set: { categoryId: new Types.ObjectId(newId) } }
+  ).session(session ?? null);
+
 export const deleteAllByUser = (userId: string, session?: ClientSession) =>
   MerchantRule.deleteMany({ userId: new Types.ObjectId(userId) }).session(session ?? null);

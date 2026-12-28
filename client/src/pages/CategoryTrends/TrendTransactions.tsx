@@ -10,15 +10,15 @@ import TrendTransactionsSection from '@/pages/CategoryTrends/TrendTransactionsSe
 import { TrendSort } from '@/utils/entities/categoryTrends';
 
 interface TrendTransactionsProps {
-  categoryId: string | undefined;
+  categoryIds: string[];
   month: string;
   sort: TrendSort;
   onSortChange: (sort: TrendSort) => void;
 }
 
-const TrendTransactions = ({ categoryId, month, sort, onSortChange }: TrendTransactionsProps) => {
+const TrendTransactions = ({ categoryIds, month, sort, onSortChange }: TrendTransactionsProps) => {
   const { t } = useTranslation('categoryTrends');
-  const list = useCategoryTransactions(categoryId, month, sort);
+  const list = useCategoryTransactions(categoryIds, month, sort);
 
   const renderBody = () => {
     if (list.isError) {

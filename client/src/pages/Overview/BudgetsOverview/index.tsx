@@ -7,7 +7,9 @@ import BudgetList from '@/pages/Overview/BudgetsOverview/BudgetList';
 import BudgetsCard from '@/pages/Overview/BudgetsOverview/BudgetsCard';
 import BudgetsOverviewSkeleton from '@/pages/Overview/BudgetsOverview/BudgetsOverviewSkeleton';
 import NoBudgetsEmptyCTA from '@/pages/Overview/BudgetsOverview/NoBudgetsEmptyCTA';
+import OverviewUmbrellaRow from '@/pages/Overview/BudgetsOverview/OverviewUmbrellaRow';
 import { useOverviewFilters } from '@/pages/Overview/OverviewFiltersProvider';
+import { countBudgetRows, isUmbrellaItem } from '@/utils/entities/budget';
 
 const BudgetsOverview = () => {
   const { year, month } = useOverviewFilters();
@@ -20,7 +22,7 @@ const BudgetsOverview = () => {
   const sortedBudgets = useSortedBudgetCategories(categories, transactions, budgets);
 
   if (isLoading) {
-    return <BudgetsOverviewSkeleton rowCount={budgets.length} />;
+    return <BudgetsOverviewSkeleton rowCount={countBudgetRows(categories, budgets)} />;
   }
 
   return (
@@ -29,9 +31,13 @@ const BudgetsOverview = () => {
         <NoBudgetsEmptyCTA />
       ) : (
         <BudgetList>
-          {sortedBudgets.map(budget => (
-            <BudgetProgressRow key={budget.id} budget={budget} />
-          ))}
+          {sortedBudgets.map(item =>
+            isUmbrellaItem(item) ? (
+              <OverviewUmbrellaRow key={item.id} umbrella={item} />
+            ) : (
+              <BudgetProgressRow key={item.id} budget={item} />
+            )
+          )}
         </BudgetList>
       )}
     </BudgetsCard>

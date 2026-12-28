@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import CategoriesSelect from '@/components/features/categories/CategoriesSelect';
 import { useCategories } from '@/hooks/entities/useCategories';
 import BudgetMonthsQuestion from '@/pages/Budgets/components/BudgetMonths/BudgetMonthsQuestion';
+import { listBudgetableCategories } from '@/utils/entities/categoryTree';
 
 interface BudgetMonthsTarget {
   year: number;
@@ -19,12 +20,15 @@ interface BudgetFormProps {
 
 const BudgetForm = ({ showCategorySelect = false, monthsTarget }: BudgetFormProps) => {
   const { t } = useTranslation('budgets');
-  const { categories } = useCategories();
-  const expenseCategories = categories.filter(c => c.type === 'Expense');
+  const { expenseCategories } = useCategories();
 
   return (
     <Column spacing={2}>
-      {showCategorySelect && <CategoriesSelect filteredCategories={expenseCategories} />}
+      {showCategorySelect && (
+        <CategoriesSelect
+          filteredCategories={listBudgetableCategories(expenseCategories)}
+        />
+      )}
       <TextInput name="limit" label={t('dialog.limitLabel')} type="number" />
       {monthsTarget && (
         <BudgetMonthsQuestion year={monthsTarget.year} currentMonth={monthsTarget.currentMonth} />

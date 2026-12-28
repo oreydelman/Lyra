@@ -1,3 +1,4 @@
+import { getParentId, joinCategoryPath } from '@lyra/shared';
 import crypto from 'crypto';
 import fs from 'fs';
 import jwt, { JwtPayload } from 'jsonwebtoken';
@@ -5,6 +6,7 @@ import { Types } from 'mongoose';
 import path from 'path';
 
 import { ApiError } from '../errors/ApiError';
+import { ICategory } from '../models/Category';
 import { ShortcutPlatform } from '../models/ShortcutCredential';
 import ShortcutPairingCode from '../models/ShortcutPairingCode';
 import * as categoryRepository from '../repositories/categoryRepository';
@@ -261,7 +263,7 @@ export const getShortcutCategories = async (userId: string): Promise<ShortcutCat
   );
 
   return perWorkspaceCategories.flatMap(categories =>
-    categories.map(category => {
+    withFullNames(categories).map(category => {
       const workspace = category.workspaceId
         ? workspaceById.get(category.workspaceId.toString())
         : undefined;
@@ -278,4 +280,19 @@ export const getShortcutCategories = async (userId: string): Promise<ShortcutCat
       };
     })
   );
+};
+
+// The list on the phone is flat, so a sub carries its umbrella's name and follows it in the order.
+const withFullNames = (categories: ICategory[]): ICategory[] => {
+  const nameById = new Map(categories.map(category => [String(category._id), category.name]));
+
+  return categories
+    .map(category => {
+      const umbrellaName = nameById.get(getParentId(category) ?? '');
+
+      return umbrellaName
+        ? { ...category, name: joinCategoryPath(umbrellaName, category.name) }
+        : category;
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
 };

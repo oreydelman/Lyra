@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
+import { useCategories } from '@/hooks/entities/useCategories';
 import { useFixedExpenses, useUpdateFixedExpenseDetails } from '@/hooks/entities/useFixedExpenses';
 import CancelFixedExpenseDialog from '@/pages/FixedExpenses/CancelFixedExpenseDialog';
 import ClassifyPromptCard from '@/pages/FixedExpenses/ClassifyPromptCard';
@@ -49,6 +50,7 @@ const FixedExpensesPage = () => {
   const { alertSuccess, alertError } = useSnackbar();
   const isSmallScreen = useIsSmallScreen();
   const { fixedExpenses, isLoading, isError, refetch } = useFixedExpenses();
+  const { categories } = useCategories();
   const updateDetails = useUpdateFixedExpenseDetails();
   const [dialog, setDialog] = useState<DialogState>({ mode: 'closed' });
   const { skippedIds, skipPrompt } = useSkippedPrompts();
@@ -83,7 +85,7 @@ const FixedExpensesPage = () => {
   };
 
   const items = sortByNextCharge(fixedExpenses?.items ?? []);
-  const groups = buildFixedExpenseGroups(items);
+  const groups = buildFixedExpenseGroups(items, categories);
   const openGroup =
     dialog.mode === 'group' ? groups.find(group => group.id === dialog.groupId) : undefined;
   const prompts = listUnclassified(items).filter(item => !skippedIds.includes(item._id));

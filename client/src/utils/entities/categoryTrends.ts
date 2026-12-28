@@ -69,6 +69,25 @@ export const buildPlaceholderTrend = (
   })),
 });
 
+// The address can name an umbrella, a part of it, or a sub on its own from an older link.
+export const findTrend = (
+  categories: CategoryTrend[],
+  categoryId: string | null | undefined,
+  subId: string | null
+): { top?: CategoryTrend; sub?: CategoryTrend } => {
+  const top = categories.find(category => category.categoryId === categoryId);
+
+  if (top) {
+    return { top, sub: top.subs?.find(sub => sub.categoryId === subId) };
+  }
+
+  const parent = categories.find(({ subs }) => subs?.some(sub => sub.categoryId === categoryId));
+
+  return parent
+    ? { top: parent, sub: parent.subs?.find(sub => sub.categoryId === (subId ?? categoryId)) }
+    : {};
+};
+
 const formatMonthLabel = (period: string, isFirstOfYear: boolean) =>
   dayjs(`${period}-01`).format(isFirstOfYear ? 'MMM YY' : 'MMM');
 

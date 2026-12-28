@@ -1,6 +1,6 @@
 import InsightsIcon from '@mui/icons-material/Insights';
 import { useMediaQuery, useTheme } from '@mui/material';
-import { PageLayout } from '@oreydelman/myui/layout';
+import { Column, PageLayout } from '@oreydelman/myui/layout';
 import { EmptyState } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +11,7 @@ import CategoryTrendsSkeleton from '@/pages/CategoryTrends/CategoryTrendsSkeleto
 import ChartTitle from '@/pages/CategoryTrends/ChartTitle';
 import MonthSummary from '@/pages/CategoryTrends/MonthSummary';
 import RangeSwitch from '@/pages/CategoryTrends/RangeSwitch';
+import SubCategoryPills from '@/pages/CategoryTrends/SubCategoryPills';
 import TrendChart from '@/pages/CategoryTrends/TrendChart';
 import TrendPanelsLayout from '@/pages/CategoryTrends/TrendPanelsLayout';
 import TrendTransactions from '@/pages/CategoryTrends/TrendTransactions';
@@ -49,16 +50,30 @@ const CategoryTrends = () => {
 
   return (
     <PageLayout hasNaturalHeight={isStacked} spacing={3}>
-      <CategoryPills
-        pills={pills}
-        selectedId={view.selectedId}
-        onSelect={state.selectCategory}
-        ariaLabel={t('pills.ariaLabel')}
-      />
+      <Column spacing={page.subPills.length > 0 ? 1 : 0} sx={{ flexShrink: 0 }}>
+        <CategoryPills
+          pills={pills}
+          selectedId={view.selectedId}
+          onSelect={state.selectCategory}
+          ariaLabel={t('pills.ariaLabel')}
+        />
+        <SubCategoryPills
+          pills={page.subPills}
+          selectedId={page.selectedSubPillId}
+          onSelect={page.selectSubPill}
+          ariaLabel={t('pills.subsLabel')}
+        />
+      </Column>
 
       {page.selectedHasSpend ? (
         <TrendPanelsLayout
-          summary={<MonthSummary period={view.selectedMonth} entry={page.selectedEntry} />}
+          summary={
+            <MonthSummary
+              period={view.selectedMonth}
+              entry={page.selectedEntry}
+              isBudgetASum={page.isWholeUmbrella}
+            />
+          }
           rangeSwitch={<RangeSwitch value={view.range} onChange={page.selectRange} />}
           chartTitle={<ChartTitle categoryName={page.selectedName} />}
           chart={
@@ -71,7 +86,7 @@ const CategoryTrends = () => {
           }
           transactions={
             <TrendTransactions
-              categoryId={view.selectedId}
+              categoryIds={page.selectedCategoryIds}
               month={view.selectedMonth}
               sort={state.sort}
               onSortChange={state.selectSort}

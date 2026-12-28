@@ -22,8 +22,8 @@ const FilterSectionList = ({ sections, activeKey, onSelect }: FilterSectionListP
         <Typography variant="body2" fontWeight={600}>
           {section.title}
         </Typography>
-        {section.selectedIds.length > 0 && (
-          <Chip label={section.selectedIds.length} color="primary" size="small" />
+        {section.selectedCount > 0 && (
+          <Chip label={section.selectedCount} color="primary" size="small" />
         )}
       </ListItemButton>
     ))}

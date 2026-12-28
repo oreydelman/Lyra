@@ -12,7 +12,7 @@ interface BudgetsPageContentProps {
   year: number;
   month: number;
   onSetBudget: (category: CategoryDto, budget: BudgetDto) => void;
-  onCreateBudget: () => void;
+  onCreateBudget: (categoryId?: string) => void;
 }
 
 const BudgetsPageContent = ({
@@ -36,10 +36,17 @@ const BudgetsPageContent = ({
   }
 
   if (!budgets.length) {
-    return <BudgetsEmptyState onCreateBudget={onCreateBudget} />;
+    return <BudgetsEmptyState onCreateBudget={() => onCreateBudget()} />;
   }
 
-  return <BudgetsList year={year} month={month} onSetBudget={onSetBudget} />;
+  return (
+    <BudgetsList
+      year={year}
+      month={month}
+      onSetBudget={onSetBudget}
+      onCreateBudget={onCreateBudget}
+    />
+  );
 };
 
 export default BudgetsPageContent;

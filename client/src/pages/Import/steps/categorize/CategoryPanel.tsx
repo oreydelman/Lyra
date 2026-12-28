@@ -2,10 +2,11 @@ import { Paper, Typography } from '@mui/material';
 import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import { useCategoryName } from '@/hooks/entities/useCategoryName';
+import { useCategoryPath } from '@/hooks/entities/useCategoryPath';
 import CategoryCard from '@/pages/Import/steps/categorize/CategoryCard';
 import { WizardRow } from '@/pages/Import/types/importWizard';
 import { CategoryDto } from '@/types/Category';
+import { keepSubsTogether } from '@/utils/entities/categoryTree';
 
 interface CategoryPanelProps {
   categories: CategoryDto[];
@@ -25,7 +26,7 @@ const CategoryPanel = ({
   onAssign,
 }: CategoryPanelProps) => {
   const { t } = useTranslation('transactions');
-  const getCategoryName = useCategoryName();
+  const getCategoryPath = useCategoryPath();
 
   const selectedIndices = rows
     .map((r, i) => ({ r, i }))
@@ -56,11 +57,11 @@ const CategoryPanel = ({
               {t('importWizard.categorize.noCategories')}
             </Typography>
           ) : (
-            categories.map(category => (
+            keepSubsTogether(categories).map(category => (
               <CategoryCard
                 key={category._id}
                 category={category}
-                name={getCategoryName(category)}
+                name={getCategoryPath(category)}
                 assignedRows={rows.filter(r => r.categoryId === category._id)}
                 isOver={overId === category._id}
                 onAssign={() => assignSelected(category._id)}

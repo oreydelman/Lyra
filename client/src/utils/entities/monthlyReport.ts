@@ -46,7 +46,8 @@ export const getBarFillPercent = (amount: number, largestAmount: number) => {
 };
 
 export const getBudgetOverrun = (category: CategorySummary): CategoryBudgetOverrun | null => {
-  const { budget, amount } = category;
+  const { budget, outsideBudget = 0 } = category;
+  const amount = category.amount - outsideBudget;
 
   if (budget === null || budget <= 0 || amount <= budget) {
     return null;

@@ -59,11 +59,11 @@ export const queryKeys = {
     months,
     accountId ?? 'all',
   ],
-  categoryTransactions: (categoryId: string, month: string, sort: string) => [
+  categoryTransactions: (categoryIds: string[], month: string, sort: string) => [
     'transactions',
     'categoryTrends',
     'list',
-    categoryId,
+    categoryIds.join(','),
     month,
     sort,
   ],
@@ -86,6 +86,10 @@ export const queryKeys = {
 
   categories: () => ['categories'],
   category: (id: string) => ['categories', id],
+  // Read again each time a dialog opens. Outside 'categories', so deleting one never asks about it.
+  categoryImpact: (id: string) => ['categoryImpact', id],
+  // Nested under 'categories' so every change to the categories refreshes it.
+  movableExpenses: (id: string) => ['categories', id, 'movableExpenses'],
 
   budgets: (year: number, month?: number, categoryId?: string) => {
     const key: (string | number)[] = ['budgets', year];
@@ -100,6 +104,7 @@ export const queryKeys = {
 
     return key;
   },
+  allBudgets: () => ['budgets'],
   budget: (id: string) => ['budgets', id],
 
   goals: (filter?: { status?: string }) => ['goals', filter ?? {}],

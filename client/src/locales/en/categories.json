@@ -58,7 +58,12 @@
     "create": "Create Category",
     "createNew": "New Category",
     "edit": "Edit Category",
-    "delete": "Delete Category"
+    "delete": "Delete Category",
+    "addSub": "Sub-category",
+    "addSubs": "Add a sub-category",
+    "moveUnder": "Move under…",
+    "takeOut": "Make it a regular category",
+    "moveExpenses": "Move expenses"
   },
   "messages": {
     "createSuccess": "Category created successfully",
@@ -68,7 +73,14 @@
     "updateError": "Failed to update category",
     "deleteSuccess": "Category deleted successfully",
     "deleteError": "Failed to delete category",
-    "deleteHasTransactions": "This category has transactions. Move or delete them first, then try again."
+    "deleteHasTransactions": "This category has transactions. Move or delete them first, then try again.",
+    "subsAdded_one": "Sub-category added",
+    "subsAdded_other": "{{count}} sub-categories added",
+    "movedUnder": "{{name}} is now under {{umbrella}}",
+    "tookOut": "{{name}} is now a regular category",
+    "nameTaken": "There is already a sub-category with this name",
+    "nameReserved": "This name is kept for expenses saved on the category itself",
+    "changeError": "The change wasn't saved. Please try again."
   },
   "defaults": {
     "salary": "Salary",
@@ -101,5 +113,67 @@
   },
   "preview": {
     "newCategory": "New category"
+  },
+  "general": "General",
+  "countSubs_one": "{{count}} sub-category",
+  "countSubs_other": "{{count}} sub-categories",
+  "budgetFromNow": {
+    "same": "{{amount}} a month, from {{month}} on.",
+    "single": "{{amount}} in {{month}}.",
+    "varies": "{{amount}} in {{month}}, and the budgets of the months after it.",
+    "pastStays": "Earlier months don't change."
+  },
+  "subs": {
+    "title": "Sub-categories of {{name}}",
+    "why": "Give one of them a budget without limiting the others, and still see what {{name}} cost altogether.",
+    "another": "Another one",
+    "remove": "Remove this row",
+    "chooseIcon": "Choose an icon",
+    "budgetTitle": "Who gets the budget of {{name}}?",
+    "budgetTitleSingle": "The budget of {{name}} moves to {{sub}}",
+    "giveBudget": "Give it to {{name}}",
+    "offerTitle": "Move earlier expenses?",
+    "offerText_one": "One expense of {{name}} stayed under General. You can choose which sub-category it belongs to.",
+    "offerText_other": "{{count}} expenses of {{name}} stayed under General. You can choose which of them belong in the sub-categories.",
+    "offerSkip": "Not now",
+    "offerChoose": "Choose expenses"
+  },
+  "moveUnder": {
+    "title": "Move {{name}} under {{umbrella}}?",
+    "takesBudget": "The budget of {{umbrella}} moves to {{name}}:",
+    "addsUp": "With the budget {{name}} already has, {{month}} comes to {{total}}.",
+    "confirm": "Move"
+  },
+  "deleteDialog": {
+    "title": "Delete {{name}}?",
+    "empty": "It has no expenses.",
+    "expensesMove_one": "Its one expense moves to General in {{umbrella}}.",
+    "expensesMove_other": "Its {{count}} expenses move to General in {{umbrella}}.",
+    "recurringMove": "Its recurring expenses move to General in {{umbrella}}.",
+    "budgetGone": "Its budget is deleted:",
+    "subsStay_one": "{{names}} becomes a regular category, with its expenses and budget.",
+    "subsStay_other": "{{names}} become regular categories, with their expenses and budgets.",
+    "whereTo_zero": "Where should the recurring expenses in General go?",
+    "whereTo_one": "Where should the expense in General go?",
+    "whereTo_other": "Where should the {{count}} expenses in General go?",
+    "otherCategory": "Another category…",
+    "confirm": "Delete",
+    "confirmAndMove": "Delete and move",
+    "loadError": "We couldn't check what is in this category."
+  },
+  "moveExpenses": {
+    "back": "Categories",
+    "choose": "Which expenses to move?",
+    "selectAll": "Select all",
+    "clear": "Clear selection",
+    "unnamed": "No name",
+    "to_one": "Move one expense to",
+    "to_other": "Move {{count}} expenses to",
+    "moved_one": "One expense moved to {{name}}",
+    "moved_other": "{{count}} expenses moved to {{name}}",
+    "emptyTitle": "No expenses to move here",
+    "emptyDescription": "All the expenses of {{name}} are already somewhere else.",
+    "loadError": "We couldn't load the expenses.",
+    "notFound": "This category no longer exists."
   }
 }

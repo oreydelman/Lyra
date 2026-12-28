@@ -44,6 +44,53 @@ export const updateById = async (id: string, data: Partial<ICategory>, workspace
     { new: true, runValidators: true }
   );
 
+export const hasSubs = async (id: string, workspaceId: string): Promise<boolean> =>
+  Types.ObjectId.isValid(id) &&
+  (await Category.exists({
+    workspaceId: new Types.ObjectId(workspaceId),
+    parentId: new Types.ObjectId(id),
+  })) !== null;
+
+export const findRegularNames = async (
+  workspaceId: string,
+  type: ICategory['type'],
+  session: ClientSession
+): Promise<string[]> => {
+  const categories = await Category.find({
+    workspaceId: new Types.ObjectId(workspaceId),
+    type,
+    parentId: null,
+  })
+    .select('name')
+    .session(session)
+    .lean<Pick<ICategory, 'name'>[]>()
+    .exec();
+
+  return categories.map(category => category.name);
+};
+
+export const setParent = (
+  id: string,
+  parentId: string,
+  workspaceId: string,
+  session?: ClientSession
+) =>
+  Category.updateOne(
+    { _id: id, workspaceId: new Types.ObjectId(workspaceId) },
+    { $set: { parentId: new Types.ObjectId(parentId) } }
+  ).session(session ?? null);
+
+export const leaveUmbrella = (
+  id: string,
+  name: string,
+  workspaceId: string,
+  session?: ClientSession
+) =>
+  Category.updateOne(
+    { _id: id, workspaceId: new Types.ObjectId(workspaceId) },
+    { $set: { name }, $unset: { parentId: 1 } }
+  ).session(session ?? null);
+
 export const remove = async (id: string, workspaceId: string, session?: ClientSession) =>
   Category.findOneAndDelete({ _id: id, workspaceId: new Types.ObjectId(workspaceId) }).session(
     session ?? null

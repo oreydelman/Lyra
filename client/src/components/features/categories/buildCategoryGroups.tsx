@@ -1,79 +1,79 @@
-import CategoryIcon from '@mui/icons-material/Category';
-import { Typography } from '@mui/material';
-import { type SelectOptionGroup } from '@oreydelman/myui/inputs';
-import { Row } from '@oreydelman/myui/layout';
 import { TFunction } from 'i18next';
-import { ElementType } from 'react';
+import { ReactNode } from 'react';
 
-import { categoryIconMap } from '@/constants/categoryIconMap';
+import CategoryOption from '@/components/features/categories/CategoryOption';
 import { CategoryDto } from '@/types/Category';
 import { getCategoryDisplayName } from '@/utils/entities/category';
+import {
+  CategoryTreeRow,
+  getCategoryPath,
+  listCategoryTree,
+} from '@/utils/entities/categoryTree';
 
-const buildOption = (category: CategoryDto, displayName: string) => {
-  const IconComponent: ElementType =
-    (category.icon && categoryIconMap[category.icon]) || CategoryIcon;
+export interface CategoryOptionItem {
+  // A frequent sub is listed twice, so its category id alone can't be the key.
+  key: string;
+  value: string;
+  content: ReactNode;
+}
 
-  return {
-    label: displayName,
-    value: category._id,
-    content: (
-      <Row spacing={1} alignItems="center" sx={{ minWidth: 0, overflow: 'hidden' }}>
-        <IconComponent sx={{ fontSize: '1.3rem', color: category.color, flexShrink: 0 }} />
-        <Typography sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>
-          {displayName}
-        </Typography>
-      </Row>
-    ),
-  };
-};
+export interface CategoryOptionGroup {
+  label: string;
+  options: CategoryOptionItem[];
+}
+
+const byUsage = (a: CategoryDto, b: CategoryDto) => (b.usageCount ?? 0) - (a.usageCount ?? 0);
 
 export const buildCategoryGroups = (
   categories: CategoryDto[],
   tCategories: TFunction<'categories'>
-): SelectOptionGroup[] => {
-  const withDisplay = categories.map(c => ({
-    category: c,
-    displayName: getCategoryDisplayName(c, tCategories),
-  }));
+): CategoryOptionGroup[] => {
+  const getName = (category: CategoryDto) => getCategoryDisplayName(category, tCategories);
+  const getPath = (category: CategoryDto) =>
+    getCategoryPath(category, categories, getName, tCategories('general'));
 
-  const savings = withDisplay
-    .filter(x => x.category.type === 'Savings')
-    .sort((a, b) => a.displayName.localeCompare(b.displayName));
-
-  const nonSavings = withDisplay.filter(x => x.category.type !== 'Savings');
-
-  const frequent = nonSavings
-    .filter(x => x.category.isFrequent)
-    .sort(
-      (a, b) =>
-        (b.category.usageCount ?? 0) - (a.category.usageCount ?? 0) ||
-        a.displayName.localeCompare(b.displayName)
-    );
-
-  const rest = nonSavings
-    .filter(x => !x.category.isFrequent)
-    .sort((a, b) => a.displayName.localeCompare(b.displayName));
-
-  const groups: SelectOptionGroup[] = [];
-
-  if (frequent.length > 0) {
-    groups.push({
-      label: tCategories('groups.frequent'),
-      options: frequent.map(x => buildOption(x.category, x.displayName)),
-    });
-  }
-
-  groups.push({
-    label: frequent.length > 0 ? tCategories('groups.all') : '',
-    options: rest.map(x => buildOption(x.category, x.displayName)),
+  const toTreeOption = ({ category, name, isUmbrella, isSub }: CategoryTreeRow) => ({
+    key: category._id,
+    value: category._id,
+    content: (
+      <CategoryOption
+        category={category}
+        name={name}
+        isIndented={isSub}
+        isBold={isUmbrella}
+        hint={isUmbrella ? tCategories('general') : undefined}
+      />
+    ),
   });
 
-  if (savings.length > 0) {
-    groups.push({
-      label: tCategories('groups.savings'),
-      options: savings.map(x => buildOption(x.category, x.displayName)),
-    });
-  }
+  const nonSavings = categories.filter(({ type }) => type !== 'Savings');
+  const savings = categories.filter(({ type }) => type === 'Savings');
+  const frequent = nonSavings
+    .filter(({ isFrequent }) => isFrequent)
+    .sort((a, b) => byUsage(a, b) || getPath(a).localeCompare(getPath(b)));
+  // An umbrella and its subs stay together in the list, also when one of them is frequent.
+  const rest = listCategoryTree(nonSavings, getName).filter(
+    ({ category, isSub, isUmbrella }) => isSub || isUmbrella || !category.isFrequent
+  );
 
-  return groups.filter(g => g.options.length > 0);
+  const groups: CategoryOptionGroup[] = [
+    {
+      label: tCategories('groups.frequent'),
+      options: frequent.map(category => ({
+        key: `frequent-${category._id}`,
+        value: category._id,
+        content: <CategoryOption category={category} name={getPath(category)} />,
+      })),
+    },
+    {
+      label: frequent.length > 0 ? tCategories('groups.all') : '',
+      options: rest.map(toTreeOption),
+    },
+    {
+      label: tCategories('groups.savings'),
+      options: listCategoryTree(savings, getName).map(toTreeOption),
+    },
+  ];
+
+  return groups.filter(({ options }) => options.length > 0);
 };

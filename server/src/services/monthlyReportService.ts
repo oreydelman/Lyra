@@ -1,15 +1,19 @@
-import { fromCents } from '@lyra/shared';
+import { fromCents, getParentId, listSubsOf, totalUmbrella } from '@lyra/shared';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 
+import { IBudget } from '../models/Budget';
 import { ICategory } from '../models/Category';
 import * as budgetRepository from '../repositories/budgetRepository';
+import * as categoryRepository from '../repositories/categoryRepository';
 import * as transactionRepository from '../repositories/transactionRepository';
 import * as userRepository from '../repositories/userRepository';
 import { ITransactionPopulated } from '../types/Transaction';
 import { getTransactionSummary } from './transactions/transactionService';
 
 dayjs.extend(utc);
+
+const TOP_CATEGORY_COUNT = 5;
 
 export interface CategorySummary {
   categoryId: string;
@@ -18,6 +22,8 @@ export interface CategorySummary {
   color: string;
   amount: number;
   budget: number | null;
+  // Umbrellas only: spending of subs without a budget, which the budget doesn't cover.
+  outsideBudget?: number;
 }
 
 export interface MonthlyReportSummary {
@@ -43,28 +49,55 @@ interface MonthlyReportEligibleResult {
 
 type EligibilityResult = MonthlyReportEligibilityResult | MonthlyReportEligibleResult;
 
-const groupExpensesByCategory = (
-  transactions: ITransactionPopulated[]
-): { category: ICategory; totalCents: number }[] => {
-  const map = new Map<string, { category: ICategory; totalCents: number }>();
+const sumExpensesByCategory = (transactions: ITransactionPopulated[]): Map<string, number> => {
+  const totals = new Map<string, number>();
 
   for (const tx of transactions) {
     if (tx.type !== 'Expense' || !tx.category) {
       continue;
     }
 
-    const cat = tx.category as ICategory;
-    const key = cat._id.toString();
-    const existing = map.get(key);
-
-    if (existing) {
-      existing.totalCents += tx.amount;
-    } else {
-      map.set(key, { category: cat, totalCents: tx.amount });
-    }
+    const id = tx.category._id.toString();
+    totals.set(id, (totals.get(id) ?? 0) + tx.amount);
   }
 
-  return Array.from(map.values()).sort((a, b) => b.totalCents - a.totalCents);
+  return totals;
+};
+
+// Subs are reported inside their umbrella, so the top list compares whole areas of spending.
+const summarizeTopCategories = (
+  transactions: ITransactionPopulated[],
+  categories: ICategory[],
+  budgets: IBudget[]
+): CategorySummary[] => {
+  const spentById = sumExpensesByCategory(transactions);
+  const budgetById = new Map(budgets.map(b => [b.categoryId.toString(), b.limit]));
+  const toFigures = ({ _id }: ICategory) => ({
+    spent: spentById.get(String(_id)) ?? 0,
+    budget: budgetById.get(String(_id)) ?? null,
+  });
+
+  return categories
+    .filter(category => !getParentId(category))
+    .map(category => {
+      const subs = listSubsOf(categories, category._id);
+      const own = toFigures(category);
+      const totals = subs.length > 0 ? totalUmbrella(own, subs.map(toFigures)) : null;
+      const { spent, budget } = totals ?? own;
+
+      return {
+        categoryId: String(category._id),
+        name: category.name,
+        icon: category.icon,
+        color: category.color,
+        amount: fromCents(spent),
+        budget: budget === null ? null : fromCents(budget),
+        ...(totals && { outsideBudget: fromCents(totals.spentOutsideBudget) }),
+      };
+    })
+    .filter(({ amount }) => amount > 0)
+    .sort((a, b) => b.amount - a.amount)
+    .slice(0, TOP_CATEGORY_COUNT);
 };
 
 export const getEligibility = async (
@@ -102,25 +135,11 @@ export const getEligibility = async (
     monthlyExpenses: number;
   };
 
-  const budgets = await budgetRepository.findMany(workspaceId, {
-    year,
-    month: monthOneBased - 1,
-  });
-  const budgetMap = new Map(budgets.map(b => [b.categoryId.toString(), b.limit]));
-
-  const grouped = groupExpensesByCategory(transactions);
-  const topCategories: CategorySummary[] = grouped.slice(0, 5).map(({ category, totalCents }) => {
-    const budgetCents = budgetMap.get(category._id.toString());
-
-    return {
-      categoryId: category._id.toString(),
-      name: category.name,
-      icon: category.icon,
-      color: category.color,
-      amount: fromCents(totalCents),
-      budget: budgetCents !== undefined ? fromCents(budgetCents) : null,
-    };
-  });
+  const [budgets, categories] = await Promise.all([
+    budgetRepository.findMany(workspaceId, { year, month: monthOneBased - 1 }),
+    categoryRepository.findMany(workspaceId),
+  ]);
+  const topCategories = summarizeTopCategories(transactions, categories, budgets);
 
   const incomeCount = transactions.filter(tx => tx.type === 'Income').length;
   const expenseCount = transactions.filter(

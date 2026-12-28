@@ -119,7 +119,7 @@ export const findExpensesInRange = async (
     date: { $gte: from, $lt: to },
     ...(accountId && { account: new Types.ObjectId(accountId) }),
   })
-    .populate('category', 'name key type color icon')
+    .populate('category', 'name key type color icon parentId')
     .populate('paymentMethod', 'type billingDay')
     .lean<ITransactionPopulated[]>()
     .exec();
@@ -361,6 +361,70 @@ export const countByCategoryId = async (
     workspaceId: new Types.ObjectId(workspaceId),
     category: new Types.ObjectId(categoryId),
   });
+
+export const reassignCategory = (
+  workspaceId: string,
+  oldId: string,
+  newId: string,
+  session?: ClientSession
+) =>
+  Transaction.updateMany(
+    { workspaceId: new Types.ObjectId(workspaceId), category: new Types.ObjectId(oldId) },
+    { $set: { category: new Types.ObjectId(newId) } }
+  ).session(session ?? null);
+
+export const findCategoriesInUse = async (
+  workspaceId: string,
+  categoryIds: string[]
+): Promise<Set<string>> => {
+  if (categoryIds.length === 0) {
+    return new Set();
+  }
+
+  const inUse = await Transaction.distinct('category', {
+    workspaceId: new Types.ObjectId(workspaceId),
+    category: { $in: categoryIds.map(id => new Types.ObjectId(id)) },
+  });
+
+  return new Set(inUse.map(String));
+};
+
+const expensesOfCategory = (workspaceId: string, categoryId: string) => ({
+  workspaceId: new Types.ObjectId(workspaceId),
+  category: new Types.ObjectId(categoryId),
+  type: 'Expense',
+});
+
+export const countExpensesOfCategory = (workspaceId: string, categoryId: string) =>
+  Transaction.countDocuments(expensesOfCategory(workspaceId, categoryId)).exec();
+
+export const findExpensesOfCategory = (
+  workspaceId: string,
+  categoryId: string,
+  { skip, limit }: { skip: number; limit: number }
+) =>
+  Transaction.find(expensesOfCategory(workspaceId, categoryId))
+    .sort({ date: -1, _id: -1 })
+    .skip(skip)
+    .limit(limit)
+    .select('name amount date')
+    .lean<Pick<ITransaction, '_id' | 'name' | 'amount' | 'date'>[]>()
+    .exec();
+
+// The current category is part of the filter, so an expense someone else already moved stays put.
+export const moveExpensesToCategory = (
+  workspaceId: string,
+  transactionIds: string[],
+  fromCategoryId: string,
+  toCategoryId: string
+) =>
+  Transaction.updateMany(
+    {
+      ...expensesOfCategory(workspaceId, fromCategoryId),
+      _id: { $in: transactionIds.map(id => new Types.ObjectId(id)) },
+    },
+    { $set: { category: new Types.ObjectId(toCategoryId) } }
+  );
 
 export const countByPaymentMethodId = async (
   workspaceId: string,

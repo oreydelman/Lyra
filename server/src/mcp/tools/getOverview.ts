@@ -1,4 +1,4 @@
-import { CategoryTrendsResponse } from '@lyra/shared';
+import { CategoryTrend, CategoryTrendsResponse } from '@lyra/shared';
 
 import * as readModel from '../readModel';
 import { loadReference, WorkspaceReference } from './reference';
@@ -8,6 +8,7 @@ import {
   nowInLyraTime,
   parseYearMonth,
   roundMoney,
+  SUB_CATEGORIES_NOTICE,
   toIsoDay,
   UNTRUSTED_TEXT_NOTICE,
   yearMonthArg,
@@ -24,6 +25,9 @@ export const getOverview = defineTool({
     "the month's income/expenses/net, budget status per category, top spending categories, active " +
     'goals, the next 30 days of upcoming bills and income, and the category / account / payment-method ' +
     'names other tools accept as filters. Amounts are in the workspace currency. ' +
+    SUB_CATEGORIES_NOTICE +
+    "An umbrella's budget is the sum of its subs' budgets; what subs without a budget spent is " +
+    'spentWithoutBudget and is not part of spent or remaining. ' +
     UNTRUSTED_TEXT_NOTICE,
   inputSchema: {
     month: yearMonthArg.describe('Month to summarize as YYYY-MM. Defaults to the current month.'),
@@ -66,8 +70,8 @@ export const getOverview = defineTool({
       month: formatYearMonth(period),
       totals: { income, expenses, net: roundMoney(income - expenses) },
       accounts: presentAccounts(reference),
-      budgets: presentBudgets(trends),
-      topExpenseCategories: presentTopCategories(trends),
+      budgets: presentBudgets(trends, reference),
+      topExpenseCategories: presentTopCategories(trends, reference),
       activeGoals: goals.map(goal => ({
         name: goal.name,
         targetAmount: goal.targetAmount,
@@ -95,28 +99,55 @@ const presentAccounts = (reference: WorkspaceReference) =>
     isPrimary: account.isPrimary,
   }));
 
-const latestMonthOf = (category: CategoryTrendsResponse['categories'][number]) =>
-  category.months[category.months.length - 1];
+const latestMonthOf = (category: CategoryTrend) => category.months[category.months.length - 1];
 
-const presentBudgets = (trends: CategoryTrendsResponse) =>
+const presentBudgets = (trends: CategoryTrendsResponse, reference: WorkspaceReference) =>
   trends.categories
     .filter(category => latestMonthOf(category)?.budget != null)
-    .map(category => {
-      const { total, budget } = latestMonthOf(category);
-      const limit = budget ?? 0;
+    .map(category => ({
+      ...presentBudget(category, category.name),
+      ...(category.subs && { subCategories: presentSubBudgets(category.subs, reference) }),
+    }));
 
-      return {
-        category: category.name,
-        spent: total,
-        budget: limit,
-        remaining: roundMoney(limit - total),
-        percentUsed: limit > 0 ? Math.round((total / limit) * 100) : null,
-      };
-    });
+const presentBudget = (category: CategoryTrend, name: string) => {
+  const { total, budget, outsideBudget = 0 } = latestMonthOf(category);
+  const limit = budget ?? 0;
+  const spent = roundMoney(total - outsideBudget);
 
-const presentTopCategories = (trends: CategoryTrendsResponse) =>
+  return {
+    category: name,
+    spent,
+    budget: limit,
+    remaining: roundMoney(limit - spent),
+    percentUsed: limit > 0 ? Math.round((spent / limit) * 100) : null,
+    ...(outsideBudget > 0 && { spentWithoutBudget: outsideBudget }),
+  };
+};
+
+const presentSubBudgets = (subs: CategoryTrend[], reference: WorkspaceReference) =>
+  subs
+    .map(sub => ({ sub, name: reference.nameOf(sub.categoryId) ?? sub.name }))
+    .filter(({ sub }) => latestMonthOf(sub).total > 0 || latestMonthOf(sub).budget !== null)
+    .map(({ sub, name }) =>
+      latestMonthOf(sub).budget === null
+        ? { category: name, spent: latestMonthOf(sub).total, budget: null }
+        : presentBudget(sub, name)
+    );
+
+const presentTopCategories = (trends: CategoryTrendsResponse, reference: WorkspaceReference) =>
   trends.categories
-    .map(category => ({ category: category.name, spent: latestMonthOf(category)?.total ?? 0 }))
+    .map(category => ({
+      category: category.name,
+      spent: latestMonthOf(category)?.total ?? 0,
+      ...(category.subs && {
+        subCategories: category.subs
+          .filter(sub => latestMonthOf(sub).total > 0)
+          .map(sub => ({
+            category: reference.nameOf(sub.categoryId) ?? sub.name,
+            spent: latestMonthOf(sub).total,
+          })),
+      }),
+    }))
     .filter(category => category.spent > 0)
     .sort((a, b) => b.spent - a.spent)
     .slice(0, TOP_CATEGORY_COUNT);

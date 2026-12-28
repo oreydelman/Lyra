@@ -1,7 +1,9 @@
 {
   "pageTitle": "מגמות לפי קטגוריה",
   "pills": {
-    "ariaLabel": "קטגוריות"
+    "ariaLabel": "קטגוריות",
+    "whole": "הכול",
+    "subsLabel": "תתי־קטגוריות"
   },
   "delta": {
     "higher": "גבוה ב-{{percent}}%",
@@ -17,7 +19,9 @@
   "chart": {
     "title": "הוצאות חודשיות",
     "spent": "הוצאה",
-    "budget": "תקציב"
+    "budget": "תקציב",
+    "sumOfSubs": "סכום תתי־הקטגוריות",
+    "outsideBudget": "מתוכם {{amount}} בלי תקציב"
   },
   "range": {
     "label": "טווח",

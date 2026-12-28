@@ -1,9 +1,19 @@
-import { CreateCategoryDTO, UpdateCategoryDTO } from '@lyra/shared';
+import {
+  AddSubCategoriesDTO,
+  CreateCategoryDTO,
+  DeleteCategoryQuery,
+  ListMovableExpensesQuery,
+  MoveCategoryDTO,
+  MoveExpensesDTO,
+  UpdateCategoryDTO,
+} from '@lyra/shared';
 import { Request, Response } from 'express';
 
 import { ApiResponse } from '../http/ApiResponse';
 import { asyncHandler } from '../middlewares/asyncHandler';
 import * as categoryService from '../services/categoryService';
+import * as categoryTreeService from '../services/categoryTreeService';
+import * as moveExpensesService from '../services/transactions/moveExpensesService';
 
 export const getCategories = asyncHandler(async (req: Request, res: Response) => {
   const categories = await categoryService.findAll(req.workspaceId, req.userId);
@@ -38,7 +48,60 @@ export const updateCategory = asyncHandler(async (req: Request, res: Response) =
 });
 
 export const deleteCategory = asyncHandler(async (req: Request, res: Response) => {
-  await categoryService.deleteCategory(req.params.id as string, req.workspaceId);
+  await categoryService.deleteCategory(
+    req.params.id as string,
+    req.workspaceId,
+    req.validatedQuery as DeleteCategoryQuery
+  );
 
   return ApiResponse.deleted(res, 'Category deleted successfully');
+});
+
+export const getCategoryImpact = asyncHandler(async (req: Request, res: Response) => {
+  const impact = await categoryTreeService.getImpact(req.params.id as string, req.workspaceId);
+
+  return ApiResponse.ok(res, impact);
+});
+
+export const addSubCategories = asyncHandler(async (req: Request, res: Response) => {
+  const subs = await categoryTreeService.addSubs(
+    req.params.id as string,
+    req.validatedBody as AddSubCategoriesDTO,
+    req.userId,
+    req.workspaceId
+  );
+
+  return ApiResponse.created(res, subs);
+});
+
+export const moveCategory = asyncHandler(async (req: Request, res: Response) => {
+  const moved = await categoryTreeService.move(
+    req.params.id as string,
+    req.validatedBody as MoveCategoryDTO,
+    req.workspaceId
+  );
+
+  return ApiResponse.ok(res, moved);
+});
+
+export const getMovableExpenses = asyncHandler(async (req: Request, res: Response) => {
+  const { skip } = req.validatedQuery as ListMovableExpensesQuery;
+  const page = await moveExpensesService.listMovableExpenses(
+    req.params.id as string,
+    req.workspaceId,
+    skip
+  );
+
+  return ApiResponse.ok(res, page);
+});
+
+export const moveCategoryExpenses = asyncHandler(async (req: Request, res: Response) => {
+  const result = await moveExpensesService.moveExpenses(
+    req.params.id as string,
+    req.validatedBody as MoveExpensesDTO,
+    req.userId,
+    req.workspaceId
+  );
+
+  return ApiResponse.ok(res, result);
 });

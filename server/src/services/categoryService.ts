@@ -1,4 +1,9 @@
-import { CreateCategoryDTO, UpdateCategoryDTO } from '@lyra/shared';
+import {
+  collectUmbrellaIds,
+  CreateCategoryDTO,
+  DeleteCategoryQuery,
+  UpdateCategoryDTO,
+} from '@lyra/shared';
 import { Types } from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
@@ -7,6 +12,7 @@ import * as categoryRepository from '../repositories/categoryRepository';
 import * as goalRepository from '../repositories/goalRepository';
 import * as transactionRepository from '../repositories/transactionRepository';
 import * as analyticsService from './analyticsService';
+import * as categoryTreeService from './categoryTreeService';
 
 const FREQUENT_WINDOW_DAYS = 60;
 const FREQUENT_MIN_USES = 3;
@@ -25,16 +31,26 @@ export const findAll = async (workspaceId: string, userId: string) => {
     usageCount: usageCounts.get(c._id.toString()) ?? 0,
   }));
 
+  const umbrellaIds = collectUmbrellaIds(categories);
+  const umbrellasWithGeneral = await transactionRepository.findCategoriesInUse(workspaceId, [
+    ...umbrellaIds,
+  ]);
   const frequentIds = new Set(
     withCounts
-      .filter(c => c.usageCount >= FREQUENT_MIN_USES)
+      .filter(c => c.usageCount >= FREQUENT_MIN_USES && !umbrellaIds.has(c._id.toString()))
       .sort((a, b) => b.usageCount - a.usageCount || a.name.localeCompare(b.name))
       .slice(0, FREQUENT_MAX)
       .map(c => c._id.toString())
   );
 
   return withCounts
-    .map(c => ({ ...c, isFrequent: frequentIds.has(c._id.toString()) }))
+    .map(c => ({
+      ...c,
+      isFrequent: frequentIds.has(c._id.toString()),
+      ...(umbrellaIds.has(c._id.toString()) && {
+        hasGeneralExpenses: umbrellasWithGeneral.has(c._id.toString()),
+      }),
+    }))
     .sort((a, b) => {
       if (a.isFrequent !== b.isFrequent) {
         return a.isFrequent ? -1 : 1;
@@ -102,6 +118,8 @@ export const update = async (
   if (updatedCategoryDetails.color !== undefined) mapped.color = updatedCategoryDetails.color;
   if (updatedCategoryDetails.icon !== undefined) mapped.icon = updatedCategoryDetails.icon;
 
+  await assertTreeAllowsUpdate(id, mapped, workspaceId);
+
   const updated = await categoryRepository.updateById(id, mapped, workspaceId);
 
   if (!updated) {
@@ -111,7 +129,27 @@ export const update = async (
   return updated;
 };
 
-export const deleteCategory = async (id: string, workspaceId: string) => {
+const assertTreeAllowsUpdate = async (
+  id: string,
+  { name, type }: Partial<ICategory>,
+  workspaceId: string
+) => {
+  const category = await getCategoryById(id, workspaceId);
+
+  if (type !== undefined) {
+    await categoryTreeService.assertTypeCanChange(category, type, workspaceId);
+  }
+
+  if (name !== undefined) {
+    await categoryTreeService.assertNameCanChange(category, name, workspaceId);
+  }
+};
+
+export const deleteCategory = async (
+  id: string,
+  workspaceId: string,
+  options: Partial<DeleteCategoryQuery> = {}
+) => {
   const linkedGoal = await goalRepository.findByCategoryId(id, workspaceId);
 
   if (linkedGoal) {
@@ -120,17 +158,21 @@ export const deleteCategory = async (id: string, workspaceId: string) => {
     );
   }
 
+  const category = await getCategoryById(id, workspaceId);
+
+  if (category.parentId) {
+    return categoryTreeService.deleteSub(category, options, workspaceId);
+  }
+
+  if (await categoryRepository.hasSubs(id, workspaceId)) {
+    return categoryTreeService.deleteUmbrella(category, options, workspaceId);
+  }
+
   if (await hasTransactions(id, workspaceId)) {
     throw ApiError.badRequest('CATEGORY_HAS_TRANSACTIONS');
   }
 
-  const deleted = await categoryRepository.remove(id, workspaceId);
-
-  if (!deleted) {
-    throw ApiError.notFound('Category not found');
-  }
-
-  return deleted;
+  await categoryRepository.remove(id, workspaceId);
 };
 
 const hasTransactions = async (categoryId: string, workspaceId: string) =>

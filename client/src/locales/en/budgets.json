@@ -50,5 +50,11 @@
   "editBudget": "Edit Budget",
   "deleteBudget": "Delete Budget",
   "noBudget": "No budget set",
-  "vsLastMonth": "vs last month"
+  "vsLastMonth": "vs last month",
+  "left": "{{amount}} left",
+  "over": "{{amount}} over",
+  "withoutBudget": "Plus {{amount}} without a budget ({{names}})",
+  "overIn": "Over budget: {{names}}",
+  "sumOfSubs": "Sum of subs",
+  "setBudget": "Set a budget"
 }

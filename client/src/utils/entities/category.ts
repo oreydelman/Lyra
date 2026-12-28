@@ -92,11 +92,13 @@ export const getTopSpendingCategories = (
   limit = 5
 ) => {
   const perCategory = new Map<string, number>();
+  const parentById = new Map(categories.map(({ _id, parentId }) => [_id, parentId]));
 
   for (const tx of transactions) {
     if (!tx.category || tx.category.type !== 'Expense') continue;
 
-    const id = tx.category._id;
+    // Subs count toward their umbrella, so the biggest ones show as a whole.
+    const id = parentById.get(tx.category._id) ?? tx.category._id;
     perCategory.set(id, (perCategory.get(id) ?? 0) + tx.amount);
   }
 

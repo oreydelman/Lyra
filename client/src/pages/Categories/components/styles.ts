@@ -12,6 +12,20 @@ export const getCategoryGridStyle = () => ({
   gap: { xs: 1.25, md: 1.5 },
 });
 
+export const getFramelessTileStyle = () => ({
+  minHeight: 56,
+  borderColor: 'transparent',
+  backgroundColor: 'transparent',
+});
+
+export const getUmbrellaCardStyle = () => ({
+  p: 1,
+  borderRadius: '20px',
+  border: '1px solid',
+  borderColor: 'divider',
+  backgroundColor: 'background.paper',
+});
+
 export const getCategoryTileContentStyle = () => ({
   display: 'grid',
   gridTemplateColumns: 'auto minmax(0, 1fr) auto',

@@ -301,6 +301,143 @@ describe('analyzeSpending', () => {
   });
 });
 
+describe('umbrella categories', () => {
+  const lisaId = new Types.ObjectId().toString();
+  const momId = new Types.ObjectId().toString();
+  const [datesId, lisaGiftsId, momGiftsId] = [0, 1, 2].map(() => new Types.ObjectId().toString());
+  const month = (total: number, budget: number | null = null, extra = {}) => ({
+    period: '2026-12',
+    total,
+    budget,
+    delta: { kind: 'none', absolute: 0, basis: 'fullMonth' },
+    ...extra,
+  });
+  const trends = {
+    periods: ['2026-12'],
+    asOf: '2026-12-20',
+    categories: [
+      {
+        categoryId: lisaId,
+        name: 'ליסה',
+        months: [month(1240, 800, { outsideBudget: 240 })],
+        subs: [
+          { categoryId: datesId, name: 'דייטים', months: [month(910, 800)] },
+          { categoryId: lisaGiftsId, name: 'מתנות', months: [month(240)] },
+          { categoryId: lisaId, name: 'ליסה', isGeneral: true, months: [month(90)] },
+        ],
+      },
+      { categoryId: ids.food, name: 'Food', months: [month(50, 200)] },
+    ],
+  };
+
+  beforeEach(() => {
+    mocked.loadReferenceData.mockResolvedValue({
+      ...reference,
+      categories: [
+        ...reference.categories,
+        { _id: lisaId, name: 'ליסה', type: 'Expense' },
+        { _id: momId, name: 'אמא', type: 'Expense' },
+        { _id: datesId, name: 'דייטים', type: 'Expense', parentId: lisaId },
+        { _id: lisaGiftsId, name: 'מתנות', type: 'Expense', parentId: lisaId },
+        { _id: momGiftsId, name: 'מתנות', type: 'Expense', parentId: momId },
+      ],
+    } as never);
+    mocked.findTransactions.mockResolvedValue({ data: [] } as never);
+    mocked.getCategoryTrends.mockResolvedValue(trends as never);
+  });
+
+  const searchedIds = async (categories: string[]) => {
+    const result = await call('searchTransactions', { categories });
+
+    expect(result.isError).toBeFalsy();
+
+    return mocked.findTransactions.mock.calls.at(-1)![1].categoryIds;
+  };
+
+  it('reads an umbrella name as everything in it, and a full name as one sub', async () => {
+    expect(await searchedIds(['ליסה'])).toEqual([lisaId, datesId, lisaGiftsId]);
+    expect(await searchedIds(['ליסה · מתנות'])).toEqual([lisaGiftsId]);
+    expect(await searchedIds(['אמא > מתנות'])).toEqual([momGiftsId]);
+    expect(await searchedIds(['ליסה · כללי'])).toEqual([lisaId]);
+    expect(await searchedIds(['דייטים'])).toEqual([datesId]);
+    expect(await searchedIds([datesId])).toEqual([datesId]);
+  });
+
+  it('lists the full names instead of guessing when a short name fits two subs', async () => {
+    const result = await call('searchTransactions', { categories: ['מתנות'] });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('ליסה · מתנות, אמא · מתנות');
+  });
+
+  it('shows the umbrella and the sub of every expense', async () => {
+    mocked.findTransactions.mockResolvedValue({
+      data: [
+        tx({ category: { _id: datesId, name: 'דייטים' } }),
+        tx({ category: { _id: lisaId, name: 'ליסה' } }),
+        tx({}),
+      ],
+    } as never);
+
+    const { transactions } = (await call('searchTransactions')).structuredContent;
+
+    expect(transactions[0]).toMatchObject({
+      category: 'ליסה · דייטים',
+      umbrella: 'ליסה',
+      subCategory: 'דייטים',
+    });
+    expect(transactions[1]).toMatchObject({ category: 'ליסה · כללי', subCategory: 'כללי' });
+    expect(transactions[2].category).toBe('Food');
+    expect(transactions[2]).not.toHaveProperty('umbrella');
+  });
+
+  it('gives an umbrella budget as the sum of its subs, with unbudgeted spending apart', async () => {
+    mocked.getMonthSummary.mockResolvedValue({ monthlyIncome: 0, monthlyExpenses: 1290 } as never);
+    mocked.listGoals.mockResolvedValue([] as never);
+    mocked.getCashflowCalendar.mockResolvedValue({ days: [], upcoming: [] } as never);
+
+    const overview = (await call('getOverview')).structuredContent;
+
+    expect(overview.budgets[0]).toMatchObject({
+      category: 'ליסה',
+      spent: 1000,
+      budget: 800,
+      remaining: -200,
+      spentWithoutBudget: 240,
+    });
+    expect(overview.budgets[0].subCategories).toEqual([
+      expect.objectContaining({ category: 'ליסה · דייטים', remaining: -110 }),
+      { category: 'ליסה · מתנות', spent: 240, budget: null },
+      { category: 'ליסה · כללי', spent: 90, budget: null },
+    ]);
+    expect(overview.budgets[1]).toEqual({
+      category: 'Food',
+      spent: 50,
+      budget: 200,
+      remaining: 150,
+      percentUsed: 25,
+    });
+    expect(overview.topExpenseCategories[0]).toMatchObject({ category: 'ליסה', spent: 1240 });
+    expect(overview.filterOptions.expenseCategories).toContain('ליסה · דייטים');
+  });
+
+  it('analyzes an umbrella as one entry and a sub on its own', async () => {
+    mocked.getMonthSummary.mockResolvedValue([] as never);
+    const analyze = async (categories?: string[]) =>
+      (await call('analyzeSpending', { endMonth: '2026-12', months: 1, categories }))
+        .structuredContent.byCategory as { category: string; total: number }[];
+
+    expect((await analyze()).map(c => [c.category, c.total])).toEqual([
+      ['ליסה', 1240],
+      ['Food', 50],
+    ]);
+    expect((await analyze(['ליסה · דייטים'])).map(c => [c.category, c.total])).toEqual([
+      ['ליסה · דייטים', 910],
+    ]);
+    expect((await analyze(['ליסה · כללי'])).map(c => c.total)).toEqual([90]);
+  });
+});
+
 describe('getInvestments', () => {
   it('is unavailable on a shared workspace connection', async () => {
     mocked.findWorkspace.mockResolvedValue({

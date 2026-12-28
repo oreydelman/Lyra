@@ -98,6 +98,27 @@ export const upsertForMonths = async ({
     .exec();
 };
 
+export const findByCategory = (workspaceId: string, categoryId: string, session?: ClientSession) =>
+  Budget.find({
+    workspaceId: new Types.ObjectId(workspaceId),
+    categoryId: new Types.ObjectId(categoryId),
+  })
+    .sort({ year: 1, month: 1 })
+    .session(session ?? null)
+    .lean<IBudget[]>()
+    .exec();
+
+export const setLimit = (id: string, limit: number, session: ClientSession) =>
+  Budget.updateOne({ _id: id }, { $set: { limit } }).session(session);
+
+export const setCategory = (id: string, categoryId: string, session: ClientSession) =>
+  Budget.updateOne({ _id: id }, { $set: { categoryId: new Types.ObjectId(categoryId) } }).session(
+    session
+  );
+
+export const removeByIds = (ids: string[], session: ClientSession) =>
+  Budget.deleteMany({ _id: { $in: ids } }).session(session);
+
 export const updateById =async (id: string, data: Partial<IBudget>, workspaceId: string) =>
   Budget.findOneAndUpdate(
     { _id: id, workspaceId: new Types.ObjectId(workspaceId) },

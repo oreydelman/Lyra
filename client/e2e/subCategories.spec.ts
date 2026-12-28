@@ -1,0 +1,151 @@
+import { expect, type Page, test } from '@playwright/test';
+
+import {
+  API_URL,
+  closeDb,
+  finishSetupViaApi,
+  openSignedIn,
+  postJson,
+  signUpViaApi,
+  uniqueEmail,
+} from './helpers/stack';
+
+const PASSWORD = 'Correct-Horse-42';
+
+test.afterAll(closeDb);
+
+interface Row {
+  _id: string;
+  name: string;
+  parentId?: string | null;
+}
+
+const getData = async (path: string, token: string) => {
+  const res = await fetch(`${API_URL}${path}`, { headers: { Authorization: `Bearer ${token}` } });
+
+  return ((await res.json()) as { data: Row[] }).data;
+};
+
+const createVia = async (path: string, body: object, token: string) => {
+  const created = await postJson(path, body, token);
+  expect(created.status, JSON.stringify(created.body)).toBeLessThan(300);
+
+  return created.body.data as Row;
+};
+
+/** Someone with one category that has a budget and two expenses this month. */
+const signUpWithBudgetedCategory = async () => {
+  const { token } = await signUpViaApi(uniqueEmail('subs'), PASSWORD);
+  await finishSetupViaApi(token);
+  const [account] = await getData('/api/accounts', token);
+  const [paymentMethod] = await getData('/api/payment-methods', token);
+  const today = new Date();
+  const lisa = await createVia(
+    '/api/categories',
+    { name: 'ליסה', type: 'Expense', color: '#e91e63', icon: 'Favorite' },
+    token
+  );
+  await createVia(
+    '/api/budgets',
+    {
+      categoryId: lisa._id,
+      year: today.getFullYear(),
+      month: today.getMonth() + 1,
+      limit: 1500,
+    },
+    token
+  );
+
+  for (const [name, amount] of [
+    ['מסעדה', 200],
+    ['פרחים', 90],
+  ]) {
+    await createVia(
+      '/api/transactions',
+      {
+        name,
+        amount,
+        type: 'Expense',
+        date: today.toISOString(),
+        accountId: account._id,
+        paymentMethodId: paymentMethod._id,
+        categoryId: lisa._id,
+      },
+      token
+    );
+  }
+
+  return { token, lisaId: lisa._id };
+};
+
+const openCategoryMenu = async (page: Page, name: string) => {
+  const tile = page
+    .locator('[role=button]')
+    .filter({ hasText: new RegExp(`^${name}$`) })
+    .first();
+  await tile.getByRole('button', { name: 'אפשרויות' }).click();
+};
+
+test('a category gets sub-categories, hands over its budget and its expenses move in', async ({
+  page,
+}) => {
+  const { token, lisaId } = await signUpWithBudgetedCategory();
+  await openSignedIn(page, token, '/categories');
+
+  await openCategoryMenu(page, 'ליסה');
+  await page.getByRole('menuitem', { name: 'הוספת תת־קטגוריה' }).click();
+  await page.getByLabel('שם').first().fill('דייטים');
+  await page.getByRole('button', { name: 'עוד אחת' }).click();
+  await page.getByLabel('שם').nth(1).fill('מתנות');
+  await page.getByRole('button', { name: 'שמור' }).click();
+
+  await page.getByRole('radio', { name: 'מתנות' }).click();
+  await page.getByRole('button', { name: 'העבר למתנות' }).click();
+  await page.getByRole('button', { name: 'בחירת הוצאות' }).click();
+
+  await expect(page).toHaveURL(new RegExp(`/categories/${lisaId}/move-expenses`));
+  await page.getByRole('checkbox', { name: /מסעדה/ }).click();
+  await page.getByTitle('דייטים').click();
+  await expect(page.getByRole('checkbox', { name: /מסעדה/ })).toHaveCount(0);
+  await expect(page.getByRole('checkbox', { name: /פרחים/ })).toBeVisible();
+
+  const categories = await getData('/api/categories', token);
+  const dates = categories.find(({ name }) => name === 'דייטים')!;
+  const gifts = categories.find(({ name }) => name === 'מתנות')!;
+  expect(dates.parentId).toBe(lisaId);
+  expect(gifts.parentId).toBe(lisaId);
+
+  await page.goto('/overview');
+  const umbrella = page.locator('[aria-expanded]').filter({ hasText: 'ליסה' });
+  await umbrella.click();
+  await expect(umbrella).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByText('דייטים', { exact: true })).toBeVisible();
+  await expect(page.getByText('כללי', { exact: true })).toBeVisible();
+});
+
+test('a sub is picked in one tap, and deleting it leaves its expenses with the umbrella', async ({
+  page,
+}) => {
+  const { token, lisaId } = await signUpWithBudgetedCategory();
+  await createVia(`/api/categories/${lisaId}/subs`, { subs: [{ name: 'דייטים' }], budgetTo: 0 }, token);
+  await openSignedIn(page, token, '/transactions');
+
+  await page.getByText('מסעדה').first().click();
+  await page.getByLabel('קטגוריה').click();
+  await page.getByRole('option', { name: 'דייטים' }).last().click();
+  await expect(page.getByText('ליסה · דייטים').first()).toBeVisible();
+  await page.getByRole('button', { name: 'עדכן' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByText('ליסה · דייטים')).toBeVisible();
+
+  await page.goto('/categories');
+  await openCategoryMenu(page, 'דייטים');
+  await page.getByRole('menuitem', { name: 'מחק קטגוריה' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^מחק/ }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
+  const impact = await fetch(`${API_URL}/api/categories/${lisaId}/impact`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(((await impact.json()) as { data: object }).data).toMatchObject({ expenseCount: 2 });
+});

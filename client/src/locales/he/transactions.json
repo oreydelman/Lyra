@@ -328,7 +328,8 @@
     "allPaymentMethods": "תשלום",
     "reset": "נקה סינון",
     "button": "סינון",
-    "searchCategories": "חיפוש קטגוריה"
+    "searchCategories": "חיפוש קטגוריה",
+    "wholeCategory": "הכול"
   },
   "deleteDialog": {
     "body": "האם אתה בטוח שברצונך למחוק את העסקה הזו?",

@@ -328,7 +328,8 @@
     "allPaymentMethods": "Payment",
     "reset": "Clear filters",
     "button": "Filters",
-    "searchCategories": "Search categories"
+    "searchCategories": "Search categories",
+    "wholeCategory": "all of it"
   },
   "deleteDialog": {
     "body": "Are you sure you want to delete this transaction?",

@@ -13,6 +13,7 @@ import { ApiError } from '../errors/ApiError';
 import { IBudget } from '../models/Budget';
 import * as budgetRepository from '../repositories/budgetRepository';
 import * as analyticsService from './analyticsService';
+import { assertCanHoldBudget } from './categoryTreeService';
 import { assertRefsBelongToWorkspace } from './workspaceRefsService';
 
 export const findAll = async (workspaceId: string, options: GetBudgetsQuery) => {
@@ -39,7 +40,7 @@ export const create = async (data: CreateBudgetDTO, userId: string, workspaceId:
   // month from client is 1-based (1-12); DB stores 0-based (0-11)
   const dbMonth = data.month - 1;
 
-  await assertRefsBelongToWorkspace(workspaceId, { categoryIds: [data.categoryId] });
+  await assertCanBudgetCategory(data.categoryId, workspaceId);
 
   const existing = await budgetRepository.findByMonthYearCategory(
     workspaceId,
@@ -79,7 +80,7 @@ export const createBulk = async (
   userId: string,
   workspaceId: string
 ) => {
-  await assertRefsBelongToWorkspace(workspaceId, { categoryIds: [data.categoryId] });
+  await assertCanBudgetCategory(data.categoryId, workspaceId);
 
   const budgets: Omit<IBudget, '_id'>[] = [];
 
@@ -128,6 +129,8 @@ export const createForMonths = async (
   userId: string,
   workspaceId: string
 ) => {
+  await assertCanBudgetCategory(data.categoryId, workspaceId);
+
   // months from client are 1-based; DB stores 0-based
   const dbMonths = [...new Set(data.months)].map(month => month - 1);
 
@@ -158,6 +161,8 @@ export const update = async (id: string, data: UpdateBudgetDTO, workspaceId: str
     throw ApiError.notFound('Budgets not found');
   }
 
+  await assertCanHoldBudget(existing.categoryId.toString(), workspaceId);
+
   const mapped: Partial<IBudget> = {};
 
   if (data.limit !== undefined) mapped.limit = toCents(data.limit);
@@ -182,6 +187,8 @@ export const deleteBudget = async (id: string, workspaceId: string) => {
     throw ApiError.notFound('Budgets not found');
   }
 
+  await assertCanHoldBudget(existing.categoryId.toString(), workspaceId);
+
   const deleted = await budgetRepository.remove(id, workspaceId);
 
   if (!deleted) {
@@ -189,4 +196,9 @@ export const deleteBudget = async (id: string, workspaceId: string) => {
   }
 
   return { ...deleted, limit: fromCents(deleted.limit) };
+};
+
+const assertCanBudgetCategory = async (categoryId: string, workspaceId: string) => {
+  await assertRefsBelongToWorkspace(workspaceId, { categoryIds: [categoryId] });
+  await assertCanHoldBudget(categoryId, workspaceId);
 };

@@ -252,3 +252,59 @@ describe('sortAndPaginate sortBy', () => {
     expect(sortAndPaginate(rows, 'desc', undefined, undefined, 'amount').data.map(r => r.amount)).toEqual([30, 10, 5]);
   });
 });
+
+describe('umbrellas', () => {
+  const LISA_ID = new Types.ObjectId();
+  const lisa = category(LISA_ID, 'Lisa');
+  const inLisa = (id: Types.ObjectId, name: string) => ({
+    ...category(id, name),
+    parentId: LISA_ID,
+  });
+  const dates = inLisa(FOOD_ID, 'Dates');
+  const gifts = inLisa(FUN_ID, 'Gifts');
+  const november = { date: new Date('2026-11-05T00:00:00Z') };
+
+  it('is one entry holding its subs, even without expenses of its own', () => {
+    const result = buildCategoryTrends({
+      ...base,
+      categories: [lisa, dates, gifts],
+      transactions: [tx({ ...november, category: dates })],
+    });
+
+    expect(result.categories.map(c => c.name)).toEqual(['Lisa']);
+    expect(result.categories[0].subs?.map(c => [c.name, c.months[2].total])).toEqual([
+      ['Dates', 100_00],
+      ['Gifts', 0],
+    ]);
+  });
+
+  it('compares the whole umbrella with the month before', () => {
+    const result = buildCategoryTrends({
+      ...base,
+      categories: [lisa, dates, gifts],
+      transactions: [
+        tx({ category: dates, amount: 100_00 }),
+        tx({ ...november, category: gifts, amount: 150_00 }),
+      ],
+    });
+
+    expect(result.categories[0].months[2].delta).toMatchObject({ kind: 'percent', percent: 50 });
+  });
+
+  it('keeps a budget the category had before it became an umbrella', () => {
+    const result = buildCategoryTrends({
+      ...base,
+      categories: [lisa, dates],
+      budgets: [budget(9, 1000_00, LISA_ID), budget(10, 800_00, FOOD_ID)],
+      transactions: [tx({ category: lisa }), tx({ ...november, category: dates })],
+    });
+
+    expect(result.categories[0].months.map(m => m.budget)).toEqual([null, 1000_00, 800_00]);
+  });
+
+  it('shows a sub whose umbrella is missing as a regular category', () => {
+    const result = buildCategoryTrends({ ...base, transactions: [tx({ category: dates })] });
+
+    expect(result.categories.map(c => c.name)).toEqual(['Dates']);
+  });
+});

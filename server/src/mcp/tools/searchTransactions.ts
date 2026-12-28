@@ -2,8 +2,15 @@ import { z } from 'zod';
 
 import { ITransactionPopulated } from '../../types/Transaction';
 import * as readModel from '../readModel';
-import { loadReference, resolveNames, WorkspaceReference } from './reference';
 import {
+  collectCategoryIds,
+  loadReference,
+  resolveCategories,
+  resolveNames,
+  WorkspaceReference,
+} from './reference';
+import {
+  CATEGORY_NAMES_HINT,
   defineTool,
   isoDayArg,
   monthBounds,
@@ -11,6 +18,7 @@ import {
   nowInLyraTime,
   parseYearMonth,
   roundMoney,
+  SUB_CATEGORIES_NOTICE,
   toIsoDay,
   ToolInputError,
   UNTRUSTED_TEXT_NOTICE,
@@ -33,6 +41,7 @@ export const searchTransactions = defineTool({
     'category / account / payment-method names, text in the name, and amount range. Totals (count, ' +
     'income, expenses, net) cover every match, not just the returned page. Includes projected ' +
     'recurring items inside the range (isProjected). Defaults to the current month. ' +
+    SUB_CATEGORIES_NOTICE +
     UNTRUSTED_TEXT_NOTICE,
   inputSchema: {
     month: yearMonthArg.describe(
@@ -43,7 +52,7 @@ export const searchTransactions = defineTool({
       'Range end, YYYY-MM-DD (inclusive). Defaults to today when from is set.'
     ),
     type: z.enum(['Income', 'Expense', 'Transfer']).optional(),
-    categories: nameListArg('Category'),
+    categories: nameListArg('Category').describe(CATEGORY_NAMES_HINT),
     accounts: nameListArg('Account'),
     paymentMethods: nameListArg('Payment method'),
     search: z.string().max(50).optional().describe('Text contained in the transaction name.'),
@@ -60,7 +69,7 @@ export const searchTransactions = defineTool({
 
     const found = await readModel.findTransactions(workspaceId, {
       ...window,
-      categoryIds: resolveNames('categories', args.categories, reference.categories),
+      categoryIds: collectCategoryIds(resolveCategories(args.categories, reference)),
       accountIds: resolveNames('accounts', args.accounts, reference.accounts),
       paymentMethodIds: resolveNames(
         'payment methods',
@@ -171,7 +180,8 @@ const presentTransaction = (tx: FoundTransaction, reference: WorkspaceReference)
   name: tx.name ?? null,
   type: tx.type,
   amount: tx.amount,
-  category: tx.category?.name ?? null,
+  category: reference.nameOf(tx.category?._id) ?? tx.category?.name ?? null,
+  ...reference.placeOf(tx.category?._id),
   account: tx.account?.name ?? reference.nameOf(tx.account) ?? null,
   fromAccount: tx.fromAccount?.name ?? null,
   toAccount: tx.toAccount?.name ?? null,

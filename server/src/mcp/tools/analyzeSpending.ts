@@ -2,12 +2,20 @@ import { CategoryTrendsResponse } from '@lyra/shared';
 import { z } from 'zod';
 
 import * as readModel from '../readModel';
-import { loadReference, resolveName, resolveNames } from './reference';
 import {
+  CategorySelection,
+  loadReference,
+  resolveCategories,
+  resolveName,
+  WorkspaceReference,
+} from './reference';
+import {
+  CATEGORY_NAMES_HINT,
   defineTool,
   formatYearMonth,
   parseYearMonth,
   roundMoney,
+  SUB_CATEGORIES_NOTICE,
   UNTRUSTED_TEXT_NOTICE,
   YearMonth,
   yearMonthArg,
@@ -26,6 +34,8 @@ export const analyzeSpending = defineTool({
     "month with its budget and the latest month's change vs the month before. Use for trends, " +
     '"where does my money go", budget performance and month-over-month comparisons. For individual ' +
     'transactions or merchant totals use searchTransactions. ' +
+    SUB_CATEGORIES_NOTICE +
+    'An umbrella is one entry that includes its subCategories, so never add those on top. ' +
     UNTRUSTED_TEXT_NOTICE,
   inputSchema: {
     endMonth: yearMonthArg.describe(
@@ -42,7 +52,7 @@ export const analyzeSpending = defineTool({
       .array(z.string().min(1))
       .max(20)
       .optional()
-      .describe('Only return these expense categories (names). Omit for all.'),
+      .describe(`${CATEGORY_NAMES_HINT} Omit for all.`),
     account: z.string().optional().describe('Limit to one account (name).'),
   },
   run: async (args, { workspaceId }) => {
@@ -50,7 +60,7 @@ export const analyzeSpending = defineTool({
     const end = parseYearMonth(args.endMonth);
     const monthCount = args.months ?? DEFAULT_MONTHS;
     const accountId = resolveName('accounts', args.account, reference.accounts);
-    const categoryIds = resolveNames('categories', args.categories, reference.categories);
+    const selections = resolveCategories(args.categories, reference);
     const periods = listPeriods(end, monthCount);
 
     const [trends, byMonth] = await Promise.all([
@@ -63,21 +73,32 @@ export const analyzeSpending = defineTool({
       loadMonthlyTotals(workspaceId, periods, accountId),
     ]);
 
-    const categories = trends.categories.filter(
-      category => !categoryIds || categoryIds.includes(category.categoryId)
-    );
+    const categories = selections
+      ? pickTrends(trends.categories, selections)
+      : trends.categories;
 
     return {
       periods: periods.map(formatYearMonth),
       asOf: trends.asOf,
       byMonth,
       byCategory: categories
-        .map(category => presentCategory(category, monthCount))
+        .map(category => presentCategory(category, monthCount, reference))
         .filter(category => category.total > 0 || category.months.some(m => m.budget !== null))
         .sort((a, b) => b.total - a.total),
     };
   },
 });
+
+const pickTrends = (trends: CategoryTrend[], selections: CategorySelection[]): CategoryTrend[] => {
+  const picked = selections.map(({ id, scope }) => {
+    const candidates =
+      scope === 'umbrella' ? trends : trends.flatMap(trend => trend.subs ?? [trend]);
+
+    return candidates.find(trend => trend.categoryId === id);
+  });
+
+  return [...new Set(picked)].filter((trend): trend is CategoryTrend => trend !== undefined);
+};
 
 const listPeriods = (end: YearMonth, count: number): YearMonth[] =>
   Array.from({ length: count }, (_, index) => {
@@ -117,22 +138,40 @@ const loadMonthlyTotals = async (workspaceId: string, periods: YearMonth[], acco
   });
 };
 
-const presentCategory = (category: CategoryTrend, monthCount: number) => {
+const presentCategory = (
+  category: CategoryTrend,
+  monthCount: number,
+  reference: WorkspaceReference
+) => {
   const total = roundMoney(category.months.reduce((sum, month) => sum + month.total, 0));
   const latest = category.months[category.months.length - 1];
 
   return {
-    category: category.name,
+    category: category.subs
+      ? category.name
+      : (reference.nameOf(category.categoryId) ?? category.name),
     total,
     monthlyAverage: roundMoney(total / monthCount),
     latestMonthChange:
       latest?.delta.kind === 'percent'
         ? { percent: latest.delta.percent ?? null, absolute: latest.delta.absolute }
         : null,
-    months: category.months.map(month => ({
-      period: month.period,
-      total: month.total,
-      budget: month.budget,
-    })),
+    months: category.months.map(presentMonth),
+    ...(category.subs && {
+      subCategories: category.subs
+        .filter(sub => sub.months.some(month => month.total > 0 || month.budget !== null))
+        .map(sub => ({
+          category: reference.nameOf(sub.categoryId) ?? sub.name,
+          total: roundMoney(sub.months.reduce((sum, month) => sum + month.total, 0)),
+          months: sub.months.map(presentMonth),
+        })),
+    }),
   };
 };
+
+const presentMonth = ({ period, total, budget, outsideBudget }: CategoryTrend['months'][number]) => ({
+  period,
+  total,
+  budget,
+  ...(outsideBudget && budget !== null && { spentWithoutBudget: outsideBudget }),
+});

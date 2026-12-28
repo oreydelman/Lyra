@@ -165,6 +165,24 @@ export const addSkippedMonth = async (id: string, workspaceId: string, month: st
     { $addToSet: { skippedMonths: month } }
   ).exec();
 
+export const countByCategory = (workspaceId: string, categoryId: string) =>
+  RecurringTemplate.countDocuments({
+    workspaceId: new Types.ObjectId(workspaceId),
+    category: new Types.ObjectId(categoryId),
+    isActive: true,
+  }).exec();
+
+export const reassignCategory = (
+  workspaceId: string,
+  oldId: string,
+  newId: string,
+  session?: ClientSession
+) =>
+  RecurringTemplate.updateMany(
+    { workspaceId: new Types.ObjectId(workspaceId), category: new Types.ObjectId(oldId) },
+    { $set: { category: new Types.ObjectId(newId) } }
+  ).session(session ?? null);
+
 export const countDistinctUsers = async (): Promise<number> => {
   const userIds = await RecurringTemplate.distinct('userId');
 

@@ -19,6 +19,26 @@ const PHONES = [
 
 test.afterAll(closeDb);
 
+// Sign-in requests from one address are limited, and all the tests here share one. The account
+// doesn't change in between, so the first answer about it serves every page.
+test.beforeEach(async ({ page }) => {
+  let answer: string | undefined;
+
+  await page.route('**/api/auth/me', async route => {
+    if (answer) {
+      return route.fulfill({ body: answer, contentType: 'application/json' });
+    }
+
+    const response = await route.fetch();
+
+    if (response.ok()) {
+      answer = await response.text();
+    }
+
+    return route.fulfill({ response });
+  });
+});
+
 const readApi = async (path: string, token: string) => {
   const res = await fetch(`${API_URL}${path}`, { headers: { Authorization: `Bearer ${token}` } });
 
@@ -81,7 +101,10 @@ const expectEverythingFits = async (page: Page) => {
       return width > 1 && height > 1 && getComputedStyle(element).visibility !== 'hidden';
     };
 
-    return [...document.querySelectorAll('body *')]
+    // On a desktop the settings open over the last page, which isn't what is checked here.
+    const screen = document.querySelector('[role=dialog]') ?? document.body;
+
+    return [...screen.querySelectorAll('*')]
       .filter(element => hasOwnText(element) && isShown(element))
       .filter(element => {
         const { left, right } = element.getBoundingClientRect();
@@ -240,7 +263,7 @@ test('the new screens fit and stay readable in both languages, themes and sizes'
   for (const { lang, mode, width, height } of LOOKS) {
     await test.step(`${lang} ${mode} ${width}`, async () => {
       await page.setViewportSize({ width, height });
-      await page.goto('/login');
+      await page.goto('/robots.txt');
       await page.evaluate(
         ([language, colorMode]) => {
           localStorage.setItem('i18nextLng', language);
@@ -248,7 +271,7 @@ test('the new screens fit and stay readable in both languages, themes and sizes'
         },
         [lang, mode] as const
       );
-      await openSignedIn(page, token, (await startConnecting()).consentPath);
+      await page.goto((await startConnecting()).consentPath);
       await page.getByRole('checkbox').nth(1).check();
       await expect(
         page.getByRole('button', { name: /אישור כולל עריכה|Allow with editing/ })

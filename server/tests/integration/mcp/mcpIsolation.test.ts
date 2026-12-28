@@ -46,7 +46,7 @@ const MONTH = '2026-11';
 const fillHousehold = async (tag: string, scope: Owner): Promise<SeededHousehold> => {
   const { userId, workspaceId } = scope;
   await User.updateOne({ _id: userId }, { name: `member-${tag}` });
-  const accountId = await createAccount(scope, { name: `account-${tag}`, isPrimary: true });
+  const accountId = await createAccount(scope, { name: `account-${tag}` });
   const categoryId = await createCategory(scope, 'Expense', `category-${tag}`);
   const goalCategoryId = await createCategory(scope, 'Savings', `savings-${tag}`);
   const transactionId = await seedTransaction({

@@ -2,7 +2,10 @@
 
 You make one Reel a day for @lyra__il, and post it. The posts, their days and their hours are in Or's message. With this file you also get the video project, `lyra-reels.zip`, and the two finished Reels to match. Or is not there while you work.
 
-Finished examples made this way: "Balance check" (8.7 seconds, the short format, copy this one) and "You asked" (23 seconds, the long format). Keep their look. New Reels move better than they do and follow "The level to reach" in section 5, also where the two examples don't.
+There are two kinds of examples:
+
+- **For the look:** "Balance check" (8.7 seconds) and "You asked" (23 seconds). Colors, letters, logo and voice come from them.
+- **For the motion:** the reference video, 58.8 seconds, with a sheet of frames for every 5 seconds. It is another app's video, so it isn't in this repo. In Claude's shared project folder it is `lyra-reels/reference/`. Section 5 says what to learn from it. Where the two finished Reels move less well than it does, follow the reference.
 
 ---
 
@@ -10,7 +13,7 @@ Finished examples made this way: "Balance check" (8.7 seconds, the short format,
 
 1. Take today's post from Or's message. The script is approved, so don't change a word of it. If there is no post for today, tell Or and stop.
 2. Unpack `lyra-reels.zip` into an empty folder and run `bash tools/setup.sh`. Get the app's code: `git clone --depth 1 https://github.com/oreydelman/Lyra`. You only read it. Never push to it.
-3. Watch the two finished Reels. The new Reel has the same colors, letters, logo and voice, and it moves better than they do (section 5). Then check in the code that everything the script says is still true (section 7). If something changed, stop and tell Or what changed. Don't fix the script yourself.
+3. Look at the two finished Reels for the look, and at the reference frames for the motion (section 5). Then check in the code that everything the script says is still true (section 7). If something changed, stop and tell Or what changed. Don't fix the script yourself.
 4. Record the voice and get the time of every word (section 4).
 5. Capture the real Lyra screens with the made up numbers from the post (section 6).
 6. Build the scenes (sections 5 and 8). Look at still pictures of every scene and fix them before any full render.
@@ -42,20 +45,21 @@ Post only what is in Or's message. Never comment, reply, or message anyone.
 
 **One pain, one thing Lyra does, one number.** Never a tour of features.
 
-### Short format: 8 to 12 seconds, about 15 to 23 spoken words
+### Length: 20 to 25 seconds
 
-Not a strict rule. Short, but it must not feel cut off.
+Never under 18 for a new script. A rushed video reads cheap. The time goes to holds, not to more content: still one question, one mechanism, one number.
+
+Write the script for this length, about 35 to 50 spoken words. Don't stretch a short script with silence. A script that was approved and recorded before December 28, 2026 keeps its length: give it holds and the closing, about 13 to 15 seconds in all.
 
 | Part | What happens |
 | --- | --- |
-| First 2 s | The hook. The question or the number is already on screen in the very first frame. No logo first, no fade from black |
-| Next 3 to 4 s | The real Lyra screen does one thing |
-| Next 2 to 3 s | The reveal. One object lands (in "Balance check" it is a pizza) and the number changes in that same moment |
-| Last 2 s | The payoff in a few words, the number at rest, and lyra-il.com |
+| 1. Hook, first 2 s | A real question or a tense number, already on screen in the very first frame. Not a statement. No logo first, no fade from black. Scripts approved before this rule stay as they are |
+| 2. Mechanism | Objects land, a number changes, and the viewer sees why |
+| 3. The real Lyra screen | The captured app does one thing, with made up numbers |
+| 4. The question | Something viewers can argue about, like "מי אתם מהשניים?". Never "comment and get a link" |
+| 5. Closing, last 2 s | The Lyra mark, lyra-il.com, completely free, no bank connection. It holds, with a slow drift |
 
-### Long format: 20 to 25 seconds
-
-A question people really ask, the wrong way to answer it, what gets forgotten, then Lyra, then a question back to the viewer. The example is `src/Reel.tsx`: the charges fly in one by one, and later land on their own days in the Lyra calendar.
+After every beat, hold for 0.8 to 1.2 seconds with only a slow drift, so people can read.
 
 ### What makes a hook work
 
@@ -63,7 +67,8 @@ A question people really ask, the wrong way to answer it, what gets forgotten, t
 - It is understood in one go, with no math. "1,200₪ a workout" failed, because it reads like the price of the gym.
 - Prices have to feel right to an Israeli. A gym is 250 to 300₪ a month, not 189₪.
 - With Claude or another AI, the question has to need real thinking across the data, like a "what if" or a plan. If a page in Lyra already shows the answer, it isn't worth a Reel.
-- Mood follows the story: calm, something is off (red or amber light), Lyra (violet), solved (green).
+- Importing a file is the answer to "that sounds like work", never the headline. Lead with the result and with starting in 2 minutes.
+- Mood follows the story: calm (navy), something is off (red), hope (green), Lyra (violet), solved (mint). No orange.
 
 ### What already failed, so don't repeat it
 
@@ -87,45 +92,54 @@ The picture is cut to the voice, so the voice comes first.
 
 **Never speed up the voice.** 16% faster made it sound robotic. If it is too long, use shorter pauses (`voice_ready.py ... 0.22`) or make a new take with a quicker mood.
 
-The voice says at most one or two numbers. The rest are only on screen.
+The voice says only the final number, unless the script needs one more. The rest are only on screen.
 
 ---
 
 ## 5. The picture
 
-**Stage.** 1080 x 1920, 30 frames per second. Background #0a0f16 with soft glows that change color with the mood. The small Lyra logo sits at the top center and never moves (in the long format it leaves when the big logo arrives). Keep everything important between y 270 and y 1540, because Instagram covers the rest.
+**Stage.** 1080 x 1920, 30 frames per second. One stage for the whole Reel: background #0a0f16 with a violet glow at the bottom left and soft light that follows the mood (section 3). The small Lyra logo sits at the top center and never moves, until the big one takes over in the closing. Keep everything important between y 270 and y 1540, because Instagram covers the rest.
 
-**Headline.** One at a time, under the logo, up to 2 lines in the short format. Heebo 800, size 110 to 160, white, one key word in color. Pick one size and keep it for the whole Reel. Only a one or two word punch may be bigger. Words rise one by one, about 0.15 seconds before they are spoken. The old headline is gone before the new one comes in. On screen text repeats the voice, so the Reel works with the sound off.
+**Headline.** One at a time, under the logo, starting about 15% from the top of the frame, up to 2 lines. Heebo 800, size 110 to 160, white, one key word or number in color. One size for the whole Reel. Words rise one by one from behind a mask, about 0.15 seconds before they are spoken. The old headline is gone before the new one comes in, and the phone never touches it. The text repeats the voice, so the Reel works with the sound off.
 
-**Phone.** One phone for the whole Reel (two only when the post asks for it), large, cropped by the bottom edge. It starts close and tilted, then settles. One full turn, on the moment the voice says לירה: the back shows the Lyra mark and the front comes back with the next screen. Nothing is ever fully still.
+**The number.** It is the main character. When it changes, the digits glide.
 
-**The number.** It is the main character. It sits on cards in front of the top of the phone and everything happens to it. When it changes, it glides.
+### The phone is a solid object
 
-**Objects.** Big, few, with real depth, built from flat layers. They fly in, hover, and land. The phone dips a little when they do. Nothing may cover a digit.
+- It has thickness, a metal edge, a Dynamic Island, a reflection that slides over the glass, and a soft shadow that moves when it tilts. A flat rounded rectangle with an outline is a mistake, also in a draft.
+- One phone for the whole Reel (two only when the post asks for it), and never a cut away from it. Screens change inside it.
+- Facing us, it fills 70% of the width or more, in the lower two thirds, cropped by the bottom edge only. In a close up its top may fade out softly under the headline. It is never cut off hard at the top.
+- Between beats it turns slowly, from about 12 degrees on one side to about 8 on the other. The phone, the objects and the background move at different speeds.
+- Its thin side and its back are part of the show. One full turn, on the moment the voice says לירה: the back shows the Lyra mark and the front comes back with the next screen.
 
-**Ending.** The number at rest, the last word in green, and the lyra-il.com button.
+### What to learn from the reference
 
-### The level to reach
+| Technique | Where to see it |
+| --- | --- |
+| **One thing turns into the next.** The typing cursor grows into the thin side of the phone. At the end the phone shrinks back into a cursor, which types the logo | 7.25 to 8.5 s, 52 to 54.5 s |
+| **Through the phone.** Seen from its thin side, a file goes in on one side and comes out as clean rows on the other. Then the phone turns to face us | 8.5 to 11.5 s, 50 to 52 s |
+| **Rows wait, then settle.** They float around the phone, wider than it, and drop into their places in the real page | 11.5 to 12.5 s |
+| **A sheet becomes the list.** It flies in, breaks into its rows, and those same rows are the app's rows | 19 to 23.5 s |
+| **One part lifts out.** A row, a tile, a total or a chart rises past the edge of the phone in its own color, while the rest of the screen pales | 25.5 to 27.5 s, 33 s, 36 to 39.5 s |
+| **The path stays visible.** Each detail opens as a card on top of the last one, and the number that led there stays in view | 30 to 32.5 s |
+| **Charts change shape.** Bars flatten into a line, and the line closes into a donut | 42.75 to 43.5 s |
 
-What makes an app video look refined is that the app itself is working. Our first Reels mostly moved cards in front of a still screenshot.
+Choose one or two for each Reel, the ones the script needs. Not all of them. The reference is a tour of features, and a Lyra Reel tells one thing.
 
-**In every Reel:**
+### In every Reel
 
-1. **The screen works.** While the phone faces us, something real happens inside it: a number counts, rows come in one after the other, a chart draws itself, a field is typed, a sheet rises from the bottom. A still screen for more than a second is a mistake, except at the end.
-2. **A tap comes first.** A soft round mark lands on the button, presses, and only then the screen reacts. Never a hand.
-3. **Every change has a cause.** The file shrinks into the screen, and its rows come out of that spot. Nothing pops up from nowhere, and nothing important changes with only a fade.
-4. **The camera has distances.** Far: the phone is about half the width of the frame. Near: more than 80%. Use at least two. Go near to show the detail, go back to show the result. Each move takes 0.4 to 0.6 seconds and eases in and out.
-5. **Then it rests.** After something lands, about half a second with only a slow drift, so the eye can read it. The final number rests for at least a second.
+1. **Follow one object.** The charge, the card or the file flies in with a turn and a shadow, hovers, lands as a row, and that same row lands on its day. Viewers follow it, and that is how they understand. It melts into the screen and never pops in or jumps.
+2. **The screen works.** Rows come in one after the other, lists scroll, charts draw piece by piece, bars grow, a sheet rises over a dimmed screen, a switch flips, a field is typed. Never an empty screen, also not in the first seconds.
+3. **Numbers count to their value.** The one exception is the number of the hook, which is there from the first frame. In Lyra's own screen a number changes only where the real app changes it, for that reason.
+4. **A tap comes first.** A soft round mark lands on the button with a small ring, and only then the screen reacts. Never a hand.
+5. **The camera keeps moving.** Push in on the detail, pull back for the result, pan across the screen. In a hold it only drifts.
+6. **Fast move, then a clear hold.** Moves take 0.4 to 0.6 seconds and ease in and out. Then comes the hold of section 3. The final number rests for at least a second.
+7. **Blur belongs to the move.** Motion blur while something travels, and a focus pull on the way in. In every hold all text is sharp. No smears, no doubled phone edge, no blur used as a cut.
+8. **One set of numbers.** The same amounts from the first frame to the last, and every sum is exact. No stray number and no empty card.
 
-**Choose one or two that fit the script:**
+**Less is what looks expensive.** One thing moves the story at a time, one part is lifted at a time, and the screen is never so dark that it can't be read. If a Reel feels crowded, take a move out. Don't make it faster.
 
-- **Pages slide.** The next Lyra page comes in from the side inside the phone, slightly in front, with a shadow on the page under it. The full turn stays for the word לירה.
-- **One part lifts off.** The card, row or chart the sentence is about rises out of the screen with a soft shadow, and settles back into its place.
-- **The top melts away.** When the camera is near, the top of the phone fades into the background under the headline. `src/Reel.tsx` does this with `fade`.
-
-**Less is what looks expensive.** One thing moves the story at a time, one part is lifted at a time, and the screen is never so dark that it can't be read. If a short Reel feels crowded, take a move out. Don't make it faster.
-
-**Avoid:** a light background, 40 second videos, a tour of features, a globe made of dots, and piles of sheets. Never copy another app's scenes, texts, logo or colors. Don't turn the phone sideways unless that is how the real Lyra screen was captured.
+**Avoid:** a light background, a tour of features, a globe made of dots, and piles of sheets, also where the reference has them. Never copy another app's scenes, texts, logo or colors. Don't turn the phone sideways unless that is how the real Lyra screen was captured.
 
 ---
 
@@ -185,8 +199,8 @@ The project (Remotion, React):
 
 To start a new Reel:
 
-1. Copy `src/check` to `src/<name>`. In `story.ts` put the new word times, and set `RATE` to 1 (it exists only because that voice was recorded again later) and `SECONDS` to the voice length plus about 0.4.
-2. Keep the light, the phone's movement, the headlines and the ending button. Replace the number cards, the object and the screens. `src/check/Screens.tsx` only fades between whole pictures, so build the new screens from parts (section 6). New pieces go in `src/<name>`, not in the shared files.
+1. Copy `src/check` to `src/<name>`. In `story.ts` put the new word times, and set `RATE` to 1 (it exists only because that voice was recorded again later) and `SECONDS` to the voice length plus the holds and the 2 second closing that the voice doesn't cover (section 3).
+2. Keep the light, the headlines and the lyra-il.com button. The phone moves as in section 5, and the closing is the one in section 3. Replace the number cards, the object and the screens. `src/check/Screens.tsx` only fades between whole pictures, so build the new screens from parts (section 6). New pieces go in `src/<name>`, not in the shared files.
 3. Add it to `src/Root.tsx`, next to `BalanceCheck`.
 
 Commands, from the project folder:
@@ -208,8 +222,12 @@ The draft takes about a minute and the final about 5. The final has motion blur,
 - [ ] Every sum is right, and every date is the right weekday.
 - [ ] Every claim was found in the code today.
 - [ ] In the contact sheet: no covered digit, no two headlines at once, nothing important outside y 270 to 1540, all Hebrew reads right to left.
-- [ ] In a sheet with 4 pictures a second: the screen inside the phone never stays the same for more than a second before the ending, every change follows a tap or a landing, and there are at least two camera distances.
-- [ ] Next to "Balance check", it has the same look and better movement.
+- [ ] In a sheet with 4 pictures a second: every beat has a hold with sharp text, no hold is longer than about 1.2 seconds before the closing, every change follows a tap or a landing, there are at least two camera distances, and no color jumps.
+- [ ] The phone looks solid in every still, and its screen is never empty.
+- [ ] One object can be followed from its first moment to its last.
+- [ ] Without sound the story is still clear. With sound, every headline comes in with its words.
+- [ ] The closing holds for 2 seconds with the Lyra mark, lyra-il.com, completely free and no bank connection.
+- [ ] Next to "Balance check" it has the same look. Next to the reference frames, the phone and the movement hold up. If they don't, say so to Or.
 - [ ] `tools/check.py` on the final: 1080x1920, about -14.3 LUFS, no black frames, no sudden jumps. A draft may report the phone's turn. The final must not.
 - [ ] `tools/voice_quality.py take.mp3 public/audio/<name>.flac "out/...mp4"` says ok on every line.
 - [ ] `tools/voice_words.py` on the final video finds every word of the script.

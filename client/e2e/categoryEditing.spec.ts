@@ -17,6 +17,9 @@ const PHONES = [
   { width: 360, height: 640 },
 ];
 
+// These run first, so they also wait for Vite to build each page for the first time.
+test.describe.configure({ timeout: 150_000 });
+
 test.afterAll(closeDb);
 
 // Sign-in requests from one address are limited, and all the tests here share one. The account
@@ -236,7 +239,6 @@ const LOOKS = [
 test('the new screens fit and stay readable in both languages, themes and sizes', async ({
   page,
 }) => {
-  test.setTimeout(150_000);
   const { token, homeId, lisaId, expenseIds } = await signUpWithExpenses([
     'סופר פארם סניף דיזנגוף סנטר תל אביב, קומה שנייה',
     'ארומה',

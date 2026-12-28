@@ -5,6 +5,7 @@ import {
   ListMovableExpensesQuerySchema,
   MoveCategorySchema,
   MoveExpensesSchema,
+  ReplaceCategorySchema,
   UpdateCategorySchema,
 } from '@lyra/shared';
 import express from 'express';
@@ -19,6 +20,7 @@ import {
   getMovableExpenses,
   moveCategory,
   moveCategoryExpenses,
+  replaceCategory,
   updateCategory,
 } from '../controllers/categoryController';
 import { validateBody, validateQuery } from '../middlewares/validate';
@@ -32,6 +34,7 @@ router.get('/:id/expenses', validateQuery(ListMovableExpensesQuerySchema), getMo
 router.post('/', validateBody(CreateCategorySchema), createCategory);
 router.post('/:id/subs', validateBody(AddSubCategoriesSchema), addSubCategories);
 router.post('/:id/expenses/move', validateBody(MoveExpensesSchema), moveCategoryExpenses);
+router.post('/:id/replace', validateBody(ReplaceCategorySchema), replaceCategory);
 router.put('/:id', validateBody(UpdateCategorySchema), updateCategory);
 router.put('/:id/parent', validateBody(MoveCategorySchema), moveCategory);
 router.delete('/:id', validateQuery(DeleteCategoryQuerySchema), deleteCategory);

@@ -1,4 +1,4 @@
-import { AddSubCategoriesDTO, MoveCategoryDTO, MoveExpensesDTO } from '@lyra/shared';
+import { AddSubCategoriesDTO, MoveCategoryDTO, MoveExpensesDTO, ReplaceCategoryDTO } from '@lyra/shared';
 
 import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
@@ -38,6 +38,13 @@ export const useDeleteCategory = () =>
         ...(moveTo && { moveTo }),
         ...(freeSubs && { freeSubs: 'true' }),
       }),
+    queryKeysToInvalidate: AFFECTED_QUERIES,
+  });
+
+export const useReplaceCategory = () =>
+  useApiMutation<ApiResponse<CategoryDto>, ForCategory<ReplaceCategoryDTO>>({
+    method: 'post',
+    buildUrl: ({ categoryId }) => API_ROUTES.CATEGORY_REPLACE(categoryId),
     queryKeysToInvalidate: AFFECTED_QUERIES,
   });
 

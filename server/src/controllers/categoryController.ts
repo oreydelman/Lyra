@@ -5,6 +5,7 @@ import {
   ListMovableExpensesQuery,
   MoveCategoryDTO,
   MoveExpensesDTO,
+  ReplaceCategoryDTO,
   UpdateCategoryDTO,
 } from '@lyra/shared';
 import { Request, Response } from 'express';
@@ -55,6 +56,17 @@ export const deleteCategory = asyncHandler(async (req: Request, res: Response) =
   );
 
   return ApiResponse.deleted(res, 'Category deleted successfully');
+});
+
+export const replaceCategory = asyncHandler(async (req: Request, res: Response) => {
+  const replacement = await categoryService.replace(
+    req.params.id as string,
+    req.validatedBody as ReplaceCategoryDTO,
+    req.userId,
+    req.workspaceId
+  );
+
+  return ApiResponse.created(res, replacement);
 });
 
 export const getCategoryImpact = asyncHandler(async (req: Request, res: Response) => {

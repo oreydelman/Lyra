@@ -2,6 +2,7 @@ import {
   collectUmbrellaIds,
   CreateCategoryDTO,
   DeleteCategoryQuery,
+  ReplaceCategoryDTO,
   UpdateCategoryDTO,
 } from '@lyra/shared';
 import { Types } from 'mongoose';
@@ -150,13 +151,7 @@ export const deleteCategory = async (
   workspaceId: string,
   options: Partial<DeleteCategoryQuery> = {}
 ) => {
-  const linkedGoal = await goalRepository.findByCategoryId(id, workspaceId);
-
-  if (linkedGoal) {
-    throw ApiError.badRequest(
-      `CATEGORY_LINKED_TO_GOAL:${linkedGoal._id.toString()}:${linkedGoal.name}`
-    );
-  }
+  await assertNotLinkedToGoal(id, workspaceId);
 
   const category = await getCategoryById(id, workspaceId);
 
@@ -168,13 +163,38 @@ export const deleteCategory = async (
     return categoryTreeService.deleteUmbrella(category, options, workspaceId);
   }
 
-  if (await hasTransactions(id, workspaceId)) {
-    throw ApiError.badRequest('CATEGORY_HAS_TRANSACTIONS');
-  }
-
-  await categoryRepository.remove(id, workspaceId);
+  return categoryTreeService.deleteRegular(category, options, workspaceId);
 };
 
-const hasTransactions = async (categoryId: string, workspaceId: string) =>
-  Types.ObjectId.isValid(categoryId) &&
-  (await transactionRepository.countByCategoryId(workspaceId, categoryId)) > 0;
+export const replace = async (
+  id: string,
+  replacement: ReplaceCategoryDTO,
+  userId: string,
+  workspaceId: string
+) => {
+  await assertNotLinkedToGoal(id, workspaceId);
+
+  const category = await getCategoryById(id, workspaceId);
+  const created = await categoryTreeService.replaceRegular(
+    category,
+    replacement,
+    userId,
+    workspaceId
+  );
+
+  void analyticsService
+    .track(userId, 'category_created')
+    .catch(err => console.error('Failed to track category_created:', err));
+
+  return created;
+};
+
+const assertNotLinkedToGoal = async (id: string, workspaceId: string) => {
+  const linkedGoal = await goalRepository.findByCategoryId(id, workspaceId);
+
+  if (linkedGoal) {
+    throw ApiError.badRequest(
+      `CATEGORY_LINKED_TO_GOAL:${linkedGoal._id.toString()}:${linkedGoal.name}`
+    );
+  }
+};

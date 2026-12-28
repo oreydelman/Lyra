@@ -6,6 +6,7 @@ export type CategoryDialog =
   | { kind: 'create'; type: CreatableCategoryType }
   | { kind: 'edit'; category: CategoryDto }
   | { kind: 'addSubs'; category: CategoryDto }
+  | { kind: 'deleteRegular'; category: CategoryDto }
   | { kind: 'deleteSub'; category: CategoryDto }
   | { kind: 'deleteUmbrella'; category: CategoryDto }
   | {

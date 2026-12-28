@@ -8,6 +8,7 @@ import {
   listSubsOf,
   MoveCategoryDTO,
   nameOutsideUmbrella,
+  ReplaceCategoryDTO,
 } from '@lyra/shared';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
@@ -175,13 +176,7 @@ export const deleteSub = async (
 
   await runAtomically(async session => {
     await moveEverything(id, umbrellaId, workspaceId, session);
-    // Past months keep their totals. From this month on, the budget goes with the sub.
-    await mergeBudgets(workspaceId, {
-      fromId: id,
-      toId: umbrellaId,
-      isIncluded: budget => !isFromThisMonthOn(budget),
-      session,
-    });
+    await mergePastBudgets(id, umbrellaId, workspaceId, session);
     await budgetRepository.deleteMany(budgetsOf(id, workspaceId), session);
     await categoryRepository.remove(id, workspaceId, session);
   });
@@ -204,7 +199,7 @@ export const deleteUmbrella = async (
   }
 
   if (moveTo) {
-    await assertCanReceiveExpenses(moveTo, id, workspaceId);
+    await assertCanReceive(moveTo, umbrella, workspaceId);
   }
 
   const subs = listSubsOf(await categoryRepository.findMany(workspaceId), id);
@@ -224,6 +219,76 @@ export const deleteUmbrella = async (
     }
   });
   invalidateQuickChipsCache(workspaceId);
+};
+
+export const deleteRegular = async (
+  category: ICategory,
+  { moveTo }: Partial<DeleteCategoryQuery>,
+  workspaceId: string
+) => {
+  const id = category._id.toString();
+
+  if (!moveTo && (await holdsAnything(id, workspaceId))) {
+    throw ApiError.badRequest('CATEGORY_HAS_TRANSACTIONS');
+  }
+
+  if (moveTo) {
+    await assertCanReceive(moveTo, category, workspaceId);
+  }
+
+  await runAtomically(async session => {
+    if (moveTo) {
+      await moveEverything(id, moveTo, workspaceId, session);
+      await mergePastBudgets(id, moveTo, workspaceId, session);
+    }
+
+    await budgetRepository.deleteMany(budgetsOf(id, workspaceId), session);
+    await categoryRepository.remove(id, workspaceId, session);
+  });
+  invalidateQuickChipsCache(workspaceId);
+};
+
+export const replaceRegular = async (
+  category: ICategory,
+  { name, icon, color }: ReplaceCategoryDTO,
+  userId: string,
+  workspaceId: string
+) => {
+  const id = category._id.toString();
+
+  if (category.parentId) {
+    throw ApiError.badRequest('SUB_CANNOT_BE_REPLACED');
+  }
+
+  if (await categoryRepository.hasSubs(id, workspaceId)) {
+    throw ApiError.badRequest('CATEGORY_HAS_SUBS');
+  }
+
+  const replacement = await runAtomically(async session => {
+    const [created] = await categoryRepository.insertMany(
+      [
+        {
+          name,
+          icon: icon ?? category.icon,
+          color: color ?? category.color,
+          type: category.type,
+          userId: new Types.ObjectId(userId),
+          workspaceId: new Types.ObjectId(workspaceId),
+        },
+      ],
+      session
+    );
+    const newId = created._id.toString();
+
+    await moveEverything(id, newId, workspaceId, session);
+    await mergeBudgets(workspaceId, { fromId: id, toId: newId, isIncluded: () => true, session });
+    await categoryRepository.remove(id, workspaceId, session);
+
+    return created;
+  });
+  invalidateQuickChipsCache(workspaceId);
+
+  return replacement;
 };
 
 const freeSub = async (
@@ -329,14 +394,18 @@ const assertBudgetHasReceiver = async (
   }
 };
 
-const assertCanReceiveExpenses = async (
+const assertCanReceive = async (
   destinationId: string,
-  deletedId: string,
+  deleted: ICategory,
   workspaceId: string
 ) => {
   const destination = await categoryRepository.findById(destinationId, workspaceId);
 
-  if (!destination || destination.type !== 'Expense' || destinationId === deletedId) {
+  if (
+    !destination ||
+    destination.type !== deleted.type ||
+    destinationId === deleted._id.toString()
+  ) {
     throw ApiError.badRequest('INVALID_DESTINATION');
   }
 };
@@ -387,6 +456,20 @@ const mergeBudgets = async (
     }
   }
 };
+
+// Past months keep their totals. From this month on, the budget goes with the deleted category.
+const mergePastBudgets = (
+  fromId: string,
+  toId: string,
+  workspaceId: string,
+  session: ClientSession
+) =>
+  mergeBudgets(workspaceId, {
+    fromId,
+    toId,
+    isIncluded: budget => !isFromThisMonthOn(budget),
+    session,
+  });
 
 const monthIndexOf = ({ year, month }: Pick<IBudget, 'year' | 'month'>) => year * 12 + month;
 

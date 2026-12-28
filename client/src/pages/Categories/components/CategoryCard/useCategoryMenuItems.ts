@@ -9,11 +9,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { buildMoveExpensesUrl } from '@/constants/Routes';
 import { useCategories } from '@/hooks/entities/useCategories';
-import { useDeleteCategory } from '@/hooks/entities/useCategoryChanges';
 import { OpenCategoryDialog } from '@/pages/Categories/categoryDialog';
 import { CategoryMoves } from '@/pages/Categories/useCategoryMoves';
-import { extractApiErrorCode } from '@/pages/Goals/components/dialogs/goalDialogShared';
-import { useSnackbar } from '@/providers/SnackbarProvider';
 import { CategoryDto } from '@/types/Category';
 import { canHoldSubs, isUmbrella, listPossibleUmbrellas } from '@/utils/entities/categoryTree';
 
@@ -33,24 +30,6 @@ export const useCategoryMenuItems = ({
   const { t } = useTranslation('categories');
   const navigate = useNavigate();
   const { categories } = useCategories();
-  const { alertSuccess, alertError } = useSnackbar();
-  const { mutate: deleteCategory } = useDeleteCategory();
-
-  const deleteRegularCategory = () =>
-    deleteCategory(
-      { categoryId: category._id },
-      {
-        onSuccess: () => alertSuccess(t('messages.deleteSuccess')),
-        onError: error => {
-          const hasTransactions = extractApiErrorCode(error) === 'CATEGORY_HAS_TRANSACTIONS';
-
-          alertError(
-            t(hasTransactions ? 'messages.deleteHasTransactions' : 'messages.deleteError')
-          );
-          console.error('❌ Failed to delete category', error);
-        },
-      }
-    );
 
   const remove = () => {
     if (isUmbrella(categories, category._id)) {
@@ -58,7 +37,7 @@ export const useCategoryMenuItems = ({
     } else if (category.parentId) {
       openDialog({ kind: 'deleteSub', category });
     } else {
-      deleteRegularCategory();
+      openDialog({ kind: 'deleteRegular', category });
     }
   };
 

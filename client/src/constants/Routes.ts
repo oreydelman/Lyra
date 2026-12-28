@@ -124,6 +124,7 @@ export const API_ROUTES = {
   CATEGORIES: '/api/categories',
   CATEGORY_BY_ID: (id: string, query?: Record<string, string>) =>
     `/api/categories/${id}${query ? `?${new URLSearchParams(query)}` : ''}`,
+  CATEGORY_REPLACE: (id: string) => `/api/categories/${id}/replace`,
   CATEGORY_IMPACT: (id: string) => `/api/categories/${id}/impact`,
   CATEGORY_SUBS: (id: string) => `/api/categories/${id}/subs`,
   CATEGORY_PARENT: (id: string) => `/api/categories/${id}/parent`,

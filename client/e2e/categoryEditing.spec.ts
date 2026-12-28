@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 import { callTool, finishConnecting, startConnecting } from './helpers/assistant';
 import {
@@ -25,7 +25,7 @@ const readApi = async (path: string, token: string) => {
   return ((await res.json()) as { data: { _id: string; name: string; category?: unknown }[] }).data;
 };
 
-const signUpWithExpense = async () => {
+const signUpWithExpenses = async (names: string[]) => {
   const { token } = await signUpViaApi(uniqueEmail('assistant'), PASSWORD);
   await finishSetupViaApi(token);
   const [account] = await readApi('/api/accounts', token);
@@ -35,23 +35,89 @@ const signUpWithExpense = async () => {
   const category = { type: 'Expense', color: '#e91e63', icon: 'Favorite' };
   const home = await create('/api/categories', { ...category, name: 'בית' });
   const lisa = await create('/api/categories', { ...category, name: 'ליסה' });
-  const expense = await create('/api/transactions', {
-    name: 'חומוס אליהו',
-    amount: 90,
-    type: 'Expense',
-    date: new Date().toISOString(),
-    accountId: account._id,
-    paymentMethodId: paymentMethod._id,
-    categoryId: home._id,
-  });
 
-  return { token, lisaId: lisa._id, expenseId: expense._id };
+  for (const name of names) {
+    await create('/api/transactions', {
+      name,
+      amount: 90,
+      type: 'Expense',
+      date: new Date().toISOString(),
+      accountId: account._id,
+      paymentMethodId: paymentMethod._id,
+      categoryId: home._id,
+    });
+  }
+
+  const expenses = await readApi('/api/transactions', token);
+
+  return {
+    token,
+    homeId: home._id,
+    lisaId: lisa._id,
+    expenseIds: names.map(name => expenses.find(expense => expense.name === name)!._id),
+  };
 };
 
-const expectNoSideScroll = async (page: Page) =>
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-  ).toBeLessThanOrEqual(0);
+/** Nothing sticks out at the sides, and no text is cut or wider than its own box. */
+const expectEverythingFits = async (page: Page) => {
+  const problems = await page.evaluate(() => {
+    const hasOwnText = (element: Element) =>
+      [...element.childNodes].some(node => node.nodeType === 3 && node.textContent?.trim());
+    const isShown = (element: Element) => {
+      const { width, height } = element.getBoundingClientRect();
+
+      return width > 1 && height > 1 && getComputedStyle(element).visibility !== 'hidden';
+    };
+
+    return [...document.querySelectorAll('body *')]
+      .filter(element => hasOwnText(element) && isShown(element))
+      .filter(element => {
+        const { left, right } = element.getBoundingClientRect();
+        const isCut =
+          getComputedStyle(element).display !== 'inline' &&
+          element.scrollWidth > element.clientWidth + 1;
+
+        return left < -1 || right > window.innerWidth + 1 || isCut;
+      })
+      .map(element => element.textContent);
+  });
+
+  expect(problems).toEqual([]);
+};
+
+/** How readable a text is on what lies behind it, by the WCAG formula. */
+const contrastOf = (text: Locator) =>
+  text.evaluate(element => {
+    const parse = (color: string) => {
+      const [red, green, blue, opacity = 1] = color.match(/[\d.]+/g)!.map(Number);
+
+      return { rgb: [red, green, blue], opacity };
+    };
+    const layers = [];
+
+    for (let node: Element | null = element; node; node = node.parentElement) {
+      layers.unshift(parse(getComputedStyle(node).backgroundColor));
+    }
+
+    const behind = layers.reduce(
+      (below, { rgb, opacity }) =>
+        below.map((value, index) => value * (1 - opacity) + rgb[index] * opacity),
+      [255, 255, 255]
+    );
+    const luminance = (rgb: number[]) => {
+      const [red, green, blue] = rgb
+        .map(value => value / 255)
+        .map(value => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+
+      return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    };
+    const [dark, light] = [
+      luminance(parse(getComputedStyle(element).color).rgb),
+      luminance(behind),
+    ].sort((one, other) => one - other);
+
+    return (light + 0.05) / (dark + 0.05);
+  });
 
 /** Claude's own page after the approval, which the test must not really open. */
 const catchReturn = (page: Page) =>
@@ -60,7 +126,11 @@ const catchReturn = (page: Page) =>
 test('Claude moves an expense only after both permissions, and Lyra shows and undoes it', async ({
   page,
 }) => {
-  const { token, lisaId, expenseId } = await signUpWithExpense();
+  const {
+    token,
+    lisaId,
+    expenseIds: [expenseId],
+  } = await signUpWithExpenses(['חומוס אליהו']);
   await catchReturn(page);
 
   const app = await startConnecting();
@@ -76,7 +146,7 @@ test('Claude moves an expense only after both permissions, and Lyra shows and un
     await expect(page.getByText(/נחזיר אותך אל claude\.ai/)).toBeInViewport({ ratio: 1 });
     await editing.scrollIntoViewIfNeeded();
     await expect(editing).toBeInViewport({ ratio: 1 });
-    await expectNoSideScroll(page);
+    await expectEverythingFits(page);
   }
 
   await editing.check();
@@ -107,7 +177,7 @@ test('Claude moves an expense only after both permissions, and Lyra shows and un
   const row = page.getByRole('listitem').filter({ hasText: 'חומוס אליהו' });
   await expect(row).toContainText('בית');
   await expect(row).toContainText('ליסה');
-  await expectNoSideScroll(page);
+  await expectEverythingFits(page);
 
   await page.getByRole('button', { name: 'ביטול השינוי' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'ביטול השינוי' }).click();
@@ -119,4 +189,70 @@ test('Claude moves an expense only after both permissions, and Lyra shows and un
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(toggle).not.toBeChecked();
   expect((await callTool(assistant, 'previewCategoryChanges', change)).isError).toBe(true);
+});
+
+const LOOKS = [
+  { lang: 'he', mode: 'light', width: 390, height: 749 },
+  { lang: 'he', mode: 'dark', width: 390, height: 749 },
+  { lang: 'en', mode: 'light', width: 360, height: 640 },
+  { lang: 'en', mode: 'dark', width: 1280, height: 800 },
+];
+
+test('the new screens fit and stay readable in both languages, themes and sizes', async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  const { token, homeId, lisaId, expenseIds } = await signUpWithExpenses([
+    'סופר פארם סניף דיזנגוף סנטר תל אביב, קומה שנייה',
+    'ארומה',
+  ]);
+  await catchReturn(page);
+  const app = await startConnecting();
+  await openSignedIn(page, token, app.consentPath);
+  await page.getByRole('checkbox').nth(1).check();
+  await page.getByRole('button', { name: 'אישור כולל עריכה' }).click();
+  await page.waitForURL('https://claude.ai/**');
+  const assistant = await finishConnecting(app, new URL(page.url()).searchParams.get('code')!);
+  const move = async (ids: string[], category: string) => {
+    const changes = ids.map(transactionId => ({ transactionId, category }));
+    const { previewId } = (await callTool(assistant, 'previewCategoryChanges', { changes }))
+      .structuredContent;
+
+    return (await callTool(assistant, 'saveCategoryChanges', { previewId })).structuredContent
+      .batchId;
+  };
+  const first = await move(expenseIds, lisaId);
+  await move([expenseIds[1]], homeId);
+  await callTool(assistant, 'undoCategoryChanges', { batchId: first });
+
+  for (const { lang, mode, width, height } of LOOKS) {
+    await test.step(`${lang} ${mode} ${width}`, async () => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/login');
+      await page.evaluate(
+        ([language, colorMode]) => {
+          localStorage.setItem('i18nextLng', language);
+          localStorage.setItem('lyra:colorMode', colorMode);
+        },
+        [lang, mode] as const
+      );
+      await openSignedIn(page, token, (await startConnecting()).consentPath);
+      await page.getByRole('checkbox').nth(1).check();
+      await expect(
+        page.getByRole('button', { name: /אישור כולל עריכה|Allow with editing/ })
+      ).toBeInViewport({ ratio: 1 });
+      await expectEverythingFits(page);
+      const badge = page.getByText(/^(עריכה|Editing)$/);
+      expect(await contrastOf(badge)).toBeGreaterThan(4.5);
+
+      await page.goto('/settings/connected-apps');
+      await page.locator('[aria-expanded]').last().click();
+      const summary = page.getByText(/אחד הוחזר לקטגוריה|1 went back/);
+      await expect(summary).toBeVisible();
+      await expectEverythingFits(page);
+      const access = page.getByText(/^(צפייה ועריכת קטגוריות|View and edit categories)$/);
+      expect(await contrastOf(access)).toBeGreaterThan(4.5);
+      expect(await contrastOf(summary)).toBeGreaterThan(4.5);
+    });
+  }
 });

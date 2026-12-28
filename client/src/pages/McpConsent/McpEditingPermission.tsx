@@ -4,6 +4,7 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { getStatusTextColor } from '@/components/features/mcp/getStatusTextColor';
 import { getEditingPermissionStyle } from '@/pages/McpConsent/styles';
 
 interface McpEditingPermissionProps {
@@ -36,6 +37,7 @@ const McpEditingPermission = ({
             color="warning"
             variant="outlined"
             label={t('consent.editing.badge')}
+            sx={theme => ({ color: getStatusTextColor(theme, 'warning') })}
           />
         </Row>
         <FormControlLabel

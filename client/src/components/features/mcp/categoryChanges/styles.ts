@@ -1,6 +1,7 @@
 import { SxProps, Theme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 
+import { getStatusTextColor } from '@/components/features/mcp/getStatusTextColor';
 import { ListRowLayoutProps } from '@/components/shared/ui/ListRowLayout';
 import { SectionLayoutProps } from '@/components/shared/ui/SectionLayout';
 
@@ -45,6 +46,6 @@ export const getUndoSummaryStyle = (theme: Theme) => ({
   px: 1.5,
   py: 1,
   borderRadius: 2,
-  color: 'warning.main',
+  color: getStatusTextColor(theme, 'warning'),
   backgroundColor: alpha(theme.palette.warning.main, 0.1),
 });

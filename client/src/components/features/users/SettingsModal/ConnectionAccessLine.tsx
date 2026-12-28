@@ -4,6 +4,8 @@ import { Typography } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import { getStatusTextColor } from '@/components/features/mcp/getStatusTextColor';
+
 const ConnectionAccessLine = ({ canEdit }: { canEdit: boolean }) => {
   const { t } = useTranslation('mcp');
   const AccessIcon = canEdit ? EditIcon : VisibilityOutlinedIcon;
@@ -12,7 +14,10 @@ const ConnectionAccessLine = ({ canEdit }: { canEdit: boolean }) => {
     <Row
       spacing={0.75}
       alignItems="center"
-      sx={{ mt: 0.5, color: canEdit ? 'warning.main' : 'success.main' }}
+      sx={theme => ({
+        mt: 0.5,
+        color: getStatusTextColor(theme, canEdit ? 'warning' : 'success'),
+      })}
     >
       <AccessIcon sx={{ fontSize: 18 }} />
       <Typography variant="caption" fontWeight={600}>

@@ -295,7 +295,9 @@ describe('replacing a category with a new one', () => {
     expect((await replace(id, 'יציאות')).status).toBe(500);
 
     expect(await countExpenses(id)).toBe(1);
-    expect(await Category.countDocuments({ name: 'יציאות' })).toBe(0);
+    expect(
+      await Category.countDocuments({ workspaceId: world.workspaceId, name: 'יציאות' })
+    ).toBe(0);
   });
 
   it('is refused to someone outside the household, and for umbrellas and subs', async () => {

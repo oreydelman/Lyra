@@ -22,7 +22,19 @@ test.afterAll(closeDb);
 const readApi = async (path: string, token: string) => {
   const res = await fetch(`${API_URL}${path}`, { headers: { Authorization: `Bearer ${token}` } });
 
-  return ((await res.json()) as { data: { _id: string; name: string; category?: unknown }[] }).data;
+  return ((await res.json()) as { data: { _id: string; name: string }[] }).data;
+};
+
+interface Expense {
+  _id: string;
+  name: string;
+  category?: unknown;
+}
+
+const readExpenses = async (token: string) => {
+  const { data } = (await readApi('/api/transactions', token)) as unknown as { data: Expense[] };
+
+  return data;
 };
 
 const signUpWithExpenses = async (names: string[]) => {
@@ -48,7 +60,7 @@ const signUpWithExpenses = async (names: string[]) => {
     });
   }
 
-  const expenses = await readApi('/api/transactions', token);
+  const expenses = await readExpenses(token);
 
   return {
     token,
@@ -182,7 +194,7 @@ test('Claude moves an expense only after both permissions, and Lyra shows and un
   await page.getByRole('button', { name: 'ביטול השינוי' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'ביטול השינוי' }).click();
   await expect(page.getByText('בוטל', { exact: true })).toBeVisible();
-  const [expense] = await readApi('/api/transactions', token);
+  const [expense] = await readExpenses(token);
   expect(JSON.stringify(expense.category)).not.toContain(lisaId);
 
   await toggle.click();
@@ -246,7 +258,10 @@ test('the new screens fit and stay readable in both languages, themes and sizes'
       expect(await contrastOf(badge)).toBeGreaterThan(4.5);
 
       await page.goto('/settings/connected-apps');
-      await page.locator('[aria-expanded]').last().click();
+      await page
+        .getByRole('button', { expanded: false })
+        .filter({ hasText: /בוטל|Undone/ })
+        .click();
       const summary = page.getByText(/אחד הוחזר לקטגוריה|1 went back/);
       await expect(summary).toBeVisible();
       await expectEverythingFits(page);

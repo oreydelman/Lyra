@@ -72,8 +72,6 @@
     "updateSuccess": "הקטגוריה עודכנה בהצלחה",
     "updateError": "עדכון הקטגוריה נכשל",
     "deleteSuccess": "הקטגוריה נמחקה בהצלחה",
-    "deleteError": "מחיקת הקטגוריה נכשלה",
-    "deleteHasTransactions": "בקטגוריה זו יש עסקאות. יש להעביר או למחוק אותן ואז לנסות שוב.",
     "subsAdded_one": "תת־הקטגוריה נוספה",
     "subsAdded_two": "{{count}} תתי־קטגוריות נוספו",
     "subsAdded_other": "{{count}} תתי־קטגוריות נוספו",
@@ -81,7 +79,15 @@
     "tookOut": "{{name}} היא עכשיו קטגוריה רגילה",
     "nameTaken": "כבר יש כאן תת־קטגוריה בשם הזה",
     "nameReserved": "השם הזה שמור להוצאות שנרשמות על הקטגוריה עצמה",
-    "changeError": "השינוי לא נשמר. אפשר לנסות שוב."
+    "changeError": "השינוי לא נשמר. אפשר לנסות שוב.",
+    "deletedAndMoved": {
+      "Expense_one": "הקטגוריה נמחקה, הוצאה אחת עברה ל{{name}}",
+      "Expense_two": "הקטגוריה נמחקה, {{count}} הוצאות עברו ל{{name}}",
+      "Expense_other": "הקטגוריה נמחקה, {{count}} הוצאות עברו ל{{name}}",
+      "Income_one": "הקטגוריה נמחקה, הכנסה אחת עברה ל{{name}}",
+      "Income_two": "הקטגוריה נמחקה, {{count}} הכנסות עברו ל{{name}}",
+      "Income_other": "הקטגוריה נמחקה, {{count}} הכנסות עברו ל{{name}}"
+    }
   },
   "defaults": {
     "salary": "משכורת",
@@ -167,7 +173,28 @@
     "otherCategory": "קטגוריה אחרת…",
     "confirm": "מחק",
     "confirmAndMove": "מחק והעבר",
-    "loadError": "לא הצלחנו לבדוק מה יש בקטגוריה."
+    "loadError": "לא הצלחנו לבדוק מה יש בקטגוריה.",
+    "emptyIncome": "אין בה הכנסות.",
+    "holds": "יש בה {{what}}. לאן להעביר?",
+    "transactions": {
+      "Expense_one": "הוצאה אחת",
+      "Expense_two": "{{count}} הוצאות",
+      "Expense_other": "{{count}} הוצאות",
+      "Income_one": "הכנסה אחת",
+      "Income_two": "{{count}} הכנסות",
+      "Income_other": "{{count}} הכנסות"
+    },
+    "recurring": {
+      "Expense_one": "הוצאה קבועה",
+      "Expense_two": "הוצאות קבועות",
+      "Expense_other": "הוצאות קבועות",
+      "Income_one": "הכנסה קבועה",
+      "Income_two": "הכנסות קבועות",
+      "Income_other": "הכנסות קבועות"
+    },
+    "existingCategory": "קטגוריה קיימת",
+    "newCategory": "קטגוריה חדשה",
+    "budgetMoves": "התקציב שלה יעבור לקטגוריה החדשה:"
   },
   "moveExpenses": {
     "back": "קטגוריות",

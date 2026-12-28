@@ -1,6 +1,7 @@
 import { CategoryDialog } from '@/pages/Categories/categoryDialog';
 import AddSubCategoriesDialog from '@/pages/Categories/components/dialogs/AddSubCategoriesDialog';
 import CreateCategoryDialog from '@/pages/Categories/components/dialogs/CreateCategoryDialog';
+import DeleteRegularCategoryDialog from '@/pages/Categories/components/dialogs/DeleteRegularCategoryDialog';
 import DeleteSubCategoryDialog from '@/pages/Categories/components/dialogs/DeleteSubCategoryDialog';
 import DeleteUmbrellaDialog from '@/pages/Categories/components/dialogs/DeleteUmbrellaDialog';
 import EditCategoryDialog from '@/pages/Categories/components/dialogs/EditCategoryDialog';
@@ -21,6 +22,8 @@ const CategoriesDialogManager = ({ dialog, closeDialog }: CategoriesDialogManage
       return <AddSubCategoriesDialog closeDialog={closeDialog} category={dialog.category} />;
     case 'moveUnder':
       return <MoveUnderDialog {...dialog} closeDialog={closeDialog} />;
+    case 'deleteRegular':
+      return <DeleteRegularCategoryDialog closeDialog={closeDialog} category={dialog.category} />;
     case 'deleteSub':
       return <DeleteSubCategoryDialog closeDialog={closeDialog} category={dialog.category} />;
     case 'deleteUmbrella':

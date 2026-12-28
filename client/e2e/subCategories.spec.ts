@@ -149,3 +149,28 @@ test('a sub is picked in one tap, and deleting it leaves its expenses with the u
   });
   expect(((await impact.json()) as { data: object }).data).toMatchObject({ expenseCount: 2 });
 });
+
+test('deleting a category moves its expenses and budget to a new one', async ({ page }) => {
+  const { token, lisaId } = await signUpWithBudgetedCategory();
+  await openSignedIn(page, token, '/categories');
+
+  await openCategoryMenu(page, 'ליסה');
+  await page.getByRole('menuitem', { name: 'מחק קטגוריה' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'קטגוריה חדשה', exact: true }).first().click();
+  await dialog.getByLabel('שם').fill('זוגיות');
+  await dialog.getByRole('button', { name: 'מחק והעבר' }).click();
+  await expect(dialog).toHaveCount(0);
+
+  const categories = await getData('/api/categories', token);
+  const replacement = categories.find(({ name }) => name === 'זוגיות')!;
+  expect(categories.some(({ _id }) => _id === lisaId)).toBe(false);
+
+  const impact = await fetch(`${API_URL}/api/categories/${replacement._id}/impact`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(((await impact.json()) as { data: object }).data).toMatchObject({
+    expenseCount: 2,
+    budgets: [{ limit: 1500 }],
+  });
+});

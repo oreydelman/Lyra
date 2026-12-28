@@ -72,15 +72,19 @@
     "updateSuccess": "Category updated successfully",
     "updateError": "Failed to update category",
     "deleteSuccess": "Category deleted successfully",
-    "deleteError": "Failed to delete category",
-    "deleteHasTransactions": "This category has transactions. Move or delete them first, then try again.",
     "subsAdded_one": "Sub-category added",
     "subsAdded_other": "{{count}} sub-categories added",
     "movedUnder": "{{name}} is now under {{umbrella}}",
     "tookOut": "{{name}} is now a regular category",
     "nameTaken": "There is already a sub-category with this name",
     "nameReserved": "This name is kept for expenses saved on the category itself",
-    "changeError": "The change wasn't saved. Please try again."
+    "changeError": "The change wasn't saved. Please try again.",
+    "deletedAndMoved": {
+      "Expense_one": "Category deleted, one expense moved to {{name}}",
+      "Expense_other": "Category deleted, {{count}} expenses moved to {{name}}",
+      "Income_one": "Category deleted, one income moved to {{name}}",
+      "Income_other": "Category deleted, {{count}} incomes moved to {{name}}"
+    }
   },
   "defaults": {
     "salary": "Salary",
@@ -159,7 +163,24 @@
     "otherCategory": "Another category…",
     "confirm": "Delete",
     "confirmAndMove": "Delete and move",
-    "loadError": "We couldn't check what is in this category."
+    "loadError": "We couldn't check what is in this category.",
+    "emptyIncome": "It has no income.",
+    "holds": "It has {{what}}. Where should it all go?",
+    "transactions": {
+      "Expense_one": "one expense",
+      "Expense_other": "{{count}} expenses",
+      "Income_one": "one income",
+      "Income_other": "{{count}} incomes"
+    },
+    "recurring": {
+      "Expense_one": "a recurring expense",
+      "Expense_other": "recurring expenses",
+      "Income_one": "a recurring income",
+      "Income_other": "recurring incomes"
+    },
+    "existingCategory": "Existing category",
+    "newCategory": "New category",
+    "budgetMoves": "Its budget moves to the new category:"
   },
   "moveExpenses": {
     "back": "Categories",

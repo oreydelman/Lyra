@@ -51,6 +51,14 @@ export const MoveCategorySchema = z.object({
 
 export type MoveCategoryDTO = z.infer<typeof MoveCategorySchema>;
 
+export const ReplaceCategorySchema = CreateCategorySchema.pick({
+  name: true,
+  icon: true,
+  color: true,
+});
+
+export type ReplaceCategoryDTO = z.infer<typeof ReplaceCategorySchema>;
+
 export const DeleteCategoryQuerySchema = z.object({
   moveTo: objectIdSchema.optional(),
   freeSubs: z

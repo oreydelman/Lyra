@@ -10,7 +10,7 @@ describe('the back button inside a dialog', () => {
 
   it('goes one step back and stays on the page while there is a step to return to', async () => {
     const goBack = vi.fn(() => true);
-    renderHook(() => useBackStep(goBack));
+    const { unmount } = renderHook(() => useBackStep(goBack));
     await waitFor(() => expect(isOnBackStep()).toBe(true));
 
     window.history.back();
@@ -18,6 +18,10 @@ describe('the back button inside a dialog', () => {
     await waitFor(() => expect(goBack).toHaveBeenCalledTimes(1));
     expect(isOnBackStep()).toBe(true);
     expect(window.location.pathname).toBe('/categories');
+
+    // Going back takes a moment, and the next test must not see it happen.
+    unmount();
+    await waitFor(() => expect(isOnBackStep()).toBe(false));
   });
 
   it('leaves nothing behind when the dialog closes another way', async () => {

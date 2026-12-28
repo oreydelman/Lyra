@@ -1,12 +1,8 @@
 import { readFileSync } from 'fs';
 import path from 'path';
-import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
-import app from '../../../src/app';
 import Transaction from '../../../src/models/Transaction';
-import { bearer } from '../../helpers/tokens';
-import { asUser } from '../helpers/api';
 import {
   createPremiumWorld,
   createTransactionFor,
@@ -14,30 +10,10 @@ import {
   uploadAttachment,
 } from '../helpers/attachments';
 import { addMember, createUser, World } from '../helpers/factories';
+import { callTool, connectClaude } from '../helpers/mcp';
 
-const createToken = async (world: World, choice: { includeFiles?: boolean }) => {
-  const created = await asUser(world.id).post('/api/mcp/connections/personal', {
-    workspaceId: world.workspaceId,
-    name: 'Test',
-    ...choice,
-  });
-
-  expect(created.status).toBe(201);
-
-  return created.body.data.token as string;
-};
-
-// The server may answer as an event stream, whose data line holds the same JSON.
-const callTool = async (token: string, name: string, args: Record<string, unknown>) => {
-  const res = await request(app)
-    .post('/mcp')
-    .set('Accept', 'application/json, text/event-stream')
-    .set('Authorization', bearer(token))
-    .send({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } });
-  const line = res.text.split('\n').find(text => text.startsWith('data:'));
-
-  return JSON.parse(line ? line.slice('data:'.length) : res.text).result;
-};
+const createToken = (world: World, choice: { includeFiles?: boolean }) =>
+  connectClaude(world.id, world.workspaceId, choice);
 
 const seedFile = async (world: World) => {
   const transactionId = await createTransactionFor(world);

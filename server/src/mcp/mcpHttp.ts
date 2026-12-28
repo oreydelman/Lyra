@@ -9,6 +9,7 @@ import express, { NextFunction, Request, Response, Router } from 'express';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 
 import { MCP_CONFIG } from '../config/mcp';
+import { accessFromScopes } from '../services/mcp/mcpAccess';
 import * as mcpAuditService from '../services/mcp/mcpAuditService';
 import { createMcpServer } from './mcpServer';
 import { lyraOAuthProvider } from './oauthProvider';
@@ -90,7 +91,8 @@ const handleMcpRequest = async (req: Request, res: Response) => {
   // Kept from the original handler: some MCP clients omit text/event-stream and get a 406 otherwise.
   req.headers['accept'] = 'application/json, text/event-stream';
   const { userId, workspaceId } = authExtraOf(req);
-  const server = createMcpServer({ userId, workspaceId });
+  const access = accessFromScopes(req.auth?.scopes ?? []);
+  const server = createMcpServer({ userId, workspaceId, access });
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
 
   res.on('close', () => {

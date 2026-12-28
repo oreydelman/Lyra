@@ -1,16 +1,14 @@
-import { FormControl, FormHelperText, FormLabel } from '@mui/material';
+import { FormControl, FormLabel } from '@mui/material';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface McpWorkspacePickerLayoutProps {
   children: ReactNode;
-  helper: ReactNode;
   disabled?: boolean;
 }
 
 const McpWorkspacePickerLayout = ({
   children,
-  helper,
   disabled = false,
 }: McpWorkspacePickerLayoutProps) => {
   const { t } = useTranslation('mcp');
@@ -21,9 +19,6 @@ const McpWorkspacePickerLayout = ({
         {t('consent.workspaceLabel')}
       </FormLabel>
       {children}
-      <FormHelperText component="div" sx={{ mx: 0, mt: 0.5 }}>
-        {helper}
-      </FormHelperText>
     </FormControl>
   );
 };

@@ -1,8 +1,10 @@
 import { Button, Skeleton } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
+import McpFilesCheckbox from '@/components/features/mcp/McpFilesCheckbox';
 import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
 import McpConsentLayout from '@/pages/McpConsent/McpConsentLayout';
+import McpScopeList from '@/pages/McpConsent/McpScopeList';
 import McpWorkspaceOption from '@/pages/McpConsent/McpWorkspaceOption';
 import McpWorkspacePickerLayout from '@/pages/McpConsent/McpWorkspacePickerLayout';
 import { SIGNED_IN_AVATAR_SIZE, SIGNED_IN_ROW } from '@/pages/McpConsent/styles';
@@ -18,8 +20,13 @@ const McpConsentSkeleton = () => {
           <Skeleton width="60%" />
         </>
       }
+      scopeList={
+        <McpScopeList>
+          <McpFilesCheckbox isChecked={false} setIsChecked={() => undefined} disabled />
+        </McpScopeList>
+      }
       workspacePicker={
-        <McpWorkspacePickerLayout helper={<Skeleton width="80%" />}>
+        <McpWorkspacePickerLayout>
           <McpWorkspaceOption
             isSelected={false}
             disabled

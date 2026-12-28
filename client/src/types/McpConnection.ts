@@ -2,6 +2,17 @@ import { WorkspaceType } from '@/types/Workspace';
 
 export type McpConnectionKind = 'oauth' | 'personal';
 
+export interface McpAccess {
+  details: boolean;
+  files: boolean;
+}
+
+export interface ApproveMcpConsentInput {
+  requestId: string;
+  workspaceId: string;
+  includeFiles: boolean;
+}
+
 export interface McpConsentWorkspace {
   id: string;
   name: string;
@@ -31,11 +42,13 @@ export interface McpConnection {
   createdAt: string;
   lastUsedAt: string | null;
   expiresAt: string | null;
+  access: McpAccess;
 }
 
 export interface CreatePersonalTokenInput {
   workspaceId: string;
   name: string;
+  includeFiles: boolean;
 }
 
 export interface CreatedPersonalToken {

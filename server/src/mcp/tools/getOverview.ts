@@ -20,7 +20,7 @@ export const getOverview = defineTool({
   name: 'getOverview',
   title: 'Financial overview',
   description:
-    'Start here. One-call snapshot of the connected Lyra workspace: currency, accounts and balances, ' +
+    'Start here. One-call snapshot of the connected Lyra workspace: currency, household members, accounts and balances, ' +
     "the month's income/expenses/net, budget status per category, top spending categories, active " +
     'goals, the next 30 days of upcoming bills and income, and the category / account / payment-method ' +
     'names other tools accept as filters. Amounts are in the workspace currency. ' +
@@ -28,11 +28,11 @@ export const getOverview = defineTool({
   inputSchema: {
     month: yearMonthArg.describe('Month to summarize as YYYY-MM. Defaults to the current month.'),
   },
-  run: async ({ month }, { userId, workspaceId }) => {
+  run: async ({ month }, { userId, workspaceId, access }) => {
     const period = parseYearMonth(month);
     const today = toIsoDay(nowInLyraTime());
 
-    const [workspace, reference, summary, trends, goals, calendar] = await Promise.all([
+    const [workspace, reference, summary, trends, goals, calendar, members] = await Promise.all([
       readModel.findWorkspace(workspaceId),
       loadReference(workspaceId),
       readModel.getMonthSummary(workspaceId, {
@@ -49,6 +49,7 @@ export const getOverview = defineTool({
       }),
       readModel.listGoals(userId, workspaceId, { status: 'active' }),
       readModel.getCashflowCalendar(workspaceId, { from: today, to: today }),
+      access.details ? readModel.findMembers(workspaceId) : undefined,
     ]);
 
     const monthTotals = Array.isArray(summary) ? undefined : summary;
@@ -57,6 +58,11 @@ export const getOverview = defineTool({
 
     return {
       workspace: { name: workspace.name, type: workspace.type, currency: workspace.currency },
+      members: members?.map(member => ({
+        name: member.name,
+        role: member.role,
+        isConnectedUser: member.userId === userId,
+      })),
       month: formatYearMonth(period),
       totals: { income, expenses, net: roundMoney(income - expenses) },
       accounts: presentAccounts(reference),

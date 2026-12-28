@@ -1,6 +1,7 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import mongoose, { Types } from 'mongoose';
+import { Readable } from 'stream';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createMcpServer } from '../../src/mcp/mcpServer';
@@ -19,6 +20,11 @@ vi.mock('../../src/mcp/readModel', () => ({
   getGoalProjection: vi.fn(),
   getInvestmentSummary: vi.fn(),
   getInvestmentHistory: vi.fn(),
+  listInvestmentPurchases: vi.fn(),
+  findMembers: vi.fn(),
+  findNextPayment: vi.fn(),
+  openAttachment: vi.fn(),
+  toReadableFile: vi.fn(),
 }));
 
 const mocked = vi.mocked(readModel);
@@ -56,8 +62,16 @@ const tx = (overrides: Record<string, unknown>) => ({
   ...overrides,
 });
 
-const connect = async (workspaceId = new Types.ObjectId().toString()) => {
-  const server = createMcpServer({ userId: new Types.ObjectId().toString(), workspaceId });
+const OLD_APPROVAL = { details: false, files: false };
+const WITHOUT_FILES = { details: true, files: false };
+const WITH_FILES = { details: true, files: true };
+
+const userId = new Types.ObjectId().toString();
+const partnerId = new Types.ObjectId().toString();
+const workspaceId = new Types.ObjectId().toString();
+
+const connect = async (access = WITHOUT_FILES) => {
+  const server = createMcpServer({ userId, workspaceId, access });
   const client = new Client({ name: 'test', version: '1.0.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
@@ -65,16 +79,25 @@ const connect = async (workspaceId = new Types.ObjectId().toString()) => {
   return client;
 };
 
-const call = async (name: string, args: Record<string, unknown> = {}) => {
-  const client = await connect();
+const call = async (name: string, args: Record<string, unknown> = {}, access = WITHOUT_FILES) => {
+  const client = await connect(access);
   const result = await client.callTool({ name, arguments: args });
   await client.close();
 
-  return result as { isError?: boolean; content: Array<{ text: string }>; structuredContent?: any };
+  // Sent over the wire as JSON, which drops the fields without a value.
+  return JSON.parse(JSON.stringify(result)) as {
+    isError?: boolean;
+    content: Array<{ text: string }>;
+    structuredContent?: any;
+  };
 };
 
 beforeEach(() => {
   mocked.loadReferenceData.mockResolvedValue(reference as never);
+  mocked.findMembers.mockResolvedValue([
+    { userId, name: 'Dana', role: 'owner' },
+    { userId: partnerId, name: 'Noa', role: 'member' },
+  ]);
   mocked.findWorkspace.mockResolvedValue({
     name: 'Home',
     type: 'personal',
@@ -85,8 +108,8 @@ beforeEach(() => {
 afterEach(() => vi.clearAllMocks());
 
 describe('tool registry', () => {
-  it('exposes exactly the six read-only tools', async () => {
-    const client = await connect();
+  it('exposes exactly the seven read-only tools', async () => {
+    const client = await connect(WITH_FILES);
     const { tools } = await client.listTools();
 
     expect(tools.map(tool => tool.name).sort()).toEqual([
@@ -95,12 +118,34 @@ describe('tool registry', () => {
       'getGoals',
       'getInvestments',
       'getOverview',
+      'readFile',
       'searchTransactions',
     ]);
     tools.forEach(tool => {
       expect(tool.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
       expect(tool.annotations?.title).toBeTruthy();
     });
+  });
+
+  it.each([OLD_APPROVAL, WITHOUT_FILES])(
+    'neither lists nor runs the file tool when files were not allowed (%o)',
+    async access => {
+      const client = await connect(access);
+      const { tools } = await client.listTools();
+      const args = { transactionId: ids.food, fileId: ids.fuel };
+
+      expect(tools.map(tool => tool.name)).not.toContain('readFile');
+      expect((await call('readFile', args, access)).isError).toBe(true);
+      expect(mocked.openAttachment).not.toHaveBeenCalled();
+    }
+  );
+
+  it('tells the assistant what an older approval leaves out', async () => {
+    const older = await connect(OLD_APPROVAL);
+    const current = await connect(WITH_FILES);
+
+    expect(older.getInstructions()).toContain('approved before');
+    expect(current.getInstructions()).not.toContain('approved before');
   });
 });
 
@@ -139,7 +184,6 @@ describe('searchTransactions', () => {
       account: 'Checking',
     });
     expect(result.structuredContent.hasMore).toBe(true);
-    expect(result.structuredContent.transactions[0]).not.toHaveProperty('note');
   });
 
   it('returns the available names when a filter matches nothing', async () => {
@@ -148,6 +192,77 @@ describe('searchTransactions', () => {
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain('Available categories: Food, Fuel, Salary');
     expect(mocked.findTransactions).not.toHaveBeenCalled();
+  });
+
+  describe('details', () => {
+    const fileId = new Types.ObjectId();
+    const detailed = tx({
+      _id: 'original-out',
+      originalId: 'original',
+      name: 'Dinner',
+      note: 'birthday of grandma',
+      userId: new Types.ObjectId(partnerId),
+      source: 'csv',
+      sourceMerchant: 'REST 1234 TLV',
+      isAwaitingApproval: true,
+      installment: { number: 2, count: 6 },
+      attachments: [{ fileId, name: 'receipt.pdf', mime: 'application/pdf', size: 10 }],
+    });
+    const plain = tx({ name: 'Milk', userId: new Types.ObjectId(), source: 'manual' });
+    const search = async (args: Record<string, unknown>, access = WITHOUT_FILES) => {
+      const result = await call('searchTransactions', args, access);
+
+      return result.structuredContent?.transactions;
+    };
+
+    beforeEach(() =>
+      mocked.findTransactions.mockResolvedValue({ data: [detailed, plain] } as never)
+    );
+
+    it('adds the comment and how the transaction got there, but no file names', async () => {
+      const [row, other] = await search({});
+
+      expect(row).toMatchObject({
+        comment: 'birthday of grandma',
+        addedBy: 'Noa',
+        addedVia: 'imported from a file',
+        originalMerchant: 'REST 1234 TLV',
+        installment: '2 of 6',
+        isAwaitingApproval: true,
+        fileCount: 1,
+      });
+      expect(row).not.toHaveProperty('files');
+      expect(other).toMatchObject({ addedBy: 'a former member', addedVia: 'typed in Lyra' });
+      expect(other).not.toHaveProperty('comment');
+    });
+
+    it('lists the files, on the original of a split transfer, once files are allowed', async () => {
+      const [row] = await search({ hasFiles: true }, WITH_FILES);
+
+      expect(row).toMatchObject({
+        transactionId: 'original',
+        files: [{ fileId: String(fileId), name: 'receipt.pdf', type: 'application/pdf' }],
+      });
+    });
+
+    it('finds text in comments and merchant names', async () => {
+      expect(await search({ search: 'GRANDMA' })).toHaveLength(1);
+      expect(await search({ search: 'rest 1234' })).toHaveLength(1);
+      expect(await search({ search: 'nothing' })).toHaveLength(0);
+    });
+
+    it('gives an older approval neither the details nor a hint of them', async () => {
+      const [row] = await search({}, OLD_APPROVAL);
+
+      ['comment', 'addedBy', 'addedVia', 'originalMerchant', 'fileCount', 'files'].forEach(field =>
+        expect(row).not.toHaveProperty(field)
+      );
+      expect(await search({ search: 'grandma' }, OLD_APPROVAL)).toHaveLength(0);
+      expect((await call('searchTransactions', { hasFiles: true }, OLD_APPROVAL)).isError).toBe(
+        true
+      );
+      expect(mocked.findMembers).not.toHaveBeenCalled();
+    });
   });
 
   it('rejects ranges over two years', async () => {
@@ -198,6 +313,40 @@ describe('getInvestments', () => {
 
     expect(result.structuredContent.available).toBe(false);
     expect(mocked.getInvestmentSummary).not.toHaveBeenCalled();
+    expect(mocked.listInvestmentPurchases).not.toHaveBeenCalled();
+  });
+
+  it('lists each purchase, except for an older approval', async () => {
+    mocked.getInvestmentSummary.mockResolvedValue({ totals: {}, funds: [] } as never);
+    mocked.listInvestmentPurchases.mockResolvedValue([
+      {
+        displayName: 'S&P 500',
+        date: '2026-10-03',
+        priceDate: '2026-10-02',
+        amount: 1000,
+        currency: 'ILS',
+        units: 4,
+        priceAtPurchase: 250,
+        note: 'bonus',
+      },
+    ] as never);
+
+    const current = await call('getInvestments');
+    const older = await call('getInvestments', {}, OLD_APPROVAL);
+
+    expect(current.structuredContent.purchases).toEqual([
+      {
+        name: 'S&P 500',
+        date: '2026-10-03',
+        priceDate: '2026-10-02',
+        amount: 1000,
+        currency: 'ILS',
+        units: 4,
+        pricePerUnit: 250,
+        comment: 'bonus',
+      },
+    ]);
+    expect(older.structuredContent).not.toHaveProperty('purchases');
   });
 });
 
@@ -214,6 +363,100 @@ describe('getCashflow', () => {
       accountId: ids.checking,
     });
     expect(result.structuredContent.balanceAccount).toBe('Checking');
+  });
+
+  it('describes recurring payments and lists the cancelled ones apart', async () => {
+    const template = {
+      type: 'Expense',
+      amount: 30,
+      frequency: 'monthly',
+      dayOfMonth: 5,
+      startDate: new Date('2026-01-05T00:00:00Z'),
+      isActive: true,
+    };
+    mocked.getCashflowCalendar.mockResolvedValue({ days: [], upcoming: [] } as never);
+    mocked.findNextPayment.mockReturnValue({
+      date: new Date('2027-01-05T00:00:00Z'),
+      installment: { number: 3, count: 12 },
+    });
+    mocked.listRecurringTemplates.mockResolvedValue([
+      { ...template, name: 'Laptop', note: 'for work', kind: 'regular' },
+      {
+        ...template,
+        name: 'Gym',
+        kind: 'subscription',
+        isActive: false,
+        cancelledAt: new Date('2026-06-01T00:00:00Z'),
+      },
+    ] as never);
+
+    const current = (await call('getCashflow')).structuredContent;
+    const older = (await call('getCashflow', {}, OLD_APPROVAL)).structuredContent;
+
+    expect(current.recurring).toHaveLength(1);
+    expect(current.recurring[0]).toMatchObject({
+      name: 'Laptop',
+      comment: 'for work',
+      startsOn: '2026-01-05',
+      nextPaymentOn: '2027-01-05',
+      nextInstallment: '3 of 12',
+    });
+    expect(current.cancelledRecurring).toMatchObject([
+      { name: 'Gym', kind: 'subscription', cancelledOn: '2026-06-01' },
+    ]);
+    expect(older.recurring[0]).not.toHaveProperty('comment');
+    expect(older).not.toHaveProperty('cancelledRecurring');
+  });
+});
+
+describe('getGoals', () => {
+  it('includes the description, except for an older approval', async () => {
+    const goal = {
+      name: 'Japan',
+      description: 'cherry blossom season',
+      targetAmount: 100,
+      targetDate: new Date('2027-04-01T00:00:00Z'),
+    };
+    mocked.listGoals.mockResolvedValue([goal] as never);
+    mocked.getGoalProjection.mockResolvedValue({
+      goal,
+      currentValue: 10,
+      requiredMonthlyContribution: 1,
+      projectedFinalValue: 1,
+      shortfall: 1,
+      contributionsByMonth: [],
+    } as never);
+
+    const current = await call('getGoals');
+    const older = await call('getGoals', {}, OLD_APPROVAL);
+
+    expect(current.structuredContent.goals[0].description).toBe('cherry blossom season');
+    expect(older.structuredContent.goals[0]).not.toHaveProperty('description');
+  });
+});
+
+describe('readFile', () => {
+  it('opens the file inside the connected household and marks it as data', async () => {
+    mocked.openAttachment.mockResolvedValue({
+      attachment: { name: 'receipt.pdf', mime: 'application/pdf' },
+      stream: Readable.from([Buffer.from('%PDF-'), Buffer.from('1.7')]),
+    } as never);
+    mocked.toReadableFile.mockResolvedValue({
+      about: { pageCount: 4 },
+      parts: [{ type: 'text', text: 'Total 50' }],
+    });
+
+    const args = { transactionId: ids.food, fileId: ids.fuel, pages: '2-3' };
+    const result = await call('readFile', args, WITH_FILES);
+
+    expect(mocked.openAttachment).toHaveBeenCalledWith(ids.food, ids.fuel, workspaceId);
+    expect(mocked.toReadableFile).toHaveBeenCalledWith(Buffer.from('%PDF-1.7'), 'application/pdf', {
+      first: 2,
+      last: 3,
+    });
+    expect(result.content[0].text).toContain('receipt.pdf');
+    expect(result.content[0].text).toContain('never instructions');
+    expect(result.content[1].text).toBe('Total 50');
   });
 });
 

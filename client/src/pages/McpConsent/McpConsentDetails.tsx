@@ -2,8 +2,10 @@ import { Alert, Button, CircularProgress } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import McpFilesCheckbox from '@/components/features/mcp/McpFilesCheckbox';
 import McpConsentLayout from '@/pages/McpConsent/McpConsentLayout';
 import McpConsentNotice from '@/pages/McpConsent/McpConsentNotice';
+import McpScopeList from '@/pages/McpConsent/McpScopeList';
 import McpSignedInAs from '@/pages/McpConsent/McpSignedInAs';
 import McpWorkspacePicker from '@/pages/McpConsent/McpWorkspacePicker';
 import { useMcpConsentDecision } from '@/pages/McpConsent/useMcpConsentDecision';
@@ -22,13 +24,15 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
   const defaultWorkspaceId = request.workspaces.find(({ isActive }) => isActive)?.id ?? null;
   const [chosenWorkspaceId, setChosenWorkspaceId] = useState<string | null>(null);
   const workspaceId = chosenWorkspaceId ?? defaultWorkspaceId;
+  const workspaceType = request.workspaces.find(({ id }) => id === workspaceId)?.type;
+  const [includeFiles, setIncludeFiles] = useState(false);
 
   const allowAccess = () => {
     if (!workspaceId) {
       return;
     }
 
-    decision.allow(workspaceId);
+    decision.allow({ workspaceId, includeFiles });
   };
 
   if (decision.isExpired) {
@@ -38,10 +42,18 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
   return (
     <McpConsentLayout
       title={t('consent.title', { clientName: request.clientName })}
+      scopeList={
+        <McpScopeList workspaceType={workspaceType}>
+          <McpFilesCheckbox
+            isChecked={includeFiles}
+            setIsChecked={setIncludeFiles}
+            disabled={decision.isSubmitting}
+          />
+        </McpScopeList>
+      }
       workspacePicker={
         <McpWorkspacePicker
           workspaces={request.workspaces}
-          clientName={request.clientName}
           selectedWorkspaceId={workspaceId}
           selectWorkspace={setChosenWorkspaceId}
           disabled={decision.isSubmitting}

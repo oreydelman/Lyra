@@ -9,7 +9,7 @@ export const getGoals = defineTool({
   name: 'getGoals',
   title: 'Savings goals',
   description:
-    'Savings goals with progress and projection: target, current value, percent done, target date, ' +
+    'Savings goals with progress and projection: description, target, current value, percent done, target date, ' +
     'months remaining, the monthly contribution required, the projected final value at the current ' +
     'pace, whether it is on track, the shortfall, and recent monthly contributions. ' +
     UNTRUSTED_TEXT_NOTICE,
@@ -19,7 +19,7 @@ export const getGoals = defineTool({
       .optional()
       .describe('Default active.'),
   },
-  run: async ({ status }, { userId, workspaceId }) => {
+  run: async ({ status }, { userId, workspaceId, access }) => {
     const requested = status ?? 'active';
     const goals = await readModel.listGoals(userId, workspaceId, {
       status: requested === 'all' ? undefined : requested,
@@ -35,6 +35,7 @@ export const getGoals = defineTool({
 
         return {
           name: goal.name,
+          description: access.details ? (goal.description ?? undefined) : undefined,
           status: goal.status,
           importance: goal.importance,
           targetAmount: goal.targetAmount,

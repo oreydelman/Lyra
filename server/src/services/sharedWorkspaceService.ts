@@ -185,17 +185,21 @@ const presentMember = async (member: IWorkspaceMember): Promise<WorkspaceMemberV
   };
 };
 
+export const listMembers = async (workspaceId: string): Promise<WorkspaceMemberView[]> => {
+  const rows = await workspaceMemberRepository.findByWorkspace(workspaceId);
+  const members = await Promise.all(rows.map(presentMember));
+
+  return members.filter((m): m is WorkspaceMemberView => m !== null);
+};
+
 const buildWorkspaceListItem = async (
   row: IWorkspaceMember,
   workspace: IWorkspace
 ): Promise<WorkspaceListItem> => {
-  const [memberRows, pending] = await Promise.all([
-    workspaceMemberRepository.findByWorkspace(row.workspaceId),
+  const [members, pending] = await Promise.all([
+    listMembers(row.workspaceId.toString()),
     workspaceInvitationRepository.findPendingForWorkspace(row.workspaceId),
   ]);
-
-  const memberViews = await Promise.all(memberRows.map(presentMember));
-  const members = memberViews.filter((m): m is WorkspaceMemberView => m !== null);
 
   const pendingInvitations: PendingInvitationView[] = pending
     .filter(inv => !isExpired(inv))

@@ -1,6 +1,6 @@
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
-import { Button, Chip, Paper } from '@mui/material';
+import { Button, Chip, Paper, Typography } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
@@ -24,6 +24,8 @@ interface ConnectedAppRowProps {
 const ConnectedAppRow = ({ connection, requestRevoke }: ConnectedAppRowProps) => {
   const { t } = useTranslation('mcp');
 
+  // Missing for the minutes in which the site is already updated and the server isn't yet.
+  const access = connection.access ?? { details: false, files: false };
   const KindIcon = connection.kind === 'oauth' ? SmartToyOutlinedIcon : KeyOutlinedIcon;
   const lastUsedLabel = connection.lastUsedAt
     ? t('connectedApps.lastUsed', { time: formatLastUsed(connection.lastUsedAt) })
@@ -35,6 +37,9 @@ const ConnectedAppRow = ({ connection, requestRevoke }: ConnectedAppRowProps) =>
     lastUsedLabel,
     ...(connection.expiresAt
       ? [t('connectedApps.expiresOn', { date: formatConnectionDate(connection.expiresAt) })]
+      : []),
+    ...(access.details
+      ? [t(access.files ? 'connectedApps.filesAllowed' : 'connectedApps.filesNotAllowed')]
       : []),
   ];
 
@@ -66,7 +71,13 @@ const ConnectedAppRow = ({ connection, requestRevoke }: ConnectedAppRowProps) =>
             {t('connectedApps.revoke')}
           </Button>
         }
-      />
+      >
+        {!access.details && (
+          <Typography variant="caption" color="text.secondary">
+            {t('connectedApps.olderAccess')}
+          </Typography>
+        )}
+      </ListRowLayout>
     </Paper>
   );
 };

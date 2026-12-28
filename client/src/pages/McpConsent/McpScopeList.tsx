@@ -1,15 +1,28 @@
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
-import { Chip, Paper, Typography } from '@mui/material';
+import { Chip, Divider, Paper, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getScopeGridStyle } from '@/pages/McpConsent/styles';
+import { WorkspaceType } from '@/types/Workspace';
 
-const READ_SCOPES = ['transactions', 'accounts', 'categories', 'budgets'] as const;
+const COMMON_SCOPES = ['transactions', 'accounts', 'budgets', 'recurring', 'goals'] as const;
 
-const McpScopeList = () => {
+interface McpScopeListProps {
+  workspaceType?: WorkspaceType;
+  children: ReactNode;
+}
+
+const McpScopeList = ({ workspaceType, children }: McpScopeListProps) => {
   const { t } = useTranslation('mcp');
+
+  // Investments belong to a person, so a connection to a shared household never sees them.
+  const scopes = [
+    ...COMMON_SCOPES,
+    workspaceType === 'shared' ? 'members' : 'investments',
+  ] as const;
 
   return (
     <Paper variant="outlined" sx={{ p: { xs: 1.5, sm: 2 }, borderRadius: 2 }}>
@@ -33,7 +46,7 @@ const McpScopeList = () => {
           />
         </Row>
         <Column component="ul" sx={getScopeGridStyle()}>
-          {READ_SCOPES.map(scope => (
+          {scopes.map(scope => (
             <Typography key={scope} component="li" variant="body2">
               {t(`consent.scopes.${scope}`)}
             </Typography>
@@ -47,6 +60,8 @@ const McpScopeList = () => {
             {t('consent.cannotChange')}
           </Typography>
         </Row>
+        <Divider />
+        {children}
       </Column>
     </Paper>
   );

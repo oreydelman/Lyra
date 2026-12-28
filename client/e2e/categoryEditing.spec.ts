@@ -281,6 +281,8 @@ test('the new screens fit and stay readable in both languages, themes and sizes'
       await expectEverythingFits(page);
       const badge = page.getByText(/^(עריכה|Editing)$/);
       expect(await contrastOf(badge)).toBeGreaterThan(4.5);
+      const viewOnly = page.getByText(/^(צפייה בלבד|View only)$/);
+      expect(await contrastOf(viewOnly)).toBeGreaterThan(4.5);
 
       await page.goto('/settings/connected-apps');
       await page

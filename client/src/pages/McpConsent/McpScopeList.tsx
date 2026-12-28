@@ -4,6 +4,7 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { getStatusTextColor } from '@/components/features/mcp/getStatusTextColor';
 import { getScopeGridStyle } from '@/pages/McpConsent/styles';
 import { WorkspaceType } from '@/types/Workspace';
 
@@ -42,6 +43,7 @@ const McpScopeList = ({ workspaceType, children }: McpScopeListProps) => {
             variant="outlined"
             icon={<VisibilityOutlinedIcon />}
             label={t('consent.readOnlyBadge')}
+            sx={theme => ({ color: getStatusTextColor(theme, 'success') })}
           />
         </Row>
         <Column component="ul" sx={getScopeGridStyle()}>

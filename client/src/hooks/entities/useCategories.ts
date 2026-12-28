@@ -4,12 +4,16 @@ import { useFetch } from '@/hooks/common/useFetch';
 import { useAuth } from '@/providers/AuthProvider';
 import { CategoryDto } from '@/types/Category';
 
+export const CATEGORIES_REQUEST = {
+  url: API_ROUTES.CATEGORIES,
+  queryKey: queryKeys.categories(),
+};
+
 export const useCategories = () => {
   const { user } = useAuth();
 
   const query = useFetch<CategoryDto[]>({
-    url: API_ROUTES.CATEGORIES,
-    queryKey: queryKeys.categories(),
+    ...CATEGORIES_REQUEST,
     enabled: !!user,
   });
 

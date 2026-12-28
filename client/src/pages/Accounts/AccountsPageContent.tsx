@@ -1,4 +1,6 @@
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
+import { Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { EmptyState } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -6,6 +8,7 @@ import EntityError from '@/components/entities/EntityError';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import AccountsGrid from '@/pages/Accounts/components/AccountsGrid';
 import AccountsSkeleton from '@/pages/Accounts/components/AccountsSkeleton';
+import AccountTile from '@/pages/Accounts/components/AccountTile';
 import { AccountDto } from '@/types/Account';
 
 interface AccountContentPageProps {
@@ -37,11 +40,18 @@ const AccountsPageContent = ({ selectAccount, openCreateDialog }: AccountContent
   }
 
   return (
-    <AccountsGrid
-      accounts={accounts}
-      selectAccount={selectAccount}
-      openCreateDialog={openCreateDialog}
-    />
+    <Column spacing={2}>
+      <AccountsGrid openCreateDialog={openCreateDialog}>
+        {accounts.map(account => (
+          <AccountTile key={account._id} account={account} selectAccount={selectAccount} />
+        ))}
+      </AccountsGrid>
+      {accounts.length === 1 && (
+        <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 520 }}>
+          {t('singleAccountHint')}
+        </Typography>
+      )}
+    </Column>
   );
 };
 

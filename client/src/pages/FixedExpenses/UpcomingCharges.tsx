@@ -1,12 +1,12 @@
-import { Button, Card, Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Button, Card } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
+import SectionLayout from '@/components/shared/ui/SectionLayout';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import ChargeList from '@/pages/FixedExpenses/ChargeList';
-import { getChargeListStyle } from '@/pages/FixedExpenses/styles';
+import { getChargeListStyle, ROWS_ON_SMALL_SCREENS } from '@/pages/FixedExpenses/styles';
 import { FixedExpenseDto } from '@/types/FixedExpense';
 
 interface UpcomingChargesProps {
@@ -14,8 +14,6 @@ interface UpcomingChargesProps {
   onEdit: (item: FixedExpenseDto) => void;
   onCancel: (item: FixedExpenseDto) => void;
 }
-
-const ROWS_ON_SMALL_SCREENS = 3;
 
 const UpcomingCharges = ({ items, onEdit, onCancel }: UpcomingChargesProps) => {
   const { t } = useTranslation('fixedExpenses');
@@ -26,17 +24,12 @@ const UpcomingCharges = ({ items, onEdit, onCancel }: UpcomingChargesProps) => {
   const shown = isTruncated ? items.slice(0, ROWS_ON_SMALL_SCREENS) : items;
 
   return (
-    <Column spacing={1.5} data-tour={TOUR_TARGETS.fixedExpensesUpcoming}>
-      <Typography variant="h6" fontWeight={700}>
-        {t('upcoming.title')}
-      </Typography>
+    <SectionLayout title={t('upcoming.title')} data-tour={TOUR_TARGETS.fixedExpensesUpcoming}>
       <Card sx={getChargeListStyle()}>
         <ChargeList items={shown} onEdit={onEdit} onCancel={onCancel} />
       </Card>
-      {isTruncated && (
-        <Button onClick={() => setIsExpanded(true)}>{t('upcoming.showAll')}</Button>
-      )}
-    </Column>
+      {isTruncated && <Button onClick={() => setIsExpanded(true)}>{t('upcoming.showAll')}</Button>}
+    </SectionLayout>
   );
 };
 

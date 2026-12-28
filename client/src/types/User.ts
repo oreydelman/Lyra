@@ -13,6 +13,8 @@ export interface UserDto {
   consentVersion?: string;
   displayCurrency?: string;
   hasCompletedOnboarding?: boolean;
+  hasPassword?: boolean;
+  providers?: { provider: string; providerId: string }[];
   analyticsConsent?: 'pending' | 'accepted' | 'rejected';
   analyticsConsentUpdatedAt?: string | null;
   activeWorkspaceId?: string;

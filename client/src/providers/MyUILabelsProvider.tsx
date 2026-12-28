@@ -7,7 +7,7 @@ interface MyUILabelsProviderProps {
 }
 
 const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
-  const { t } = useTranslation(['sidebar', 'common', 'reconcile']);
+  const { t } = useTranslation(['sidebar', 'common', 'reconcile', 'login']);
 
   return (
     <MyUIProvider
@@ -26,12 +26,15 @@ const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
         cancel: t('common:buttons.cancel'),
         delete: t('common:buttons.delete'),
         close: t('common:buttons.close'),
+        swipeToDelete: t('common:buttons.delete'),
         required: field => t('common:validation.required', { field }),
         minValue: (field, value) => t('common:validation.min', { field, value }),
         maxValue: (field, value) => t('common:validation.max', { field, value }),
         minLength: (field, value) => t('common:validation.min', { field, value }),
         maxLength: (field, value) => t('common:validation.max', { field, value }),
-        fieldError: (message, field) => t(message, { field, ns: 'common' }),
+        // Shared schemas emit translation keys; auth keys live in the login namespace.
+        fieldError: (message, field) =>
+          t(message, { field, ns: message.startsWith('auth.') ? 'login' : 'common' }),
         loading: t('common:loading'),
         errorTitle: t('common:errorBoundary.title'),
         errorDescription: t('common:errorBoundary.subtitle'),

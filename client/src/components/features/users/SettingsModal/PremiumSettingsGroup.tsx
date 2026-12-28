@@ -1,6 +1,6 @@
-import { SettingsGroup } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
+import SettingsGroup from '@/components/features/users/SettingsModal/SettingsGroup';
 import StorageUsageContent from '@/components/features/users/SettingsModal/StorageUsageContent';
 import StorageUsageSkeleton from '@/components/features/users/SettingsModal/StorageUsageSkeleton';
 import { useStorageUsage } from '@/hooks/entities/useStorageUsage';

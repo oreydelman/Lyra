@@ -1,8 +1,9 @@
 import { SvgIconComponent } from '@mui/icons-material';
-import { alpha, Box, Typography, useTheme } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Box } from '@mui/material';
 
+import { getMetricIconStyle, METRIC_ROW } from '@/components/features/overview/styles';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 
 export interface OverviewMetricProps {
   icon: SvgIconComponent;
@@ -13,32 +14,32 @@ export interface OverviewMetricProps {
   hasSign?: boolean;
 }
 
-const OverviewMetric = ({ icon: Icon, value, label, color, hasColor, hasSign }: OverviewMetricProps) => {
-  const theme = useTheme();
-
-  return (
-    <Row alignItems={'center'} spacing={1}>
-      <Box
-        sx={{
-          borderRadius: '12px',
-          minWidth: 40,
-          minHeight: 40,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: alpha(theme.palette.text.primary, 0.06),
-        }}
-      >
+const OverviewMetric = ({
+  icon: Icon,
+  value,
+  label,
+  color,
+  hasColor,
+  hasSign,
+}: OverviewMetricProps) => (
+  <ListRowLayout
+    {...METRIC_ROW}
+    icon={
+      <Box sx={getMetricIconStyle()}>
         <Icon color={color} />
       </Box>
-      <Column>
-        <CurrencyText value={value} fontWeight={600} isAnimated hasColor={hasColor} hasSign={hasSign} />
-        <Typography variant="body2" color="text.secondary">
-          {label}
-        </Typography>
-      </Column>
-    </Row>
-  );
-};
+    }
+    title={
+      <CurrencyText
+        value={value}
+        variant="inherit"
+        isAnimated
+        hasColor={hasColor}
+        hasSign={hasSign}
+      />
+    }
+    subtitle={label}
+  />
+);
 
 export default OverviewMetric;

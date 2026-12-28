@@ -5,14 +5,15 @@ import { ReactNode } from 'react';
 
 import ConfirmBalanceSkeleton from '@/components/features/reconcile/steps/ConfirmBalanceSkeleton';
 import { useReconcileStatus } from '@/hooks/reconcile/useReconcileStatus';
+import { AccountDto } from '@/types/Account';
 
 interface StatusGateProps {
-  accountId: string;
+  account: AccountDto;
   children: (status: ReconcileStatus) => ReactNode;
 }
 
-const StatusGate = ({ accountId, children }: StatusGateProps) => {
-  const { data: status, isError, refetch } = useReconcileStatus(accountId);
+const StatusGate = ({ account, children }: StatusGateProps) => {
+  const { data: status, isError, refetch } = useReconcileStatus(account._id);
 
   if (status) {
     return children(status);
@@ -26,7 +27,7 @@ const StatusGate = ({ accountId, children }: StatusGateProps) => {
     );
   }
 
-  return <ConfirmBalanceSkeleton />;
+  return <ConfirmBalanceSkeleton account={account} />;
 };
 
 export default StatusGate;

@@ -1,7 +1,6 @@
+import { RowEntrance } from '@oreydelman/myui/ui';
 import { useState } from 'react';
 
-import { useFittingRowCount } from '@/hooks/common/useFittingRowCount';
-import { useIsLargeScreen } from '@/hooks/common/useIsLargeScreen';
 import { useRecentTransactions } from '@/hooks/entities/useRecentTransactions';
 import { useOverviewFilters } from '@/pages/Overview/OverviewFiltersProvider';
 import RecentTransactionRow from '@/pages/Overview/RecentTransactions/RecentTransactionRow';
@@ -11,38 +10,30 @@ import RecentTransactionsError from '@/pages/Overview/RecentTransactions/RecentT
 import RecentTransactionsHeader from '@/pages/Overview/RecentTransactions/RecentTransactionsHeader';
 import RecentTransactionsList from '@/pages/Overview/RecentTransactions/RecentTransactionsList';
 import RecentTransactionsSkeleton from '@/pages/Overview/RecentTransactions/RecentTransactionsSkeleton';
+import {
+  useRecentRowCount,
+  useRecentRowLimit,
+} from '@/pages/Overview/RecentTransactions/useRecentRowCount';
 import EditTransactionDialog from '@/pages/Transactions/components/EditTransactionDialog';
 import { ExpandedTransactionDto } from '@/types/Transaction';
-
-const COMPACT_ROW_COUNT = 5;
-const MIN_FIT_ROW_COUNT = 3;
-const MAX_FIT_ROW_COUNT = 15;
-const ROW_GAP_PX = 8;
+import { isJustAdded } from '@/utils/entities/justAddedTransactions';
 
 interface RecentTransactionsProps {
   onAddTransaction: () => void;
 }
 
 const RecentTransactions = ({ onAddTransaction }: RecentTransactionsProps) => {
-  const isLargeScreen = useIsLargeScreen();
-  const fetchLimit = isLargeScreen ? MAX_FIT_ROW_COUNT : COMPACT_ROW_COUNT;
+  const rowLimit = useRecentRowLimit();
   const { account } = useOverviewFilters();
   const { transactions, isLoading, isError, refetch } = useRecentTransactions(
     account?._id,
-    fetchLimit
+    rowLimit
   );
-  const { containerRef, count } = useFittingRowCount({
-    isEnabled: isLargeScreen,
-    fallbackCount: COMPACT_ROW_COUNT,
-    minCount: MIN_FIT_ROW_COUNT,
-    maxCount: MAX_FIT_ROW_COUNT,
-    rowGap: ROW_GAP_PX,
-    renderedRowCount: transactions.length,
-  });
+  const { containerRef, count, isFitMode } = useRecentRowCount(transactions.length);
   const [selected, setSelected] = useState<ExpandedTransactionDto>();
 
   if (isLoading) {
-    return <RecentTransactionsSkeleton rows={COMPACT_ROW_COUNT} />;
+    return <RecentTransactionsSkeleton />;
   }
 
   const renderBody = () => {
@@ -55,13 +46,11 @@ const RecentTransactions = ({ onAddTransaction }: RecentTransactionsProps) => {
     }
 
     return (
-      <RecentTransactionsList viewportRef={containerRef} isFitMode={isLargeScreen}>
+      <RecentTransactionsList viewportRef={containerRef} isFitMode={isFitMode}>
         {transactions.slice(0, count).map(transaction => (
-          <RecentTransactionRow
-            key={transaction._id}
-            transaction={transaction}
-            onSelect={setSelected}
-          />
+          <RowEntrance key={transaction._id} isNew={isJustAdded(transaction)}>
+            <RecentTransactionRow transaction={transaction} onSelect={setSelected} />
+          </RowEntrance>
         ))}
       </RecentTransactionsList>
     );

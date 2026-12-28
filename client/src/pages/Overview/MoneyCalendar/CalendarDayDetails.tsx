@@ -1,10 +1,12 @@
 import { Divider, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
 import CurrencyText from '@/components/shared/ui/CurrencyText';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
+import SectionLayout from '@/components/shared/ui/SectionLayout';
 import CalendarEventRow from '@/pages/Overview/MoneyCalendar/CalendarEventRow';
+import { DAY_BALANCE_ROW, DAY_SECTION } from '@/pages/Overview/MoneyCalendar/styles';
 import { CalendarDayDto } from '@/types/TransactionCalendar';
 
 interface CalendarDayDetailsProps {
@@ -16,10 +18,7 @@ const CalendarDayDetails = ({ day }: CalendarDayDetailsProps) => {
   const { t } = useTranslation('overview');
 
   return (
-    <Column sx={{ minWidth: 200 }}>
-      <Typography variant="caption" color="text.secondary">
-        {dayjs(date).format('dddd, D MMMM')}
-      </Typography>
+    <SectionLayout {...DAY_SECTION} title={dayjs(date).format('dddd, D MMMM')}>
       {events.length === 0 && (
         <Typography variant="body2" color="text.secondary" sx={{ py: 0.5 }}>
           {t('calendar.nothingScheduled')}
@@ -31,15 +30,14 @@ const CalendarDayDetails = ({ day }: CalendarDayDetailsProps) => {
       {balance !== null && (
         <>
           <Divider sx={{ my: 0.5 }} />
-          <Row justifyContent="space-between" alignItems="center" spacing={2} sx={{ py: 0.25 }}>
-            <Typography variant="caption" color="text.secondary">
-              {t(isProjected ? 'calendar.projectedBalance' : 'calendar.endOfDayBalance')}
-            </Typography>
-            <CurrencyText value={balance} variant="body2" fontWeight={600} />
-          </Row>
+          <ListRowLayout
+            {...DAY_BALANCE_ROW}
+            title={t(isProjected ? 'calendar.projectedBalance' : 'calendar.endOfDayBalance')}
+            value={<CurrencyText value={balance} variant="inherit" />}
+          />
         </>
       )}
-    </Column>
+    </SectionLayout>
   );
 };
 

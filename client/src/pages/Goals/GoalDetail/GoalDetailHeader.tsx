@@ -1,63 +1,30 @@
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import EditIcon from '@mui/icons-material/Edit';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
-import {
-  Box,
-  IconButton,
-  Link,
-  ListItemIcon,
-  ListItemText,
-  Menu,
-  MenuItem,
-  Typography,
-} from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
-import { useState } from 'react';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
-import type { GoalDto } from '@/types/Goal';
+import { getMorphPartProps, morphIntoPage } from '@/utils/morphIntoPage';
 
 interface GoalDetailHeaderProps {
-  goal: GoalDto;
-  onEdit: () => void;
-  onDelete: () => void;
+  goalId?: string;
+  icon: ReactNode;
+  name: ReactNode;
+  menu: ReactNode;
 }
 
-const FALLBACK_COLOR = '#9ca3af';
-
-const GoalDetailHeader = ({ goal, onEdit, onDelete }: GoalDetailHeaderProps) => {
+const GoalDetailHeader = ({ goalId, icon, name, menu }: GoalDetailHeaderProps) => {
   const { t } = useTranslation('goals');
   const navigate = useNavigate();
-  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
 
-  const goalColor = goal.color ?? goal.category?.color ?? FALLBACK_COLOR;
-
-  const closeMenu = () => setMenuAnchor(null);
-  const openMenu = (event: React.MouseEvent<HTMLElement>) => setMenuAnchor(event.currentTarget);
-  const goToGoalsList = () => navigate('/goals');
-
-  const triggerEdit = () => {
-    closeMenu();
-    onEdit();
-  };
-
-  const triggerDelete = () => {
-    closeMenu();
-    onDelete();
-  };
+  const goToGoalsList = () =>
+    morphIntoPage({ id: goalId ?? '', changePage: () => navigate('/goals') });
 
   return (
     <Column spacing={1.5} sx={{ mb: 1.5 }}>
       <Box>
-        <Link
-          component="button"
-          onClick={goToGoalsList}
-          underline="hover"
-          sx={{ fontSize: 14 }}
-        >
+        <Link component="button" onClick={goToGoalsList} underline="hover" sx={{ fontSize: 14 }}>
           <Row alignItems="center" spacing={0.5}>
             <ArrowBackIcon
               sx={{
@@ -70,27 +37,13 @@ const GoalDetailHeader = ({ goal, onEdit, onDelete }: GoalDetailHeaderProps) => 
         </Link>
       </Box>
       <Row alignItems="center" spacing={1.5}>
-        <CategoryIconFrame icon={goal.icon ?? undefined} color={goalColor} />
-        <Typography variant="h5" fontWeight={700} sx={{ flex: 1 }}>
-          {goal.name}
-        </Typography>
-        <IconButton onClick={openMenu}>
-          <MoreVertIcon />
-        </IconButton>
-        <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={closeMenu}>
-          <MenuItem onClick={triggerEdit}>
-            <ListItemIcon>
-              <EditIcon fontSize="small" />
-            </ListItemIcon>
-            <ListItemText>{t('detail.menu.edit')}</ListItemText>
-          </MenuItem>
-          <MenuItem onClick={triggerDelete}>
-            <ListItemIcon>
-              <DeleteOutlineIcon fontSize="small" color="error" />
-            </ListItemIcon>
-            <ListItemText sx={{ color: 'error.main' }}>{t('detail.menu.delete')}</ListItemText>
-          </MenuItem>
-        </Menu>
+        <Row {...getMorphPartProps('icon')}>{icon}</Row>
+        <Row flex={1} minWidth={0}>
+          <Typography variant="h5" component="h1" fontWeight={700} {...getMorphPartProps('name')}>
+            {name}
+          </Typography>
+        </Row>
+        {menu}
       </Row>
     </Column>
   );

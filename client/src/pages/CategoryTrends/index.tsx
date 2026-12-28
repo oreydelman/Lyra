@@ -1,6 +1,6 @@
 import InsightsIcon from '@mui/icons-material/Insights';
-import { Card, CardContent, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { Column, PageLayout, Row } from '@oreydelman/myui/layout';
+import { useMediaQuery, useTheme } from '@mui/material';
+import { PageLayout } from '@oreydelman/myui/layout';
 import { EmptyState } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
@@ -8,10 +8,11 @@ import CategoryPills from '@/pages/CategoryTrends/CategoryPills';
 import CategoryTrendsEmpty from '@/pages/CategoryTrends/CategoryTrendsEmpty';
 import CategoryTrendsError from '@/pages/CategoryTrends/CategoryTrendsError';
 import CategoryTrendsSkeleton from '@/pages/CategoryTrends/CategoryTrendsSkeleton';
+import ChartTitle from '@/pages/CategoryTrends/ChartTitle';
 import MonthSummary from '@/pages/CategoryTrends/MonthSummary';
 import RangeSwitch from '@/pages/CategoryTrends/RangeSwitch';
-import { getPanelContentStyle } from '@/pages/CategoryTrends/styles';
 import TrendChart from '@/pages/CategoryTrends/TrendChart';
+import TrendPanelsLayout from '@/pages/CategoryTrends/TrendPanelsLayout';
 import TrendTransactions from '@/pages/CategoryTrends/TrendTransactions';
 import { useCategoryTrendsPage } from '@/pages/CategoryTrends/useCategoryTrendsPage';
 
@@ -32,8 +33,8 @@ const CategoryTrends = () => {
 
   if (trends.isLoading || !view) {
     return (
-      <PageLayout hasNaturalHeight>
-        <CategoryTrendsSkeleton />
+      <PageLayout hasNaturalHeight={isStacked} spacing={3}>
+        <CategoryTrendsSkeleton state={state} />
       </PageLayout>
     );
   }
@@ -46,9 +47,6 @@ const CategoryTrends = () => {
     );
   }
 
-  // The chart sits on the physical left in both languages, so RTL reverses the DOM order.
-  const panelsDirection = theme.direction === 'rtl' ? 'row-reverse' : 'row';
-
   return (
     <PageLayout hasNaturalHeight={isStacked} spacing={3}>
       <CategoryPills
@@ -59,45 +57,27 @@ const CategoryTrends = () => {
       />
 
       {page.selectedHasSpend ? (
-        <Row
-          columnGap={{ md: 4 }}
-          rowGap={3}
-          sx={{
-            flex: 1,
-            minHeight: 0,
-            flexDirection: { xs: 'column', md: panelsDirection },
-          }}
-        >
-          <Card sx={{ flex: { md: 3 }, minWidth: 0, minHeight: 0, display: 'flex' }}>
-            <CardContent sx={getPanelContentStyle()}>
-            <Column spacing={2} sx={{ flex: 1, minHeight: 0 }}>
-            <Row alignItems="flex-start" justifyContent="space-between" columnGap={2} rowGap={1} flexWrap="wrap">
-              <MonthSummary period={view.selectedMonth} entry={page.selectedEntry} />
-              <RangeSwitch value={view.range} onChange={page.selectRange} />
-            </Row>
-            <Typography variant="subtitle2" color="text.secondary">
-              {page.selectedName} · {t('chart.title')}
-            </Typography>
+        <TrendPanelsLayout
+          summary={<MonthSummary period={view.selectedMonth} entry={page.selectedEntry} />}
+          rangeSwitch={<RangeSwitch value={view.range} onChange={page.selectRange} />}
+          chartTitle={<ChartTitle categoryName={page.selectedName} />}
+          chart={
             <TrendChart
               rows={page.chartRows}
               selectedPeriod={view.selectedMonth}
               color={view.selected?.color}
               onSelectMonth={state.selectMonth}
             />
-            </Column>
-            </CardContent>
-          </Card>
-          <Card sx={{ flex: { md: 2 }, minWidth: 0, minHeight: 0, display: 'flex' }}>
-            <CardContent sx={getPanelContentStyle()}>
+          }
+          transactions={
             <TrendTransactions
               categoryId={view.selectedId}
               month={view.selectedMonth}
               sort={state.sort}
               onSortChange={state.selectSort}
             />
-            </CardContent>
-          </Card>
-        </Row>
+          }
+        />
       ) : (
         <EmptyState
           icon={InsightsIcon}

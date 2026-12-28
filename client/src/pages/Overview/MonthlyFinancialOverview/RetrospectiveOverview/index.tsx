@@ -1,9 +1,9 @@
-import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import HealthIndicatorsGrid from '@/components/features/overview/HealthIndicatorsGrid';
-import RetrospectiveOverviewHero from '@/pages/Overview/MonthlyFinancialOverview/RetrospectiveOverview/RetrospectiveOverviewHero';
-import { HealthTile } from '@/types/HealthTile';
+import CurrencyText from '@/components/shared/ui/CurrencyText';
+import RetrospectiveLayout, {
+  NET_TEXT,
+} from '@/pages/Overview/MonthlyFinancialOverview/RetrospectiveOverview/RetrospectiveLayout';
 
 interface RetrospectiveOverviewProps {
   income: number;
@@ -13,27 +13,35 @@ interface RetrospectiveOverviewProps {
 const formatAmount = (amount: number, language: string): string =>
   Math.round(amount).toLocaleString(language, { maximumFractionDigits: 0 });
 
+const buildSubtitleKey = (net: number, income: number): { key: string; percent?: number } => {
+  if (income <= 0) {
+    return { key: 'retrospectiveOverview.noIncome' };
+  }
+
+  if (net === 0) {
+    return { key: 'retrospectiveOverview.brokeEven' };
+  }
+
+  const percent = Math.round((Math.abs(net) / income) * 1000) / 10;
+
+  return {
+    key: net > 0 ? 'retrospectiveOverview.savedPercent' : 'retrospectiveOverview.overspentPercent',
+    percent,
+  };
+};
+
 const RetrospectiveOverview = ({ income, expenses }: RetrospectiveOverviewProps) => {
   const { t, i18n } = useTranslation('overview');
   const net = income - expenses;
-
-  const incomeTile: HealthTile = {
-    label: t('general.income'),
-    value: `${formatAmount(income, i18n.language)} ₪`,
-    description: '',
-  };
-
-  const expensesTile: HealthTile = {
-    label: t('general.expenses'),
-    value: `${formatAmount(expenses, i18n.language)} ₪`,
-    description: '',
-  };
+  const { key, percent } = buildSubtitleKey(net, income);
 
   return (
-    <Column spacing={2.5}>
-      <RetrospectiveOverviewHero net={net} income={income} />
-      <HealthIndicatorsGrid tiles={[incomeTile, expensesTile]} />
-    </Column>
+    <RetrospectiveLayout
+      net={<CurrencyText value={net} {...NET_TEXT} hasColor hasSign />}
+      subtitle={t(key, { percent })}
+      income={`${formatAmount(income, i18n.language)} ₪`}
+      expenses={`${formatAmount(expenses, i18n.language)} ₪`}
+    />
   );
 };
 

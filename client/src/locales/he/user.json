@@ -97,6 +97,7 @@
     "language": "שפה",
     "currency": "מטבע תצוגה",
     "currencyHelper": "מטבע ברירת מחדל בעת יצירת חשבונות חדשים",
+    "currencyHelperShort": "לחשבונות חדשים",
     "privacy": "פרטיות ונתונים",
     "analyticsLabel": "נתוני שימוש",
     "analyticsHelper": "אירועי שימוש (לחיצות, צפיות במסך) יישמרו לצד שמך והאווטאר שלך, למשך עד 12 חודשים, כדי לעזור לנו לשפר את Lyra.",
@@ -123,8 +124,7 @@
       "general": "כללי",
       "sharedHousehold": "משק בית משותף",
       "applePay": "Apple Pay",
-      "googlePay": "Google Wallet",
-      "connectedApps": "אפליקציות מחוברות"
+      "connectedApps": "חיבור ל-AI"
     },
     "applePayShortcut": {
       "title": "קיצור דרך Apple Pay",
@@ -137,29 +137,32 @@
       "linkExpired": "הקישור פג. אנא נסה שוב.",
       "connectError": "התחלת החיבור נכשלה. אנא נסה שוב."
     },
-    "androidApp": {
-      "title": "אפליקציית Lyra Wallet (אנדרואיד)",
-      "description": "חבר את אפליקציית Lyra Wallet לחשבון שלך.",
-      "create": "יצירת טוקן לאפליקציה",
-      "warning": "הטוקן מוצג פעם אחת בלבד. יצירת טוקן חדש מנתקת את הטוקן הקודם של האפליקציה, כולל האוטומציה של MacroDroid.",
-      "tokenLabel": "טוקן האפליקציה",
-      "createError": "יצירת הטוקן נכשלה. אנא נסה שוב."
+    "security": {
+      "title": "התחברות ואבטחה",
+      "email": "אימייל",
+      "google": "Google",
+      "googleConnected": "מחובר",
+      "password": "סיסמה",
+      "sheetTitle": "הגדרת סיסמה",
+      "sheetSubtitle": "האימייל שלך כבר אומת דרך Google, אז אפשר להגדיר סיסמה ישר.",
+      "changeTitle": "שינוי סיסמה",
+      "codeNeeded": "כדי להגן על החשבון, שלחנו קוד אל {{email}}. הזן אותו כדי לשמור.",
+      "save": "שמור סיסמה",
+      "saved": "הסיסמה נשמרה. עכשיו אפשר להתחבר גם עם אימייל.",
+      "notSetValue": "לא הוגדרה",
+      "setValue": "הוגדרה",
+      "notSetHint": "הוסף סיסמה כדי להתחבר גם בלי Google",
+      "setHint": "אפשר להתחבר גם בלי Google"
     },
-    "googlePayShortcut": {
-      "title": "חיבור Google Wallet",
-      "description": "כל תשלום שתבצע ב-Google Wallet יירשם אוטומטית ב-Lyra",
-      "step1Title": "התקן את MacroDroid",
-      "step1Subtitle": "אפליקציה חינמית מחנות Play שמפעילה את האוטומציה",
-      "install": "התקנה",
-      "step2Title": "הורד את האוטומציה",
-      "step2Subtitle": "קובץ ההגדרה יורד עם החיבור האישי שלך",
-      "download": "הורדה",
-      "step3Title": "פתח את הקובץ ואשר הרשאה",
-      "step3Subtitle": "פתח את הקובץ ב-MacroDroid ואשר ל-MacroDroid גישה להתראות (פעם אחת)",
-      "connected": "מחובר",
-      "connectedSince": "מחובר מתאריך {{date}}",
+    "sharing": "שיתוף וחיבורים",
+    "back": "חזרה",
+    "connectAiHelper": "Claude ועוזרי AI אחרים",
+    "googleWallet": {
       "disconnect": "ניתוק",
-      "downloadError": "הורדת האוטומציה נכשלה. אנא נסה שוב."
+      "confirmTitle": "לנתק את Google Wallet?",
+      "confirmBody": "תשלומים חדשים מ-Google Wallet לא יירשמו יותר ב-Lyra. מה שכבר נרשם יישאר.",
+      "cancel": "ביטול",
+      "error": "לא הצלחנו לנתק. נסה שוב."
     }
   },
   "shortcutAuth": {
@@ -267,7 +270,9 @@
       "socialProof": "תצטרפו ל-{{inviter}} במשק הבית",
       "declineLink": "דחיית ההזמנה",
       "guest": {
-        "loginCta": "התחבר/י כדי להצטרף"
+        "joinCta": "הצטרף בחינם",
+        "haveAccount": "כבר יש לך חשבון?",
+        "signIn": "כניסה"
       },
       "match": {
         "accept": "הצטרפו למשק הבית",
@@ -324,7 +329,18 @@
     "steps": {
       "billingDay": "יום חיוב",
       "balance": "יתרה נוכחית"
-    }
+    },
+    "logout": "התנתק",
+    "back": "חזרה",
+    "loading": "טוען את החשבון שלך",
+    "loadError": {
+      "title": "לא הצלחנו לטעון את החשבון שלך",
+      "body": "בדוק את החיבור ונסה שוב. הנתונים שלך בטוחים ולא נפגעו.",
+      "retry": "נסה שוב",
+      "skip": "דלג בינתיים"
+    },
+    "saveError": "לא הצלחנו לשמור. בדוק את החיבור ונסה שוב.",
+    "retry": "נסה שוב"
   },
   "billingStep": {
     "title": "מתי יורד החיוב מהחשבון?",

@@ -2,6 +2,7 @@
   "dashboard": "Dashboard",
   "overview": "Overview",
   "transactions": "Transactions",
+  "importFile": "Import a bank file",
   "manage": "Manage",
   "plan": "Plan",
   "growth": "Growth",

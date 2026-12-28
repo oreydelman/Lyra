@@ -1,10 +1,19 @@
 import { alpha, SxProps, Theme } from '@mui/material';
 
-export const getNotificationRowStyle = (): SxProps<Theme> => ({
-  display: 'flex',
+import { ListRowLayoutProps } from '@/components/shared/ui/ListRowLayout';
+
+export const ANNOUNCEMENT_ICON_SIZE = 52;
+
+const WRAPPING_TEXT = { noWrap: false, sx: { overflowWrap: 'anywhere' } } as const;
+
+export const NOTIFICATION_ROW = {
+  width: '100%',
   alignItems: 'flex-start',
-  justifyContent: 'flex-start',
-  gap: 1.5,
+  titleProps: { fontWeight: 600, ...WRAPPING_TEXT },
+  subtitleProps: { variant: 'body2', ...WRAPPING_TEXT },
+} satisfies Partial<ListRowLayoutProps>;
+
+export const getNotificationRowStyle = (): SxProps<Theme> => ({
   width: '100%',
   p: 1,
   borderRadius: 2,
@@ -13,8 +22,8 @@ export const getNotificationRowStyle = (): SxProps<Theme> => ({
 });
 
 export const getAnnouncementIconStyle = (): SxProps<Theme> => ({
-  width: 52,
-  height: 52,
+  width: ANNOUNCEMENT_ICON_SIZE,
+  height: ANNOUNCEMENT_ICON_SIZE,
   flexShrink: 0,
   display: 'flex',
   alignItems: 'center',

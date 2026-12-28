@@ -1,11 +1,13 @@
-import { Alert, Button, Link } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Alert } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import { ROUTES } from '@/constants/Routes';
-import { AcceptInvitationErrorCode,useAcceptInvitation } from '@/pages/Invitation/hooks/useAcceptInvitation';
+import {
+  AcceptInvitationErrorCode,
+  useAcceptInvitation,
+} from '@/pages/Invitation/hooks/useAcceptInvitation';
 import { useDeclineInvitation } from '@/pages/Invitation/hooks/useDeclineInvitation';
 import InvitationActionablePersonHeader from '@/pages/Invitation/InvitationActionablePersonHeader';
 import InvitationFooterStrip from '@/pages/Invitation/InvitationFooterStrip';
@@ -14,7 +16,7 @@ import InvitationSocialProof from '@/pages/Invitation/InvitationSocialProof';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { InvitationPublicView } from '@/types/Workspace';
 
-const LYRA_PURPLE = '#534AB7';
+import InvitationMatchActions from './InvitationMatchActions';
 
 interface InvitationMatchStateProps {
   invitation: InvitationPublicView;
@@ -79,48 +81,17 @@ const InvitationMatchState = ({ invitation, token }: InvitationMatchStateProps) 
           {t(errorTranslationKey(acceptError), { inviter: invitation.inviterName })}
         </Alert>
       )}
-      <Column spacing={1.5} sx={{ width: '100%' }}>
-        <InvitationSocialProof
-          inviterName={invitation.inviterName}
-          inviterPicture={invitation.inviterPicture}
-        />
-        <Button
-          variant="contained"
-          size="large"
-          onClick={triggerAccept}
-          disabled={isPending}
-          sx={{
-            width: '100%',
-            borderRadius: 2,
-            backgroundColor: LYRA_PURPLE,
-            '&:hover': { backgroundColor: LYRA_PURPLE },
-          }}
-        >
-          {t('sharedHousehold.landing.match.accept')}
-        </Button>
-        <Row justifyContent="center">
-          <Link
-            component="button"
-            type="button"
-            variant="caption"
-            color="text.secondary"
-            underline="hover"
-            disabled={isPending}
-            onClick={() => decline.mutate()}
-            sx={{
-              cursor: isPending ? 'default' : 'pointer',
-              opacity: isPending ? 0.5 : 1,
-              background: 'none',
-              border: 'none',
-              padding: 0,
-              font: 'inherit',
-              fontSize: '0.75rem',
-            }}
-          >
-            {t('sharedHousehold.landing.declineLink')}
-          </Link>
-        </Row>
-      </Column>
+      <InvitationMatchActions
+        socialProof={
+          <InvitationSocialProof
+            inviterName={invitation.inviterName}
+            inviterPicture={invitation.inviterPicture}
+          />
+        }
+        isDisabled={isPending}
+        onAccept={triggerAccept}
+        onDecline={() => decline.mutate()}
+      />
     </InvitationLandingShell>
   );
 };

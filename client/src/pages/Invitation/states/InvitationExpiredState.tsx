@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/Routes';
 import InvitationLandingShell from '@/pages/Invitation/InvitationLandingShell';
 import InvitationStateBadge from '@/pages/Invitation/InvitationStateBadge';
+import { useAuth } from '@/providers/AuthProvider';
 import { InvitationPublicView } from '@/types/Workspace';
 
 interface InvitationExpiredStateProps {
@@ -16,6 +17,7 @@ interface InvitationExpiredStateProps {
 const InvitationExpiredState = ({ invitation }: InvitationExpiredStateProps) => {
   const { t } = useTranslation('user');
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   return (
     <InvitationLandingShell>
@@ -33,7 +35,7 @@ const InvitationExpiredState = ({ invitation }: InvitationExpiredStateProps) => 
       </Column>
       <Button
         variant="outlined"
-        onClick={() => navigate(ROUTES.HOME_URL)}
+        onClick={() => navigate(user ? ROUTES.OVERVIEW_URL : ROUTES.HOME_URL)}
         sx={{ width: '100%', borderRadius: 2 }}
       >
         {t('sharedHousehold.landing.expired.backToApp')}

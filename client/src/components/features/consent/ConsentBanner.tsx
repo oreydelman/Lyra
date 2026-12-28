@@ -11,7 +11,7 @@ import { useApiMutation } from '@/hooks/useApiMutation';
 import { useAuth } from '@/providers/AuthProvider';
 import { UserDto } from '@/types/User';
 
-import { getBannerStyle } from './styles';
+import { getBannerActionsStyle, getBannerStyle, getSheetHandleStyle } from './styles';
 
 interface UpdateConsentDto {
   analyticsConsent: 'accepted' | 'rejected';
@@ -37,7 +37,8 @@ const ConsentBanner = () => {
     },
   });
 
-  if (user?.analyticsConsent !== 'pending') {
+  // Asked only after onboarding, so it never competes with the first-run steps.
+  if (user?.analyticsConsent !== 'pending' || user.hasCompletedOnboarding !== true) {
     return null;
   }
 
@@ -46,7 +47,14 @@ const ConsentBanner = () => {
 
   return (
     <>
-    <Paper elevation={8} sx={getBannerStyle(isMobile)} role="dialog" aria-live="polite">
+    <Paper
+      elevation={8}
+      sx={getBannerStyle(isMobile)}
+      role="dialog"
+      aria-live="polite"
+      aria-label={t('consent.banner.title')}
+    >
+      {isMobile && <Box sx={getSheetHandleStyle} />}
       <Column spacing={isMobile ? 1.5 : 1} sx={{ flex: 1, minWidth: 0 }}>
         <Row spacing={1} alignItems="center">
           <CookieIcon fontSize="small" sx={{ color: 'primary.main' }} />
@@ -73,15 +81,7 @@ const ConsentBanner = () => {
           />
         </Typography>
       </Column>
-      <Box
-        sx={{
-          flexShrink: 0,
-          width: isMobile ? '100%' : 'auto',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 1,
-        }}
-      >
+      <Box sx={getBannerActionsStyle(isMobile)}>
         <Button
           onClick={reject}
           variant="outlined"

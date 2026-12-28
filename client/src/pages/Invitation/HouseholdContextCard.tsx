@@ -1,14 +1,13 @@
 import { Box, Typography, useTheme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { Column, Row } from '@oreydelman/myui/layout';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { getMonogram } from '@/pages/Invitation/utils/nameUtils';
 
 const FALLBACK_COLOR = '#9ca3af';
 
 interface HouseholdContextCardProps {
-  name: string;
+  name: ReactNode;
   color?: string;
 }
 
@@ -31,25 +30,13 @@ const HouseholdContextCard = ({ name, color }: HouseholdContextCardProps) => {
       }}
     >
       <Box
-        sx={{
-          width: 36,
-          height: 36,
-          borderRadius: '10px',
-          backgroundColor: accent,
-          color: '#ffffff',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontWeight: 700,
-          fontSize: 16,
-          flexShrink: 0,
-        }}
-      >
-        {getMonogram(name)}
-      </Box>
-      <Column sx={{ minWidth: 0, flex: 1 }}>
+        aria-hidden
+        sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: accent, flexShrink: 0 }}
+      />
+      <Column sx={{ minWidth: 0, flex: 1, textAlign: 'start' }}>
         <Typography
           variant="body2"
+          component="div"
           fontWeight={600}
           sx={{
             color: 'text.primary',

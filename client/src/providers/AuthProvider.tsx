@@ -14,6 +14,7 @@ interface AuthContextValue {
   isLoadingUser: boolean;
   token: string | null;
   loginWithGoogle: (googleToken: string) => Promise<void>;
+  startSession: (session: { token: string; user: UserDto }) => void;
   logout: () => void;
   updateUser: (user: UserDto) => void;
 }
@@ -129,6 +130,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     },
   });
 
+  // Email and password sign-ins land here with the same token Google sign-in returns.
+  const startSession = ({ token: jwtToken, user: signedInUser }: { token: string; user: UserDto }) => {
+    setUser(signedInUser);
+    setToken(jwtToken);
+    localStorage.setItem('user', JSON.stringify(signedInUser));
+    localStorage.setItem('token', jwtToken);
+  };
+
   const loginWithGoogle = async (googleToken: string) => {
     await loginMutation.mutateAsync({ token: googleToken });
   };
@@ -151,7 +160,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, isLoadingUser, token, loginWithGoogle, logout, updateUser }}
+      value={{ user, isLoadingUser, token, loginWithGoogle, startSession, logout, updateUser }}
     >
       {children}
     </AuthContext.Provider>

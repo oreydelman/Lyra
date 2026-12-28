@@ -9,6 +9,14 @@ import { summarizeClient } from '../utils/clientSummary';
 const DEFAULT_EVENT = 'http_request';
 const ROUTE_EVENTS: Readonly<Record<string, string>> = {
   'POST /api/auth/google-login': 'google_auth_login',
+  'POST /api/auth/login': 'password_auth_login',
+  'POST /api/auth/signup': 'password_auth_signup',
+  'POST /api/auth/signup/verify': 'password_auth_signup_verify',
+  'POST /api/auth/signup/link': 'password_auth_signup_link',
+  'POST /api/auth/password/forgot': 'password_auth_forgot',
+  'POST /api/auth/password/reset': 'password_auth_reset',
+  'POST /api/auth/password/set': 'password_auth_set',
+  'POST /api/auth/password/set/code': 'password_auth_set_code',
 };
 
 const SKIPPED_PATHS = new Set(['/', '/health', '/favicon.ico']);

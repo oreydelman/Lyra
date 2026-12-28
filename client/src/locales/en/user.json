@@ -97,6 +97,7 @@
     "language": "Language",
     "currency": "Display Currency",
     "currencyHelper": "Default currency when creating new accounts",
+    "currencyHelperShort": "For new accounts",
     "privacy": "Privacy & Data",
     "analyticsLabel": "Usage analytics",
     "analyticsHelper": "Usage events (clicks, screen views) are stored alongside your name and avatar for up to 12 months, to help us improve Lyra.",
@@ -123,8 +124,7 @@
       "general": "General",
       "sharedHousehold": "Shared household",
       "applePay": "Apple Pay",
-      "googlePay": "Google Wallet",
-      "connectedApps": "Connected apps"
+      "connectedApps": "Connect AI"
     },
     "applePayShortcut": {
       "title": "Apple Pay Shortcut",
@@ -137,29 +137,32 @@
       "linkExpired": "Link expired. Try again.",
       "connectError": "Couldn't start the connection. Please try again."
     },
-    "androidApp": {
-      "title": "Lyra Wallet app (Android)",
-      "description": "Pair the Lyra Wallet companion app with your account.",
-      "create": "Create app token",
-      "warning": "This token is shown once. Creating a new one disconnects the previous app token, including the MacroDroid automation.",
-      "tokenLabel": "App token",
-      "createError": "Couldn't create the token. Please try again."
+    "security": {
+      "title": "Sign-in and security",
+      "email": "Email",
+      "google": "Google",
+      "googleConnected": "Connected",
+      "password": "Password",
+      "sheetTitle": "Set a password",
+      "sheetSubtitle": "Your email is already verified through Google, so you can set a password right away.",
+      "changeTitle": "Change password",
+      "codeNeeded": "To protect your account, we sent a code to {{email}}. Enter it to save.",
+      "save": "Save password",
+      "saved": "Password saved. You can now sign in with email too.",
+      "notSetValue": "Not set",
+      "setValue": "Set",
+      "notSetHint": "Add a password to sign in without Google too",
+      "setHint": "You can sign in without Google too"
     },
-    "googlePayShortcut": {
-      "title": "Google Wallet Shortcut",
-      "description": "Automatically log every Google Wallet payment in Lyra",
-      "step1Title": "Install MacroDroid",
-      "step1Subtitle": "A free Play Store app that runs the automation",
-      "install": "Install",
-      "step2Title": "Download the automation",
-      "step2Subtitle": "The setup file downloads with your personal connection",
-      "download": "Download",
-      "step3Title": "Open the file and grant access",
-      "step3Subtitle": "Open it in MacroDroid, then grant MacroDroid Notification Access (one-time)",
-      "connected": "Connected",
-      "connectedSince": "Connected on {{date}}",
+    "sharing": "Sharing and connections",
+    "back": "Back",
+    "connectAiHelper": "Claude and other AI assistants",
+    "googleWallet": {
       "disconnect": "Disconnect",
-      "downloadError": "Couldn't download the automation. Please try again."
+      "confirmTitle": "Disconnect Google Wallet?",
+      "confirmBody": "New Google Wallet payments will no longer be added to Lyra. What was already added stays.",
+      "cancel": "Cancel",
+      "error": "Couldn't disconnect. Please try again."
     }
   },
   "shortcutAuth": {
@@ -267,7 +270,9 @@
       "socialProof": "Join {{inviter}} in the household",
       "declineLink": "Decline invitation",
       "guest": {
-        "loginCta": "Sign in to join"
+        "joinCta": "Join for free",
+        "haveAccount": "Already have an account?",
+        "signIn": "Sign in"
       },
       "match": {
         "accept": "Join household",
@@ -324,7 +329,18 @@
     "steps": {
       "billingDay": "Billing day",
       "balance": "Current balance"
-    }
+    },
+    "logout": "Log out",
+    "back": "Back",
+    "loading": "Loading your account",
+    "loadError": {
+      "title": "We couldn't load your account",
+      "body": "Check your connection and try again. Your data is safe and untouched.",
+      "retry": "Try again",
+      "skip": "Skip for now"
+    },
+    "saveError": "We couldn't save this. Check your connection and try again.",
+    "retry": "Try again"
   },
   "billingStep": {
     "title": "When does your credit card hit your account?",

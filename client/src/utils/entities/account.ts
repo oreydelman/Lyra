@@ -22,3 +22,6 @@ export const getAccountDisplayName = (
 
   return t(`defaults.${account.key}`);
 };
+
+export const sortPrimaryFirst = (accounts: AccountDto[]) =>
+  [...accounts].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));

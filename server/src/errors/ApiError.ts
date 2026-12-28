@@ -1,11 +1,18 @@
 export class ApiError extends Error {
   statusCode: number;
   isOperational: boolean;
+  details?: Record<string, unknown>;
 
-  constructor(statusCode: number, message: string, isOperational = true) {
+  constructor(
+    statusCode: number,
+    message: string,
+    isOperational = true,
+    details?: Record<string, unknown>
+  ) {
     super(message);
     this.statusCode = statusCode;
     this.isOperational = isOperational;
+    this.details = details;
     Object.setPrototypeOf(this, new.target.prototype);
   }
 
@@ -45,7 +52,11 @@ export class ApiError extends Error {
     return new ApiError(503, message);
   }
 
-  static tooManyRequests(message = 'Too many requests') {
-    return new ApiError(429, message);
+  static tooManyRequests(message = 'Too many requests', details?: Record<string, unknown>) {
+    return new ApiError(429, message, true, details);
+  }
+
+  static withDetails(statusCode: number, message: string, details: Record<string, unknown>) {
+    return new ApiError(statusCode, message, true, details);
   }
 }

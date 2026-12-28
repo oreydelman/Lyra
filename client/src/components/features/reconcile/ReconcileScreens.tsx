@@ -34,7 +34,7 @@ const ReconcileScreens = ({ account, closeDialog, onScreenChange }: ReconcileScr
   return (
     <>
       {flow.screen !== 'matched' && <ReconcileStepper screen={flow.screen} />}
-      <StatusGate accountId={account._id}>
+      <StatusGate account={account}>
         {status => {
           switch (flow.screen) {
             case 'confirm':

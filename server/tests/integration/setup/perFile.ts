@@ -2,11 +2,15 @@ import mongoose from 'mongoose';
 import { afterAll, beforeAll, vi } from 'vitest';
 
 import Account from '../../../src/models/Account';
+import AuthAuditEvent from '../../../src/models/AuthAuditEvent';
+import AuthCode from '../../../src/models/AuthCode';
+import AuthThrottle from '../../../src/models/AuthThrottle';
 import Budget from '../../../src/models/Budget';
 import Category from '../../../src/models/Category';
 import PaymentMethod from '../../../src/models/PaymentMethod';
 import RecurringTemplate from '../../../src/models/RecurringTemplate';
 import Transaction from '../../../src/models/Transaction';
+import User from '../../../src/models/User';
 import Workspace from '../../../src/models/Workspace';
 import WorkspaceMember from '../../../src/models/WorkspaceMember';
 
@@ -28,9 +32,20 @@ beforeAll(async () => {
   await mongoose.connect(process.env.TEST_MONGO_URI!, { dbName });
   // Not syncIndexes(): UserActivityEvent declares one index twice with conflicting TTL options.
   await Promise.all(
-    [Account, Budget, Category, PaymentMethod, RecurringTemplate, Transaction, Workspace, WorkspaceMember].map(
-      model => model.init()
-    )
+    [
+      Account,
+      AuthAuditEvent,
+      AuthCode,
+      AuthThrottle,
+      Budget,
+      Category,
+      PaymentMethod,
+      RecurringTemplate,
+      Transaction,
+      User,
+      Workspace,
+      WorkspaceMember,
+    ].map(model => model.init())
   );
 });
 

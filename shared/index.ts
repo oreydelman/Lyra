@@ -1,5 +1,6 @@
 export * from './announcements/catalog';
 export * from './schemas/account';
+export * from './schemas/auth';
 export * from './schemas/bill';
 export * from './schemas/budget';
 export * from './schemas/category';

@@ -52,8 +52,21 @@ export const countAll = async (): Promise<number> => User.countDocuments();
 export const countCreatedSince = async (since: Date): Promise<number> =>
   User.countDocuments({ createdAt: { $gte: since } });
 
-export const countActiveSince = async (since: Date): Promise<number> =>
-  User.countDocuments({ 'activity.lastActiveAt': { $gte: since } });
+const activeSinceOrIn = (since: Date, userIds: Types.ObjectId[]) => ({
+  $or: [{ 'activity.lastActiveAt': { $gte: since } }, { _id: { $in: userIds } }],
+});
+
+export const countActiveSinceOrIn = async (
+  since: Date,
+  userIds: Types.ObjectId[]
+): Promise<number> => User.countDocuments(activeSinceOrIn(since, userIds));
+
+export const countActiveSinceOrInAmong = async (
+  candidateIds: Types.ObjectId[],
+  since: Date,
+  userIds: Types.ObjectId[]
+): Promise<number> =>
+  User.countDocuments({ _id: { $in: candidateIds }, ...activeSinceOrIn(since, userIds) });
 
 export const countActivated = async (): Promise<number> =>
   User.countDocuments({ 'activity.activatedAt': { $exists: true, $ne: null } });
@@ -190,3 +203,14 @@ export const acceptTerms = async ({
     { new: true }
   );
 };
+
+export const findByEmailWithPasswordHash = async (
+  email: string
+): Promise<HydratedDocument<IUser> | null> => User.findOne({ email }).select('+auth.passwordHash');
+
+export const setPasswordHash = async (userId: string | Types.ObjectId, passwordHash: string, setAt: Date) =>
+  User.findByIdAndUpdate(
+    userId,
+    { $set: { 'auth.passwordHash': passwordHash, 'auth.passwordSetAt': setAt } },
+    { new: true }
+  );

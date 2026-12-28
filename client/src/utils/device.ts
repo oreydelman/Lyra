@@ -8,4 +8,9 @@ export const isAndroidDevice = (): boolean => /Android/i.test(navigator.userAgen
 export const isInAppBrowser = (): boolean => /FBAN|FBAV|Instagram/i.test(navigator.userAgent);
 
 export const isRunningStandalone = (): boolean =>
-  (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+  (window.navigator as Navigator & { standalone?: boolean }).standalone === true ||
+  !!window.matchMedia?.('(display-mode: standalone)').matches;
+
+// Android browsers can't show a PDF inside a page, so its first page is drawn instead.
+export const isPdfShownAsFirstPage = (mime: string): boolean =>
+  mime === 'application/pdf' && isAndroidDevice();

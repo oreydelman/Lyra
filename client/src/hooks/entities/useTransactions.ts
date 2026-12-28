@@ -26,7 +26,11 @@ export interface TransactionsPageResponse {
   totals: TransactionTotalsDto;
 }
 
-export const buildTransactionsUrl = (filters: TransactionsFilters, page: number, limit?: number) => {
+export const buildTransactionsUrl = (
+  filters: TransactionsFilters,
+  page: number,
+  limit?: number
+) => {
   const {
     year,
     month,
@@ -75,6 +79,29 @@ export const buildTransactionsUrl = (filters: TransactionsFilters, page: number,
   return `${API_ROUTES.TRANSACTIONS}?${params.toString()}`;
 };
 
+export const getTransactionsPageRequest = (
+  filters: TransactionsFilters,
+  page: number,
+  limit?: number
+) => {
+  const { year, month, search, categoryIds, accountIds, paymentMethodIds, type } = filters;
+
+  return {
+    url: buildTransactionsUrl(filters, page, limit),
+    queryKey: queryKeys.transactions({
+      year,
+      month,
+      categoryIds,
+      accountIds,
+      paymentMethodIds,
+      page,
+      limit,
+      search,
+      type: type === 'All' ? undefined : type,
+    }),
+  };
+};
+
 export const useTransactions = (
   year?: number,
   month?: number,
@@ -93,7 +120,7 @@ export const useTransactions = (
   const selectedYear = year ?? today.getFullYear();
   const selectedMonth = month ?? today.getMonth();
 
-  const url = buildTransactionsUrl(
+  const { url, queryKey } = getTransactionsPageRequest(
     {
       year: selectedYear,
       month: selectedMonth,
@@ -109,17 +136,7 @@ export const useTransactions = (
 
   const query = useFetch<TransactionsPageResponse>({
     url,
-    queryKey: queryKeys.transactions({
-      year: selectedYear,
-      month: selectedMonth,
-      categoryIds,
-      accountIds,
-      paymentMethodIds,
-      page,
-      limit,
-      search,
-      type: type === 'All' ? undefined : type,
-    }),
+    queryKey,
     enabled: !!user && isEnabled,
   });
 

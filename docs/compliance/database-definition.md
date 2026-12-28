@@ -12,7 +12,7 @@ This document defines the Lyra production database for the purposes of the data-
 
 | Field | Value |
 |-------|-------|
-| Controller | Or Harush, individual operator |
+| Controller | Or Eydelman, individual operator |
 | Country | Israel |
 | Capacity | Sole proprietor — Lyra is operated as an early-stage independent product. There are no employees, contractors, or co-controllers. |
 | Contact | orharush24@gmail.com |

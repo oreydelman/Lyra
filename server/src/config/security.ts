@@ -21,6 +21,6 @@ export const corsConfig = cors({
     return callback(new Error('Not allowed by CORS'));
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-App-Locale'],
   exposedHeaders: ['Content-Disposition'],
 });

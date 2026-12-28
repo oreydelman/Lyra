@@ -1,27 +1,31 @@
 {
   "title": "Product health",
-  "activity": {
-    "title": "DAU",
-    "sub": "Last 24h",
-    "wau": "WAU",
-    "wauSub": "Last 7 days",
-    "mau": "MAU",
-    "mauSub": "Last 30 days",
-    "total": "Total",
-    "totalSub": "All users"
+  "showMore": "Show more",
+  "loadError": "Couldn't load the admin numbers",
+  "analysis": {
+    "title": "Data for analysis"
+  },
+  "signups": {
+    "chartLabel": "New users per day",
+    "olderDays": "Earlier days",
+    "newerDays": "Later days",
+    "dayNameFormat": "ddd",
+    "shortDateFormat": "M/D",
+    "fullDateFormat": "dddd, MMMM D",
+    "todayDate": "Today, {{date}}",
+    "range": "{{month}} {{startDay}}–{{endDay}}",
+    "rangeAcrossMonths": "{{startMonth}} {{startDay}} – {{endMonth}} {{endDay}}",
+    "rangeInYear": "{{range}}, {{year}}",
+    "none": "no one joined",
+    "noneToday": "no one new yet",
+    "moreNames": "and {{count}} more",
+    "dayDescription": "{{day}}: {{count}} joined"
   },
   "users": {
-    "sectionTitle": "Users",
+    "total": "users",
     "today": "Today",
-    "todaySub": "New today",
-    "thisWeek": "This week",
-    "thisWeekSub": "Last 7 days",
-    "thisMonth": "This month",
-    "thisMonthSub": "Last 30 days",
-    "activated": "Activated",
-    "badge": "+{{count}} vs yesterday",
-    "pwaInstalls": "App installs",
-    "pwaInstallsSub": "Rolling 12 months"
+    "thisWeek": "Week",
+    "thisMonth": "Month"
   },
   "funnel": {
     "title": "Activation funnel",
@@ -59,7 +63,7 @@
     "copyError": "Failed to copy"
   },
   "backup": {
-    "button": "Download DB backup",
+    "button": "Download backup",
     "loading": "Preparing backup…",
     "error": "Backup failed"
   },
@@ -121,23 +125,35 @@
     "firstTransactionEntry": {
       "transaction_form": "form",
       "import_page": "import"
-    }
+    },
+    "error": "Couldn't load recent activity",
+    "activeSummary": "{{day}} active today, {{week}} this week"
   },
   "allUsers": {
-    "filterLabel": "Which users to show",
-    "filter": {
-      "all": "All users",
-      "premium": "Premium ({{count}})"
-    },
-    "title": "All users",
+    "title": "Users",
     "user": "User",
-    "email": "Email",
     "registered": "Registered",
-    "transactions": "TX",
+    "transactions": "Transactions",
     "lastActive": "Last active",
     "searchPlaceholder": "Search by name or email",
-    "count": "Showing {{count}} of {{total}}",
-    "empty": "No users match your search"
+    "clearSearch": "Clear search",
+    "empty": "No users match your search",
+    "error": "Couldn't load the users",
+    "groupsLabel": "Where people stop",
+    "groups": {
+      "active": "Active this month",
+      "stopped": "Stopped",
+      "noTransactions": "No transactions",
+      "notOnboarded": "Didn't finish setup"
+    },
+    "hiddenByConsent": "Showing {{shown}} of {{total}}. Only people who allowed tracking are listed by name.",
+    "sortBy": "Sort by {{field}}",
+    "premiumFilter": "Premium {{count}}",
+    "transactionCount_one": "{{count}} transaction",
+    "transactionCount_other": "{{count}} transactions",
+    "noTransactions": "No transactions",
+    "notOnboarded": "Didn't finish setup",
+    "rowDetail": "{{usage}}, since {{date}}"
   },
   "userPreview": {
     "title": "User details",
@@ -189,11 +205,8 @@
     "premiumError": "Couldn't change premium. Try again."
   },
   "failures": {
-    "title": "What failed",
     "scope": "Last {{days}} days. Covers only people who accepted tracking.",
-    "empty": "Nothing failed in the last 30 days.",
     "error": "Couldn't load the failure numbers",
-    "retry": "Retry",
     "people_one": "{{count}} person",
     "people_other": "{{count}} people",
     "events_one": "{{count}} event",
@@ -223,6 +236,16 @@
     "crashes": {
       "title": "Crashes by page",
       "empty": "No crashes"
+    },
+    "days": "{{count}} days",
+    "summary": {
+      "none": "Nothing failed",
+      "imports_one": "{{count}} import failed",
+      "imports_other": "{{count}} imports failed",
+      "crashes_one": "{{count}} crash",
+      "crashes_other": "{{count}} crashes",
+      "neverSaved_one": "{{count}} person never saved a first transaction",
+      "neverSaved_other": "{{count}} people never saved a first transaction"
     }
   }
 }

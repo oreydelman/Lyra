@@ -4,16 +4,17 @@ import { alpha, Button, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-import { ROUTES } from '@/constants/Routes';
+import { useStartCta } from '@/pages/Home/useStartCta';
 
 interface CtaButtonProps {
   labelKey?: string;
 }
 
 const CtaButton = ({ labelKey = 'landing.hero.ctaPrimary' }: CtaButtonProps) => {
-  const { i18n, t } = useTranslation('home');
+  const { i18n } = useTranslation('home');
   const theme = useTheme();
   const isRtl = i18n.language === 'he';
+  const cta = useStartCta(labelKey);
 
   return (
     <motion.div
@@ -31,7 +32,7 @@ const CtaButton = ({ labelKey = 'landing.hero.ctaPrimary' }: CtaButtonProps) => 
         variant="contained"
         size="large"
         component="a"
-        href={ROUTES.LOGIN_URL}
+        href={cta.href}
         endIcon={
           isRtl ? (
             <ArrowBackIcon sx={{ transition: 'transform 0.3s ease' }} />
@@ -59,7 +60,7 @@ const CtaButton = ({ labelKey = 'landing.hero.ctaPrimary' }: CtaButtonProps) => 
           },
         }}
       >
-        {t(labelKey)}
+        {cta.label}
       </Button>
     </motion.div>
   );

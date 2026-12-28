@@ -1,22 +1,21 @@
 import { ReactElement } from 'react';
-import { Navigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 
 import { ROUTES } from '@/constants/Routes';
 import { useAuth } from '@/providers/AuthProvider';
+import { buildAuthUrl, isSafeInternalPath } from '@/utils/authUrls';
 import { isAdmin } from '@/utils/env';
 
 interface GuardProps {
   children: ReactElement;
 }
 
-const isSafeInternalPath = (path: string | null): path is string =>
-  !!path && path.startsWith('/') && !path.startsWith('//') && !path.includes('://');
-
 export const RequireAuth = ({ children }: GuardProps): ReactElement => {
   const { user } = useAuth();
+  const { pathname, search } = useLocation();
 
   if (!user) {
-    return <Navigate to={ROUTES.LOGIN_URL} />;
+    return <Navigate to={buildAuthUrl(ROUTES.LOGIN_URL, pathname + search)} />;
   }
 
   return children;

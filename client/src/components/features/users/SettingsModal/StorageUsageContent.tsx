@@ -1,8 +1,9 @@
 import { StorageUsageDto } from '@lyra/shared';
 import { LinearProgress, Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import { STORAGE_SECTION } from '@/components/features/users/SettingsModal/styles';
+import SectionLayout from '@/components/shared/ui/SectionLayout';
 import { formatFileSize } from '@/utils/attachments';
 
 interface StorageUsageContentProps {
@@ -14,7 +15,7 @@ const StorageUsageContent = ({ usage }: StorageUsageContentProps) => {
 
   if (!usage) {
     return (
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" color="text.secondary" p={2}>
         {t('premium.settings.storageError')}
       </Typography>
     );
@@ -27,13 +28,12 @@ const StorageUsageContent = ({ usage }: StorageUsageContentProps) => {
   });
 
   return (
-    <Column spacing={0.75} py={1}>
-      <Typography>{t('premium.settings.storageLabel')}</Typography>
+    <SectionLayout {...STORAGE_SECTION} title={t('premium.settings.storageLabel')}>
       <LinearProgress variant="determinate" value={usedPercent} aria-label={usedLabel} />
       <Typography variant="body2" color="text.secondary">
         {usedLabel}
       </Typography>
-    </Column>
+    </SectionLayout>
   );
 };
 

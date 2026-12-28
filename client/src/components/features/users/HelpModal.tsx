@@ -15,10 +15,9 @@ import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import { SUPPORT_EMAIL } from '@/constants/Support';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { isMobileDevice } from '@/utils/device';
-
-const CONTACT_EMAIL = 'support@lyra-il.com';
 
 const HelpModal = ({ isOpen, closeDialog }: BaseDialogProps) => {
   const { t } = useTranslation('user');
@@ -86,7 +85,7 @@ const HelpModal = ({ isOpen, closeDialog }: BaseDialogProps) => {
             <Button
               variant="text"
               startIcon={<EmailOutlinedIcon />}
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={`mailto:${SUPPORT_EMAIL}`}
               sx={{ alignSelf: 'flex-start' }}
             >
               {t('helpModal.contact')}

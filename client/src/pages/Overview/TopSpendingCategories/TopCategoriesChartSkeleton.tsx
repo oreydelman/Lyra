@@ -1,62 +1,85 @@
-import { Card, CardContent, Grid, Skeleton, Typography } from '@mui/material';
+import { Skeleton } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
-import { useTranslation } from 'react-i18next';
+import { Dayjs } from 'dayjs';
 
-import { DASHBOARD_CARD_PADDING } from '@/pages/Overview/styles';
+import {
+  BAR_GAP_PERCENT,
+  BAR_RADIUS,
+  CHART_ROW_HEIGHT,
+  MAX_BAR_THICKNESS,
+  MAX_ITEMS,
+  NAME_AXIS_WIDTH,
+  NAME_DOT_OFFSET,
+  NAME_DOT_RADIUS,
+  NAME_TEXT_OFFSET,
+  VALUE_GAP,
+  VALUE_MARGIN,
+} from '@/pages/Overview/TopSpendingCategories/chartGeometry';
+import TopCategoriesCard from '@/pages/Overview/TopSpendingCategories/TopCategoriesCard';
+import { buildCategoryTrendsUrl } from '@/utils/navigation/categoryTrendsUrl';
 
-const BAR_WIDTHS = ['85%', '55%', '40%', '28%', '18%'];
-const ROW_HEIGHT = 44;
+const BAR_WIDTHS = ['100%', '55%', '40%', '28%', '18%'];
+const DOT_SIZE = NAME_DOT_RADIUS * 2;
+const NAME_WIDTH = 44;
+const VALUE_WIDTH = 40;
 
-const TopCategoriesChartSkeleton = () => {
-  const { t } = useTranslation('overview');
-
-  return (
-    <Grid size={{ xs: 12, md: 6, lg: 4 }} sx={{ display: 'flex', minHeight: 0 }}>
-      <Card
-        sx={{
-          height: '100%',
-          width: '100%',
-          display: 'flex',
-          flex: 1,
-          minHeight: 0,
-        }}
-      >
-        <CardContent
-          sx={{
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            flex: 1,
-            minHeight: 0,
-            p: DASHBOARD_CARD_PADDING,
-            '&:last-child': { pb: DASHBOARD_CARD_PADDING },
-          }}
+// The chart is drawn left to right in both languages, and so are its placeholders. Only logical sides
+// (inline start and end) follow that, because the Hebrew style plugin mirrors left and right.
+const TopCategoriesChartSkeleton = ({ month }: { month: Dayjs }) => (
+  <TopCategoriesCard viewAllUrl={buildCategoryTrendsUrl(month)} rowCount={MAX_ITEMS}>
+    <Column height="100%" sx={{ flex: 1, minWidth: 0 }}>
+      {Array.from({ length: MAX_ITEMS }, (_, index) => (
+        <Row
+          key={index}
+          alignItems="center"
+          dir="ltr"
+          sx={{ flex: 1, minHeight: CHART_ROW_HEIGHT }}
         >
-          <Typography
-            variant="h5"
-            color="text.primary"
-            sx={{ mb: 4, flexShrink: 0, fontWeight: 700 }}
+          <Row
+            alignItems="center"
+            justifyContent="flex-end"
+            sx={{ width: NAME_AXIS_WIDTH, flexShrink: 0 }}
           >
-            {t('topSpendingCategories.title')}
-          </Typography>
-
-          <Column sx={{ flex: 1, justifyContent: 'center' }}>
-            {BAR_WIDTHS.map((width, i) => (
-              <Row key={i} spacing={1.5} alignItems="center" dir="ltr" sx={{ height: ROW_HEIGHT }}>
-                <Skeleton variant="text" width={90} sx={{ flexShrink: 0 }} />
-                <Skeleton
-                  variant="rounded"
-                  height={ROW_HEIGHT * 0.7}
-                  sx={{ width, borderRadius: '0 6px 6px 0' }}
-                />
-                <Skeleton variant="text" width={48} sx={{ flexShrink: 0 }} />
-              </Row>
-            ))}
-          </Column>
-        </CardContent>
-      </Card>
-    </Grid>
-  );
-};
+            <Skeleton width={NAME_WIDTH} />
+            <Skeleton
+              variant="circular"
+              width={DOT_SIZE}
+              height={DOT_SIZE}
+              sx={{
+                marginInlineStart: `${NAME_TEXT_OFFSET - NAME_DOT_OFFSET - NAME_DOT_RADIUS}px`,
+                marginInlineEnd: `${NAME_DOT_OFFSET - NAME_DOT_RADIUS}px`,
+              }}
+            />
+          </Row>
+          <Row
+            alignItems="center"
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              alignSelf: 'stretch',
+              marginInlineEnd: `${VALUE_MARGIN}px`,
+            }}
+          >
+            <Skeleton
+              variant="rectangular"
+              sx={{
+                width: BAR_WIDTHS[index % BAR_WIDTHS.length],
+                flexShrink: 0,
+                height: `${100 - 2 * BAR_GAP_PERCENT}%`,
+                maxHeight: MAX_BAR_THICKNESS,
+                borderStartEndRadius: BAR_RADIUS,
+                borderEndEndRadius: BAR_RADIUS,
+              }}
+            />
+            <Skeleton
+              width={VALUE_WIDTH}
+              sx={{ marginInlineStart: `${VALUE_GAP}px`, flexShrink: 0 }}
+            />
+          </Row>
+        </Row>
+      ))}
+    </Column>
+  </TopCategoriesCard>
+);
 
 export default TopCategoriesChartSkeleton;

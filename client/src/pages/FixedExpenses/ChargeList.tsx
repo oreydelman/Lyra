@@ -1,6 +1,5 @@
 import { Divider } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
-import { Fragment } from 'react';
 
 import ChargeRow from '@/pages/FixedExpenses/ChargeRow';
 import { FixedExpenseDto } from '@/types/FixedExpense';
@@ -12,12 +11,9 @@ interface ChargeListProps {
 }
 
 const ChargeList = ({ items, onEdit, onCancel }: ChargeListProps) => (
-  <Column>
-    {items.map((item, index) => (
-      <Fragment key={item._id}>
-        {index > 0 && <Divider />}
-        <ChargeRow item={item} onEdit={onEdit} onCancel={onCancel} />
-      </Fragment>
+  <Column divider={<Divider />}>
+    {items.map(item => (
+      <ChargeRow key={item._id} item={item} onEdit={onEdit} onCancel={onCancel} />
     ))}
   </Column>
 );

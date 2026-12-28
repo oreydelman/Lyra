@@ -1,9 +1,9 @@
-import { Box, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import { PREVIEW_ROW } from '@/components/features/transactions/TransactionPreviewList/styles';
 import TransactionSubtitle from '@/components/features/transactions/TransactionSubtitle';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 import { TransactionDto } from '@/types/Transaction';
 import { getAccountDisplayName } from '@/utils/entities/account';
 
@@ -15,32 +15,20 @@ const TransactionPreviewItem = ({ tx }: { tx: TransactionDto }) => {
     : tx.name || '—';
 
   return (
-    <Box
-      sx={{
-        px: 1.5,
-        py: 1,
-        borderRadius: 1,
-        backgroundColor: 'action.hover',
-        '&:hover': { backgroundColor: 'action.selected' },
-      }}
-    >
-      <Row justifyContent="space-between" alignItems="center">
-        <Column spacing={0}>
-          <Typography variant="body2" fontWeight={500}>
-            {title}
-          </Typography>
-          <TransactionSubtitle transaction={tx} />
-        </Column>
+    <ListRowLayout
+      {...PREVIEW_ROW}
+      title={title}
+      value={
         <CurrencyText
-          variant="body2"
-          fontWeight={600}
+          variant="inherit"
           value={tx.type === 'Expense' ? -tx.amount : tx.amount}
           hasSign={!isTransfer}
           hasColor={!isTransfer}
-          sx={{ ml: 2, flexShrink: 0 }}
         />
-      </Row>
-    </Box>
+      }
+    >
+      <TransactionSubtitle transaction={tx} />
+    </ListRowLayout>
   );
 };
 

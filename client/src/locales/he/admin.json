@@ -1,27 +1,31 @@
 {
   "title": "בריאות המוצר",
-  "activity": {
-    "title": "יומי",
-    "sub": "24 שעות אחרונות",
-    "wau": "שבועי",
-    "wauSub": "7 ימים אחרונים",
-    "mau": "חודשי",
-    "mauSub": "30 ימים אחרונים",
-    "total": "סה״כ",
-    "totalSub": "כל המשתמשים"
+  "showMore": "הצג עוד",
+  "loadError": "טעינת הנתונים נכשלה",
+  "analysis": {
+    "title": "נתונים לניתוח"
+  },
+  "signups": {
+    "chartLabel": "משתמשים חדשים בכל יום",
+    "olderDays": "ימים קודמים",
+    "newerDays": "ימים חדשים יותר",
+    "dayNameFormat": "dddd",
+    "shortDateFormat": "D.M",
+    "fullDateFormat": "[יום] dddd D [ב]MMMM",
+    "todayDate": "היום, {{date}}",
+    "range": "\u2066{{startDay}}–{{endDay}}\u2069 ב{{month}}",
+    "rangeAcrossMonths": "{{startDay}} ב{{startMonth}} – {{endDay}} ב{{endMonth}}",
+    "rangeInYear": "{{range}} {{year}}",
+    "none": "אף אחד לא הצטרף",
+    "noneToday": "עדיין אין חדשים",
+    "moreNames": "ועוד {{count}}",
+    "dayDescription": "{{day}}: {{count}} הצטרפו"
   },
   "users": {
-    "sectionTitle": "משתמשים",
+    "total": "משתמשים",
     "today": "היום",
-    "todaySub": "חדשים היום",
     "thisWeek": "השבוע",
-    "thisWeekSub": "7 ימים אחרונים",
-    "thisMonth": "החודש",
-    "thisMonthSub": "30 ימים אחרונים",
-    "activated": "הופעלו",
-    "badge": "+{{count}} מאתמול",
-    "pwaInstalls": "התקנות אפליקציה",
-    "pwaInstallsSub": "12 חודשים אחרונים"
+    "thisMonth": "החודש"
   },
   "funnel": {
     "title": "משפך הפעלה",
@@ -59,7 +63,7 @@
     "copyError": "ההעתקה נכשלה"
   },
   "backup": {
-    "button": "הורד גיבוי מסד נתונים",
+    "button": "הורד גיבוי",
     "loading": "מכין גיבוי…",
     "error": "הגיבוי נכשל"
   },
@@ -121,23 +125,36 @@
     "firstTransactionEntry": {
       "transaction_form": "טופס",
       "import_page": "ייבוא"
-    }
+    },
+    "error": "טעינת הפעילות נכשלה",
+    "activeSummary": "{{day}} פעילים ביממה, {{week}} בשבוע"
   },
   "allUsers": {
-    "filterLabel": "אילו משתמשים להציג",
-    "filter": {
-      "all": "כולם",
-      "premium": "פרימיום ({{count}})"
-    },
-    "title": "כל המשתמשים",
+    "title": "משתמשים",
     "user": "משתמש",
-    "email": "אימייל",
     "registered": "תאריך הרשמה",
     "transactions": "תנועות",
     "lastActive": "פעילות אחרונה",
     "searchPlaceholder": "חיפוש לפי שם או אימייל",
-    "count": "מציג {{count}} מתוך {{total}}",
-    "empty": "אין משתמשים שמתאימים לחיפוש"
+    "clearSearch": "ניקוי החיפוש",
+    "empty": "אין משתמשים שמתאימים לחיפוש",
+    "error": "טעינת המשתמשים נכשלה",
+    "groupsLabel": "איפה נעצרים",
+    "groups": {
+      "active": "פעילים החודש",
+      "stopped": "הפסיקו",
+      "noTransactions": "בלי אף תנועה",
+      "notOnboarded": "לא סיימו הכרות"
+    },
+    "hiddenByConsent": "מוצגים {{shown}} מתוך {{total}}. רק מי שאישר מעקב מופיע כאן בשם.",
+    "sortBy": "מיון לפי {{field}}",
+    "premiumFilter": "פרימיום {{count}}",
+    "transactionCount_one": "תנועה אחת",
+    "transactionCount_two": "2 תנועות",
+    "transactionCount_other": "{{count}} תנועות",
+    "noTransactions": "בלי תנועות",
+    "notOnboarded": "לא סיים הכרות",
+    "rowDetail": "{{usage}}, מאז {{date}}"
   },
   "userPreview": {
     "title": "פרטי משתמש",
@@ -189,11 +206,8 @@
     "premiumError": "לא הצלחנו לשנות את מצב הפרימיום. נסו שוב."
   },
   "failures": {
-    "title": "מה נכשל",
     "scope": "{{days}} הימים האחרונים. כולל רק משתמשים שאישרו מעקב.",
-    "empty": "שום דבר לא נכשל ב-30 הימים האחרונים.",
     "error": "טעינת הנתונים על כשלים נכשלה",
-    "retry": "נסה שוב",
     "people_one": "משתמש אחד",
     "people_two": "2 משתמשים",
     "people_other": "{{count}} משתמשים",
@@ -225,6 +239,19 @@
     "crashes": {
       "title": "קריסות לפי עמוד",
       "empty": "אין קריסות"
+    },
+    "days": "{{count}} ימים",
+    "summary": {
+      "none": "שום דבר לא נכשל",
+      "imports_one": "ייבוא אחד נכשל",
+      "imports_two": "2 ייבואים נכשלו",
+      "imports_other": "{{count}} ייבואים נכשלו",
+      "crashes_one": "קריסה אחת",
+      "crashes_two": "2 קריסות",
+      "crashes_other": "{{count}} קריסות",
+      "neverSaved_one": "אחד לא שמר תנועה ראשונה",
+      "neverSaved_two": "2 לא שמרו תנועה ראשונה",
+      "neverSaved_other": "{{count}} לא שמרו תנועה ראשונה"
     }
   }
 }

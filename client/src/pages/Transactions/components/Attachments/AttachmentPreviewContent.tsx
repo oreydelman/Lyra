@@ -1,7 +1,8 @@
 import { Box } from '@mui/material';
 
 import AttachmentPdfFirstPage from '@/pages/Transactions/components/Attachments/AttachmentPdfFirstPage';
-import { isAndroidDevice } from '@/utils/device';
+import { getPreviewFrameStyle } from '@/pages/Transactions/components/Attachments/styles';
+import { isPdfShownAsFirstPage } from '@/utils/device';
 
 interface AttachmentPreviewContentProps {
   url: string;
@@ -11,19 +12,12 @@ interface AttachmentPreviewContentProps {
 }
 
 const AttachmentPreviewContent = ({ url, blob, mime, name }: AttachmentPreviewContentProps) => {
-  if (mime === 'application/pdf' && isAndroidDevice()) {
+  if (isPdfShownAsFirstPage(mime)) {
     return <AttachmentPdfFirstPage blob={blob} name={name} />;
   }
 
   if (mime === 'application/pdf') {
-    return (
-      <Box
-        component="iframe"
-        src={url}
-        title={name}
-        sx={{ width: '100%', height: '60vh', minHeight: 320, border: 0, borderRadius: 1 }}
-      />
-    );
+    return <Box component="iframe" src={url} title={name} sx={getPreviewFrameStyle(mime)} />;
   }
 
   return (

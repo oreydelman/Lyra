@@ -23,6 +23,12 @@ export const listVisibleDays = (month: Dayjs) => {
   );
 };
 
+// The chosen day when the month's grid shows it, otherwise the first of that month.
+export const keepDateInView = (date: string, month: Dayjs) =>
+  listVisibleDays(month).some(day => day.format('YYYY-MM-DD') === date)
+    ? date
+    : month.startOf('month').format('YYYY-MM-DD');
+
 export const isInMonth = (date: string, month: Dayjs) => dayjs(date).isSame(month, 'month');
 
 export const isOpenCardBill = (event: CalendarEventDto, date: string, today: Dayjs) =>

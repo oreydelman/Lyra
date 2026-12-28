@@ -9,11 +9,12 @@ import McpConsentDetails from '@/pages/McpConsent/McpConsentDetails';
 import McpConsentNotice from '@/pages/McpConsent/McpConsentNotice';
 import McpConsentSkeleton from '@/pages/McpConsent/McpConsentSkeleton';
 import { useAuth } from '@/providers/AuthProvider';
+import { buildAuthUrl } from '@/utils/authUrls';
 
 const buildLoginRedirect = (requestId: string | null) => {
   const consentPath = `${ROUTES.MCP_CONSENT_URL}?request=${encodeURIComponent(requestId ?? '')}`;
 
-  return `${ROUTES.LOGIN_URL}?next=${encodeURIComponent(consentPath)}`;
+  return buildAuthUrl(ROUTES.LOGIN_URL, consentPath);
 };
 
 const McpConsentPage = () => {

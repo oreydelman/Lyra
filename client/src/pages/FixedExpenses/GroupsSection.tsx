@@ -1,31 +1,18 @@
-import { Box, Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Box } from '@mui/material';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
-import GroupCard from '@/pages/FixedExpenses/GroupCard';
+import SectionLayout from '@/components/shared/ui/SectionLayout';
 import { getGroupGridStyle } from '@/pages/FixedExpenses/styles';
-import { FixedExpenseGroup } from '@/utils/entities/fixedExpenseGroups';
 
-interface GroupsSectionProps {
-  groups: FixedExpenseGroup[];
-  onOpen: (group: FixedExpenseGroup) => void;
-}
-
-const GroupsSection = ({ groups, onOpen }: GroupsSectionProps) => {
+const GroupsSection = ({ children }: { children: ReactNode }) => {
   const { t } = useTranslation('fixedExpenses');
 
   return (
-    <Column spacing={1.5} data-tour={TOUR_TARGETS.fixedExpensesGroups}>
-      <Typography variant="h6" fontWeight={700}>
-        {t('groups.title')}
-      </Typography>
-      <Box sx={getGroupGridStyle()}>
-        {groups.map(group => (
-          <GroupCard key={group.id} group={group} onOpen={onOpen} />
-        ))}
-      </Box>
-    </Column>
+    <SectionLayout title={t('groups.title')} data-tour={TOUR_TARGETS.fixedExpensesGroups}>
+      <Box sx={getGroupGridStyle()}>{children}</Box>
+    </SectionLayout>
   );
 };
 

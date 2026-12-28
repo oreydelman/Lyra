@@ -274,11 +274,13 @@ const resolveColumnsForRow = (row: RawRow): { cols: ColumnMap; nameMissing: bool
   };
 };
 
+const MIN_HEADER_CELLS = 3;
+
 const findHeaderRow = (rows: RawRow[]): DetectedHeader | null => {
   for (let i = 0; i < rows.length; i++) {
     const nonEmpty = rows[i].filter(c => c != null && String(c).trim() !== '').length;
 
-    if (nonEmpty < 3) {
+    if (nonEmpty < MIN_HEADER_CELLS) {
       continue;
     }
 
@@ -419,7 +421,7 @@ const parseAmount = (value: CellValue): number | null => {
   return isNaN(parsed) ? null : parsed;
 };
 
-const parseCSVLine = (line: string): string[] => {
+const parseCSVLine = (line: string, delimiter: string): string[] => {
   const fields: string[] = [];
   let current = '';
   let inQuotes = false;
@@ -438,7 +440,7 @@ const parseCSVLine = (line: string): string[] => {
       }
     } else if (ch === '"') {
       inQuotes = true;
-    } else if (ch === ',') {
+    } else if (ch === delimiter) {
       fields.push(current.trim());
       current = '';
     } else {
@@ -451,12 +453,20 @@ const parseCSVLine = (line: string): string[] => {
   return fields;
 };
 
+const countTableLines = (lines: string[], delimiter: string): number =>
+  lines.filter(line => line.split(delimiter).length >= MIN_HEADER_CELLS).length;
+
+// Some banks' csv exports separate columns with tabs; a Discount Bank customer sent one.
+const detectDelimiter = (lines: string[]): string =>
+  countTableLines(lines, '\t') > countTableLines(lines, ',') ? '\t' : ',';
+
 const readCSV = (buffer: Buffer): RawRow[] => {
   const text = buffer.toString('utf-8').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   const lines = text.split('\n');
+  const delimiter = detectDelimiter(lines);
 
   return lines
-    .map(line => parseCSVLine(line) as RawRow)
+    .map(line => parseCSVLine(line, delimiter) as RawRow)
     .filter(row => row.some(cell => cell !== '' && cell != null));
 };
 

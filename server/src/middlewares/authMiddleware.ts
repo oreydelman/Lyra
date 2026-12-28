@@ -10,6 +10,7 @@ export const authMiddleware = (req: Request, _res: Response, next: NextFunction)
     const userData = extractUserDataFromBearerToken(authHeader);
     req.userId = userData.userId;
     req.userRole = userData.role;
+    req.tokenIssuedAt = userData.issuedAt;
 
     return next();
   } catch {

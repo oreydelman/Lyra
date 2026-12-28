@@ -3,6 +3,8 @@ import { getTwoLineClampStyle } from '@/components/shared/management/styles';
 // Below this a two-column tile is too narrow to hold the icon, name and menu on one line.
 export const NARROW_PHONE = '@media (max-width: 359.95px)';
 
+export const CATEGORY_TILE_MIN_HEIGHT = { xs: 72, md: 64 };
+
 export const getCategoryGridStyle = () => ({
   display: 'grid',
   gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },

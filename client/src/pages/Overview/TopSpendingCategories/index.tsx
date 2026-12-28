@@ -6,14 +6,13 @@ import { useCategories } from '@/hooks/entities/useCategories';
 import { useCategoryTrends } from '@/hooks/entities/useCategoryTrends';
 import { useTransactions } from '@/hooks/entities/useTransactions';
 import { useOverviewFilters } from '@/pages/Overview/OverviewFiltersProvider';
+import { MAX_ITEMS } from '@/pages/Overview/TopSpendingCategories/chartGeometry';
 import EmptyCategoriesChart from '@/pages/Overview/TopSpendingCategories/EmptyCategoriesChart';
 import TopCategoriesChart from '@/pages/Overview/TopSpendingCategories/TopCategoriesChart';
+import TopCategoriesChartSkeleton from '@/pages/Overview/TopSpendingCategories/TopCategoriesChartSkeleton';
 import { getTopSpendingCategories } from '@/utils/entities/category';
-import { toMonthKey } from '@/utils/entities/categoryTrends';
+import { MONTHS_NEEDED_FOR_DELTA, toMonthKey } from '@/utils/entities/categoryTrends';
 import { buildCategoryTrendsUrl } from '@/utils/navigation/categoryTrendsUrl';
-
-const MAX_ITEMS = 5;
-const MONTHS_NEEDED_FOR_DELTA = 2;
 
 const TopSpendingCategories = () => {
   const { date, year, month } = useOverviewFilters();
@@ -49,7 +48,11 @@ const TopSpendingCategories = () => {
     navigate(buildCategoryTrendsUrl(date, categoryId));
   };
 
-  if (chartData.length === 0 && !isLoading) {
+  if (isLoading) {
+    return <TopCategoriesChartSkeleton month={date} />;
+  }
+
+  if (chartData.length === 0) {
     return <EmptyCategoriesChart />;
   }
 
@@ -57,7 +60,6 @@ const TopSpendingCategories = () => {
     <TopCategoriesChart
       chartData={chartData}
       deltas={deltas}
-      isLoading={isLoading}
       onBarClick={openCategoryTrends}
       viewAllUrl={buildCategoryTrendsUrl(date)}
     />

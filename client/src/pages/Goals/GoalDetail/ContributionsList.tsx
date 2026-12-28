@@ -1,8 +1,11 @@
-import { Box, Card, CardContent, Divider, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Divider, Typography } from '@mui/material';
+import { Column } from '@oreydelman/myui/layout';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import ListRowLayout from '@/components/shared/ui/ListRowLayout';
+import GoalSectionCard from '@/pages/Goals/GoalDetail/GoalSectionCard';
+import { CONTRIBUTION_ROW } from '@/pages/Goals/GoalDetail/styles';
 import { formatGoalAmount, formatLocalizedMonth } from '@/pages/Goals/utils/goalFormatters';
 
 interface ContributionsListProps {
@@ -20,48 +23,33 @@ const ContributionsList = ({ contributionsByMonth, goalCategoryName }: Contribut
   const { t, i18n } = useTranslation('goals');
   const sorted = useMemo(() => sortByMonthDescending(contributionsByMonth), [contributionsByMonth]);
 
-  if (sorted.length === 0) {
-    return (
-      <Card sx={{ borderRadius: 2 }}>
-        <CardContent>
-          <Typography variant="subtitle2" sx={{ mb: 1.5 }}>
-            {t('contributions.title')}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t('contributions.empty', { name: goalCategoryName })}
-          </Typography>
-        </CardContent>
-      </Card>
-    );
-  }
-
   return (
-    <Card sx={{ borderRadius: 2 }}>
-      <CardContent>
-        <Typography variant="subtitle2" sx={{ mb: 1.5 }}>
-          {t('contributions.title')}
+    <GoalSectionCard title={t('contributions.title')}>
+      {sorted.length === 0 ? (
+        <Typography variant="body2" color="text.secondary">
+          {t('contributions.empty', { name: goalCategoryName })}
         </Typography>
-        <Column spacing={0}>
-          {sorted.map((entry, idx) => (
-            <Box key={entry.month}>
-              <Row justifyContent="space-between" alignItems="center" sx={{ py: 1 }}>
-                <Typography variant="body2">
-                  {formatLocalizedMonth(`${entry.month}-01`, i18n.language)}
-                </Typography>
+      ) : (
+        <Column divider={<Divider />}>
+          {sorted.map(({ month, amount }) => (
+            <ListRowLayout
+              key={month}
+              {...CONTRIBUTION_ROW}
+              title={formatLocalizedMonth(`${month}-01`, i18n.language)}
+              value={
                 <Typography
-                  variant="body2"
-                  fontWeight={600}
-                  color={entry.amount >= 0 ? 'success.main' : 'error.main'}
+                  component="span"
+                  variant="inherit"
+                  color={amount >= 0 ? 'success.main' : 'error.main'}
                 >
-                  {formatSignedAmount(entry.amount)}
+                  {formatSignedAmount(amount)}
                 </Typography>
-              </Row>
-              {idx < sorted.length - 1 && <Divider />}
-            </Box>
+              }
+            />
           ))}
         </Column>
-      </CardContent>
-    </Card>
+      )}
+    </GoalSectionCard>
   );
 };
 

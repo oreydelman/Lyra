@@ -2,6 +2,7 @@ import { Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 
 import CurrencyText from '@/components/shared/ui/CurrencyText';
+import { ORIGINAL_AMOUNT_STYLE } from '@/pages/Investments/styles';
 import type { PurchaseCurrency } from '@/types/Investment';
 import { displayOf, ILS_DISPLAY, roundForDisplay } from '@/utils/investmentFormat';
 
@@ -36,7 +37,7 @@ const PurchaseMoney = ({
           value={roundForDisplay(original)}
           {...displayOf(currency)}
           color="text.secondary"
-          sx={{ fontSize: '0.6875rem' }}
+          sx={ORIGINAL_AMOUNT_STYLE}
         />
       )}
     </Column>

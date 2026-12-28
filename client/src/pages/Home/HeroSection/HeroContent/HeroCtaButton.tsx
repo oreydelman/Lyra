@@ -3,11 +3,12 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Button, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
-import { ROUTES } from '@/constants/Routes';
 import { getHeroCtaStyle } from '@/pages/Home/HeroSection/styles';
+import { useStartCta } from '@/pages/Home/useStartCta';
 
 const HeroCtaButton = () => {
-  const { t, i18n } = useTranslation('home');
+  const { i18n } = useTranslation('home');
+  const cta = useStartCta('landing.hero.ctaPrimary');
   const theme = useTheme();
   const ArrowIcon = i18n.dir() === 'rtl' ? ArrowBackIcon : ArrowForwardIcon;
 
@@ -16,11 +17,11 @@ const HeroCtaButton = () => {
       variant="contained"
       size="large"
       component="a"
-      href={ROUTES.LOGIN_URL}
+      href={cta.href}
       endIcon={<ArrowIcon />}
       sx={getHeroCtaStyle(theme)}
     >
-      {t('landing.hero.ctaPrimary')}
+      {cta.label}
     </Button>
   );
 };

@@ -89,6 +89,7 @@ export interface AnalyticsOverviewDto {
   dau: number;
   wau: number;
   mau: number;
+  monthlyActiveWithTransactions: number;
   activatedUsers: number;
   activationRate: number;
   usersWithTransactions: number;

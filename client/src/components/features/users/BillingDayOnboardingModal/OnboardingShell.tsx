@@ -1,4 +1,3 @@
-import { Step, StepLabel, Stepper } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -13,6 +12,10 @@ import { UserDto } from '@/types/User';
 
 import BalanceStepContent from './BalanceStepContent';
 import BillingDayContent from './BillingDayContent';
+import OnboardingLoadError from './OnboardingLoadError';
+import OnboardingSkeleton from './OnboardingSkeleton';
+import OnboardingStepBar from './OnboardingStepBar';
+import OnboardingTopBar from './OnboardingTopBar';
 
 interface CompleteOnboardingPayload {
   hasCompletedOnboarding: true;
@@ -28,10 +31,11 @@ type Step = 'balance' | 'billingDay';
 const OnboardingShell = ({ onDone }: OnboardingShellProps) => {
   const { t } = useTranslation('user');
   const { user, updateUser } = useAuth();
-  const { primaryAccount } = useAccounts();
+  const { primaryAccount, isLoading, isError, isFetching, refetch } = useAccounts();
   const queryClient = useQueryClient();
 
   const [step, setStep] = useState<Step>('balance');
+  const [hasFinishError, setHasFinishError] = useState(false);
 
   const completeOnboarding = useApiMutation<UserDto, CompleteOnboardingPayload>({
     method: 'patch',
@@ -45,19 +49,18 @@ const OnboardingShell = ({ onDone }: OnboardingShellProps) => {
       payload.billingDay = selectedDay;
     }
 
-    updateUser({ ...user!, hasCompletedOnboarding: true });
-    onDone?.();
+    setHasFinishError(false);
 
+    // Onboarding counts as done only once the server saved it; a failed save offers a retry instead.
     completeOnboarding.mutate(payload, {
       onSuccess: updatedUser => {
         updateUser(updatedUser ?? { ...user!, hasCompletedOnboarding: true });
         queryClient.invalidateQueries({ queryKey: queryKeys.user() });
         queryClient.invalidateQueries({ queryKey: queryKeys.paymentMethods() });
         queryClient.invalidateQueries({ queryKey: queryKeys.accounts() });
+        onDone?.();
       },
-      onError: () => {
-        updateUser({ ...user!, hasCompletedOnboarding: true });
-      },
+      onError: () => setHasFinishError(true),
     });
   };
 
@@ -65,30 +68,36 @@ const OnboardingShell = ({ onDone }: OnboardingShellProps) => {
     setStep('billingDay');
   };
 
-  const activeStep = step === 'balance' ? 0 : 1;
+  const renderBalanceStep = () => {
+    if (isLoading) {
+      return <OnboardingSkeleton />;
+    }
+
+    if (isError || !primaryAccount) {
+      return (
+        <OnboardingLoadError
+          onRetry={() => void refetch()}
+          onSkip={advanceFromBalance}
+          isRetrying={isFetching}
+        />
+      );
+    }
+
+    return <BalanceStepContent accountId={primaryAccount._id} onComplete={advanceFromBalance} />;
+  };
 
   return (
-    <Column spacing={2}>
-      <Stepper activeStep={activeStep} alternativeLabel sx={{ mb: 1 }}>
-        <Step>
-          <StepLabel>{t('onboarding.steps.balance')}</StepLabel>
-        </Step>
-        <Step>
-          <StepLabel>{t('onboarding.steps.billingDay')}</StepLabel>
-        </Step>
-      </Stepper>
+    <Column sx={{ width: '100%', height: '100%', minHeight: 0 }}>
+      <OnboardingTopBar onBack={step === 'billingDay' ? () => setStep('balance') : undefined} />
+      <OnboardingStepBar activeStep={step === 'balance' ? 0 : 1} />
 
       {step === 'balance' ? (
-        primaryAccount ? (
-          <BalanceStepContent
-            accountId={primaryAccount._id}
-            onComplete={advanceFromBalance}
-          />
-        ) : null
+        renderBalanceStep()
       ) : (
         <BillingDayContent
           onNext={finishOnboarding}
           isSubmitting={completeOnboarding.isPending}
+          errorMessage={hasFinishError ? t('onboarding.saveError') : undefined}
         />
       )}
     </Column>

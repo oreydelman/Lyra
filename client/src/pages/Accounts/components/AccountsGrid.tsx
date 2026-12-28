@@ -1,35 +1,29 @@
-import { Box, Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Box } from '@mui/material';
 import { AddTile } from '@oreydelman/myui/ui';
+import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AccountTile from '@/pages/Accounts/components/AccountTile';
+import { ACCOUNT_TILE_MIN_HEIGHT } from '@/pages/Accounts/components/AccountTileLayout';
 import { getAccountsGridStyle } from '@/pages/Accounts/components/styles';
-import { AccountDto } from '@/types/Account';
 
 interface AccountsGridProps {
-  accounts: AccountDto[];
-  selectAccount: (account: AccountDto) => void;
-  openCreateDialog: () => void;
+  // Left out while loading: then nothing in the grid reacts yet.
+  openCreateDialog?: () => void;
+  children: ReactNode;
 }
 
-const AccountsGrid = ({ accounts, selectAccount, openCreateDialog }: AccountsGridProps) => {
+const AccountsGrid = ({ openCreateDialog, children }: AccountsGridProps) => {
   const { t } = useTranslation('accounts');
 
   return (
-    <Column spacing={2}>
-      <Box sx={getAccountsGridStyle()}>
-        {accounts.map(account => (
-          <AccountTile key={account._id} account={account} selectAccount={selectAccount} />
-        ))}
-        <AddTile label={t('newAccount')} onClick={openCreateDialog} sx={{ minHeight: 112 }} />
-      </Box>
-      {accounts.length === 1 && (
-        <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 520 }}>
-          {t('singleAccountHint')}
-        </Typography>
-      )}
-    </Column>
+    <Box inert={!openCreateDialog} sx={getAccountsGridStyle()}>
+      {children}
+      <AddTile
+        label={t('newAccount')}
+        onClick={() => openCreateDialog?.()}
+        sx={{ minHeight: ACCOUNT_TILE_MIN_HEIGHT }}
+      />
+    </Box>
   );
 };
 

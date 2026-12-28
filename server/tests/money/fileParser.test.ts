@@ -73,6 +73,25 @@ describe('parseFile: credit-card statements', () => {
     ]);
   });
 
+  it('reads a file whose columns are separated by tabs, with commas inside the amounts', () => {
+    const result = parse(
+      'תאריך עסקה\tשם בית עסק\tסכום חיוב',
+      '03/11/2026\tסופר פארם, תל אביב\t1,120.50',
+      '04/11/2026\tקפה גרג\t32'
+    );
+
+    expect(result.rows).toEqual([
+      { date: '2026-11-03', name: 'סופר פארם, תל אביב', amount: 1120.5, card: null },
+      { date: '2026-11-04', name: 'קפה גרג', amount: 32, card: null },
+    ]);
+  });
+
+  it('keeps reading commas when a merchant name holds a tab', () => {
+    const result = parse('Date,Description,Amount', '01/11/2026,Big\tShop,10');
+
+    expect(result.rows).toHaveLength(1);
+  });
+
   it('skips total rows and blank lines', () => {
     const result = parse('Date,Description,Amount', '01/11/2026,A,10', '', 'סה"כ,,10');
 

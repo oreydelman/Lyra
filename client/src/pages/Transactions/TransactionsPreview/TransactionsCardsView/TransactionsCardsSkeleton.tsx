@@ -1,33 +1,28 @@
-import { Skeleton } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Column } from '@oreydelman/myui/layout';
 
+import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
+import { DAY_HEADER_ROW } from '@/pages/Transactions/TransactionsPreview/styles';
 import {
-  CARD_HEIGHT,
   getDayCardStyle,
+  getDayHeaderStyle,
 } from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/styles';
+import TransactionCardSkeleton from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionCardSkeleton';
 
-const SKELETON_ROWS_PER_DAY = [1, 2, 3];
+const SKELETON_ROWS_PER_DAY = [1, 2, 1, 1, 2, 1];
 
 const TransactionsCardsSkeleton = () => (
-  <Column overflow="hidden">
-    {SKELETON_ROWS_PER_DAY.map(rowCount => (
-      <Column key={rowCount}>
-        <Skeleton variant="text" width={90} sx={{ mx: 1, mt: 1.5, mb: 0.75 }} />
+  <>
+    {SKELETON_ROWS_PER_DAY.map((rowCount, day) => (
+      <Column key={day} sx={{ flexShrink: 0 }}>
+        <ListRowSkeleton {...DAY_HEADER_ROW} titleWidth={72} sx={getDayHeaderStyle()} />
         <Column sx={getDayCardStyle()}>
-          {Array.from({ length: rowCount }).map((_, index) => (
-            <Row key={index} alignItems="center" sx={{ height: CARD_HEIGHT, px: 1.5, gap: 1.5 }}>
-              <Skeleton variant="rounded" width={40} height={40} sx={{ flexShrink: 0 }} />
-              <Column flex={1}>
-                <Skeleton variant="text" width="45%" />
-                <Skeleton variant="text" width="30%" />
-              </Column>
-              <Skeleton variant="text" width={56} />
-            </Row>
+          {Array.from({ length: rowCount }, (_, index) => (
+            <TransactionCardSkeleton key={index} />
           ))}
         </Column>
       </Column>
     ))}
-  </Column>
+  </>
 );
 
 export default TransactionsCardsSkeleton;

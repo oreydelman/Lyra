@@ -1,5 +1,5 @@
 import dayjs, { Dayjs } from 'dayjs';
-import { createContext, ReactNode, useContext, useEffect,useState } from 'react';
+import { createContext, ReactNode, useContext, useState } from 'react';
 
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { AccountDto } from '@/types/Account';
@@ -20,7 +20,9 @@ export const OverviewFiltersProvider = ({ children }: { children: ReactNode }) =
   const [date, setDate] = useState(dayjs());
   const [accountId, setAccountId] = useState<string | undefined>();
 
-  const account = accountId ? accounts.find(a => a._id === accountId) : undefined;
+  // The list starts with the primary account. It also takes over when the chosen one is gone, for
+  // example after switching to another household.
+  const account = accounts.find(a => a._id === accountId) ?? accounts[0];
 
   const setAccount = (next: AccountDto) => setAccountId(next._id);
 
@@ -32,23 +34,6 @@ export const OverviewFiltersProvider = ({ children }: { children: ReactNode }) =
     account,
     setAccount,
   };
-
-  useEffect(() => {
-    if (accounts.length === 0) {
-      return;
-    }
-
-    const selectedStillBelongsToWorkspace =
-      accountId && accounts.some(a => a._id === accountId);
-
-    if (selectedStillBelongsToWorkspace) {
-      return;
-    }
-
-    const primary = accounts.find(x => x.isPrimary);
-
-    setAccountId(primary?._id ?? accounts[0]._id);
-  }, [accountId, accounts]);
 
   return (
     <OverviewFiltersContext.Provider value={value}>{children}</OverviewFiltersContext.Provider>

@@ -1,12 +1,12 @@
-import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import { TableBody, TableCell, TableRow } from '@mui/material';
 import { Fragment } from 'react';
 
-import EntityEmpty from '@/components/entities/EntityEmpty';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilteredEmptyState from '@/pages/Transactions/TransactionsPreview/FilteredEmptyState';
 import GhostTransactionRow from '@/pages/Transactions/TransactionsPreview/GhostTransactionRow';
+import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
+import { countTableColumns } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/countTableColumns';
 import TransactionDayRow from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionDayRow';
 import TransactionTableRow from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionTableRow';
 import { TransactionListColumns } from '@/pages/Transactions/useTransactionListColumns';
@@ -22,7 +22,6 @@ interface TransactionTableBodyProps {
 }
 
 const FALLBACK_GOAL_COLOR = '#9ca3af';
-const ALWAYS_VISIBLE_COLUMNS = 5;
 
 const TransactionTableBody = ({
   dayGroups,
@@ -37,7 +36,7 @@ const TransactionTableBody = ({
   const resolveGoalColor = (categoryId: string): string =>
     categories.find(c => c._id === categoryId)?.color ?? FALLBACK_GOAL_COLOR;
 
-  const columnCount = ALWAYS_VISIBLE_COLUMNS + Number(columns.hasMultipleAccounts);
+  const columnCount = countTableColumns(columns);
   const pendingGhosts = ghosts.filter(ghost => !ghost.satisfied);
   const hasTransactions = dayGroups.length > 0;
   const showEmptyRow = !hasTransactions && (hasActiveFilters || pendingGhosts.length === 0);
@@ -57,11 +56,7 @@ const TransactionTableBody = ({
       {showEmptyRow && (
         <TableRow sx={{ height: '100%' }}>
           <TableCell colSpan={columnCount} align="center" sx={{ verticalAlign: 'middle' }}>
-            {hasActiveFilters ? (
-              <FilteredEmptyState />
-            ) : (
-              <EntityEmpty entityName="transactions" icon={ReceiptLongIcon} />
-            )}
+            {hasActiveFilters ? <FilteredEmptyState /> : <MonthEmptyState />}
           </TableCell>
         </TableRow>
       )}

@@ -1,11 +1,16 @@
-import { Box, Card, CardActionArea, CardContent, Chip, LinearProgress, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Chip, LinearProgress } from '@mui/material';
 import dayjs from 'dayjs';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import CategoryIconFrame from '@/components/features/categories/CategoryIconFrame';
+import GoalCardLayout from '@/pages/Goals/components/GoalsList/GoalCardLayout';
+import {
+  GOAL_BAR_SIZE,
+  GOAL_IMPORTANCE_CHIP_STYLE,
+} from '@/pages/Goals/components/GoalsList/styles';
+import { getGoalColor } from '@/pages/Goals/utils/goalColor';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import {
   monthsBetweenUtc,
@@ -13,12 +18,11 @@ import {
   startOfTodayUtc,
 } from '@/pages/Goals/utils/goalPreview';
 import type { GoalListItemDto } from '@/types/Goal';
+import { morphIntoPage } from '@/utils/morphIntoPage';
 
 interface GoalCardProps {
   goal: GoalListItemDto;
 }
-
-const FALLBACK_COLOR = '#9ca3af';
 
 const computeProgressPercent = (current: number, target: number): number => {
   if (target <= 0) {
@@ -62,79 +66,43 @@ const GoalCard = ({ goal }: GoalCardProps) => {
     monthsRemaining,
     goal.expectedAnnualReturn
   );
-  const goalColor = goal.color ?? goal.category?.color ?? FALLBACK_COLOR;
+  const goalColor = getGoalColor(goal);
   const statusText = resolveStatusText(goal, monthsRemaining, required, t);
 
-  const goToDetail = () => navigate(`/goals/${goal._id}`);
+  const goToDetail = () =>
+    morphIntoPage({ id: goal._id, changePage: () => navigate(`/goals/${goal._id}`) });
 
   return (
-    <Card
-      sx={{
-        borderRadius: 2,
-        border: '1px solid',
-        borderColor: 'divider',
-        '&:hover': { borderColor: goalColor, boxShadow: 2 },
-      }}
-    >
-      <CardActionArea onClick={goToDetail}>
-        <CardContent sx={{ p: { xs: 2, sm: 2.5 } }}>
-          <Column spacing={1.5}>
-            <Row spacing={1.5} alignItems="center">
-              <CategoryIconFrame icon={goal.icon ?? undefined} color={goalColor} />
-              <Column flex={1} spacing={0.25} sx={{ minWidth: 0 }}>
-                <Row alignItems="center" spacing={1} sx={{ minWidth: 0 }}>
-                  <Typography
-                    variant="subtitle1"
-                    fontWeight={600}
-                    sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-                  >
-                    {goal.name}
-                  </Typography>
-                  <Chip
-                    size="small"
-                    label={t(`importance.${goal.importance}`)}
-                    sx={{ height: 20, fontSize: 10 }}
-                  />
-                </Row>
-              </Column>
-            </Row>
-
-            <Row alignItems="baseline" spacing={1}>
-              <Typography variant="h6" fontWeight={700}>
-                {formatGoalAmount(goal.currentValue)} ₪
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                / {formatGoalAmount(goal.targetAmount)} ₪
-              </Typography>
-            </Row>
-
-            <Box>
-              <LinearProgress
-                variant="determinate"
-                value={percent}
-                sx={{
-                  height: 8,
-                  borderRadius: 4,
-                  backgroundColor: 'action.hover',
-                  '& .MuiLinearProgress-bar': { backgroundColor: goalColor },
-                }}
-              />
-              <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: 'block' }}>
-                {percent.toFixed(0)}%
-              </Typography>
-            </Box>
-
-            <Typography variant="caption" color="text.secondary">
-              {statusText}
-            </Typography>
-
-            <Typography variant="caption" color="text.disabled">
-              {t('cards.targetDate', { date: dayjs(goal.targetDate).format('DD/MM/YYYY') })}
-            </Typography>
-          </Column>
-        </CardContent>
-      </CardActionArea>
-    </Card>
+    <GoalCardLayout
+      goalId={goal._id}
+      hoverColor={goalColor}
+      onClick={goToDetail}
+      icon={<CategoryIconFrame icon={goal.icon ?? undefined} color={goalColor} />}
+      name={goal.name}
+      importance={
+        <Chip
+          size="small"
+          label={t(`importance.${goal.importance}`)}
+          sx={GOAL_IMPORTANCE_CHIP_STYLE}
+        />
+      }
+      currentAmount={`${formatGoalAmount(goal.currentValue)} ₪`}
+      targetAmount={`/ ${formatGoalAmount(goal.targetAmount)} ₪`}
+      progressBar={
+        <LinearProgress
+          variant="determinate"
+          value={percent}
+          sx={{
+            ...GOAL_BAR_SIZE,
+            backgroundColor: 'action.hover',
+            '& .MuiLinearProgress-bar': { backgroundColor: goalColor },
+          }}
+        />
+      }
+      percent={`${percent.toFixed(0)}%`}
+      status={statusText}
+      targetDate={t('cards.targetDate', { date: dayjs(goal.targetDate).format('DD/MM/YYYY') })}
+    />
   );
 };
 

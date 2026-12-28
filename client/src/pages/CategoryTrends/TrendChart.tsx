@@ -1,16 +1,9 @@
 import { useTheme } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
-import {
-  ComposedChart,
-  Legend,
-  Line,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
+import { getChartFrameStyle } from '@/pages/CategoryTrends/styles';
 import TrendDot from '@/pages/CategoryTrends/TrendDot';
 import TrendTooltip from '@/pages/CategoryTrends/TrendTooltip';
 import { TrendChartRow } from '@/utils/entities/categoryTrends';
@@ -21,8 +14,6 @@ interface TrendChartProps {
   color?: string;
   onSelectMonth: (period: string) => void;
 }
-
-const MIN_CHART_HEIGHT = 260;
 
 const TrendChart = ({ rows, selectedPeriod, color, onSelectMonth }: TrendChartProps) => {
   const theme = useTheme();
@@ -39,14 +30,7 @@ const TrendChart = ({ rows, selectedPeriod, color, onSelectMonth }: TrendChartPr
   };
 
   return (
-    <Column
-      sx={{
-        flex: 1,
-        minHeight: MIN_CHART_HEIGHT,
-        height: { xs: MIN_CHART_HEIGHT, md: 'auto' },
-        '& *:focus:not(:focus-visible)': { outline: 'none' },
-      }}
-    >
+    <Column sx={getChartFrameStyle()}>
       <ResponsiveContainer width="100%" height="100%" style={{ direction: 'ltr' }}>
         <ComposedChart
           data={rows}

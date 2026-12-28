@@ -1,29 +1,68 @@
-import { Skeleton } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Button, Skeleton } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
-const McpConsentSkeleton = () => (
-  <Column spacing={{ xs: 2, sm: 3 }}>
-    <Row spacing={1.5} alignItems="center">
-      <Skeleton variant="rounded" width={48} height={48} sx={{ borderRadius: 3, flexShrink: 0 }} />
-      <Column spacing={1} flex={1}>
-        <Skeleton variant="rounded" height={20} width="95%" />
-        <Skeleton variant="rounded" height={20} width="60%" />
-      </Column>
-    </Row>
-    <Skeleton variant="rounded" height={228} />
-    <Column spacing={0.75}>
-      <Skeleton variant="rounded" height={22} width="55%" />
-      <Skeleton variant="rounded" height={48} />
-    </Column>
-    <Row spacing={1.5} alignItems="center">
-      <Skeleton variant="circular" width={36} height={36} sx={{ flexShrink: 0 }} />
-      <Skeleton variant="rounded" height={34} width="55%" />
-    </Row>
-    <Row spacing={1.5}>
-      <Skeleton variant="rounded" height={48} sx={{ flex: 1 }} />
-      <Skeleton variant="rounded" height={48} sx={{ flex: 2 }} />
-    </Row>
-  </Column>
-);
+import McpFilesCheckbox from '@/components/features/mcp/McpFilesCheckbox';
+import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
+import McpConsentLayout from '@/pages/McpConsent/McpConsentLayout';
+import McpScopeList from '@/pages/McpConsent/McpScopeList';
+import McpWorkspaceOption from '@/pages/McpConsent/McpWorkspaceOption';
+import McpWorkspacePickerLayout from '@/pages/McpConsent/McpWorkspacePickerLayout';
+import { SIGNED_IN_AVATAR_SIZE, SIGNED_IN_ROW } from '@/pages/McpConsent/styles';
+
+const McpConsentSkeleton = () => {
+  const { t } = useTranslation('mcp');
+
+  return (
+    <McpConsentLayout
+      title={
+        <>
+          <Skeleton width="95%" />
+          <Skeleton width="60%" />
+        </>
+      }
+      scopeList={
+        <McpScopeList>
+          <McpFilesCheckbox isChecked={false} setIsChecked={() => undefined} disabled />
+        </McpScopeList>
+      }
+      workspacePicker={
+        <McpWorkspacePickerLayout>
+          <McpWorkspaceOption
+            isSelected={false}
+            disabled
+            name={<Skeleton width={96} />}
+            type={<Skeleton width={48} />}
+          />
+        </McpWorkspacePickerLayout>
+      }
+      signedInAs={
+        <ListRowSkeleton
+          {...SIGNED_IN_ROW}
+          icon={
+            <Skeleton
+              variant="circular"
+              width={SIGNED_IN_AVATAR_SIZE}
+              height={SIGNED_IN_AVATAR_SIZE}
+              sx={{ flexShrink: 0 }}
+            />
+          }
+          titleWidth={144}
+          subtitleWidth={160}
+        />
+      }
+      redirectNotice={<Skeleton width={208} sx={{ mx: 'auto' }} />}
+      actions={
+        <>
+          <Button variant="outlined" size="large" disabled sx={{ flex: 1, borderRadius: 2 }}>
+            {t('consent.deny')}
+          </Button>
+          <Button variant="contained" size="large" disabled sx={{ flex: 2, borderRadius: 2 }}>
+            {t('consent.allow')}
+          </Button>
+        </>
+      }
+    />
+  );
+};
 
 export default McpConsentSkeleton;

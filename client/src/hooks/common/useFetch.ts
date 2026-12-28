@@ -1,8 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, UseQueryOptions } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { useEffect } from 'react';
 
 import api from '@/api/axios';
+import { openingStaleTime } from '@/hooks/common/openingData';
 
 export interface PaginationMeta {
   total: number;
@@ -26,7 +27,18 @@ interface UseFetchProps<TData, TError = AxiosError> {
   enabled?: boolean;
   refetchInterval?: number | false;
   staleTime?: number;
+  placeholderData?: UseQueryOptions<ApiResponse<TData>, TError>['placeholderData'];
 }
+
+export const fetchApi = async <TData>(url: string) => {
+  const { data: apiResponse } = await api.get<ApiResponse<TData>>(url);
+
+  if (!apiResponse.success) {
+    throw new Error(apiResponse.error || 'Request failed');
+  }
+
+  return apiResponse;
+};
 
 export const useFetch = <TData, TError = AxiosError>({
   url,
@@ -36,21 +48,15 @@ export const useFetch = <TData, TError = AxiosError>({
   enabled = true,
   refetchInterval,
   staleTime,
+  placeholderData,
 }: UseFetchProps<TData, TError>) => {
   const query = useQuery<ApiResponse<TData>, TError>({
     queryKey,
-    queryFn: async () => {
-      const { data: apiResponse } = await api.get<ApiResponse<TData>>(url);
-
-      if (!apiResponse.success) {
-        throw new Error(apiResponse.error || 'Request failed');
-      }
-
-      return apiResponse;
-    },
+    queryFn: () => fetchApi<TData>(url),
     enabled,
     refetchInterval,
-    staleTime,
+    staleTime: staleTime ?? openingStaleTime,
+    placeholderData,
   });
 
   const pagination = query.data?.pagination;

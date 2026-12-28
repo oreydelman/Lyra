@@ -5,6 +5,7 @@ import { registerPendingDeleteFlusher } from '@/hooks/common/pendingDeleteRegist
 import { markTransactionPendingDelete } from '@/hooks/common/transactionCacheSnapshot';
 import { DeleteRequest, PendingDelete, useDeleteSender } from '@/hooks/common/useDeleteSender';
 import { ExpandedTransactionDto } from '@/types/Transaction';
+import { markJustAdded } from '@/utils/entities/justAddedTransactions';
 
 const UNDO_DURATION = 5000;
 
@@ -69,7 +70,13 @@ export const usePendingDelete = () => {
   );
 
   const undoDelete = useCallback(() => {
-    takePending()?.restoreCache();
+    const pending = takePending();
+
+    if (pending) {
+      markJustAdded(pending.transactionId);
+      pending.restoreCache();
+    }
+
     setPendingDelete(null);
     void refreshWhenAllSent();
   }, [refreshWhenAllSent, takePending]);

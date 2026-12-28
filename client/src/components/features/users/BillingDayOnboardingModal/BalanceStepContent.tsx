@@ -1,5 +1,4 @@
-import { Button, InputAdornment, TextField, Typography } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Alert, InputAdornment, TextField } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,6 +6,9 @@ import { queryKeys } from '@/constants/queryKeys';
 import { API_ROUTES } from '@/constants/Routes';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import { AccountDto } from '@/types/Account';
+
+import BalanceStepLayout, { BALANCE_FIELD_ID } from './BalanceStepLayout';
+import { getBalanceInputStyle } from './styles';
 
 interface BalanceStepContentProps {
   accountId: string;
@@ -38,6 +40,7 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
   const isRtl = i18n.dir() === 'rtl';
   const [rawValue, setRawValue] = useState('');
   const [showError, setShowError] = useState(false);
+  const [hasSaveError, setHasSaveError] = useState(false);
 
   const mutation = useApiMutation<AccountDto, { balance: number }>({
     method: 'patch',
@@ -54,12 +57,12 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
     }
 
     setShowError(false);
-    mutation.mutate({ balance: parsed });
-    onComplete();
-  };
-
-  const skipBalance = () => {
-    onComplete();
+    setHasSaveError(false);
+    // Move on only once the balance is saved, so a failed save is never silently lost.
+    mutation.mutate(
+      { balance: parsed },
+      { onSuccess: onComplete, onError: () => setHasSaveError(true) }
+    );
   };
 
   const updateRawValue = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -71,63 +74,44 @@ const BalanceStepContent = ({ accountId, onComplete }: BalanceStepContentProps) 
   };
 
   return (
-    <Column spacing={2}>
-      <Typography variant="h6" fontWeight={600}>
-        {t('balanceStep.title')}
-      </Typography>
-
-      <Typography variant="body2" color="text.secondary">
-        {t('balanceStep.subtitle')}
-      </Typography>
-
-      <TextField
-        variant="filled"
-        label={t('balanceStep.label')}
-        value={rawValue}
-        onChange={updateRawValue}
-        type="text"
-        fullWidth
-        error={showError}
-        helperText={showError ? t('balanceStep.invalid') : ''}
-        slotProps={{
-          input: {
-            startAdornment: (
-              <InputAdornment position="start" disablePointerEvents>
-                ₪
-              </InputAdornment>
-            ),
-            inputProps: {
-              inputMode: 'decimal',
-              dir: 'ltr',
-              style: { textAlign: isRtl ? 'right' : 'left' },
+    <BalanceStepLayout
+      onContinue={submitBalance}
+      onSkip={onComplete}
+      isSaving={mutation.isPending}
+      field={
+        <TextField
+          id={BALANCE_FIELD_ID}
+          value={rawValue}
+          onChange={updateRawValue}
+          type="text"
+          fullWidth
+          error={showError}
+          helperText={showError ? t('balanceStep.invalid') : ''}
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start" disablePointerEvents>
+                  ₪
+                </InputAdornment>
+              ),
+              sx: getBalanceInputStyle(),
+              inputProps: {
+                inputMode: 'decimal',
+                dir: 'ltr',
+                style: { textAlign: isRtl ? 'right' : 'left' },
+              },
             },
-          },
-        }}
-      />
-
-      <Button
-        variant="contained"
-        color="primary"
-        fullWidth
-        onClick={submitBalance}
-        disabled={mutation.isPending}
-        sx={{ mt: 1 }}
-      >
-        {t('balanceStep.continue')}
-      </Button>
-
-      <Button
-        variant="text"
-        onClick={skipBalance}
-        disabled={mutation.isPending}
-        sx={{
-          color: 'text.secondary',
-          alignSelf: 'center',
-        }}
-      >
-        {t('balanceStep.skip')}
-      </Button>
-    </Column>
+          }}
+        />
+      }
+      error={
+        hasSaveError && (
+          <Alert severity="error" role="alert">
+            {t('onboarding.saveError')}
+          </Alert>
+        )
+      }
+    />
   );
 };
 

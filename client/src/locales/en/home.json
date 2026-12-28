@@ -159,7 +159,7 @@
         },
         "revoke": {
           "title": "Revoke anytime",
-          "description": "One click in Settings › Connected apps."
+          "description": "One click in Settings › Connect AI."
         }
       }
     },
@@ -322,7 +322,7 @@
     }
   },
   "ctaBottom": "Create Free Account",
-  "navLogin": "Log in",
+  "navLogin": "Sign in",
   "bottomCta": {
     "title": "Want to start tracking,\nwithout committing to anything?",
     "subtitle": "A few minutes to set up. No bank, no payment, no Excel.",
@@ -342,5 +342,7 @@
     },
     "helper": "Manual entry. Your data stays yours. You can delete it anytime."
   },
-  "footerContact": "Contact: support@lyra-il.com"
+  "footerContact": "Contact: support@lyra-il.com",
+  "navSignup": "Sign up",
+  "goToApp": "Open the app"
 }

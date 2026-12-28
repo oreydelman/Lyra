@@ -1,6 +1,8 @@
+import { ReactNode } from 'react';
+
 export interface HealthTile {
   label: string;
-  value: string;
+  value: ReactNode;
   description: string;
   danger?: boolean;
 }

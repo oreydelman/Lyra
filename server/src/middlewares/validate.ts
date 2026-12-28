@@ -44,3 +44,23 @@ export const validateBody =
     req.validatedBody = result.data;
     next();
   };
+
+// For bodies that carry credentials: the error names the fields and rule keys, never the values,
+// because ApiError messages are written to the logs.
+export const validateSensitiveBody =
+  <Output, Input = Output>(schema: ZodType<Output, any, Input>) =>
+  (req: Request, res: Response, next: NextFunction) => {
+    const result = schema.safeParse(req.body);
+
+    if (!result.success) {
+      const fields = result.error.issues.map(issue => ({
+        field: issue.path.join('.'),
+        rule: issue.message,
+      }));
+
+      throw ApiError.withDetails(400, 'INVALID_INPUT', { fields });
+    }
+
+    req.validatedBody = result.data;
+    next();
+  };

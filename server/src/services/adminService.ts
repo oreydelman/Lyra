@@ -1,5 +1,5 @@
 import { USER_ROLES, UserRole } from '@lyra/shared';
-import { isValidObjectId } from 'mongoose';
+import { isValidObjectId, Types } from 'mongoose';
 
 import { ApiError } from '../errors/ApiError';
 import { ANALYTICS_EVENT_TYPES, AnalyticsEventType } from '../models/AnalyticsEvent';
@@ -74,6 +74,7 @@ export interface AnalyticsOverview {
   dau: number;
   wau: number;
   mau: number;
+  monthlyActiveWithTransactions: number;
   activatedUsers: number;
   activationRate: number;
   usersWithTransactions: number;
@@ -102,17 +103,15 @@ export interface AdminUserDto {
   hasCompletedOnboarding: boolean;
 }
 
-// lastActiveAt is usage tracking, so it is only revealed to users who accepted analytics.
-const getConsentedLastActiveAt = (user: userRepository.AdminUserRow) =>
-  user.consent?.analytics === 'accepted' ? user.activity?.lastActiveAt : undefined;
-
 export const getAllUsers = async (): Promise<AdminUserDto[]> => {
-  const [users, countsByUser] = await Promise.all([
+  const [users, countsByUser, latestEvents] = await Promise.all([
     userRepository.findAllForAdmin(),
     transactionRepository.countGroupedByUser(),
+    analyticsEventRepository.findLatestGroupedByUser(),
   ]);
 
   const countByUserId = new Map(countsByUser.map(c => [c.userId, c.count]));
+  const latestEventByUserId = new Map(latestEvents.map(e => [e._id.toString(), e.latestAt]));
 
   return users.map(u => ({
     id: u._id.toString(),
@@ -124,9 +123,23 @@ export const getAllUsers = async (): Promise<AdminUserDto[]> => {
     analyticsConsent: u.consent?.analytics ?? 'pending',
     createdAt: u.createdAt,
     totalTransactions: countByUserId.get(u._id.toString()) ?? 0,
-    lastActiveAt: getConsentedLastActiveAt(u),
+    lastActiveAt: getConsentedLastActiveAt(u, latestEventByUserId.get(u._id.toString())),
     hasCompletedOnboarding: u.activity?.onboarded === true,
   }));
+};
+
+// Last activity is usage tracking, so it is only revealed to users who accepted analytics.
+const getConsentedLastActiveAt = (user: userRepository.AdminUserRow, latestEventAt?: Date) =>
+  user.consent?.analytics === 'accepted'
+    ? latestOf(user.activity?.lastActiveAt, latestEventAt)
+    : undefined;
+
+const latestOf = (first?: Date, second?: Date): Date | undefined => {
+  if (!first || !second) {
+    return first ?? second;
+  }
+
+  return first > second ? first : second;
 };
 
 export interface AdminUserSummaryDto {
@@ -271,7 +284,7 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     wau,
     mau,
     activatedUsers,
-    usersWithTransactions,
+    userIdsWithTransactions,
     usersWithRecurring,
     usersWithImports,
     usersWithCustomCategories,
@@ -281,11 +294,11 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     userRepository.countCreatedSince(startOfToday),
     userRepository.countCreatedSince(since7d),
     userRepository.countCreatedSince(since30d),
-    userRepository.countActiveSince(since24h),
-    userRepository.countActiveSince(since7d),
-    userRepository.countActiveSince(since30d),
+    countActiveUsersSince(since24h),
+    countActiveUsersSince(since7d),
+    countActiveUsersSince(since30d),
     userRepository.countActivated(),
-    transactionRepository.countDistinctUsers(),
+    transactionRepository.findDistinctUserIds(),
     recurringTemplateRepository.countDistinctUsers(),
     transactionRepository.countDistinctImporters(),
     categoryRepository.countDistinctCustomCategoryCreators(),
@@ -295,6 +308,11 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
   const eventCounts = Object.fromEntries(
     ANALYTICS_EVENT_TYPES.map((event, i) => [event, eventCountValues[i]])
   ) as Record<AnalyticsEventType, number>;
+
+  const monthlyActiveWithTransactions = await countActiveUsersAmong(
+    userIdsWithTransactions,
+    since30d
+  );
 
   const activationRate = totalUsers > 0 ? Math.round((activatedUsers / totalUsers) * 100) / 100 : 0;
 
@@ -306,14 +324,29 @@ export const getAnalytics = async (): Promise<AnalyticsOverview> => {
     dau,
     wau,
     mau,
+    monthlyActiveWithTransactions,
     activatedUsers,
     activationRate,
-    usersWithTransactions,
+    usersWithTransactions: userIdsWithTransactions.length,
     usersWithRecurring,
     usersWithImports,
     usersWithCustomCategories,
     eventCounts,
   };
+};
+
+// Only adding a transaction writes activity.lastActiveAt, and it does so without analytics consent.
+// Every other action leaves just an event, so being active means having either one.
+const countActiveUsersSince = async (since: Date): Promise<number> => {
+  const userIdsWithEvents = await analyticsEventRepository.findUserIdsSince(since);
+
+  return userRepository.countActiveSinceOrIn(since, userIdsWithEvents);
+};
+
+const countActiveUsersAmong = async (candidateIds: Types.ObjectId[], since: Date) => {
+  const userIdsWithEvents = await analyticsEventRepository.findUserIdsSince(since);
+
+  return userRepository.countActiveSinceOrInAmong(candidateIds, since, userIdsWithEvents);
 };
 
 export const recordLoginEvent = async (user: { id: string; email: string; name: string }) => {

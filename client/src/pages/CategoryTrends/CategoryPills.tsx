@@ -1,7 +1,7 @@
-import { Row } from '@oreydelman/myui/layout';
 import { useEffect, useRef } from 'react';
 
 import { useDragScroll } from '@/hooks/common/useDragScroll';
+import PillsRow from '@/pages/CategoryTrends/PillsRow';
 import TrendCategoryPill from '@/pages/CategoryTrends/TrendCategoryPill';
 import { TrendPill } from '@/pages/CategoryTrends/useCategoryTrendsPage';
 
@@ -24,19 +24,7 @@ const CategoryPills = ({ pills, selectedId, onSelect, ariaLabel }: CategoryPills
   }, [selectedId, pills.length]);
 
   return (
-    <Row
-      ref={containerRef}
-      role="group"
-      aria-label={ariaLabel}
-      spacing={1}
-      sx={{
-        overflowX: 'auto',
-        cursor: 'grab',
-        pb: 0.5,
-        scrollbarWidth: 'none',
-        '&::-webkit-scrollbar': { display: 'none' },
-      }}
-    >
+    <PillsRow ref={containerRef} ariaLabel={ariaLabel}>
       {pills.map(pill => (
         <TrendCategoryPill
           key={pill.id}
@@ -45,7 +33,7 @@ const CategoryPills = ({ pills, selectedId, onSelect, ariaLabel }: CategoryPills
           onSelect={onSelect}
         />
       ))}
-    </Row>
+    </PillsRow>
   );
 };
 

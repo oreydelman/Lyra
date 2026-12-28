@@ -62,6 +62,14 @@ export const getConnectedAppIconStyle = () => ({
   alignSelf: 'flex-start',
 });
 
+export const getCategoryEditingRowStyle = (): SxProps<Theme> => ({
+  mt: 1.5,
+  pt: 1,
+  borderTop: 1,
+  borderColor: 'divider',
+  cursor: 'pointer',
+});
+
 export const STORAGE_SECTION = {
   spacing: 0.75,
   py: 1.5,

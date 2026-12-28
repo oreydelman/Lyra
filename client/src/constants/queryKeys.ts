@@ -144,5 +144,6 @@ export const queryKeys = {
   invitation: (token: string) => ['invitation', token],
 
   mcpConnections: () => ['mcpConnections'],
+  mcpCategoryBatches: () => ['mcpCategoryBatches'],
   mcpConsentRequest: (requestId: string) => ['mcpConsentRequest', requestId],
 };

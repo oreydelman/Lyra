@@ -1,10 +1,18 @@
-import { Types } from 'mongoose';
+import { ClientSession, Types } from 'mongoose';
 
 import { McpAuditEventType } from '../../models/McpAuditEvent';
 import { IMcpConnection } from '../../models/McpConnection';
 import * as mcpAuditEventRepository from '../../repositories/mcpAuditEventRepository';
 
 const MAX_DETAIL_LENGTH = 100;
+
+interface CategoryBatchEvent {
+  batchId: Types.ObjectId;
+  connectionId: Types.ObjectId;
+  // Who acted, which for an undo in the app can be another member than the one whose AI changed it.
+  userId: string;
+  count: number;
+}
 
 const record = (type: McpAuditEventType, connection: IMcpConnection, detail?: string) =>
   mcpAuditEventRepository.insert({
@@ -35,3 +43,19 @@ export const recordTokenUsed = (
     clientId: auth.clientId,
     detail: detail.slice(0, MAX_DETAIL_LENGTH),
   });
+
+export const recordEditingAllowed = (connection: IMcpConnection, reason: string) =>
+  record('MCP_EDITING_ALLOWED', connection, reason);
+
+export const recordEditingStopped = (connection: IMcpConnection, reason: string) =>
+  record('MCP_EDITING_STOPPED', connection, reason);
+
+export const recordCategoryBatch = (
+  type: 'MCP_CATEGORIES_CHANGED' | 'MCP_CATEGORIES_RESTORED',
+  { batchId, connectionId, userId, count }: CategoryBatchEvent,
+  session: ClientSession
+) =>
+  mcpAuditEventRepository.insert(
+    { type, userId: new Types.ObjectId(userId), connectionId, detail: `${batchId}:${count}` },
+    session
+  );

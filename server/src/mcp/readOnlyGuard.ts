@@ -19,7 +19,16 @@ const WRITE_METHODS = [
 
 const WRITE_PIPELINE_STAGES = ['$out', '$merge'];
 
-const readOnlyScope = new AsyncLocalStorage<true>();
+export interface AttemptedWrite {
+  collection: string;
+  method: string;
+  args: unknown[];
+}
+
+// Says yes to one narrow kind of write. Everything it doesn't recognize stays blocked.
+export type WritePermit = (write: AttemptedWrite) => boolean;
+
+const readOnlyScope = new AsyncLocalStorage<{ permit?: WritePermit }>();
 
 export class ReadOnlyViolationError extends Error {
   constructor(operation: string) {
@@ -28,9 +37,11 @@ export class ReadOnlyViolationError extends Error {
   }
 }
 
-const assertWritable = (operation: string) => {
-  if (readOnlyScope.getStore()) {
-    throw new ReadOnlyViolationError(operation);
+const assertWritable = (write: AttemptedWrite) => {
+  const scope = readOnlyScope.getStore();
+
+  if (scope && !scope.permit?.(write)) {
+    throw new ReadOnlyViolationError(`${write.collection}.${write.method}`);
   }
 };
 
@@ -45,6 +56,9 @@ const hasWriteStage = (pipeline: unknown) =>
 
 type CollectionMethod = (this: unknown, ...args: unknown[]) => unknown;
 
+const nameOf = (collection: unknown) =>
+  String((collection as { collectionName?: unknown }).collectionName ?? 'unknown');
+
 // Patched at the driver's Collection so every model, repository and raw query is covered no
 // matter how or when it was defined. Outside a read-only scope the original method runs untouched.
 const installDriverGuard = () => {
@@ -57,7 +71,7 @@ const installDriverGuard = () => {
     const original = prototype[method];
 
     prototype[method] = function guardedWrite(...args: unknown[]) {
-      assertWritable(method);
+      assertWritable({ collection: nameOf(this), method, args });
 
       return original.apply(this, args);
     };
@@ -67,7 +81,7 @@ const installDriverGuard = () => {
 
   prototype.aggregate = function guardedAggregate(...args: unknown[]) {
     if (hasWriteStage(args[0])) {
-      assertWritable('aggregate with $out/$merge');
+      assertWritable({ collection: nameOf(this), method: 'aggregate with $out/$merge', args });
     }
 
     return originalAggregate.apply(this, args);
@@ -76,6 +90,10 @@ const installDriverGuard = () => {
 
 installDriverGuard();
 
-export const runReadOnly = <T>(work: () => Promise<T>): Promise<T> => readOnlyScope.run(true, work);
+export const runReadOnly = <T>(work: () => Promise<T>): Promise<T> => readOnlyScope.run({}, work);
 
-export const isInReadOnlyScope = () => readOnlyScope.getStore() === true;
+// The lock stays on and lets through only what the permit recognizes, only while `work` runs.
+export const runWithPermit = <T>(permit: WritePermit, work: () => Promise<T>): Promise<T> =>
+  readOnlyScope.run({ permit }, work);
+
+export const isInReadOnlyScope = () => readOnlyScope.getStore() !== undefined;

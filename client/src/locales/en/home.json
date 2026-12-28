@@ -150,8 +150,8 @@
       },
       "privacy": {
         "readOnly": {
-          "title": "Read-only",
-          "description": "It can't add, edit or delete anything in Lyra."
+          "title": "View only by default",
+          "description": "It changes nothing in Lyra. Only you can let it change expense categories, and nothing else."
         },
         "workspace": {
           "title": "You pick the household",

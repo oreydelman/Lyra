@@ -4,7 +4,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { ROUTES } from '@/constants/Routes';
 import { isMcpRequestGone, useMcpConsentRequest } from '@/hooks/entities/useMcpConnections';
-import McpConsentCard from '@/pages/McpConsent/McpConsentCard';
 import McpConsentDetails from '@/pages/McpConsent/McpConsentDetails';
 import McpConsentNotice from '@/pages/McpConsent/McpConsentNotice';
 import McpConsentSkeleton from '@/pages/McpConsent/McpConsentSkeleton';
@@ -35,38 +34,24 @@ const McpConsentPage = () => {
   }, [isLoadingUser, user, requestId, navigate]);
 
   if (!requestId || isMcpRequestGone(consentRequest.error)) {
-    return (
-      <McpConsentCard>
-        <McpConsentNotice title={t('consent.expiredTitle')} body={t('consent.expiredBody')} />
-      </McpConsentCard>
-    );
+    return <McpConsentNotice title={t('consent.expiredTitle')} body={t('consent.expiredBody')} />;
   }
 
   if (consentRequest.isError) {
     return (
-      <McpConsentCard>
-        <McpConsentNotice
-          title={t('consent.loadErrorTitle')}
-          body={t('consent.loadErrorBody')}
-          retry={() => consentRequest.refetch()}
-        />
-      </McpConsentCard>
+      <McpConsentNotice
+        title={t('consent.loadErrorTitle')}
+        body={t('consent.loadErrorBody')}
+        retry={() => consentRequest.refetch()}
+      />
     );
   }
 
   if (isLoadingUser || !user || !consentRequest.data) {
-    return (
-      <McpConsentCard>
-        <McpConsentSkeleton />
-      </McpConsentCard>
-    );
+    return <McpConsentSkeleton />;
   }
 
-  return (
-    <McpConsentCard>
-      <McpConsentDetails request={consentRequest.data} user={user} />
-    </McpConsentCard>
-  );
+  return <McpConsentDetails request={consentRequest.data} user={user} />;
 };
 
 export default McpConsentPage;

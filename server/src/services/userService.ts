@@ -23,6 +23,7 @@ import * as deletionFeedbackRepository from '../repositories/deletionFeedbackRep
 import * as feedbackRepository from '../repositories/feedbackRepository';
 import * as investmentPurchaseRepository from '../repositories/investmentPurchaseRepository';
 import * as mcpAuditEventRepository from '../repositories/mcpAuditEventRepository';
+import * as mcpCategoryBatchRepository from '../repositories/mcpCategoryBatchRepository';
 import * as mcpCredentialRepository from '../repositories/mcpCredentialRepository';
 import * as merchantRuleRepository from '../repositories/merchantRuleRepository';
 import * as paymentMethodRepository from '../repositories/paymentMethodRepository';
@@ -255,6 +256,7 @@ export const deleteUserCompletely = async (userId: string, feedback?: DeletionFe
     await shortcutCredentialRepository.deleteAllForUser(userId, session);
     await mcpCredentialRepository.deleteAllForUser(userId, session);
     await mcpAuditEventRepository.anonymizeByUser(userId, session);
+    await mcpCategoryBatchRepository.anonymizeByUser(userId, session);
     await authAuditEventRepository.anonymizeByUser(userId, session);
     await deleteCodesForEmail(user.email, session);
     await deleteDebugSnapshots({ userId }, session);

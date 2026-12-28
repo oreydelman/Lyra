@@ -426,6 +426,71 @@ export const moveExpensesToCategory = (
     { $set: { category: new Types.ObjectId(toCategoryId) } }
   );
 
+export const findByIds = (ids: string[], workspaceId: string, session?: ClientSession) =>
+  Transaction.find({
+    _id: { $in: ids.map(id => new Types.ObjectId(id)) },
+    workspaceId: new Types.ObjectId(workspaceId),
+  })
+    .session(session ?? null)
+    .lean<ITransaction[]>()
+    .exec();
+
+export interface ExpenseCategoryChange {
+  id: Types.ObjectId;
+  from: Types.ObjectId | null;
+  to: Types.ObjectId | null;
+  // Leaves the record alone when it was edited since. Undefined skips this check.
+  seenAt?: Date | null;
+}
+
+export const changeExpenseCategory = async (
+  change: ExpenseCategoryChange,
+  workspaceId: string,
+  session: ClientSession
+): Promise<boolean> => {
+  const { matchedCount } = await Transaction.updateOne(
+    expenseCategoryFilter(change, workspaceId),
+    expenseCategoryUpdate(change)
+  ).session(session);
+
+  return matchedCount === 1;
+};
+
+// A category of null means none, which also matches a record that never had the field.
+export const expenseCategoryFilter = (
+  { id, from, seenAt }: ExpenseCategoryChange,
+  workspaceId: string
+) => ({
+  _id: id,
+  workspaceId: new Types.ObjectId(workspaceId),
+  type: 'Expense',
+  category: from,
+  ...(seenAt !== undefined && { updatedAt: seenAt }),
+});
+
+export const expenseCategoryUpdate = ({ to }: ExpenseCategoryChange) =>
+  to ? { $set: { category: to } } : { $unset: { category: 1 } };
+
+// The payments of a series that were saved after a moment and still carry the category it had.
+export const findSeriesPaymentsSavedAfter = (
+  templateId: Types.ObjectId,
+  categoryId: Types.ObjectId,
+  savedAfter: Date,
+  workspaceId: string,
+  session: ClientSession
+) =>
+  Transaction.find({
+    templateId,
+    workspaceId: new Types.ObjectId(workspaceId),
+    type: 'Expense',
+    category: categoryId,
+    createdAt: { $gt: savedAfter },
+  })
+    .select('_id')
+    .session(session)
+    .lean<{ _id: Types.ObjectId }[]>()
+    .exec();
+
 export const countByPaymentMethodId = async (
   workspaceId: string,
   paymentMethodId: string

@@ -39,6 +39,61 @@ export const findActiveOAuthConnectionsForClient = (
     .lean<IMcpConnection[]>()
     .exec();
 
+// Every condition for editing in one query, so a caller can't check some and forget another.
+export const findConnectionWithScope = (
+  { connectionId, userId, workspaceId }: Record<'connectionId' | 'userId' | 'workspaceId', string>,
+  scope: string,
+  session?: ClientSession
+): Promise<IMcpConnection | null> =>
+  McpConnection.findOne({
+    _id: new Types.ObjectId(connectionId),
+    userId: new Types.ObjectId(userId),
+    workspaceId: new Types.ObjectId(workspaceId),
+    kind: 'oauth',
+    scopes: scope,
+    revokedAt: { $exists: false },
+  })
+    .session(session ?? null)
+    .lean<IMcpConnection>()
+    .exec();
+
+export const findOAuthConnectionsWithScope = (
+  userId: string,
+  scope: string
+): Promise<IMcpConnection[]> =>
+  McpConnection.find({
+    userId: new Types.ObjectId(userId),
+    kind: 'oauth',
+    scopes: scope,
+    revokedAt: { $exists: false },
+  })
+    .lean<IMcpConnection[]>()
+    .exec();
+
+// Null when the scope already was as asked, so nothing is recorded for a change that never happened.
+export const addScope = (connectionId: Types.ObjectId, scope: string) =>
+  McpConnection.findOneAndUpdate(
+    {
+      _id: connectionId,
+      kind: 'oauth',
+      scopes: { $ne: scope },
+      revokedAt: { $exists: false },
+    },
+    { $addToSet: { scopes: scope } },
+    { new: true }
+  )
+    .lean<IMcpConnection>()
+    .exec();
+
+export const removeScope = (connectionId: Types.ObjectId, scope: string) =>
+  McpConnection.findOneAndUpdate(
+    { _id: connectionId, scopes: scope },
+    { $pull: { scopes: scope } },
+    { new: true }
+  )
+    .lean<IMcpConnection>()
+    .exec();
+
 export const revokeConnection = (
   connectionId: Types.ObjectId,
   userId?: string

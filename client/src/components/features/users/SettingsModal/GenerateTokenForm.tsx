@@ -92,6 +92,9 @@ const GenerateTokenForm = ({ closeDialog, showCreatedToken }: GenerateTokenFormP
             <Typography variant="body2" color="text.secondary">
               {t('personalToken.description')}
             </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {t('personalToken.viewOnly')}
+            </Typography>
             <TextInput
               name="name"
               label={t('personalToken.nameLabel')}

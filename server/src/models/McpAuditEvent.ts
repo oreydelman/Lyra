@@ -1,7 +1,17 @@
 import mongoose, { Schema, Types } from 'mongoose';
 
-export type McpAuditEventType =
-  'MCP_CONNECTED' | 'MCP_REVOKED' | 'MCP_TOKEN_USED' | 'MCP_REFRESH_REUSE_DETECTED';
+const MCP_AUDIT_EVENT_TYPES = [
+  'MCP_CONNECTED',
+  'MCP_REVOKED',
+  'MCP_TOKEN_USED',
+  'MCP_REFRESH_REUSE_DETECTED',
+  'MCP_EDITING_ALLOWED',
+  'MCP_EDITING_STOPPED',
+  'MCP_CATEGORIES_CHANGED',
+  'MCP_CATEGORIES_RESTORED',
+] as const;
+
+export type McpAuditEventType = (typeof MCP_AUDIT_EVENT_TYPES)[number];
 
 export interface IMcpAuditEvent {
   _id: Types.ObjectId;
@@ -14,14 +24,15 @@ export interface IMcpAuditEvent {
   createdAt?: Date;
 }
 
-// Audit class: records who granted, used and revoked AI access to financial data. 365-day TTL
-// (not 7 years) because this collection covers only MCP access, not every audit event in the app.
-// `detail` holds the JSON-RPC method / tool name only — never arguments, which carry user data.
+// Audit class: records who granted, used and revoked AI access to financial data, and what was
+// changed through it. 365-day TTL (not 7 years) because this collection covers only MCP access, not
+// every audit event in the app. `detail` holds the JSON-RPC method / tool name, a reason, or a batch
+// id with a count — never arguments or names, which carry user data.
 const McpAuditEventSchema = new Schema<IMcpAuditEvent>(
   {
     type: {
       type: String,
-      enum: ['MCP_CONNECTED', 'MCP_REVOKED', 'MCP_TOKEN_USED', 'MCP_REFRESH_REUSE_DETECTED'],
+      enum: MCP_AUDIT_EVENT_TYPES,
       required: true,
     },
     userId: { type: Schema.Types.ObjectId, ref: 'User', default: null },

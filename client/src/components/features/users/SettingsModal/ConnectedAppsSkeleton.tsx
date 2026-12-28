@@ -35,6 +35,7 @@ const ConnectedAppsSkeleton = () => (
         >
           {/* The details take a second line on a phone. */}
           <SkeletonText variant="caption" width="50%" display={{ xs: 'block', sm: 'none' }} />
+          <SkeletonText variant="caption" width={80} sx={{ mt: 0.5 }} />
         </ListRowSkeleton>
       </Paper>
     ))}

@@ -5,13 +5,18 @@ import {
   createPersonalToken,
   denyAuthorizationRequest,
   getAuthorizationRequest,
+  listCategoryBatches,
   listConnections,
   revokeConnection,
+  setCategoryEditing,
+  undoCategoryBatch,
 } from '../controllers/mcpConnectionController';
-import { validateBody } from '../middlewares/validate';
+import { validateBody, validateQuery } from '../middlewares/validate';
 import {
   ApproveMcpAuthorizationSchema,
+  CategoryHistoryQuerySchema,
   CreatePersonalMcpTokenSchema,
+  SetCategoryEditingSchema,
 } from '../schemas/mcpConnectionSchemas';
 
 const router = Router();
@@ -29,6 +34,13 @@ router.post(
   validateBody(CreatePersonalMcpTokenSchema),
   createPersonalToken
 );
+router.put(
+  '/connections/:id/category-editing',
+  validateBody(SetCategoryEditingSchema),
+  setCategoryEditing
+);
 router.delete('/connections/:id', revokeConnection);
+router.get('/category-batches', validateQuery(CategoryHistoryQuerySchema), listCategoryBatches);
+router.post('/category-batches/:id/undo', undoCategoryBatch);
 
 export default router;

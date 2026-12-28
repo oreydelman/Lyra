@@ -62,16 +62,18 @@ const tx = (overrides: Record<string, unknown>) => ({
   ...overrides,
 });
 
-const OLD_APPROVAL = { details: false, files: false };
-const WITHOUT_FILES = { details: true, files: false };
-const WITH_FILES = { details: true, files: true };
+const OLD_APPROVAL = { details: false, files: false, categories: false };
+const WITHOUT_FILES = { details: true, files: false, categories: false };
+const WITH_FILES = { details: true, files: true, categories: false };
 
 const userId = new Types.ObjectId().toString();
 const partnerId = new Types.ObjectId().toString();
 const workspaceId = new Types.ObjectId().toString();
 
-const connect = async (access = WITHOUT_FILES) => {
-  const server = createMcpServer({ userId, workspaceId, access });
+const connectionId = new Types.ObjectId().toString();
+
+const connect = async (access = WITHOUT_FILES, isAppConnection = false) => {
+  const server = createMcpServer({ userId, workspaceId, connectionId, isAppConnection, access });
   const client = new Client({ name: 'test', version: '1.0.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
@@ -108,7 +110,7 @@ beforeEach(() => {
 afterEach(() => vi.clearAllMocks());
 
 describe('tool registry', () => {
-  it('exposes exactly the seven read-only tools', async () => {
+  it('exposes exactly the eight read-only tools to a personal token', async () => {
     const client = await connect(WITH_FILES);
     const { tools } = await client.listTools();
 
@@ -118,6 +120,7 @@ describe('tool registry', () => {
       'getGoals',
       'getInvestments',
       'getOverview',
+      'listCategories',
       'readFile',
       'searchTransactions',
     ]);
@@ -139,6 +142,27 @@ describe('tool registry', () => {
       expect(mocked.openAttachment).not.toHaveBeenCalled();
     }
   );
+
+  it('adds the category tools for an app, with only saving and undoing marked as edits', async () => {
+    const client = await connect(WITH_FILES, true);
+    const { tools } = await client.listTools();
+    const edits = tools.filter(tool => !tool.annotations?.readOnlyHint);
+
+    expect(tools).toHaveLength(11);
+    expect(edits.map(({ name, annotations }) => [name, annotations?.destructiveHint])).toEqual([
+      ['saveCategoryChanges', true],
+      ['undoCategoryChanges', true],
+    ]);
+  });
+
+  it('describes itself as read-only only where that is true', async () => {
+    const token = await connect(WITH_FILES);
+    const connectedApp = await connect(WITH_FILES, true);
+
+    expect(token.getInstructions()).toContain('Read-only access');
+    expect(connectedApp.getInstructions()).not.toContain('Read-only access');
+    expect(connectedApp.getInstructions()).toContain('only after a preview');
+  });
 
   it('tells the assistant what an older approval leaves out', async () => {
     const older = await connect(OLD_APPROVAL);

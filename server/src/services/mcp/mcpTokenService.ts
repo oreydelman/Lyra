@@ -19,6 +19,7 @@ export interface McpAuthContext {
   userId: string;
   workspaceId: string;
   connectionId: string;
+  kind: IMcpConnection['kind'];
   clientId: string;
   scopes: string[];
   expiresAt: number;
@@ -168,6 +169,7 @@ export const verifyAccessToken = async (token: string): Promise<McpAuthContext> 
     userId: connection.userId.toString(),
     workspaceId: connection.workspaceId.toString(),
     connectionId: connection._id.toString(),
+    kind: connection.kind,
     clientId: connection.clientId ?? `personal:${connection._id.toString()}`,
     scopes: connection.scopes,
     expiresAt: Math.floor(stored.expiresAt.getTime() / 1000),

@@ -4,7 +4,7 @@ import { MCP_CONFIG } from '../../config/mcp';
 import { ApiError } from '../../errors/ApiError';
 import { IMcpAuthorizationRequest } from '../../models/McpAuthorizationRequest';
 import * as mcpOAuthRepository from '../../repositories/mcpOAuthRepository';
-import { scopesForApproval } from './mcpAccess';
+import { ApprovalChoice, scopesForApproval } from './mcpAccess';
 import * as mcpConnectionService from './mcpConnectionService';
 import * as mcpTokenService from './mcpTokenService';
 
@@ -133,7 +133,7 @@ const buildRedirect = (request: IMcpAuthorizationRequest, params: Record<string,
 export const approveRequest = async (
   requestId: string,
   userId: string,
-  { workspaceId, includeFiles }: { workspaceId: string; includeFiles?: boolean }
+  { workspaceId, ...choice }: { workspaceId: string } & ApprovalChoice
 ) => {
   const workspaceObjectId = await mcpConnectionService.assertWorkspaceMember(userId, workspaceId);
   const code = mcpTokenService.generateSecret();
@@ -141,7 +141,7 @@ export const approveRequest = async (
   const approved = await mcpOAuthRepository.approvePendingRequest(requestId, {
     userId,
     workspaceId: workspaceObjectId,
-    scopes: scopesForApproval(includeFiles),
+    scopes: scopesForApproval(choice),
     codeHash: mcpTokenService.hashSecret(code),
     codeExpiresAt: new Date(Date.now() + MCP_CONFIG.authorizationCodeTtlMs),
   });
@@ -173,6 +173,27 @@ export const getCodeChallenge = async (clientId: string, code: string) => {
   return request.codeChallenge;
 };
 
+// Claude registers as a new app every time it connects, so the connection it leaves behind stays
+// alive and would keep an editing permission the user believes was replaced. Reading goes on there.
+const stopEditingOnEarlierConnections = async (userId: string, client: RegisteredClient) => {
+  const editing = await mcpConnectionService.listEditingConnections(userId);
+  const hosts = redirectHostsOf(client);
+
+  for (const connection of editing) {
+    const earlierClient = await findClient(connection.clientId ?? '');
+    const isSameApp =
+      connection.name === clientNameOf(client) &&
+      redirectHostsOf(earlierClient).some(host => hosts.includes(host));
+
+    if (isSameApp) {
+      await mcpConnectionService.stopEditing(connection, 'connected_again');
+    }
+  }
+};
+
+const redirectHostsOf = (client?: RegisteredClient) =>
+  (client?.redirect_uris ?? []).map(uri => new URL(uri).hostname);
+
 export const exchangeCode = async (params: {
   client: RegisteredClient;
   code: string;
@@ -195,6 +216,8 @@ export const exchangeCode = async (params: {
   }
 
   assertResourceIsMcp(params.resource);
+
+  await stopEditingOnEarlierConnections(request.userId.toString(), params.client);
 
   const connection = await mcpConnectionService.createOAuthConnection({
     userId: request.userId.toString(),

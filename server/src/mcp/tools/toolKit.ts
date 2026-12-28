@@ -1,4 +1,4 @@
-import { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
 import { z, ZodRawShape } from 'zod';
 
 import type { McpAccess } from '../../services/mcp/mcpAccess';
@@ -6,6 +6,9 @@ import type { McpAccess } from '../../services/mcp/mcpAccess';
 export interface McpToolContext {
   userId: string;
   workspaceId: string;
+  connectionId: string;
+  // False for a personal token, which reads and never edits.
+  isAppConnection: boolean;
   access: McpAccess;
 }
 
@@ -16,6 +19,11 @@ export interface McpToolDefinition<Shape extends ZodRawShape> {
   inputSchema: Shape;
   // Only offered to connections whose user checked the files box.
   requiresFiles?: true;
+  // Never offered to personal tokens. An app connection always sees it, and the user's switch is
+  // checked when it runs, so turning the switch on needs no refresh in the app.
+  requiresAppConnection?: true;
+  // Read only when left out. A tool that edits says so, and the app can ask the user first.
+  annotations?: ToolAnnotations;
   run: (args: z.objectOutputType<Shape, z.ZodTypeAny>, context: McpToolContext) => Promise<object>;
 }
 
@@ -33,6 +41,13 @@ export class ToolInputError extends Error {
     this.name = 'ToolInputError';
   }
 }
+
+export const EDITING_ANNOTATIONS = {
+  readOnlyHint: false,
+  destructiveHint: true,
+  idempotentHint: true,
+  openWorldHint: false,
+} as const;
 
 export const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,

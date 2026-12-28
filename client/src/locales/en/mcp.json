@@ -1,6 +1,6 @@
 {
   "consent": {
-    "title": "{{clientName}} wants read-only access to your Lyra data",
+    "title": "{{clientName}} wants access to your Lyra data",
     "accessIntro": "It will be able to view your:",
     "scopes": {
       "transactions": "Transactions and comments",
@@ -12,7 +12,13 @@
       "members": "Household members"
     },
     "readOnlyBadge": "View only",
-    "cannotChange": "It can't add, edit or delete anything.",
+    "editing": {
+      "title": "Editing permission",
+      "badge": "Editing",
+      "label": "Let {{clientName}} change expense categories",
+      "withoutIt": "Without this it can't change anything in Lyra.",
+      "warning": "This is editing permission. {{clientName}} can change only the category, not amounts, dates or anything else."
+    },
     "workspaceLabel": "Which household should it see?",
     "workspaceTypes": {
       "personal": "Personal",
@@ -20,7 +26,8 @@
     },
     "signedInAs": "Signed in as",
     "redirectNotice": "After you decide, you'll be sent back to {{host}}.",
-    "allow": "Allow",
+    "allowViewing": "Allow viewing only",
+    "allowWithEditing": "Allow with editing",
     "deny": "Deny",
     "actionError": "Something went wrong. Please try again.",
     "expiredTitle": "This request is no longer valid",
@@ -35,7 +42,7 @@
   },
   "connectedApps": {
     "title": "Connect AI",
-    "description": "Want to ask Claude or another AI assistant about your spending? Create a token, paste it there, and it can read everything in the household you choose, comments included. Files only if you allow them. It can never change anything.",
+    "description": "Want to ask Claude or another AI assistant about your spending? Connect it to Lyra and it can read everything in the household you choose, comments included. Files only if you allow them. It changes expense categories only if you allow it here. A personal token is always view only.",
     "generateToken": "Generate token",
     "loadError": "Couldn't load your AI connections.",
     "retry": "Try again",
@@ -54,6 +61,21 @@
     "filesAllowed": "Can open files",
     "filesNotAllowed": "Can't open files",
     "olderAccess": "Connected before comments, household members and other details were shared. Connect it again to include them.",
+    "access": {
+      "view": "View only",
+      "edit": "View and edit categories"
+    },
+    "editing": {
+      "label": "Change categories",
+      "error": "Couldn't save the change. Please try again.",
+      "dialog": {
+        "title": "Give {{name}} editing permission?",
+        "body": "It can change expense categories in {{household}}. Nothing else will change, and every change can be undone.",
+        "reconnect": "If {{name}} doesn't offer changes yet, connect it again and check editing there.",
+        "cancel": "Cancel",
+        "confirm": "Allow editing"
+      }
+    },
     "revoke": "Revoke",
     "revokeDialog": {
       "title": "Revoke access for {{name}}?",
@@ -67,6 +89,7 @@
   "personalToken": {
     "dialogTitle": "Generate a personal token",
     "description": "Use a personal token to connect an app that doesn't support signing in with Lyra.",
+    "viewOnly": "The token is view only. Nothing can be changed with it.",
     "nameLabel": "Token name",
     "namePlaceholder": "e.g. My laptop",
     "workspaceLabel": "Household",
@@ -82,5 +105,39 @@
     "copied": "Copied",
     "copyError": "Couldn't copy. Please copy it manually.",
     "done": "Done"
+  },
+  "categoryChanges": {
+    "title": "Changes made through AI",
+    "madeBy": "{{name}}'s {{app}}",
+    "madeByFormerMember": "{{app}} of a former member",
+    "count_one": "1 change",
+    "count_other": "{{count}} changes",
+    "today": "Today, {{time}}",
+    "yesterday": "Yesterday, {{time}}",
+    "noCategory": "No category",
+    "allUpcoming": "All upcoming payments",
+    "undo": "Undo the change",
+    "undone": "Undone",
+    "restored_one": "1 went back to the old category.",
+    "restored_other": "{{count}} went back to the old category.",
+    "skipped_one": "1 did not:",
+    "skipped_other": "{{count}} did not:",
+    "skipReasons": {
+      "changedAgain": "The category was changed again since",
+      "deleted": "The expense was deleted",
+      "rebuilt": "The payment was rebuilt",
+      "oldCategoryDeleted": "The old category was deleted"
+    },
+    "undoDialog": {
+      "title": "Bring back the old categories?",
+      "body_one": "1 change will be undone. If it was changed again since, it stays as it is.",
+      "body_other": "{{count}} changes will be undone. Anything changed again since stays as it is.",
+      "cancel": "Back",
+      "error": "Couldn't undo the change. Please try again."
+    },
+    "showMore": "Show more",
+    "loadError": "Couldn't load the changes.",
+    "retry": "Try again",
+    "empty": "No changes yet. When you let an AI change categories, every change will appear here and you can undo it."
   }
 }

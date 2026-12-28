@@ -1,4 +1,3 @@
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import { Chip, Divider, Paper, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
@@ -52,14 +51,6 @@ const McpScopeList = ({ workspaceType, children }: McpScopeListProps) => {
             </Typography>
           ))}
         </Column>
-        <Row spacing={1} alignItems="flex-start">
-          <LockOutlinedIcon
-            sx={{ fontSize: 18, color: 'text.secondary', mt: 0.25, flexShrink: 0 }}
-          />
-          <Typography variant="body2" color="text.secondary">
-            {t('consent.cannotChange')}
-          </Typography>
-        </Row>
         <Divider />
         {children}
       </Column>

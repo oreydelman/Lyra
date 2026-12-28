@@ -9,6 +9,12 @@ export const findMany = async (workspaceId: string) =>
     .lean<ICategory[]>()
     .exec();
 
+export const findByIds = (ids: Types.ObjectId[], workspaceId: string, session: ClientSession) =>
+  Category.find({ _id: { $in: ids }, workspaceId: new Types.ObjectId(workspaceId) })
+    .session(session)
+    .lean<ICategory[]>()
+    .exec();
+
 export const findById = async (id: string, workspaceId: string) =>
   Category.findOne({ _id: id, workspaceId: new Types.ObjectId(workspaceId) });
 

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import McpFilesCheckbox from '@/components/features/mcp/McpFilesCheckbox';
 import McpConsentLayout from '@/pages/McpConsent/McpConsentLayout';
 import McpConsentNotice from '@/pages/McpConsent/McpConsentNotice';
+import McpEditingPermission from '@/pages/McpConsent/McpEditingPermission';
 import McpScopeList from '@/pages/McpConsent/McpScopeList';
 import McpSignedInAs from '@/pages/McpConsent/McpSignedInAs';
 import McpWorkspacePicker from '@/pages/McpConsent/McpWorkspacePicker';
@@ -26,13 +27,15 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
   const workspaceId = chosenWorkspaceId ?? defaultWorkspaceId;
   const workspaceType = request.workspaces.find(({ id }) => id === workspaceId)?.type;
   const [includeFiles, setIncludeFiles] = useState(false);
+  const [allowCategoryEditing, setAllowCategoryEditing] = useState(false);
+  const names = { clientName: request.clientName };
 
   const allowAccess = () => {
     if (!workspaceId) {
       return;
     }
 
-    decision.allow({ workspaceId, includeFiles });
+    decision.allow({ workspaceId, includeFiles, allowCategoryEditing });
   };
 
   if (decision.isExpired) {
@@ -41,7 +44,7 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
 
   return (
     <McpConsentLayout
-      title={t('consent.title', { clientName: request.clientName })}
+      title={t('consent.title', names)}
       scopeList={
         <McpScopeList workspaceType={workspaceType}>
           <McpFilesCheckbox
@@ -50,6 +53,15 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
             disabled={decision.isSubmitting}
           />
         </McpScopeList>
+      }
+      editingPermission={
+        <McpEditingPermission
+          label={t('consent.editing.label', names)}
+          warning={t('consent.editing.warning', names)}
+          isChecked={allowCategoryEditing}
+          setIsChecked={setAllowCategoryEditing}
+          disabled={decision.isSubmitting}
+        />
       }
       workspacePicker={
         <McpWorkspacePicker
@@ -87,7 +99,7 @@ const McpConsentDetails = ({ request, user }: McpConsentDetailsProps) => {
             {decision.isApproving ? (
               <CircularProgress size={22} color="inherit" />
             ) : (
-              t('consent.allow')
+              t(allowCategoryEditing ? 'consent.allowWithEditing' : 'consent.allowViewing')
             )}
           </Button>
         </>

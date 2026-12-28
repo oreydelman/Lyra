@@ -1,16 +1,34 @@
-import { Card, CardContent } from '@mui/material';
-import { ScrollableColumn } from '@oreydelman/myui/layout';
+import { Card } from '@mui/material';
+import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
-import { getConsentCardContentStyle, getConsentPageStyle } from '@/pages/McpConsent/styles';
+import {
+  getConsentCardContentStyle,
+  getConsentCardStyle,
+  getConsentFooterStyle,
+  getConsentPageStyle,
+} from '@/pages/McpConsent/styles';
 
-const McpConsentCard = ({ children }: { children: ReactNode }) => (
+interface McpConsentCardProps {
+  children: ReactNode;
+  // Stays in sight under the content, however long it is.
+  footer?: ReactNode;
+}
+
+const McpConsentCard = ({ children, footer }: McpConsentCardProps) => (
   // The public layout clips at 100vh, which on phones also counts the area behind the address bar.
-  <ScrollableColumn flex={1} minHeight={0} maxHeight="100dvh" sx={getConsentPageStyle()}>
-    <Card sx={{ width: '100%', maxWidth: 460, m: 'auto', borderRadius: 4 }}>
-      <CardContent sx={getConsentCardContentStyle()}>{children}</CardContent>
+  <Column flex={1} maxHeight="100dvh" sx={getConsentPageStyle()}>
+    <Card sx={getConsentCardStyle()}>
+      <ScrollableColumn flex="0 1 auto" minHeight={0} sx={getConsentCardContentStyle()}>
+        {children}
+      </ScrollableColumn>
+      {footer && (
+        <Column spacing={1.5} sx={getConsentFooterStyle()}>
+          {footer}
+        </Column>
+      )}
     </Card>
-  </ScrollableColumn>
+  </Column>
 );
 
 export default McpConsentCard;

@@ -4,10 +4,12 @@ import { Button, Chip, Paper, Typography } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import CategoryEditingSwitch from '@/components/features/users/SettingsModal/CategoryEditingSwitch';
 import {
   formatConnectionDate,
   formatLastUsed,
 } from '@/components/features/users/SettingsModal/connectedAppDates';
+import ConnectionAccessLine from '@/components/features/users/SettingsModal/ConnectionAccessLine';
 import {
   CONNECTED_APP_ROW,
   getConnectedAppCardStyle,
@@ -25,7 +27,7 @@ const ConnectedAppRow = ({ connection, requestRevoke }: ConnectedAppRowProps) =>
   const { t } = useTranslation('mcp');
 
   // Missing for the minutes in which the site is already updated and the server isn't yet.
-  const access = connection.access ?? { details: false, files: false };
+  const access = connection.access ?? { details: false, files: false, categories: false };
   const KindIcon = connection.kind === 'oauth' ? SmartToyOutlinedIcon : KeyOutlinedIcon;
   const lastUsedLabel = connection.lastUsedAt
     ? t('connectedApps.lastUsed', { time: formatLastUsed(connection.lastUsedAt) })
@@ -72,12 +74,16 @@ const ConnectedAppRow = ({ connection, requestRevoke }: ConnectedAppRowProps) =>
           </Button>
         }
       >
+        <ConnectionAccessLine canEdit={access.categories} />
         {!access.details && (
           <Typography variant="caption" color="text.secondary">
             {t('connectedApps.olderAccess')}
           </Typography>
         )}
       </ListRowLayout>
+      {connection.kind === 'oauth' && (
+        <CategoryEditingSwitch connection={{ ...connection, access }} />
+      )}
     </Paper>
   );
 };

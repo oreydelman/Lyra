@@ -1,18 +1,45 @@
+import { alpha, Theme } from '@mui/material/styles';
+
 import { ListRowLayoutProps } from '@/components/shared/ui/ListRowLayout';
 
-const PAGE_PADDING = { xs: 1.5, sm: 2 };
-const CARD_PADDING_Y = { xs: 2.5, sm: 4 };
+const CARD_PADDING_X = { xs: 2, sm: 4 };
 
 export const getConsentPageStyle = () => ({
-  p: PAGE_PADDING,
-  // ScrollableColumn sets its own end padding, which would push the card off centre.
-  pr: PAGE_PADDING,
+  minHeight: 0,
+  p: { xs: 1.5, sm: 2 },
+});
+
+export const getConsentCardStyle = () => ({
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+  maxWidth: 460,
+  maxHeight: '100%',
+  minHeight: 0,
+  m: 'auto',
+  borderRadius: 4,
 });
 
 export const getConsentCardContentStyle = () => ({
-  px: { xs: 2.5, sm: 4 },
-  py: CARD_PADDING_Y,
-  '&:last-child': { pb: CARD_PADDING_Y },
+  px: CARD_PADDING_X,
+  // ScrollableColumn sets its own end padding, which would push the content off centre.
+  pr: CARD_PADDING_X,
+  py: { xs: 2, sm: 4 },
+});
+
+export const getConsentFooterStyle = () => ({
+  flexShrink: 0,
+  px: CARD_PADDING_X,
+  py: { xs: 1.5, sm: 2.5 },
+  borderTop: 1,
+  borderColor: 'divider',
+});
+
+export const getEditingPermissionStyle = (theme: Theme) => ({
+  p: { xs: 1.5, sm: 2 },
+  borderRadius: 2,
+  borderColor: 'warning.main',
+  backgroundColor: alpha(theme.palette.warning.main, 0.1),
 });
 
 export const getScopeGridStyle = () => ({

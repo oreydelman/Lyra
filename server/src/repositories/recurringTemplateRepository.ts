@@ -2,6 +2,11 @@ import { ClientSession, Types } from 'mongoose';
 
 import RecurringTemplate, { IRecurringTemplate } from '../models/RecurringTemplate';
 import { IRecurringTemplatePopulated } from '../types/RecurringTemplate';
+import {
+  ExpenseCategoryChange,
+  expenseCategoryFilter,
+  expenseCategoryUpdate,
+} from './transactionRepository';
 
 export const findMany = async (workspaceId: string) =>
   RecurringTemplate.find({ workspaceId: new Types.ObjectId(workspaceId) })
@@ -9,8 +14,13 @@ export const findMany = async (workspaceId: string) =>
     .lean<IRecurringTemplate[]>()
     .exec();
 
-export const findByIds = async (ids: Types.ObjectId[], workspaceId: string) =>
+export const findByIds = async (
+  ids: Types.ObjectId[],
+  workspaceId: string,
+  session?: ClientSession
+) =>
   RecurringTemplate.find({ _id: { $in: ids }, workspaceId: new Types.ObjectId(workspaceId) })
+    .session(session ?? null)
     .lean<IRecurringTemplate[]>()
     .exec();
 
@@ -182,6 +192,41 @@ export const reassignCategory = (
     { workspaceId: new Types.ObjectId(workspaceId), category: new Types.ObjectId(oldId) },
     { $set: { category: new Types.ObjectId(newId) } }
   ).session(session ?? null);
+
+export const changeExpenseCategory = async (
+  change: ExpenseCategoryChange,
+  workspaceId: string,
+  session: ClientSession
+): Promise<boolean> => {
+  const { matchedCount } = await RecurringTemplate.updateOne(
+    expenseCategoryFilter(change, workspaceId),
+    expenseCategoryUpdate(change)
+  ).session(session);
+
+  return matchedCount === 1;
+};
+
+// "This and all following" ends a series on the last day of a month and starts a new one the next
+// day, so a series created since that starts there is the same payment continued.
+export const findContinuation = (
+  ended: Pick<IRecurringTemplate, '_id' | 'endDate' | 'type'>,
+  createdAfter: Date,
+  workspaceId: string,
+  session: ClientSession
+): Promise<IRecurringTemplate | null> =>
+  ended.endDate
+    ? RecurringTemplate.findOne({
+        _id: { $ne: ended._id },
+        workspaceId: new Types.ObjectId(workspaceId),
+        startDate: new Date(ended.endDate.getTime() + DAY_MS),
+        createdAt: { $gt: createdAfter },
+      })
+        .session(session)
+        .lean<IRecurringTemplate>()
+        .exec()
+    : Promise.resolve(null);
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const countDistinctUsers = async (): Promise<number> => {
   const userIds = await RecurringTemplate.distinct('userId');

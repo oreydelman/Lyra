@@ -6,6 +6,7 @@ import * as accountRepository from '../repositories/accountRepository';
 import * as budgetRepository from '../repositories/budgetRepository';
 import * as categoryRepository from '../repositories/categoryRepository';
 import * as goalRepository from '../repositories/goalRepository';
+import * as mcpCategoryBatchRepository from '../repositories/mcpCategoryBatchRepository';
 import * as paymentMethodRepository from '../repositories/paymentMethodRepository';
 import * as recurringTemplateRepository from '../repositories/recurringTemplateRepository';
 import * as transactionRepository from '../repositories/transactionRepository';
@@ -29,6 +30,7 @@ export const deleteWorkspaceCompletely = async (
   await accountRepository.deleteMany(filter, session);
   await categoryRepository.deleteMany(filter, session);
   await paymentMethodRepository.deleteMany(filter, session);
+  await mcpCategoryBatchRepository.deleteMany(filter, session);
   await workspaceInvitationRepository.deleteMany(filter, session);
   await workspaceMemberRepository.deleteMany(filter, session);
   await workspaceRepository.deleteById(workspaceObjectId, session);

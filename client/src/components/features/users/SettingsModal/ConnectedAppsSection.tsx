@@ -4,6 +4,7 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import CategoryChangesSection from '@/components/features/mcp/categoryChanges/CategoryChangesSection';
 import { TOUR_TARGETS } from '@/components/features/tour/tourTargets';
 import ConnectedAppRow from '@/components/features/users/SettingsModal/ConnectedAppRow';
 import ConnectedAppsEmptyState from '@/components/features/users/SettingsModal/ConnectedAppsEmptyState';
@@ -77,6 +78,10 @@ const ConnectedAppsSection = () => {
             />
           ))}
         </Column>
+      )}
+
+      {!connections.isPending && (
+        <CategoryChangesSection hasConnections={!!connections.data?.length} />
       )}
 
       {connectionToRevoke && (

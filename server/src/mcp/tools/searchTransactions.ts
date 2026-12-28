@@ -50,7 +50,8 @@ export const searchTransactions = defineTool({
     'also carry the comment, who added it, how it was added, the original merchant name, the ' +
     'installment number, whether a bill still waits for approval, and attached files. Fields ' +
     'without a value are left out. Includes projected recurring items inside the range ' +
-    '(isProjected). Defaults to the current month. ' +
+    '(isProjected), which are not saved yet. Each row has an id for previewCategoryChanges, and ' +
+    'canChangeCategory says whether its category can change. Defaults to the current month. ' +
     SUB_CATEGORIES_NOTICE +
     UNTRUSTED_TEXT_NOTICE,
   inputSchema: {
@@ -227,11 +228,14 @@ const matchesSearch = (
 };
 
 const presentTransaction = (tx: FoundTransaction, context: PresentationContext) => ({
+  // A transfer is listed once per account with a made-up id, so it carries the original's.
+  id: String(tx.originalId ?? tx._id),
   date: tx.date ? toIsoDay(new Date(tx.date)) : null,
   name: tx.name ?? null,
   type: tx.type,
   amount: tx.amount,
   category: context.reference.nameOf(tx.category?._id) ?? tx.category?.name ?? null,
+  categoryId: tx.category?._id ? String(tx.category._id) : null,
   ...context.reference.placeOf(tx.category?._id),
   account: tx.account?.name ?? context.reference.nameOf(tx.account) ?? null,
   fromAccount: tx.fromAccount?.name ?? null,
@@ -239,6 +243,7 @@ const presentTransaction = (tx: FoundTransaction, context: PresentationContext) 
   paymentMethod: tx.paymentMethod ? context.reference.nameOf(tx.paymentMethod._id) : null,
   isRecurring: Boolean(tx.templateId),
   isProjected: Boolean(tx.isVirtual),
+  canChangeCategory: tx.type === 'Expense' && tx.category?.type !== 'Savings',
   ...(context.access.details ? presentDetails(tx, context) : {}),
 });
 

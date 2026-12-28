@@ -20,11 +20,16 @@ export const findByWorkspace = async (workspaceId: string | Types.ObjectId) =>
     .lean<IWorkspaceMember[]>()
     .exec();
 
-export const findOne = async (workspaceId: string | Types.ObjectId, userId: string) =>
+export const findOne = async (
+  workspaceId: string | Types.ObjectId,
+  userId: string,
+  session?: ClientSession
+) =>
   WorkspaceMember.findOne({
     workspaceId: new Types.ObjectId(workspaceId.toString()),
     userId: new Types.ObjectId(userId),
   })
+    .session(session ?? null)
     .lean<IWorkspaceMember>()
     .exec();
 

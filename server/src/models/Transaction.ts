@@ -49,6 +49,7 @@ export interface ITransaction {
   isBalancingEntry?: boolean;
   attachments?: ITransactionAttachment[];
   createdAt?: Date;
+  updatedAt?: Date;
 }
 
 const AttachmentSchema = new Schema<ITransactionAttachment>(

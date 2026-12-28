@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import McpFilesCheckbox from '@/components/features/mcp/McpFilesCheckbox';
 import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
 import McpConsentLayout from '@/pages/McpConsent/McpConsentLayout';
+import McpEditingPermission from '@/pages/McpConsent/McpEditingPermission';
 import McpScopeList from '@/pages/McpConsent/McpScopeList';
 import McpWorkspaceOption from '@/pages/McpConsent/McpWorkspaceOption';
 import McpWorkspacePickerLayout from '@/pages/McpConsent/McpWorkspacePickerLayout';
@@ -24,6 +25,14 @@ const McpConsentSkeleton = () => {
         <McpScopeList>
           <McpFilesCheckbox isChecked={false} setIsChecked={() => undefined} disabled />
         </McpScopeList>
+      }
+      editingPermission={
+        <McpEditingPermission
+          label={<Skeleton width={208} />}
+          isChecked={false}
+          setIsChecked={() => undefined}
+          disabled
+        />
       }
       workspacePicker={
         <McpWorkspacePickerLayout>
@@ -57,7 +66,7 @@ const McpConsentSkeleton = () => {
             {t('consent.deny')}
           </Button>
           <Button variant="contained" size="large" disabled sx={{ flex: 2, borderRadius: 2 }}>
-            {t('consent.allow')}
+            {t('consent.allowViewing')}
           </Button>
         </>
       }

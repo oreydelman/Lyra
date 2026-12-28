@@ -46,6 +46,7 @@ const toAuthInfo = (token: string, auth: mcpTokenService.McpAuthContext): AuthIn
     userId: auth.userId,
     workspaceId: auth.workspaceId,
     connectionId: auth.connectionId,
+    kind: auth.kind,
   },
 });
 

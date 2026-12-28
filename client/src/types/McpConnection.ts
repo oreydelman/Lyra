@@ -5,12 +5,14 @@ export type McpConnectionKind = 'oauth' | 'personal';
 export interface McpAccess {
   details: boolean;
   files: boolean;
+  categories: boolean;
 }
 
 export interface ApproveMcpConsentInput {
   requestId: string;
   workspaceId: string;
   includeFiles: boolean;
+  allowCategoryEditing: boolean;
 }
 
 export interface McpConsentWorkspace {
@@ -43,6 +45,8 @@ export interface McpConnection {
   lastUsedAt: string | null;
   expiresAt: string | null;
   access: McpAccess;
+  // Connected before changing categories existed, so the app may not offer it yet.
+  mayNeedReconnect: boolean;
 }
 
 export interface CreatePersonalTokenInput {

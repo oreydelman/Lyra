@@ -45,6 +45,7 @@ export interface IRecurringTemplate {
   // The number of this series' first payment, set once an edit continues it from a later payment.
   firstInstallmentNumber?: number;
   createdAt?: Date;
+  updatedAt?: Date;
 }
 
 const RecurringTemplateSchema: Schema = new Schema(

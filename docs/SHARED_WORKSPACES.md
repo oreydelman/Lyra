@@ -68,6 +68,7 @@ goals                 ← deleteMany({ workspaceId })
 accounts              ← deleteMany({ workspaceId })
 categories            ← deleteMany({ workspaceId })
 payment_methods       ← deleteMany({ workspaceId })
+mcp_category_batches  ← deleteMany({ workspaceId })     changes made through an AI, see mcp-oauth-contract.md
 workspace_invitations ← deleteMany({ workspaceId })     all statuses, audit too
 workspace_members     ← deleteMany({ workspaceId })
 workspaces            ← deleteOne({ _id: workspaceId })

@@ -7,7 +7,7 @@ import * as mcpCredentialRepository from '../../repositories/mcpCredentialReposi
 import * as workspaceMemberRepository from '../../repositories/workspaceMemberRepository';
 import * as workspaceRepository from '../../repositories/workspaceRepository';
 import { isUserMemberOf, resolveWorkspaceForRequest } from '../workspaceService';
-import { accessFromScopes, McpAccess, scopesForApproval } from './mcpAccess';
+import { accessOf, McpAccess, scopesForApproval } from './mcpAccess';
 import * as mcpAuditService from './mcpAuditService';
 import * as mcpTokenService from './mcpTokenService';
 
@@ -28,6 +28,8 @@ export interface McpConnectionView {
   lastUsedAt: Date | null;
   expiresAt: Date | null;
   access: McpAccess;
+  // The app may still show the tools it saw when it connected, without the ones for categories.
+  mayNeedReconnect: boolean;
 }
 
 export const listGrantableWorkspaces = async (userId: string): Promise<GrantableWorkspace[]> => {
@@ -76,6 +78,10 @@ export const createOAuthConnection = async (params: {
 
   await mcpAuditService.recordConnected(connection);
 
+  if (accessOf(connection).categories) {
+    await mcpAuditService.recordEditingAllowed(connection, 'approval_screen');
+  }
+
   return connection;
 };
 
@@ -103,7 +109,7 @@ export const createPersonalConnection = async (
     workspaceId,
     kind: 'personal',
     name: input.name,
-    scopes: scopesForApproval(input.includeFiles),
+    scopes: scopesForApproval({ includeFiles: input.includeFiles }),
     expiresAt,
   });
 
@@ -122,6 +128,12 @@ export const listConnections = async (userId: string): Promise<McpConnectionView
 };
 
 export const revokeConnectionForUser = async (userId: string, connectionId: string) => {
+  const connection = await findOwnConnectionOrThrow(userId, connectionId);
+
+  await mcpTokenService.revokeConnection(connection, 'user_revoked');
+};
+
+const findOwnConnectionOrThrow = async (userId: string, connectionId: string) => {
   const connection = await mcpCredentialRepository.findActiveConnection(
     mcpTokenService.toObjectId(connectionId)
   );
@@ -130,8 +142,55 @@ export const revokeConnectionForUser = async (userId: string, connectionId: stri
     throw ApiError.notFound('Connection not found');
   }
 
-  await mcpTokenService.revokeConnection(connection, 'user_revoked');
+  return connection;
 };
+
+export const setCategoryEditing = async (
+  userId: string,
+  connectionId: string,
+  isAllowed: boolean
+): Promise<McpConnectionView> => {
+  const connection = await findOwnConnectionOrThrow(userId, connectionId);
+
+  if (connection.kind !== 'oauth') {
+    throw ApiError.badRequest('PERSONAL_TOKENS_ARE_VIEW_ONLY');
+  }
+
+  if (isAllowed) {
+    await allowEditing(connection);
+  } else {
+    await stopEditing(connection, 'settings');
+  }
+
+  const [view] = await toConnectionViews([await findOwnConnectionOrThrow(userId, connectionId)]);
+
+  return view;
+};
+
+const allowEditing = async (connection: IMcpConnection) => {
+  const updated = await mcpCredentialRepository.addScope(
+    connection._id,
+    MCP_CONFIG.categoriesScope
+  );
+
+  if (updated) {
+    await mcpAuditService.recordEditingAllowed(updated, 'settings');
+  }
+};
+
+export const stopEditing = async (connection: IMcpConnection, reason: string) => {
+  const updated = await mcpCredentialRepository.removeScope(
+    connection._id,
+    MCP_CONFIG.categoriesScope
+  );
+
+  if (updated) {
+    await mcpAuditService.recordEditingStopped(updated, reason);
+  }
+};
+
+export const listEditingConnections = (userId: string) =>
+  mcpCredentialRepository.findOAuthConnectionsWithScope(userId, MCP_CONFIG.categoriesScope);
 
 const toConnectionViews = async (connections: IMcpConnection[]): Promise<McpConnectionView[]> => {
   const workspaces = await workspaceRepository.findManyByIds(connections.map(c => c.workspaceId));
@@ -146,6 +205,10 @@ const toConnectionViews = async (connections: IMcpConnection[]): Promise<McpConn
     createdAt: connection.createdAt,
     lastUsedAt: connection.lastUsedAt ?? null,
     expiresAt: connection.expiresAt ?? null,
-    access: accessFromScopes(connection.scopes),
+    access: accessOf(connection),
+    mayNeedReconnect:
+      connection.kind === 'oauth' &&
+      !!connection.createdAt &&
+      connection.createdAt < MCP_CONFIG.categoryToolsReleasedAt,
   }));
 };

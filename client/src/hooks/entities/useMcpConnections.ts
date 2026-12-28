@@ -10,6 +10,8 @@ import {
   revokeMcpConnection,
 } from '@/api/mcpConnections';
 import { queryKeys } from '@/constants/queryKeys';
+import { API_ROUTES } from '@/constants/Routes';
+import { useApiMutation } from '@/hooks/useApiMutation';
 import { useAuth } from '@/providers/AuthProvider';
 
 export const isMcpRequestGone = (error: unknown): boolean =>
@@ -53,6 +55,13 @@ export const useMcpConnections = () => {
     enabled: !!user,
   });
 };
+
+export const useSetCategoryEditing = () =>
+  useApiMutation<unknown, { connectionId: string; isAllowed: boolean }>({
+    method: 'put',
+    buildUrl: ({ connectionId }) => API_ROUTES.MCP.CATEGORY_EDITING(connectionId),
+    queryKeysToInvalidate: [queryKeys.mcpConnections()],
+  });
 
 export const useRevokeMcpConnection = () => {
   const queryClient = useQueryClient();

@@ -22,6 +22,7 @@ const NOT_BACKED_UP = [
   'Feedback',
   'McpAuditEvent',
   'McpAuthorizationRequest',
+  'McpCategoryBatch',
   'McpConnection',
   'McpOAuthClient',
   'McpToken',

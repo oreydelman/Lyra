@@ -11,6 +11,7 @@ import {
   createInvestmentService,
   marketDataGateway,
 } from '../services/investments/investmentService';
+import * as categoryDirectory from '../services/mcp/categoryChanges/categoryDirectory';
 import { findNextOccurrence } from '../services/recurring/buildFixedExpenses';
 import { getInstallment } from '../services/recurring/installments';
 import * as recurringTemplateService from '../services/recurringTemplateService';
@@ -56,6 +57,9 @@ export const loadReferenceData = async (workspaceId: string) => {
 
   return { accounts, categories, paymentMethods };
 };
+
+export const listCategoryEntries = async (workspaceId: string) =>
+  categoryDirectory.listCategoryEntries(await categoryRepository.findMany(workspaceId));
 
 export const findMembers = async (workspaceId: string) => {
   const members = await sharedWorkspaceService.listMembers(workspaceId);

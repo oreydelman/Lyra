@@ -217,7 +217,12 @@ export const API_ROUTES = {
     CONNECTIONS: '/api/mcp/connections',
     CONNECTION_BY_ID: (connectionId: string) =>
       `/api/mcp/connections/${encodeURIComponent(connectionId)}`,
+    CATEGORY_EDITING: (connectionId: string) =>
+      `/api/mcp/connections/${encodeURIComponent(connectionId)}/category-editing`,
     PERSONAL_TOKEN: '/api/mcp/connections/personal',
+    CATEGORY_BATCHES: (skip: number) => `/api/mcp/category-batches?skip=${skip}`,
+    CATEGORY_BATCH_UNDO: (batchId: string) =>
+      `/api/mcp/category-batches/${encodeURIComponent(batchId)}/undo`,
   },
 
   IMPORT_PREVIEW: '/api/import/preview',

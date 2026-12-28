@@ -85,6 +85,11 @@ vi.mock('../../src/repositories/mcpCredentialRepository', () => {
       db.connections.filter(
         c => sameId(c.userId, userId) && c.clientId === clientId && !c.revokedAt
       ),
+    findOAuthConnectionsWithScope: async (userId: string, scope: string) =>
+      db.connections.filter(
+        c =>
+          sameId(c.userId, userId) && c.kind === 'oauth' && c.scopes.includes(scope) && !c.revokedAt
+      ),
     revokeConnection: async (id: unknown) => {
       const row = findActive(id);
 

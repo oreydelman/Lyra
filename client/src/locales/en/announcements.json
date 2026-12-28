@@ -9,7 +9,7 @@
       },
       "connect": {
         "title": "Connect in one tap",
-        "body": "Start here. The assistant can read your data but can't change anything, and you can disconnect it whenever you like."
+        "body": "Start here. By default the assistant only reads your data. Only you can let it change categories, and you can disconnect it whenever you like."
       }
     }
   },

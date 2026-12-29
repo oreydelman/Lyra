@@ -39,6 +39,7 @@ import enSidebar from '@/locales/en/sidebar.json';
 import enTermsOfService from '@/locales/en/termsOfService.json';
 import enTransactions from '@/locales/en/transactions.json';
 import enUser from '@/locales/en/user.json';
+import enYearWrap from '@/locales/en/yearWrap.json';
 import heAccessibility from '@/locales/he/accessibility.json';
 import heAccounts from '@/locales/he/accounts.json';
 import heAdmin from '@/locales/he/admin.json';
@@ -72,6 +73,7 @@ import heSidebar from '@/locales/he/sidebar.json';
 import heTermsOfService from '@/locales/he/termsOfService.json';
 import heTransactions from '@/locales/he/transactions.json';
 import heUser from '@/locales/he/user.json';
+import heYearWrap from '@/locales/he/yearWrap.json';
 
 i18n
   .use(LanguageDetector)
@@ -112,6 +114,7 @@ i18n
         bills: enBills,
         notifications: enNotifications,
         announcements: enAnnouncements,
+        yearWrap: enYearWrap,
       },
       he: {
         admin: heAdmin,
@@ -147,6 +150,7 @@ i18n
         bills: heBills,
         notifications: heNotifications,
         announcements: heAnnouncements,
+        yearWrap: heYearWrap,
       },
     },
     fallbackLng: 'he',

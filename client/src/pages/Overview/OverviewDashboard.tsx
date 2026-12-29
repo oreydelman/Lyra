@@ -18,6 +18,7 @@ import RecurringSetupBanner from '@/pages/Overview/RecurringSetupBanner';
 import ReviewTransactionsBanner from '@/pages/Overview/ReviewTransactionsBanner';
 import TopSpendingCategories from '@/pages/Overview/TopSpendingCategories';
 import { usePrefetchAdjacentOverviews } from '@/pages/Overview/usePrefetchAdjacentOverviews';
+import YearWrapBanner from '@/pages/Overview/YearWrapBanner';
 import { getMonthPosition } from '@/utils/date';
 
 const OverviewDashboard = ({ isLoading }: { isLoading: boolean }) => {
@@ -44,6 +45,7 @@ const OverviewDashboard = ({ isLoading }: { isLoading: boolean }) => {
           <OverviewCardsSkeleton />
         ) : (
           <>
+            <YearWrapBanner />
             <ReviewTransactionsBanner />
             <RecurringSetupBanner />
             <SlideOnChange position={getMonthPosition(date)} sx={{ flex: 1, minHeight: 0, gap: 4 }}>

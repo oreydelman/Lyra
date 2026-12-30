@@ -73,7 +73,7 @@
     {
       "id": "sign-up-and-track",
       "title": "Sign up and start tracking expenses",
-      "description": "Create a free Lyra account and begin tracking personal expenses manually. No bank connection, no credit card required, free during open beta.",
+      "description": "Create a free Lyra account and begin tracking personal expenses manually. No bank connection, no credit card required, free.",
       "actions": [
         {
           "id": "open-signup",
@@ -101,7 +101,7 @@
     "Custom categories and budgets",
     "Monthly dashboard with category breakdowns",
     "PWA install for mobile and desktop",
-    "Free during open beta — no paywall",
+    "Free",
     "Free public calculators (net salary and compound interest) that run in the browser without sign-up"
   ],
   "differentiators": [
@@ -116,9 +116,9 @@
     "IL"
   ],
   "pricing": {
-    "model": "free-during-beta",
+    "model": "free",
     "currency": "ILS",
-    "notes": "Lyra is currently free during open beta. A premium tier may be introduced in the future, but the core manual tracking experience will remain accessible."
+    "notes": "Lyra is free."
   },
   "links": {
     "homepage": "https://lyra-il.com",

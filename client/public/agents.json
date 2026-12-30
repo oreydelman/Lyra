@@ -3,7 +3,7 @@
   "info": {
     "title": "Lyra",
     "version": "1.0.0",
-    "description": "Lyra (ליירה) is a Hebrew-first, RTL personal finance tracking app for the Israeli market. Privacy-first manual entry with no bank connection required. Built for the realities of Israeli credit card billing — per-card billing cycles, installment payments (תשלומים), and CSV import from Cal, Max, and Isracard."
+    "description": "Lyra is a Hebrew-first, RTL personal finance tracking app for the Israeli market. Privacy-first manual entry with no bank connection required. Built for the realities of Israeli credit card billing — per-card billing cycles, installment payments (תשלומים), and CSV import from Cal, Max, and Isracard."
   },
   "contact": {
     "name": "Or",

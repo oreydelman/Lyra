@@ -1,14 +1,14 @@
 {
   "seo": {
-    "title": "RiseUp Review 2026: Cost, Pros and Cons, and a Free Alternative | Lyra",
-    "description": "RiseUp review 2026: what it costs, the pros and cons that come up in reviews, who it suits, and whether there's a free alternative with no bank connection or subscription."
+    "title": "RiseUp Review 2027: ₪55 a Month, Pros, Cons and a Free Alternative | Lyra",
+    "description": "RiseUp costs ₪55 a month, or ₪528 a year in one payment. The pros and cons that come up in reviews, who it suits, and a free alternative with no bank connection."
   },
-  "title": "RiseUp Review 2026: What It Costs, the Pros and Cons, and Is There a Free Alternative?",
+  "title": "RiseUp Review 2027: ₪55 a Month, Pros, Cons and a Free Alternative",
   "readingTime": "{{minutes}} min read",
-  "publishedDate": "May 30, 2026",
+  "publishedDate": "Updated December 30, 2026",
   "intro": "RiseUp is one of Israel's best known money management apps, and many people weigh it up before they start tracking their cashflow. In this article we go over what RiseUp does well, what it costs, the criticisms that come up repeatedly, and who it suits less. No bashing and no advertising, just an honest picture so you can decide for yourself.",
   "quickVerdict": {
-    "price": { "label": "Price", "value": "Around ₪45/mo" },
+    "price": { "label": "Price", "value": "₪55/mo" },
     "bank": { "label": "Bank connection", "value": "Required" },
     "alternative": { "label": "Free alternative", "value": "Yes" }
   },
@@ -19,7 +19,7 @@
     },
     "cost": {
       "heading": "How much does RiseUp cost?",
-      "body": "RiseUp runs on a paid monthly subscription. The price varies by plan and promotions, and across different articles it appears around 45 shekels a month, sometimes with introductory offers and discounts, so it is worth checking the current price on their site. One point that recurs in reviews is confusion over what is free and what is not, with some users unsure which parts require payment. In short, RiseUp is not fully free, and it has plans and pricing that appear as a monthly payment."
+      "body": "According to RiseUp's site, the subscription costs ₪55 a month, or ₪528 a year in one payment, which works out to ₪44 a month. Both plans start with a free trial month. Prices were checked in December 2026 and can change, so it is worth checking the current price on their site. One point that recurs in reviews is confusion over what is free and what is not. In short, after the trial month RiseUp is a paid app."
     },
     "whoFor": {
       "heading": "Who RiseUp suits, and who it suits less",
@@ -66,7 +66,7 @@
   "vsTable": {
     "columns": { "feature": "Feature" },
     "rows": {
-      "price": { "feature": "Price", "lyra": "Free", "riseup": "Monthly subscription" },
+      "price": { "feature": "Price", "lyra": "Free", "riseup": "₪55/mo" },
       "bank": { "feature": "Bank connection", "lyra": "Not required", "riseup": "Required" },
       "cycle": { "feature": "Per-card billing cycle", "lyra": "✓", "riseup": "Partial" },
       "entry": { "feature": "Entry", "lyra": "Manual or file import", "riseup": "Automatic" },
@@ -82,7 +82,7 @@
       },
       {
         "q": "Is RiseUp free?",
-        "a": "No, it runs on a paid monthly subscription. If you are looking for a free alternative, Lyra is completely free."
+        "a": "No. After a free trial month it costs ₪55 a month, or ₪528 a year in one payment. If you are looking for a free alternative, Lyra is completely free."
       },
       {
         "q": "What is the main difference from Lyra?",

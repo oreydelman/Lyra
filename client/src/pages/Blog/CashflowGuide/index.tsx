@@ -8,6 +8,7 @@ import PageSeo from '@/components/seo/PageSeo';
 import Footer from '@/components/shared/layout/Footer';
 import { ROUTES } from '@/constants/Routes';
 import { DEFAULT_OG_IMAGE_URL } from '@/constants/Site';
+import BillingDateCrossLink from '@/pages/Blog/BillingDateCrossLink';
 import CalculatorsCrossLink from '@/pages/Blog/CalculatorsCrossLink';
 import IsraelCallout from '@/pages/Blog/CashflowGuide/IsraelCallout';
 import KeyFactsStrip from '@/pages/Blog/CashflowGuide/KeyFactsStrip';
@@ -191,6 +192,8 @@ const CashflowGuide = () => {
           </Column>
 
           <IsraelCallout />
+
+          <BillingDateCrossLink />
 
           <Column component="section" spacing={1.5}>
             <Typography component="h2" variant="h5" sx={headingSx}>

@@ -6,6 +6,11 @@
   "heading": "בלוג",
   "subtitle": "מדריכים פיננסיים לשוק הישראלי",
   "readingTime": "{{minutes}} min read",
+  "billingDateCrossLink": {
+    "before": "Not sure which charge date suits you? Here is how to ",
+    "anchor": "choose a credit card billing date",
+    "after": " around your payday."
+  },
   "calculatorsCrossLink": {
     "before": "Before you start tracking, it helps to know what you actually take home each month with the ",
     "netSalary": "net salary calculator",

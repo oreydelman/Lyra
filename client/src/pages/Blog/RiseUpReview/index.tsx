@@ -8,6 +8,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import PageSeo from '@/components/seo/PageSeo';
 import Footer from '@/components/shared/layout/Footer';
 import { DEFAULT_OG_IMAGE_URL } from '@/constants/Site';
+import BillingDateCrossLink from '@/pages/Blog/BillingDateCrossLink';
 import CalculatorsCrossLink from '@/pages/Blog/CalculatorsCrossLink';
 import IntroWithCashflowLink from '@/pages/Blog/RiseUpReview/IntroWithCashflowLink';
 import ProsConsCards from '@/pages/Blog/RiseUpReview/ProsConsCards';
@@ -138,6 +139,8 @@ const RiseUpReview = () => {
           </Column>
 
           <VsComparisonTable />
+
+          <BillingDateCrossLink />
 
           <Column component="section" spacing={1.5}>
             <Typography component="h2" variant="h5" sx={headingSx}>

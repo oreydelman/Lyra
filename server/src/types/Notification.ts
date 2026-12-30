@@ -16,9 +16,15 @@ interface BaseNotification<Type extends string, Data> {
 // A new notification type joins this union and gets its own source in notificationService.
 export type AppNotification =
   | BaseNotification<'billApproval', PendingBill>
-  | BaseNotification<'announcement', AnnouncementNotificationData>;
+  | BaseNotification<'announcement', AnnouncementNotificationData>
+  | BaseNotification<'yearWrap', YearWrapNotificationData>;
 
 export interface AnnouncementNotificationData {
   announcementId: AnnouncementId;
+  isSeen: boolean;
+}
+
+export interface YearWrapNotificationData {
+  year: number;
   isSeen: boolean;
 }

@@ -21,6 +21,7 @@ const protectedPrefixes = [
   '/api/analytics',
   '/api/chat',
   '/api/import',
+  '/api/year-wrap',
 ];
 
 describe('protected boundary', () => {

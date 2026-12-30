@@ -24,6 +24,7 @@ const ROUTES = [
   '/blog/free-expense-apps-comparison',
   '/blog/credit-card-billing-cycle',
   '/blog/couples-money',
+  '/year-wrap',
   '/calculators',
   '/calculators/net-salary',
   '/calculators/compound-interest',
@@ -149,6 +150,9 @@ const prerenderRoute = async (launchOptions, baseUrl, route) => {
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();
+    // The 3D strips are drawn in the visitor's browser. Here they would only slow the build down,
+    // and leave elements in the page that its first render does not have.
+    await page.route('**/createYearScene-*.js', request => request.abort());
 
     await page.addInitScript(() => {
       const realSetInterval = window.setInterval;

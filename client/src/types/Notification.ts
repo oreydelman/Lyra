@@ -17,9 +17,15 @@ export interface AnnouncementNotificationData {
   isSeen: boolean;
 }
 
+export interface YearWrapNotificationData {
+  year: number;
+  isSeen: boolean;
+}
+
 export type NotificationDto =
   | BaseNotificationDto<'billApproval', PendingBillDto>
-  | BaseNotificationDto<'announcement', AnnouncementNotificationData>;
+  | BaseNotificationDto<'announcement', AnnouncementNotificationData>
+  | BaseNotificationDto<'yearWrap', YearWrapNotificationData>;
 
 export interface NotificationItemProps<Type extends NotificationDto['type']> {
   notification: Extract<NotificationDto, { type: Type }>;

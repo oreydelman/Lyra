@@ -40,4 +40,6 @@ export * from './utils/categoryTree';
 export * from './utils/crashReport';
 export * from './utils/installments';
 export * from './utils/money';
+export * from './utils/statement/parseStatement';
 export * from './utils/umbrellaTotals';
+export * from './utils/yearWrap';

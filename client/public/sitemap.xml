@@ -51,6 +51,13 @@
     </url>
 
     <url>
+        <loc>https://lyra-il.com/year-wrap</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://lyra-il.com/calculators</loc>
         <lastmod>2026-11-24</lastmod>
         <changefreq>monthly</changefreq>

@@ -150,9 +150,9 @@
     "cta": "לסיכום שלי"
   },
   "app": {
-    "bannerReady": "הסיכום של {{year}} מוכן.",
+    "bannerReady": "הסיכום של <year>{{year}}</year> מוכן!",
     "bannerReadyLink": "לצפייה בסיכום",
-    "bannerNotEnough": "אפשר לקבל סיכום של {{year}} מקובץ אשראי.",
+    "bannerNotEnough": "אפשר לקבל סיכום של <year>{{year}}</year> מקובץ אשראי.",
     "bannerNotEnoughLink": "ליצירת סיכום",
     "bannerDismiss": "הסתרת ההודעה",
     "bellTitle": "השנה שלך בקניות, {{year}}",

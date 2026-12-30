@@ -2,6 +2,7 @@ import {
   CreateRecurringTemplateDTO,
   DeactivateFromDTO,
   MaterializeRecurringOccurrenceDTO,
+  SetSeriesEndDTO,
   SkipRecurringOccurrenceDTO,
   SplitRecurringTemplateDTO,
   UpdateFixedExpenseDetailsDTO,
@@ -104,6 +105,16 @@ export const cancelTemplate = asyncHandler(async (req: Request, res: Response) =
     req.params.id as string,
     req.workspaceId,
     req.userId
+  );
+
+  return ApiResponse.ok(res, template);
+});
+
+export const setSeriesEnd = asyncHandler(async (req: Request, res: Response) => {
+  const template = await recurringTemplateService.setSeriesEnd(
+    req.params.id as string,
+    req.validatedBody as SetSeriesEndDTO,
+    req.workspaceId
   );
 
   return ApiResponse.ok(res, template);

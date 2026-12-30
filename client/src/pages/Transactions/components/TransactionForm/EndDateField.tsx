@@ -10,8 +10,13 @@ import { useTranslation } from 'react-i18next';
 
 import { getEndDateFieldStyle } from '@/pages/Transactions/components/TransactionForm/styles';
 
+interface EndDateFieldProps {
+  // An end that was already saved is never an error, even when an old one looks too early.
+  savedEndDate?: string;
+}
+
 // Not MyUI: its date field opens a dialog on phones and has no choice for "no end".
-const EndDateField = () => {
+const EndDateField = ({ savedEndDate }: EndDateFieldProps) => {
   const { t } = useTranslation('transactions');
   const { t: tCommon } = useTranslation('common');
   const { control } = useFormContext<TransactionFormValues>();
@@ -22,7 +27,8 @@ const EndDateField = () => {
 
   const endDate = field.value ? dayjs(field.value) : null;
   const earliestEnd = dayjs(date).add(1, 'day');
-  const isTooEarly = !!endDate && endDate.isBefore(earliestEnd, 'day');
+  const isTooEarly =
+    !!endDate && field.value !== savedEndDate && endDate.isBefore(earliestEnd, 'day');
 
   return (
     <Column>

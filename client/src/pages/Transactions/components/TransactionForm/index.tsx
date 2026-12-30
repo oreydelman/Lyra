@@ -2,7 +2,7 @@ import { TransactionFormValues } from '@lyra/shared';
 import { Grid } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
-import { Ref, useEffect } from 'react';
+import { ReactNode, Ref, useEffect } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -26,6 +26,7 @@ import { useCategoryPerType } from '@/pages/Transactions/components/TransactionF
 interface TransactionFormProps {
   disableTypeSelector?: boolean;
   hideRepeat?: boolean;
+  seriesEnd?: ReactNode;
   showQuickChips?: boolean;
   attachments?: AttachmentsController;
   attachmentsTransactionId?: string;
@@ -38,6 +39,7 @@ interface TransactionFormProps {
 const TransactionForm = ({
   disableTypeSelector = false,
   hideRepeat = false,
+  seriesEnd,
   showQuickChips = false,
   attachments,
   attachmentsTransactionId,
@@ -114,6 +116,7 @@ const TransactionForm = ({
       </Grid>
       {type === 'Income' && <PreviousMonthField />}
       {!hideRepeat && <RepeatSection />}
+      {seriesEnd}
       <MoreOptionsSection
         attachments={attachments}
         attachmentsTransactionId={attachmentsTransactionId}

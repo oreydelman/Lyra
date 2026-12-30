@@ -1,4 +1,4 @@
-import { UserRole } from '@lyra/shared';
+import { PublicWrapStep, UserRole, YearWrapEntry, YearWrapStep } from '@lyra/shared';
 
 export type AnalyticsEventType =
   | 'transaction_created'
@@ -40,7 +40,10 @@ export type AnalyticsEventType =
   | 'reconcile_bank_file_uploaded'
   | 'reconcile_rows_added'
   | 'reconcile_balancing_added'
-  | 'reconcile_finished';
+  | 'reconcile_finished'
+  | 'year_wrap_opened'
+  | 'year_wrap_finished'
+  | 'year_wrap_picture_taken';
 
 export type ShareMethod = 'whatsapp' | 'telegram' | 'copy_link';
 
@@ -173,4 +176,22 @@ export interface FailureReportDto {
   importFailures: FailureCountDto[];
   firstTransaction: FirstTransactionDropOffDto;
   crashes: FailureCountDto[];
+}
+
+export interface YearWrapStepCountDto {
+  step: YearWrapStep;
+  entry: YearWrapEntry;
+  events: number;
+  people: number;
+}
+
+export interface PublicWrapStepCountDto {
+  step: PublicWrapStep;
+  events: number;
+}
+
+export interface YearWrapReportDto {
+  days: number;
+  inApp: YearWrapStepCountDto[];
+  publicPage: PublicWrapStepCountDto[];
 }

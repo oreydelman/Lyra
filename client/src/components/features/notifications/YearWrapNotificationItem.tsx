@@ -20,7 +20,7 @@ const YearWrapNotificationItem = ({
 
   const openFromBell = async () => {
     markAnnouncementSeen(getYearWrapSeenId(year));
-    await openYearWrap(year);
+    await openYearWrap(year, 'bell');
     closePanel();
   };
 

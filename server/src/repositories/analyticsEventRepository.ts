@@ -20,6 +20,12 @@ export const insertEvent = async (
   return doc.save();
 };
 
+export const insertAnonymousEvent = async (
+  event: AnalyticsEventType,
+  subjectId: string,
+  createdAt: Date
+) => new AnalyticsEvent({ event, subjectId, createdAt }).save();
+
 export const countByEvent = async (event: AnalyticsEventType, since?: Date): Promise<number> => {
   const filter: Record<string, unknown> = { event };
 
@@ -71,8 +77,11 @@ export interface RecentActivityRow {
   createdAt: Date;
 }
 
+// Visitor counts have no person behind them, so they would only bury what people did.
+const BY_PEOPLE = { event: { $ne: 'year_wrap_public' } } as const;
+
 export const findRecent = async (limit: number): Promise<RecentActivityRow[]> =>
-  AnalyticsEvent.find()
+  AnalyticsEvent.find(BY_PEOPLE)
     .sort({ createdAt: -1 })
     .limit(limit)
     .select('userName userAvatar event subjectId createdAt -_id')
@@ -82,7 +91,7 @@ export const findRecentBefore = async (
   cursor: Date | undefined,
   limit: number
 ): Promise<RecentActivityRow[]> => {
-  const filter = cursor ? { createdAt: { $lt: cursor } } : {};
+  const filter = cursor ? { ...BY_PEOPLE, createdAt: { $lt: cursor } } : BY_PEOPLE;
 
   return AnalyticsEvent.find(filter)
     .sort({ createdAt: -1 })

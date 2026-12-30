@@ -5,6 +5,7 @@ import { createAppTheme, defaultBrand } from '@oreydelman/myui/theme';
 import { ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import type { ReportWrapStep } from '@/components/features/yearWrap/player/useReportOnce';
 import WrapStage from '@/components/features/yearWrap/player/WrapStage';
 
 interface WrapPlayerProps {
@@ -15,6 +16,7 @@ interface WrapPlayerProps {
   /** For purchases that are not in the signed-in person's own currency. */
   currency?: string;
   summaryFooter?: ReactNode;
+  reportStep?: ReportWrapStep;
 }
 
 // Not a MyUI dialog: this is a full-screen story with no title bar and its own way of moving on.
@@ -25,6 +27,7 @@ const WrapPlayer = ({
   isExample,
   currency,
   summaryFooter,
+  reportStep,
 }: WrapPlayerProps) => {
   const { t } = useTranslation('yearWrap');
   const { direction } = useTheme();
@@ -40,6 +43,7 @@ const WrapPlayer = ({
           isExample={isExample}
           currency={currency}
           summaryFooter={summaryFooter}
+          reportStep={reportStep}
         />
       </Dialog>
     </ThemeProvider>

@@ -16,6 +16,7 @@ import {
   getRetention,
   getSnapshot,
   getUserSummary,
+  getYearWrapReport,
   restoreDebugForMe,
   runDebugForMe,
 } from '../controllers/adminController';
@@ -32,6 +33,7 @@ router.get('/analytics', requireAdmin, getAnalytics);
 router.get('/analytics/activity', requireAdmin, getRecentActivity);
 router.get('/retention', requireAdmin, getRetention);
 router.get('/failures', requireAdmin, getFailures);
+router.get('/year-wrap', requireAdmin, getYearWrapReport);
 router.get('/snapshot', requireAdmin, getSnapshot);
 router.get('/users', requireAdmin, getAllUsers);
 router.get('/users/:id/summary', requireAdmin, getUserSummary);

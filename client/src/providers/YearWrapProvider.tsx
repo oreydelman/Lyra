@@ -1,14 +1,20 @@
-import type { ReadyWrap } from '@lyra/shared';
+import type { ReadyWrap, YearWrapEntry } from '@lyra/shared';
 import { createContext, ReactNode, useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import WrapPlayer from '@/components/features/yearWrap/WrapPlayer';
 import { ROUTES } from '@/constants/Routes';
+import { useYearWrapTracking } from '@/hooks/analytics/useYearWrapTracking';
 import { useLoadYearWrap } from '@/hooks/entities/useYearWrap';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
-type OpenYearWrap = (year: number) => Promise<void>;
+interface OpenedWrap {
+  wrap: ReadyWrap;
+  entry: YearWrapEntry;
+}
+
+type OpenYearWrap = (year: number, entry: YearWrapEntry) => Promise<void>;
 
 const YearWrapContext = createContext<OpenYearWrap | undefined>(undefined);
 
@@ -18,13 +24,15 @@ export const YearWrapProvider = ({ children }: { children: ReactNode }) => {
   const { alertError } = useSnackbar();
   const navigate = useNavigate();
   const loadYearWrap = useLoadYearWrap();
-  const [wrap, setWrap] = useState<ReadyWrap | null>(null);
+  const trackYearWrap = useYearWrapTracking();
+  const [opened, setOpened] = useState<OpenedWrap | null>(null);
 
-  const openYearWrap = (year: number) =>
+  const openYearWrap = (year: number, entry: YearWrapEntry) =>
     loadYearWrap(year).then(
       loaded => {
         if (loaded.kind === 'ready') {
-          setWrap(loaded);
+          setOpened({ wrap: loaded, entry });
+          trackYearWrap('opened', entry);
         } else {
           navigate(ROUTES.YEAR_WRAP_URL);
         }
@@ -35,7 +43,14 @@ export const YearWrapProvider = ({ children }: { children: ReactNode }) => {
   return (
     <YearWrapContext.Provider value={openYearWrap}>
       {children}
-      {wrap && <WrapPlayer wrap={wrap} isOpen close={() => setWrap(null)} />}
+      {opened && (
+        <WrapPlayer
+          wrap={opened.wrap}
+          isOpen
+          close={() => setOpened(null)}
+          reportStep={step => trackYearWrap(step, opened.entry)}
+        />
+      )}
     </YearWrapContext.Provider>
   );
 };

@@ -14,6 +14,10 @@ const describeSubject = (t: TFunction<'admin'>, event: RecentActivityDto['event'
       return t(`failures.imports.reason.${subjectId}`, { defaultValue: subjectId });
     case 'first_transaction_started':
       return t(`recent.firstTransactionEntry.${subjectId}`, { defaultValue: subjectId });
+    case 'year_wrap_opened':
+    case 'year_wrap_finished':
+    case 'year_wrap_picture_taken':
+      return t(`yearWrap.entry.${subjectId}`, { defaultValue: subjectId });
     case 'app_crashed':
       return isolateLeftToRight(crashPageOf(subjectId));
     default:

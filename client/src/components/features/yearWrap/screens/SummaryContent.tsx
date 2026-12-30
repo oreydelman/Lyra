@@ -33,9 +33,10 @@ interface SummaryContentProps {
   wrap: ReadyWrap;
   replay: () => void;
   footer?: ReactNode;
+  reportPictureTaken: () => void;
 }
 
-const SummaryContent = ({ wrap, replay, footer }: SummaryContentProps) => {
+const SummaryContent = ({ wrap, replay, footer, reportPictureTaken }: SummaryContentProps) => {
   const { t, i18n } = useTranslation('yearWrap');
   const { alertError } = useSnackbar();
   const [shownKinds, setShownKinds] = useState(LINES_SHOWN_AT_FIRST);
@@ -60,13 +61,21 @@ const SummaryContent = ({ wrap, replay, footer }: SummaryContentProps) => {
 
   const sharePicture = () => {
     if (image) {
-      shareFile(image.file).catch(() => alertError(t('summary.failed')));
+      shareFile(image.file).then(
+        isShared => {
+          if (isShared) {
+            reportPictureTaken();
+          }
+        },
+        () => alertError(t('summary.failed'))
+      );
     }
   };
 
   const savePicture = () => {
     if (image) {
       saveFile(image.url, image.file.name);
+      reportPictureTaken();
     }
   };
 

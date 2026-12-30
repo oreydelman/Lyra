@@ -111,6 +111,14 @@ const PrivacyPolicyContent = ({ showBackButton }: ContentProps) => {
             </Column>
             <Column spacing={1}>
               <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 600 }}>
+                {t('sections.cookies.publicCountsTitle')}
+              </Typography>
+              <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
+                {t('sections.cookies.publicCountsBody')}
+              </Typography>
+            </Column>
+            <Column spacing={1}>
+              <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 600 }}>
                 {t('sections.cookies.vercelTitle')}
               </Typography>
               <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>

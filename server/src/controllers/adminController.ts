@@ -11,6 +11,7 @@ import { ChangeUserPremiumBody, ChangeUserRoleBody } from '../schemas/adminSchem
 import * as adminFailureService from '../services/adminFailureService';
 import * as adminService from '../services/adminService';
 import * as adminSnapshotService from '../services/adminSnapshotService';
+import * as adminYearWrapService from '../services/adminYearWrapService';
 import * as retentionService from '../services/retentionService';
 
 export const getKpiOverview = asyncHandler(async (_req: Request, res: Response) => {
@@ -29,6 +30,12 @@ export const getFailures = asyncHandler(async (_req: Request, res: Response) => 
   const failures = await adminFailureService.getFailureReport();
 
   return ApiResponse.ok(res, failures);
+});
+
+export const getYearWrapReport = asyncHandler(async (_req: Request, res: Response) => {
+  const report = await adminYearWrapService.getYearWrapReport();
+
+  return ApiResponse.ok(res, report);
 });
 
 export const getRetention = asyncHandler(async (_req: Request, res: Response) => {

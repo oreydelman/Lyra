@@ -9,11 +9,17 @@ import { useFetch } from '@/hooks/common/useFetch';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import { UserDto } from '@/types/User';
 
+interface GoogleSession {
+  token: string;
+  user: UserDto;
+  showTerms: boolean;
+}
+
 interface AuthContextValue {
   user: UserDto | null;
   isLoadingUser: boolean;
   token: string | null;
-  loginWithGoogle: (googleToken: string) => Promise<void>;
+  loginWithGoogle: (googleToken: string) => Promise<GoogleSession>;
   startSession: (session: { token: string; user: UserDto }) => void;
   logout: () => void;
   updateUser: (user: UserDto) => void;
@@ -111,7 +117,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     },
   });
 
-  const loginMutation = useApiMutation<{ token: string; user: UserDto }, { token: string }>({
+  const loginMutation = useApiMutation<GoogleSession, { token: string }>({
     method: 'post',
     url: API_ROUTES.AUTH.GOOGLE_LOGIN,
     options: {
@@ -138,9 +144,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem('token', jwtToken);
   };
 
-  const loginWithGoogle = async (googleToken: string) => {
-    await loginMutation.mutateAsync({ token: googleToken });
-  };
+  const loginWithGoogle = (googleToken: string) =>
+    loginMutation.mutateAsync({ token: googleToken });
 
   const clearSession = () => {
     queryClient.clear();

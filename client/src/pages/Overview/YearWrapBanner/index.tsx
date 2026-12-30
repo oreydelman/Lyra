@@ -76,7 +76,7 @@ const YearWrapBanner = () => {
           />
         </Typography>
         {isReady ? (
-          <Button onClick={() => openYearWrap(year)} sx={getActionStyle()}>
+          <Button onClick={() => openYearWrap(year, 'banner')} sx={getActionStyle()}>
             {t('app.bannerReadyLink')}
           </Button>
         ) : (

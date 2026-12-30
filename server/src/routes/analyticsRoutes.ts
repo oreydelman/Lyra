@@ -1,4 +1,9 @@
-import { AppCrashedSchema, FirstTransactionStartedSchema, ImportFailedSchema } from '@lyra/shared';
+import {
+  AppCrashedSchema,
+  FirstTransactionStartedSchema,
+  ImportFailedSchema,
+  YearWrapStepSchema,
+} from '@lyra/shared';
 import express from 'express';
 
 import {
@@ -10,6 +15,7 @@ import {
   trackPwaInstallController,
   trackReconcileStepController,
   trackShareClickController,
+  trackYearWrapStepController,
 } from '../controllers/analyticsController';
 import { validateBody } from '../middlewares/validate';
 import {
@@ -37,5 +43,6 @@ router.post(
 );
 router.post('/app-crashed', validateBody(AppCrashedSchema), trackAppCrashedController);
 router.post('/reconcile', validateBody(ReconcileStepSchema), trackReconcileStepController);
+router.post('/year-wrap', validateBody(YearWrapStepSchema), trackYearWrapStepController);
 
 export default router;

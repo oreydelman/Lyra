@@ -6,6 +6,7 @@ export * from './schemas/budget';
 export * from './schemas/category';
 export * from './schemas/common';
 export * from './schemas/failureEvents';
+export * from './schemas/yearWrapEvents';
 export * from './schemas/fixedExpense';
 export * from './schemas/goal';
 export * from './schemas/investment';

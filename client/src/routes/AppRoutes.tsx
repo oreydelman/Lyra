@@ -51,20 +51,7 @@ import TransactionsReview from '@/pages/Transactions/Review';
 import YearWrapPage from '@/pages/YearWrap';
 import { useAuth } from '@/providers/AuthProvider';
 import { RequireAdmin, RequireAuth, RequireGuest } from '@/routes/guards/ProtectedRoute';
-
-const BASELINE_EXCLUDED_EMAILS = ['lyra.il.app@gmail.com'];
-
-const ANALYTICS_EXCLUDED_EMAILS = new Set(
-  [
-    ...BASELINE_EXCLUDED_EMAILS,
-    ...(import.meta.env.VITE_EXCLUDE_EMAILS ?? '').split(','),
-  ]
-    .map((e: string) => e.trim().toLowerCase())
-    .filter(Boolean),
-);
-
-const isExcludedEmail = (email: string | undefined) =>
-  !!email && ANALYTICS_EXCLUDED_EMAILS.has(email.toLowerCase());
+import { isExcludedEmail } from '@/utils/excludedEmails';
 
 const AppRoutes = () => {
   const { user, isLoadingUser } = useAuth();

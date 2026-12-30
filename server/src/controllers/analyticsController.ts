@@ -1,4 +1,10 @@
-import { AppCrashedDTO, FirstTransactionStartedDTO, ImportFailedDTO } from '@lyra/shared';
+import {
+  AppCrashedDTO,
+  FirstTransactionStartedDTO,
+  ImportFailedDTO,
+  PublicWrapStepDTO,
+  YearWrapStepDTO,
+} from '@lyra/shared';
 import { Request, Response } from 'express';
 
 import { ApiError } from '../errors/ApiError';
@@ -92,6 +98,20 @@ export const trackReconcileStepController = asyncHandler(async (req: Request, re
   const { step } = req.validatedBody as ReconcileStepBody;
 
   await analyticsService.track(req.userId, `reconcile_${step}`);
+
+  return ApiResponse.ok(res, { tracked: true });
+});
+
+export const trackYearWrapStepController = asyncHandler(async (req: Request, res: Response) => {
+  const { step, entry } = req.validatedBody as YearWrapStepDTO;
+  await analyticsService.recordYearWrapStep(req.userId, step, entry);
+
+  return ApiResponse.ok(res, { tracked: true });
+});
+
+export const countPublicWrapStepController = asyncHandler(async (req: Request, res: Response) => {
+  const { step } = req.validatedBody as PublicWrapStepDTO;
+  await analyticsService.countPublicWrapStep(step);
 
   return ApiResponse.ok(res, { tracked: true });
 });

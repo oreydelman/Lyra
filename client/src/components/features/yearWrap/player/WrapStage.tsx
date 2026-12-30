@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 import { getPeriodTitle } from '@/components/features/yearWrap/format';
 import StepPane from '@/components/features/yearWrap/player/StepPane';
+import { ReportWrapStep, useReportOnce } from '@/components/features/yearWrap/player/useReportOnce';
 import { useStepGestures } from '@/components/features/yearWrap/player/useStepGestures';
 import { useStepScene } from '@/components/features/yearWrap/player/useStepScene';
 import WrapProgress from '@/components/features/yearWrap/player/WrapProgress';
@@ -36,6 +37,7 @@ interface WrapStageProps {
   isExample?: boolean;
   currency?: string;
   summaryFooter?: ReactNode;
+  reportStep?: ReportWrapStep;
 }
 
 interface Leaving {
@@ -48,7 +50,14 @@ const PICTURE_READY_AFTER_MS = 3000;
 const BARS_HEIGHT = { top: 84, bottom: 92 };
 const FAR_DRAG = 260;
 
-const WrapStage = ({ wrap, close, isExample, currency, summaryFooter }: WrapStageProps) => {
+const WrapStage = ({
+  wrap,
+  close,
+  isExample,
+  currency,
+  summaryFooter,
+  reportStep,
+}: WrapStageProps) => {
   const { t, i18n } = useTranslation('yearWrap');
   const isRtl = useTheme().direction === 'rtl';
   const isStill = useReducedMotion() ?? false;
@@ -60,6 +69,8 @@ const WrapStage = ({ wrap, close, isExample, currency, summaryFooter }: WrapStag
   const [scene, setScene] = useState<Scene | null>(null);
   const [wordsHeight, setWordsHeight] = useState(0);
   const { sound, isOn: isSoundOn, toggle: toggleSound } = useWrapSound(true);
+
+  const reportOnce = useReportOnce(reportStep);
 
   const step = steps[stepIndex];
   const view = useStepScene(step, scene, wrap);
@@ -103,6 +114,10 @@ const WrapStage = ({ wrap, close, isExample, currency, summaryFooter }: WrapStag
 
     setLeaving(isStill ? null : { index: stepIndex, isGoingBack: index < stepIndex });
     setStepIndex(index);
+
+    if (index === steps.length - 1) {
+      reportOnce('finished');
+    }
   };
 
   const goBack = () => goTo(stepIndex - 1);
@@ -187,6 +202,7 @@ const WrapStage = ({ wrap, close, isExample, currency, summaryFooter }: WrapStag
               goForward={goForward}
               replay={replay}
               guess={guess}
+              reportPictureTaken={() => reportOnce('picture_taken')}
             />
           </StepPane>
         ))}

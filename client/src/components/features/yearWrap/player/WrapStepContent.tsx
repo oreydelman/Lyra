@@ -21,6 +21,7 @@ interface WrapStepContentProps {
   goForward: () => void;
   replay: () => void;
   guess: (kind: GuessableScreen['kind'], answer: string) => void;
+  reportPictureTaken: () => void;
 }
 
 const WrapStepContent = ({
@@ -32,13 +33,21 @@ const WrapStepContent = ({
   goForward,
   replay,
   guess,
+  reportPictureTaken,
 }: WrapStepContentProps) => {
   if (step.kind === 'intro') {
     return <IntroContent period={wrap.period} start={goForward} />;
   }
 
   if (step.kind === 'summary') {
-    return <SummaryContent wrap={wrap} replay={replay} footer={summaryFooter} />;
+    return (
+      <SummaryContent
+        wrap={wrap}
+        replay={replay}
+        footer={summaryFooter}
+        reportPictureTaken={reportPictureTaken}
+      />
+    );
   }
 
   if (step.kind === 'question') {

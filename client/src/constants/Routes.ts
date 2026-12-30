@@ -240,6 +240,8 @@ export const API_ROUTES = {
   ANALYTICS_FIRST_TRANSACTION_STARTED: '/api/analytics/first-transaction-started',
   ANALYTICS_APP_CRASHED: '/api/analytics/app-crashed',
   ANALYTICS_RECONCILE: '/api/analytics/reconcile',
+  ANALYTICS_YEAR_WRAP: '/api/analytics/year-wrap',
+  PUBLIC_YEAR_WRAP_STEPS: '/api/public/year-wrap/steps',
 
   // Reconcile with bank
   RECONCILE: (accountId: string) => `/api/accounts/${accountId}/reconcile`,

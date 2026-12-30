@@ -6,6 +6,11 @@
   "heading": "בלוג",
   "subtitle": "מדריכים פיננסיים לשוק הישראלי",
   "readingTime": "{{minutes}} min read",
+  "billingDateCrossLink": {
+    "before": "Not sure which charge date suits you? Here is how to ",
+    "anchor": "choose a credit card billing date",
+    "after": " around your payday."
+  },
   "calculatorsCrossLink": {
     "before": "Before you start tracking, it helps to know what you actually take home each month with the ",
     "netSalary": "net salary calculator",
@@ -34,8 +39,8 @@
       "description": "מה זה תזרים מזומנים אישי, השיטות הנפוצות לניהולו, ולמה רוב הכלים לא עובדים בישראל."
     },
     "riseupReview": {
-      "title": "רייזאפ ביקורת 2026: כמה עולה, היתרונות והחסרונות, ויש חלופה חינמית?",
-      "description": "כמה עולה רייזאפ, מה היתרונות והחסרונות שחוזרים בביקורות, ויש חלופה חינמית?"
+      "title": "רייזאפ ביקורת 2027: 55 ₪ לחודש, יתרונות, חסרונות וחלופה חינמית",
+      "description": "רייזאפ עולה 55 ₪ לחודש. מה היתרונות והחסרונות שחוזרים בביקורות, ויש חלופה חינמית?"
     }
   },
   "alsoRead": "Read also:",

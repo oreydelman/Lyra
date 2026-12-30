@@ -8,6 +8,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import PageSeo from '@/components/seo/PageSeo';
 import Footer from '@/components/shared/layout/Footer';
 import { DEFAULT_OG_IMAGE_URL } from '@/constants/Site';
+import BillingDateCrossLink from '@/pages/Blog/BillingDateCrossLink';
 import CalculatorsCrossLink from '@/pages/Blog/CalculatorsCrossLink';
 import IntroWithCashflowLink from '@/pages/Blog/RiseUpReview/IntroWithCashflowLink';
 import ProsConsCards from '@/pages/Blog/RiseUpReview/ProsConsCards';
@@ -22,6 +23,7 @@ import LandingNavbar from '@/pages/Home/LandingNavbar';
 
 const CANONICAL_URL = 'https://lyra-il.com/blog/riseup-review';
 const PUBLISHED_DATE = '2026-05-30';
+const MODIFIED_DATE = '2026-12-30';
 const READING_MINUTES = 3;
 const SIMPLE_SECTION_KEYS = ['what', 'cost'] as const;
 
@@ -58,7 +60,7 @@ const RiseUpReview = () => {
       logo: { '@type': 'ImageObject', url: 'https://lyra-il.com/lyraIcon.webp' },
     },
     datePublished: PUBLISHED_DATE,
-    dateModified: PUBLISHED_DATE,
+    dateModified: MODIFIED_DATE,
     mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL_URL },
   };
 
@@ -137,6 +139,8 @@ const RiseUpReview = () => {
           </Column>
 
           <VsComparisonTable />
+
+          <BillingDateCrossLink />
 
           <Column component="section" spacing={1.5}>
             <Typography component="h2" variant="h5" sx={headingSx}>

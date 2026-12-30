@@ -11,7 +11,7 @@ interface BreakdownCardProps {
 }
 
 const SALARY_CURRENCY = 'ILS';
-const { ratesYear, pensionTaxCredit, donationTaxCreditRate } = getLatestRates();
+const { ratesYear, pensionTaxCredit, donationTaxCredit } = getLatestRates();
 
 const BreakdownCard = ({ breakdown }: BreakdownCardProps) => {
   const { t } = useTranslation('calculators');
@@ -32,13 +32,18 @@ const BreakdownCard = ({ breakdown }: BreakdownCardProps) => {
       isShown: breakdown.studyFundTaxableBenefit > 0,
     },
     {
+      label: t('netSalary.pensionTaxableBenefit'),
+      value: breakdown.pensionTaxableBenefit,
+      isShown: breakdown.pensionTaxableBenefit > 0,
+    },
+    {
       label: t('netSalary.creditPoints', { points: Number(breakdown.creditPoints.toFixed(2)) }),
       value: -breakdown.creditPointsValue,
       isShown: true,
     },
     { label: t('netSalary.pensionTaxCredit', { pct: toPercent(pensionTaxCredit.rate) }), value: -breakdown.pensionTaxCredit, isShown: true },
     {
-      label: t('netSalary.donationsCredit', { pct: toPercent(donationTaxCreditRate) }),
+      label: t('netSalary.donationsCredit', { pct: toPercent(donationTaxCredit.rate) }),
       value: -breakdown.donationsTaxCredit,
       isShown: breakdown.donationsTaxCredit > 0,
     },

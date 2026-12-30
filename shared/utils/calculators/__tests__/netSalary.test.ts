@@ -58,7 +58,8 @@ describe('calculateNetSalary — reference example (15,000 ₪, 2.25 points, sta
     expect(result.employerPension).toBe(975);
     expect(result.employerSeverance).toBe(900);
     expect(result.employerStudyFund).toBe(1_125);
-    expect(result.employerCost).toBe(18_000);
+    expect(result.employerNationalInsurance).toBe(901.98);
+    expect(result.employerCost).toBe(18_901.98);
   });
 });
 
@@ -92,6 +93,14 @@ describe('calculateNetSalary — credit points and credits', () => {
     expect(result.donationsTaxCredit).toBe(35);
     expect(result.incomeTax).toBe(1_298.85);
   });
+
+  it.each([
+    [207, 0],
+    [208, 6.07],
+    [100_000, 1_575],
+  ])('credits %s ₪ of annual donations with %s ₪ a month', (annualDonations, credit) => {
+    expect(calculateNetSalary({ ...baseInput, annualDonations }).donationsTaxCredit).toBe(credit);
+  });
 });
 
 describe('calculateNetSalary — pension and severance', () => {
@@ -105,6 +114,33 @@ describe('calculateNetSalary — pension and severance', () => {
     const result = calculateNetSalary({ ...baseInput, severanceTrack: 'section14' });
 
     expect(result.employerSeverance).toBe(1_249.5);
+  });
+});
+
+describe('calculateNetSalary — employer pension deposits above the tax-free cap', () => {
+  it('adds nothing for a salary whose deposits are under the cap', () => {
+    expect(calculateNetSalary({ ...baseInput, grossSalary: 34_423 }).pensionTaxableBenefit).toBe(0);
+  });
+
+  it('exempts only the rate the employer deposits, up to 7.5%', () => {
+    const benefitAt = (employerPensionRate: number) =>
+      calculateNetSalary({ ...baseInput, grossSalary: 40_000, employerPensionRate })
+        .pensionTaxableBenefit;
+
+    expect(benefitAt(0.065)).toBe(362.51);
+    expect(benefitAt(0.075)).toBe(418.28);
+  });
+
+  it('taxes a high salary on the deposits above the pension and severance caps', () => {
+    const result = calculateNetSalary({
+      ...baseInput,
+      grossSalary: 50_000,
+      severanceTrack: 'section14',
+      studyFund: { ...standardStudyFund, isEnabled: false },
+    });
+
+    expect(result.pensionTaxableBenefit).toBe(1_377.51);
+    expect(result.taxableIncome).toBe(51_377.51);
   });
 });
 
@@ -130,7 +166,7 @@ describe('calculateNetSalary — study fund', () => {
     expect(result.employeeStudyFund).toBe(300);
     expect(result.employerStudyFund).toBe(900);
     expect(result.netSalary).toBe(11_249.19);
-    expect(result.employerCost).toBe(17_775);
+    expect(result.employerCost).toBe(18_676.98);
   });
 
   it('supports custom rates such as a 2% employee deposit', () => {
@@ -153,6 +189,7 @@ describe('calculateNetSalary — study fund', () => {
 
     expect(withFund.studyFundTaxableBenefit).toBe(1_071.6);
     expect(withFund.taxableIncome).toBe(31_071.6);
+    expect(withFund.nationalInsurance - withoutFund.nationalInsurance).toBeCloseTo(130.42, 2);
     expect(withFund.incomeTaxBeforeCredits - withoutFund.incomeTaxBeforeCredits).toBeCloseTo(375.06, 2);
   });
 

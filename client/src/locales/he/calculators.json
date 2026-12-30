@@ -48,7 +48,7 @@
     },
     "singleParent": "הורה יחיד (+{{points}})",
     "disabledChildrenCount": "ילדים עם גמלת ילד נכה (+{{points}} לכל ילד)",
-    "serviceType": "שירות צבאי / לאומי",
+    "serviceType": "שירות צבאי / לאומי (3 שנים מהשחרור)",
     "service": {
       "none": "ללא",
       "full": "שירות מלא (+{{points}})",
@@ -68,7 +68,7 @@
       "bachelor": "תואר ראשון (+{{points}} בשנה)",
       "master": "תואר שני (+{{points}} בשנה)"
     },
-    "reserveDays": "ימי מילואים בשנה שעברה",
+    "reserveDays": "ימי מילואים כלוחם בשנה שעברה",
     "manualCreditPoints": "נקודות ידניות (תיאום מס)",
     "studyFundEnabled": "קרן השתלמות פעילה או כבויה",
     "studyFundEmployeePct": "עובד (%)",
@@ -78,6 +78,7 @@
     "studyFundInsuredSalary": "שכר מבוטח",
     "studyFundCeiling": "תקרה פטורה ממס",
     "studyFundTaxableBenefit": "הפרשת מעסיק החייבת במס",
+    "pensionTaxableBenefit": "הפקדת מעסיק לפנסיה מעל התקרה",
     "studyFundAboveCeilingNote": "הפרשת המעסיק על שכר שמעל התקרה נחשבת להכנסה חייבת.",
     "studyFundBelowCeilingNote": "השכר המבוטח מתחת לתקרה, ולכן הפרשת המעסיק אינה חייבת במס.",
     "employeePensionPct": "עובד (%)",
@@ -121,12 +122,14 @@
       "assumptionsTitle": "הנחות",
       "pensionAssumption": "פנסיה: עובד {{employee}}%, מעסיק {{employer}}%",
       "studyFundAssumption": "קרן השתלמות: עובד {{employee}}%, מעסיק {{employer}}%, על {{share}}% מהשכר",
-      "studyFundOff": "קרן השתלמות: אין"
+      "studyFundOff": "קרן השתלמות: אין",
+      "nationalInsuranceYear": "ביטוח לאומי ובריאות: לפי נתוני {{year}}"
     },
     "degreeGraduationYear": "שנת סיום התואר",
     "degreeHint": "הנקודות ניתנות מהשנה שאחרי סיום הלימודים, ולמספר שנים מוגבל."
   },
   "outdatedRates": "הנתונים כאן מבוססים על {{year}} ועדיין לא עודכנו לשנה הנוכחית. התוצאה עלולה להיות שונה.",
+  "pendingNationalInsurance": "ביטוח לאומי עוד לא פרסם את הסכומים של {{year}}. בינתיים החלק הזה מחושב לפי {{usedYear}}, והנטו עשוי להשתנות מעט.",
   "billingDate": {
     "salaryDay": "יום המשכורת",
     "salaryAmount": "סכום המשכורת",

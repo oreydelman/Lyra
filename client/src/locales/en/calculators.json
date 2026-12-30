@@ -48,7 +48,7 @@
     },
     "singleParent": "Single parent (+{{points}})",
     "disabledChildrenCount": "Children with a disability allowance (+{{points}} each)",
-    "serviceType": "Military / national service",
+    "serviceType": "Military / national service (3 years after discharge)",
     "service": {
       "none": "None",
       "full": "Full service (+{{points}})",
@@ -68,7 +68,7 @@
       "bachelor": "Bachelor's (+{{points}} per tax year)",
       "master": "Master's (+{{points}} per tax year)"
     },
-    "reserveDays": "Reserve days last year",
+    "reserveDays": "Combat reserve days last year",
     "manualCreditPoints": "Manual points (tax coordination)",
     "studyFundEnabled": "Keren hishtalmut on or off",
     "studyFundEmployeePct": "You (%)",
@@ -78,6 +78,7 @@
     "studyFundInsuredSalary": "Insured salary",
     "studyFundCeiling": "Tax-free ceiling",
     "studyFundTaxableBenefit": "Taxable employer deposit",
+    "pensionTaxableBenefit": "Employer pension deposit above the cap",
     "studyFundAboveCeilingNote": "The employer's deposit on salary above the ceiling counts as taxable income.",
     "studyFundBelowCeilingNote": "The insured salary is under the ceiling, so the employer's deposit isn't taxed.",
     "employeePensionPct": "You (%)",
@@ -121,12 +122,14 @@
       "assumptionsTitle": "Assumptions",
       "pensionAssumption": "Pension: you {{employee}}%, employer {{employer}}%",
       "studyFundAssumption": "Keren hishtalmut: you {{employee}}%, employer {{employer}}%, on {{share}}% of salary",
-      "studyFundOff": "Keren hishtalmut: none"
+      "studyFundOff": "Keren hishtalmut: none",
+      "nationalInsuranceYear": "National insurance & health: {{year}} figures"
     },
     "degreeGraduationYear": "Year you finished the degree",
     "degreeHint": "Points start the year after you finish, and last a limited number of years."
   },
   "outdatedRates": "These figures are based on {{year}} and haven't been updated for the current year yet. The result may differ.",
+  "pendingNationalInsurance": "The {{year}} national insurance figures haven't been published yet. Until then this part uses {{usedYear}} figures, so your net may change slightly.",
   "billingDate": {
     "salaryDay": "Payday",
     "salaryAmount": "Salary",

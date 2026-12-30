@@ -1,5 +1,5 @@
 import type { IsraelTaxRates } from '@lyra/shared';
-import { toPercent } from '@lyra/shared';
+import { isNationalInsurancePending, toPercent } from '@lyra/shared';
 import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
@@ -31,6 +31,11 @@ const RatesTable = ({ rates, ratesLabel }: RatesTableProps) => {
     };
   });
 
+  const withNationalInsuranceYear = (label: string) =>
+    isNationalInsurancePending(rates)
+      ? `${label} ${t('netSalary.rates.niYear', { year: nationalInsurance.ratesYear })}`
+      : label;
+
   const otherRows = [
     {
       key: 'point',
@@ -39,14 +44,16 @@ const RatesTable = ({ rates, ratesLabel }: RatesTableProps) => {
     },
     {
       key: 'niReduced',
-      label: t('netSalary.rates.niReduced', {
-        ceiling: money(nationalInsurance.reducedBandCeiling),
-      }),
+      label: withNationalInsuranceYear(
+        t('netSalary.rates.niReduced', { ceiling: money(nationalInsurance.reducedBandCeiling) })
+      ),
       value: `${toPercent(nationalInsurance.reducedRate)}%`,
     },
     {
       key: 'niFull',
-      label: t('netSalary.rates.niFull', { max: money(nationalInsurance.maxInsurableIncome) }),
+      label: withNationalInsuranceYear(
+        t('netSalary.rates.niFull', { max: money(nationalInsurance.maxInsurableIncome) })
+      ),
       value: `${toPercent(nationalInsurance.fullRate)}%`,
     },
     {
@@ -61,7 +68,7 @@ const RatesTable = ({ rates, ratesLabel }: RatesTableProps) => {
     {
       key: 'donation',
       label: t('netSalary.rates.donationCredit'),
-      value: `${toPercent(rates.donationTaxCreditRate)}%`,
+      value: `${toPercent(rates.donationTaxCredit.rate)}%`,
     },
     {
       key: 'studyFund',

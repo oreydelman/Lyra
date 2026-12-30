@@ -146,9 +146,9 @@
     "cta": "Get my wrap"
   },
   "app": {
-    "bannerReady": "Your {{year}} wrap is ready.",
+    "bannerReady": "Your <year>{{year}}</year> wrap is ready!",
     "bannerReadyLink": "Watch it",
-    "bannerNotEnough": "You can get a {{year}} wrap from a card file.",
+    "bannerNotEnough": "You can get a <year>{{year}}</year> wrap from a card file.",
     "bannerNotEnoughLink": "Create one",
     "bannerDismiss": "Hide this message",
     "bellTitle": "Your {{year}} in purchases",

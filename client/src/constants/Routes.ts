@@ -241,6 +241,7 @@ export const API_ROUTES = {
   ANALYTICS_APP_CRASHED: '/api/analytics/app-crashed',
   ANALYTICS_RECONCILE: '/api/analytics/reconcile',
   ANALYTICS_YEAR_WRAP: '/api/analytics/year-wrap',
+  PUBLIC_SIGNUP_STEPS: '/api/public/signup/steps',
   PUBLIC_YEAR_WRAP_STEPS: '/api/public/year-wrap/steps',
 
   // Reconcile with bank

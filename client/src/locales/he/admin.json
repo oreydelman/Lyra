@@ -13,7 +13,7 @@
     "shortDateFormat": "D.M",
     "fullDateFormat": "[יום] dddd D [ב]MMMM",
     "todayDate": "היום, {{date}}",
-    "range": "\u2066{{startDay}}–{{endDay}}\u2069 ב{{month}}",
+    "range": "⁦{{startDay}}–{{endDay}}⁩ ב{{month}}",
     "rangeAcrossMonths": "{{startDay}} ב{{startMonth}} – {{endDay}} ב{{endMonth}}",
     "rangeInYear": "{{range}} {{year}}",
     "none": "אף אחד לא הצטרף",
@@ -288,6 +288,58 @@
         "opened": "פתחו, {{entry}}",
         "finished": "הגיעו לסוף, {{entry}}",
         "picture_taken": "לקחו תמונה, {{entry}}"
+      }
+    }
+  },
+  "signupReport": {
+    "title": "הרשמות",
+    "error": "טעינת נתוני ההרשמות נכשלה",
+    "days": "{{count}} הימים האחרונים",
+    "steps": {
+      "title": "איפה עוצרים",
+      "scope": "ספירה אנונימית של ביקורים, לא של אנשים",
+      "step": {
+        "signup_viewed": "פתחו הרשמה",
+        "google_chosen": "בחרו Google",
+        "email_chosen": "בחרו מייל",
+        "code_sent": "קיבלו קוד",
+        "signed_up": "נרשמו",
+        "login_viewed": "פתחו התחברות",
+        "logged_in": "התחברו"
+      }
+    },
+    "sources": {
+      "title": "הרשמות לפי עמוד",
+      "scope": "העמוד שממנו נרשמו",
+      "source": {
+        "home": "עמוד הבית",
+        "blog": "בלוג",
+        "calculators": "מחשבונים",
+        "year-wrap": "סיכום שנתי",
+        "invitation": "הזמנה",
+        "other": "ישר להרשמה"
+      }
+    },
+    "channels": {
+      "title": "הרשמות לפי אתר",
+      "scope": "האתר שהביא אותם אל Lyra",
+      "channel": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp",
+        "google": "Google",
+        "other": "אתר אחר",
+        "unknown": "לא ידוע"
+      }
+    },
+    "newAccounts": {
+      "title": "הצעדים הראשונים של חשבונות חדשים",
+      "scope": "כל מי שפתח חשבון ועדיין יש לו אותו",
+      "step": {
+        "created": "פתחו חשבון",
+        "acceptedTerms": "אישרו תנאים",
+        "onboarded": "סיימו הגדרה",
+        "savedFirstEntry": "שמרו רישום"
       }
     }
   }

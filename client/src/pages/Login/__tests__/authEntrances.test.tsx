@@ -20,9 +20,11 @@ const auth = vi.hoisted(() => ({
 }));
 
 const countYearWrapSignIn = vi.hoisted(() => vi.fn());
+const post = vi.hoisted(() => vi.fn());
 
 vi.mock('@/hooks/analytics/usePublicWrapCounter', () => ({ countYearWrapSignIn }));
 vi.mock('@/api/passwordAuth');
+vi.mock('@/api/axios', () => ({ default: { post } }));
 vi.mock('@/providers/AuthProvider', () => ({ useAuth: () => auth }));
 vi.mock('@react-oauth/google', () => ({
   GoogleLogin: ({ text }: { text: string }) => <button type="button">{text}</button>,
@@ -72,6 +74,7 @@ const failSignIn = async (user: ReturnType<typeof renderAt>['user']) => {
 describe('sign up and sign in entrances', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    post.mockResolvedValue({});
     auth.user = null;
   });
 
@@ -162,7 +165,7 @@ describe('sign up and sign in entrances', () => {
 
     expect(screen.getByRole('link', { name: t('home:navLogin') })).toHaveAttribute(
       'href',
-      ROUTES.LOGIN_URL
+      `${ROUTES.LOGIN_URL}?from=home`
     );
   });
 

@@ -10,6 +10,7 @@ import PageSeo from '@/components/seo/PageSeo';
 import { ROUTES } from '@/constants/Routes';
 import { SITE_URL } from '@/constants/Site';
 import { usePublicWrapCounter } from '@/hooks/analytics/usePublicWrapCounter';
+import { useSignupHref } from '@/hooks/analytics/useSignupHref';
 import Breadcrumbs from '@/pages/PublicCalculators/Breadcrumbs';
 import { buildCalculatorSchemas, FaqItem } from '@/pages/PublicCalculators/buildCalculatorSchemas';
 import CalculatorFaq from '@/pages/PublicCalculators/CalculatorFaq';
@@ -18,7 +19,6 @@ import HowToGetFile from '@/pages/YearWrap/HowToGetFile';
 import UploadHero from '@/pages/YearWrap/UploadHero';
 import WrapSignup from '@/pages/YearWrap/WrapSignup';
 import { useAuth } from '@/providers/AuthProvider';
-import { addSignupSource } from '@/utils/signupSource';
 
 const PATH = ROUTES.YEAR_WRAP_URL;
 // Israeli card files are in shekels, whatever currency the visitor's own account shows.
@@ -38,6 +38,7 @@ interface PlayedWrap {
 const YearWrapPage = () => {
   const { t, i18n } = useTranslation('yearWrap');
   const { user } = useAuth();
+  const buildSignupHref = useSignupHref();
   const [played, setPlayed] = useState<PlayedWrap | null>(null);
   const countStep = usePublicWrapCounter();
 
@@ -110,7 +111,7 @@ const YearWrapPage = () => {
             !user && (
               <Button
                 component="a"
-                href={addSignupSource(ROUTES.LOGIN_URL, PATH)}
+                href={buildSignupHref(ROUTES.LOGIN_URL)}
                 sx={{ color: 'inherit' }}
               >
                 {t('summary.signup')}

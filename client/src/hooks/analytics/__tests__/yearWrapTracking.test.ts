@@ -11,7 +11,7 @@ const post = vi.hoisted(() => vi.fn());
 vi.mock('@/api/axios', () => ({ default: { post } }));
 vi.mock('@/providers/AuthProvider', () => ({ useAuth: () => auth }));
 
-const USER = { email: 'dana@example.com' };
+const USER = { email: 'dana@example.com', analyticsConsent: 'pending' as const };
 
 describe('yearly wrap tracking', () => {
   beforeEach(() => {
@@ -51,5 +51,11 @@ describe('yearly wrap tracking', () => {
     countYearWrapSignIn({ user: USER, showTerms });
 
     expect(post).toHaveBeenCalledWith(API_ROUTES.PUBLIC_YEAR_WRAP_STEPS, { step });
+  });
+
+  it('does not count the login of a user who refused tracking', () => {
+    countYearWrapSignIn({ user: { ...USER, analyticsConsent: 'rejected' }, showTerms: false });
+
+    expect(post).not.toHaveBeenCalled();
   });
 });

@@ -3,6 +3,7 @@ import {
   FirstTransactionStartedDTO,
   ImportFailedDTO,
   PublicWrapStepDTO,
+  SignupStepDTO,
   YearWrapStepDTO,
 } from '@lyra/shared';
 import { Request, Response } from 'express';
@@ -112,6 +113,12 @@ export const trackYearWrapStepController = asyncHandler(async (req: Request, res
 export const countPublicWrapStepController = asyncHandler(async (req: Request, res: Response) => {
   const { step } = req.validatedBody as PublicWrapStepDTO;
   await analyticsService.countPublicWrapStep(step);
+
+  return ApiResponse.ok(res, { tracked: true });
+});
+
+export const countSignupStepController = asyncHandler(async (req: Request, res: Response) => {
+  await analyticsService.countSignupStep(req.validatedBody as SignupStepDTO);
 
   return ApiResponse.ok(res, { tracked: true });
 });

@@ -3,16 +3,16 @@ import { ErrorState } from '@oreydelman/myui';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
+import UsageBars from './UsageBars';
+import UsageBarsSkeleton from './UsageBarsSkeleton';
 import { useAdminYearWrap } from './useAdminYearWrap';
-import YearWrapUsageGroup from './YearWrapUsageGroup';
-import YearWrapUsageSkeleton from './YearWrapUsageSkeleton';
 
 const YearWrapUsageSection = () => {
   const { t } = useTranslation('admin');
   const { data, isLoading, refetch } = useAdminYearWrap();
 
   if (isLoading) {
-    return <YearWrapUsageSkeleton />;
+    return <UsageBarsSkeleton />;
   }
 
   if (!data) {
@@ -24,7 +24,7 @@ const YearWrapUsageSection = () => {
       <Typography variant="caption" color="text.secondary">
         {t('yearWrap.days', { count: data.days })}
       </Typography>
-      <YearWrapUsageGroup
+      <UsageBars
         title={t('yearWrap.publicPage.title')}
         scope={t('yearWrap.publicPage.scope')}
         color="info.main"
@@ -35,7 +35,7 @@ const YearWrapUsageSection = () => {
         }))}
       />
       <Divider />
-      <YearWrapUsageGroup
+      <UsageBars
         title={t('yearWrap.inApp.title')}
         scope={t('yearWrap.inApp.scope')}
         color="success.main"

@@ -28,6 +28,7 @@ interface AuthStartScreenProps {
   mode: AuthMode;
   onGoogleCredential: (response: CredentialResponse) => void;
   onGoogleError: () => void;
+  onGoogleOpen: () => void;
   onContinueWithEmail: () => void;
   onSwitchMode: () => void;
   onLeave: () => void;
@@ -37,6 +38,7 @@ const AuthStartScreen = ({
   mode,
   onGoogleCredential,
   onGoogleError,
+  onGoogleOpen,
   onContinueWithEmail,
   onSwitchMode,
   onLeave,
@@ -100,6 +102,7 @@ const AuthStartScreen = ({
                   mode={mode}
                   onCredential={onGoogleCredential}
                   onError={onGoogleError}
+                  onOpen={onGoogleOpen}
                 />
                 <Divider>{t('or')}</Divider>
                 {emailButton}

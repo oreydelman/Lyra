@@ -11,6 +11,7 @@ import FunnelChart from './FunnelChart';
 import FunnelChartSkeleton from './FunnelChartSkeleton';
 import { ADOPTION_ROWS, FUNNEL_ROWS, FunnelRow } from './funnelRows';
 import RetentionSection from './RetentionSection';
+import SignupUsageSection from './SignupUsageSection';
 import YearWrapUsageSection from './YearWrapUsageSection';
 
 interface AnalysisCardProps {
@@ -40,6 +41,11 @@ const AnalysisCard = ({ overview }: AnalysisCardProps) => {
         <ExpandableSection title={t('retention.title')}>
           <Column sx={{ px: 2, py: 1.5 }}>
             <RetentionSection />
+          </Column>
+        </ExpandableSection>
+        <ExpandableSection title={t('signupReport.title')}>
+          <Column sx={{ px: 2, py: 1.5 }}>
+            <SignupUsageSection />
           </Column>
         </ExpandableSection>
         <ExpandableSection title={t('yearWrap.title')}>

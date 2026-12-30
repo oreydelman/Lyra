@@ -2,6 +2,7 @@ import {
   FirstTransactionEntry,
   ImportFailureReason,
   PublicWrapStep,
+  SignupStepDTO,
   toCrashSubject,
   YearWrapEntry,
   YearWrapStep,
@@ -14,6 +15,7 @@ import * as recurringTemplateRepository from '../repositories/recurringTemplateR
 import * as transactionRepository from '../repositories/transactionRepository';
 import { AnnouncementTourOutcome, ShareClickBody } from '../schemas/analyticsSchemas';
 import { isExcludedEmail } from '../utils/excludedEmails';
+import { toSignupSubject } from '../utils/signupSubject';
 
 export interface UserAnalyticsSnapshot {
   userId: string;
@@ -143,8 +145,17 @@ export const countPublicWrapStep = async (step: PublicWrapStep) => {
     .catch(err => console.error('Failed to count a public wrap step:', err));
 };
 
+// The day only: this row also says where the visitor came from, so it gives away less about when.
+export const countSignupStep = async (signupStep: SignupStepDTO) => {
+  void analyticsEventRepository
+    .insertAnonymousEvent('signup_step', toSignupSubject(signupStep), startOfDay(new Date()))
+    .catch(err => console.error('Failed to count a sign-up step:', err));
+};
+
 // An exact time next to a signup would point at the account that was opened at that moment.
 const startOfHour = (date: Date): Date => new Date(new Date(date).setUTCMinutes(0, 0, 0));
+
+const startOfDay = (date: Date): Date => new Date(new Date(date).setUTCHours(0, 0, 0, 0));
 
 export const recordFirstTransactionStarted = async (userId: string, entry: FirstTransactionEntry) => {
   void trackFirstTransactionStartedOnce(userId, entry).catch(err =>

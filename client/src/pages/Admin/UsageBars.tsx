@@ -9,14 +9,14 @@ interface UsageRow {
   value: number;
 }
 
-interface YearWrapUsageGroupProps {
+interface UsageBarsProps {
   title: string;
   scope: string;
   color: string;
   rows: UsageRow[];
 }
 
-const YearWrapUsageGroup = ({ title, scope, color, rows }: YearWrapUsageGroupProps) => {
+const UsageBars = ({ title, scope, color, rows }: UsageBarsProps) => {
   const max = Math.max(...rows.map(({ value }) => value), 1);
 
   return (
@@ -34,4 +34,4 @@ const YearWrapUsageGroup = ({ title, scope, color, rows }: YearWrapUsageGroupPro
   );
 };
 
-export default YearWrapUsageGroup;
+export default UsageBars;

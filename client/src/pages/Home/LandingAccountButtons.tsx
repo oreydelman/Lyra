@@ -1,19 +1,18 @@
 import { Button } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 
 import { ROUTES } from '@/constants/Routes';
+import { useSignupHref } from '@/hooks/analytics/useSignupHref';
 import { useIsMobile } from '@/hooks/common/useIsMobile';
 import { useAuth } from '@/providers/AuthProvider';
-import { addSignupSource } from '@/utils/signupSource';
 
 const pillStyle = { borderRadius: '100px', px: { xs: 2, sm: 3 }, whiteSpace: 'nowrap' };
 
 const LandingAccountButtons = () => {
   const { t } = useTranslation('home');
   const { user } = useAuth();
-  const { pathname } = useLocation();
+  const buildSignupHref = useSignupHref();
   const isMobile = useIsMobile();
 
   if (user) {
@@ -28,7 +27,7 @@ const LandingAccountButtons = () => {
     <Row spacing={1}>
       <Button
         variant={isMobile ? 'outlined' : 'text'}
-        href={addSignupSource(ROUTES.LOGIN_URL, pathname)}
+        href={buildSignupHref(ROUTES.LOGIN_URL)}
         sx={pillStyle}
       >
         {t('navLogin')}
@@ -36,7 +35,7 @@ const LandingAccountButtons = () => {
       {!isMobile && (
         <Button
           variant="contained"
-          href={addSignupSource(ROUTES.SIGNUP_URL, pathname)}
+          href={buildSignupHref(ROUTES.SIGNUP_URL)}
           sx={pillStyle}
         >
           {t('navSignup')}

@@ -8,7 +8,7 @@ import { isExcludedEmail } from '@/utils/excludedEmails';
 import { isAutomatedBrowser } from '@/utils/isAutomatedBrowser';
 
 interface SignIn {
-  user: Pick<UserDto, 'email'>;
+  user: Pick<UserDto, 'email' | 'analyticsConsent'>;
   showTerms: boolean;
 }
 
@@ -28,7 +28,7 @@ export const usePublicWrapCounter = () => {
 
 /** Terms are accepted once, right after signing up, so being asked for them means a new account. */
 export const countYearWrapSignIn = ({ user, showTerms }: SignIn) => {
-  if (!isExcludedEmail(user.email)) {
+  if (!isExcludedEmail(user.email) && user.analyticsConsent !== 'rejected') {
     sendPublicWrapStep(showTerms ? 'signed_up' : 'logged_in');
   }
 };

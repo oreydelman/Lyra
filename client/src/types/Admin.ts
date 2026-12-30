@@ -1,4 +1,12 @@
-import { PublicWrapStep, UserRole, YearWrapEntry, YearWrapStep } from '@lyra/shared';
+import {
+  PublicWrapStep,
+  SignupChannel,
+  SignupSource,
+  SignupStep,
+  UserRole,
+  YearWrapEntry,
+  YearWrapStep,
+} from '@lyra/shared';
 
 export type AnalyticsEventType =
   | 'transaction_created'
@@ -194,4 +202,20 @@ export interface YearWrapReportDto {
   days: number;
   inApp: YearWrapStepCountDto[];
   publicPage: PublicWrapStepCountDto[];
+}
+
+export const NEW_ACCOUNT_STEPS = [
+  'created',
+  'acceptedTerms',
+  'onboarded',
+  'savedFirstEntry',
+] as const;
+export type NewAccountStep = (typeof NEW_ACCOUNT_STEPS)[number];
+
+export interface SignupReportDto {
+  days: number;
+  steps: { step: SignupStep; events: number }[];
+  sources: { source: SignupSource; signedUp: number }[];
+  channels: { channel: SignupChannel; signedUp: number }[];
+  newAccounts: Record<NewAccountStep, number>;
 }

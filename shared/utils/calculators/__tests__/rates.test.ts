@@ -40,6 +40,13 @@ describe('resolveRates', () => {
     expect(isCurrent).toBe(true);
   });
 
+  it('switches to the 2027 rates on January 1', () => {
+    const { rates, isCurrent } = resolveRates('2027-01-01');
+
+    expect(rates.ratesYear).toBe(2027);
+    expect(isCurrent).toBe(true);
+  });
+
   it('includes both ends of the range', () => {
     expect(resolveRates('2026-01-01').isCurrent).toBe(true);
     expect(resolveRates('2026-12-31').isCurrent).toBe(true);

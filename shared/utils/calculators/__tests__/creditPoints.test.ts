@@ -8,7 +8,7 @@ import {
   getChildCreditPoints,
   getDefaultGraduationYear,
 } from '../creditPoints';
-import { ISRAEL_TAX_RATES_2026 } from '../rates';
+import { ISRAEL_TAX_RATES_2026, ISRAEL_TAX_RATES_2027 } from '../rates';
 
 const noExtras: CreditPointsInput = {
   sex: 'male',
@@ -87,6 +87,12 @@ describe('calculateDegreePoints', () => {
 
   it('stops after three tax years for a bachelor graduate', () => {
     expect(calculateDegreePoints('bachelor', taxYear - 4, rates)).toBe(0);
+  });
+
+  it('stops the points of a 2023 bachelor graduate in tax year 2027', () => {
+    expect(calculateDegreePoints('bachelor', 2023, ISRAEL_TAX_RATES_2026)).toBe(1);
+    expect(calculateDegreePoints('bachelor', 2023, ISRAEL_TAX_RATES_2027)).toBe(0);
+    expect(calculateDegreePoints('bachelor', 2024, ISRAEL_TAX_RATES_2027)).toBe(1);
   });
 
   it('never multiplies points by years of study', () => {

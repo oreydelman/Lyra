@@ -7,6 +7,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/Routes';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import OutdatedRatesNotice from '@/pages/Calculators/components/OutdatedRatesNotice';
+import PendingNationalInsuranceNotice from '@/pages/Calculators/components/PendingNationalInsuranceNotice';
 import CompoundInterestCalculator from '@/pages/Calculators/CompoundInterest';
 import NetSalaryCalculator from '@/pages/Calculators/NetSalary';
 import { getCalculatorContentStyle } from '@/pages/Calculators/styles';
@@ -56,6 +57,7 @@ const Calculators = () => {
         ))}
       </Tabs>
       {activeTab === 'net-salary' && <OutdatedRatesNotice />}
+      {activeTab === 'net-salary' && <PendingNationalInsuranceNotice />}
       {activeTab === 'compound-interest' && (
         <ScrollableColumn sx={getCalculatorContentStyle()}>
           <CompoundInterestCalculator />

@@ -12,6 +12,7 @@ import PageSeo from '@/components/seo/PageSeo';
 import { ROUTES } from '@/constants/Routes';
 import { SITE_URL } from '@/constants/Site';
 import OutdatedRatesNotice from '@/pages/Calculators/components/OutdatedRatesNotice';
+import PendingNationalInsuranceNotice from '@/pages/Calculators/components/PendingNationalInsuranceNotice';
 import NetSalaryCalculator from '@/pages/Calculators/NetSalary';
 import Breadcrumbs from '@/pages/PublicCalculators/Breadcrumbs';
 import {
@@ -105,6 +106,7 @@ const NetSalaryPublicPage = () => {
           answer={t('netSalary.answer', exampleValues)}
         />
         <OutdatedRatesNotice />
+        <PendingNationalInsuranceNotice />
         <Typography component="h2" variant="h5" sx={{ ...headingSx, ...getProseStyle() }}>
           {t('netSalary.calculatorHeading')}
         </Typography>

@@ -62,15 +62,23 @@ export interface IsraelTaxRates {
       maxPoints: number;
     };
   };
-  donationTaxCreditRate: number;
+  donationTaxCredit: { rate: number; minAnnualAmount: number; maxIncomeShare: number };
   pensionTaxCredit: { rate: number; maxSalaryShare: number; monthlyCap: number };
   nationalInsurance: {
+    ratesYear: number;
     reducedBandCeiling: number;
     maxInsurableIncome: number;
     reducedRate: number;
     fullRate: number;
+    employerReducedRate: number;
+    employerFullRate: number;
   };
   studyFund: { salaryCeiling: number; employeeRate: number; employerRate: number };
+  employerPensionTaxExemption: {
+    maxRate: number;
+    salaryCeiling: number;
+    severanceSalaryCeiling: number;
+  };
   pensionDefaults: {
     employeeRate: number;
     employerRate: number;

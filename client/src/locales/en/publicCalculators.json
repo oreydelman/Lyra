@@ -61,6 +61,7 @@
       "creditPointValue": "Value of one credit point per month",
       "niReduced": "National insurance and health, reduced rate up to {{ceiling}}",
       "niFull": "National insurance and health, full rate up to {{max}}",
+      "niYear": "({{year}} figures)",
       "pensionCredit": "Credit on your pension deposit",
       "pensionCreditValue": "{{rate}}% of the deposit, up to {{cap}} a month (and no more than {{share}}% of salary)",
       "studyFundCeiling": "Salary ceiling for tax-free keren hishtalmut",
@@ -71,8 +72,6 @@
       "Eligible-locality and disability credits",
       "Tax coordination, other employers and other income",
       "The cumulative yearly settlement (refund or charge in the annual return)",
-      "National insurance on the keren hishtalmut taxable benefit",
-      "Employer national insurance",
       "Benefits in kind such as a company car"
     ],
     "faq": [

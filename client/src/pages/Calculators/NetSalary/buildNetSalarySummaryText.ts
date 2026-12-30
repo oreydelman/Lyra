@@ -1,6 +1,7 @@
 import {
   calculateShareOfGross,
   getLatestRates,
+  isNationalInsurancePending,
   NetSalaryBreakdown,
   NetSalaryInput,
   toPercent,
@@ -24,7 +25,8 @@ const toDeduction = (value: number) => `-${toMoney(value)}`;
 
 export const buildNetSalarySummaryText = ({ breakdown, input, t }: BuildNetSalarySummaryTextParams) => {
   const tn = (key: string, options?: Record<string, unknown>) => t(`netSalary.${key}`, options);
-  const { ratesYear, pensionTaxCredit, donationTaxCreditRate } = getLatestRates();
+  const rates = getLatestRates();
+  const { ratesYear, pensionTaxCredit, donationTaxCredit } = rates;
   const shareOfGross = calculateShareOfGross(breakdown);
 
   const deductions = [
@@ -36,10 +38,12 @@ export const buildNetSalarySummaryText = ({ breakdown, input, t }: BuildNetSalar
     `${DETAIL_BULLET} ${tn('taxBeforeCredits')}: ${toMoney(breakdown.incomeTaxBeforeCredits)}`,
     breakdown.studyFundTaxableBenefit > 0 &&
       `${DETAIL_BULLET} ${tn('studyFundTaxableBenefit')}: ${toMoney(breakdown.studyFundTaxableBenefit)}`,
+    breakdown.pensionTaxableBenefit > 0 &&
+      `${DETAIL_BULLET} ${tn('pensionTaxableBenefit')}: ${toMoney(breakdown.pensionTaxableBenefit)}`,
     `${DETAIL_BULLET} ${tn('creditPoints', { points: Number(breakdown.creditPoints.toFixed(2)) })}: ${toDeduction(breakdown.creditPointsValue)}`,
     `${DETAIL_BULLET} ${tn('pensionTaxCredit', { pct: toPercent(pensionTaxCredit.rate) })}: ${toDeduction(breakdown.pensionTaxCredit)}`,
     breakdown.donationsTaxCredit > 0 &&
-      `${DETAIL_BULLET} ${tn('donationsCredit', { pct: toPercent(donationTaxCreditRate) })}: ${toDeduction(breakdown.donationsTaxCredit)}`,
+      `${DETAIL_BULLET} ${tn('donationsCredit', { pct: toPercent(donationTaxCredit.rate) })}: ${toDeduction(breakdown.donationsTaxCredit)}`,
   ];
 
   const { studyFund } = input;
@@ -58,6 +62,8 @@ export const buildNetSalarySummaryText = ({ breakdown, input, t }: BuildNetSalar
     }),
     studyFundAssumption,
     tn('creditPoints', { points: Number(breakdown.creditPoints.toFixed(2)) }),
+    isNationalInsurancePending(rates) &&
+      tn('copy.nationalInsuranceYear', { year: rates.nationalInsurance.ratesYear }),
   ];
 
   return [
@@ -73,7 +79,7 @@ export const buildNetSalarySummaryText = ({ breakdown, input, t }: BuildNetSalar
     `${tn('employerCost')}: ${toMoney(breakdown.employerCost)}`,
     '',
     `${tn('copy.assumptionsTitle')}:`,
-    ...assumptions.map(line => `${TOP_BULLET} ${line}`),
+    ...assumptions.filter(Boolean).map(line => `${TOP_BULLET} ${line}`),
     '',
     tn('disclaimer', { year: ratesYear }),
   ].join('\n');

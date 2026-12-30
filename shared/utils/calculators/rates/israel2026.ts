@@ -20,6 +20,12 @@ export const ISRAEL_TAX_RATES_2026: IsraelTaxRates = {
       isOfficial: true,
     },
     {
+      field: 'employerPensionTaxExemption',
+      label: 'תקרות מס 2026 להפקדות לפנסיה ולפיצויים (מבטח סימון)',
+      url: 'https://www.mvs.co.il/employers/updates/tax_ceilings_2026/',
+      isOfficial: false,
+    },
+    {
       field: 'degree',
       label: 'רשות המסים: זיכוי במס לבעלי תואר אקדמי (טופס 119)',
       url: 'https://www.gov.il/he/service/itc119',
@@ -92,15 +98,23 @@ export const ISRAEL_TAX_RATES_2026: IsraelTaxRates = {
       maxPoints: 4,
     },
   },
-  donationTaxCreditRate: 0.35,
+  donationTaxCredit: { rate: 0.35, minAnnualAmount: 207, maxIncomeShare: 0.3 },
   pensionTaxCredit: { rate: 0.35, maxSalaryShare: 0.07, monthlyCap: 679 },
   nationalInsurance: {
+    ratesYear: 2026,
     reducedBandCeiling: 7_703,
     maxInsurableIncome: 51_910,
     reducedRate: 0.0427,
     fullRate: 0.1217,
+    employerReducedRate: 0.0451,
+    employerFullRate: 0.076,
   },
   studyFund: { salaryCeiling: 15_712, employeeRate: 0.025, employerRate: 0.075 },
+  employerPensionTaxExemption: {
+    maxRate: 0.075,
+    salaryCeiling: 34_423,
+    severanceSalaryCeiling: 45_600,
+  },
   pensionDefaults: {
     employeeRate: 0.06,
     employerRate: 0.065,

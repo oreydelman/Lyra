@@ -48,6 +48,8 @@ export interface NetSalaryBreakdown {
   employerStudyFund: number;
   studyFundInsuredSalary: number;
   studyFundTaxableBenefit: number;
+  pensionTaxableBenefit: number;
+  employerNationalInsurance: number;
   employerCost: number;
 }
 
@@ -60,12 +62,27 @@ export const calculateNetSalary = (
   const employeePension = roundMoney(grossSalary * input.employeePensionRate);
   const studyFund = calculateStudyFund(grossSalary, input.studyFund, rates);
 
-  const taxableIncome = grossSalary + studyFund.taxableEmployerBenefit;
+  const employerPension = roundMoney(grossSalary * input.employerPensionRate);
+  const employerSeverance = roundMoney(
+    grossSalary * rates.pensionDefaults.severanceRate[input.severanceTrack]
+  );
+  const pensionTaxableBenefit = calculatePensionTaxableBenefit(
+    grossSalary,
+    input.employerPensionRate,
+    employerSeverance,
+    rates
+  );
+
+  const taxableIncome = grossSalary + studyFund.taxableEmployerBenefit + pensionTaxableBenefit;
   const incomeTaxBeforeCredits = roundMoney(calculateBracketTax(taxableIncome, rates.incomeTaxBrackets));
   const creditPoints = Math.max(input.creditPoints, 0);
   const creditPointsValue = roundMoney(creditPoints * rates.creditPointValue);
   const pensionTaxCredit = calculatePensionTaxCredit(employeePension, grossSalary, rates);
-  const donationsTaxCredit = calculateMonthlyDonationsCredit(input.annualDonations, rates);
+  const donationsTaxCredit = calculateMonthlyDonationsCredit(
+    input.annualDonations,
+    taxableIncome,
+    rates
+  );
   const incomeTax = roundMoney(
     Math.max(
       0,
@@ -73,18 +90,19 @@ export const calculateNetSalary = (
     )
   );
 
-  const nationalInsurance = calculateNationalInsurance(grossSalary, rates);
+  const nationalInsurance = calculateNationalInsurance(taxableIncome, rates);
+  const employerNationalInsurance = calculateEmployerNationalInsurance(taxableIncome, rates);
 
   const netSalary = roundMoney(
     grossSalary - employeePension - studyFund.employee - nationalInsurance - incomeTax
   );
 
-  const employerPension = roundMoney(grossSalary * input.employerPensionRate);
-  const employerSeverance = roundMoney(
-    grossSalary * rates.pensionDefaults.severanceRate[input.severanceTrack]
-  );
   const employerCost = roundMoney(
-    grossSalary + employerPension + employerSeverance + studyFund.employer
+    grossSalary +
+      employerPension +
+      employerSeverance +
+      studyFund.employer +
+      employerNationalInsurance
   );
 
   return {
@@ -105,6 +123,8 @@ export const calculateNetSalary = (
     employerStudyFund: studyFund.employer,
     studyFundInsuredSalary: studyFund.insuredSalary,
     studyFundTaxableBenefit: studyFund.taxableEmployerBenefit,
+    pensionTaxableBenefit,
+    employerNationalInsurance,
     employerCost,
   };
 };
@@ -129,6 +149,22 @@ export const calculateStudyFund = (
     employer: roundMoney(insuredSalary * studyFund.employerRate),
     taxableEmployerBenefit: roundMoney(salaryAboveCeiling * studyFund.employerRate),
   };
+};
+
+export const calculatePensionTaxableBenefit = (
+  grossSalary: number,
+  employerPensionRate: number,
+  employerSeverance: number,
+  rates: IsraelTaxRates = getLatestRates()
+): number => {
+  const { maxRate, salaryCeiling, severanceSalaryCeiling } = rates.employerPensionTaxExemption;
+  const exemptPension =
+    Math.min(grossSalary, salaryCeiling) * Math.min(employerPensionRate, maxRate);
+  const exemptSeverance = Math.min(grossSalary, severanceSalaryCeiling) / MONTHS_IN_YEAR;
+
+  return roundMoney(
+    Math.max(0, grossSalary * employerPensionRate - exemptPension) + Math.max(0, employerSeverance - exemptSeverance)
+  );
 };
 
 export const calculateBracketTax = (taxableIncome: number, brackets: TaxBracket[]): number => {
@@ -163,7 +199,27 @@ export const calculateNationalInsurance = (
   insurableIncome: number,
   rates: IsraelTaxRates = getLatestRates()
 ): number => {
-  const { reducedBandCeiling, maxInsurableIncome, reducedRate, fullRate } = rates.nationalInsurance;
+  const { reducedRate, fullRate } = rates.nationalInsurance;
+
+  return calculateBandedInsurance(insurableIncome, reducedRate, fullRate, rates);
+};
+
+export const calculateEmployerNationalInsurance = (
+  insurableIncome: number,
+  rates: IsraelTaxRates = getLatestRates()
+): number => {
+  const { employerReducedRate, employerFullRate } = rates.nationalInsurance;
+
+  return calculateBandedInsurance(insurableIncome, employerReducedRate, employerFullRate, rates);
+};
+
+const calculateBandedInsurance = (
+  insurableIncome: number,
+  reducedRate: number,
+  fullRate: number,
+  rates: IsraelTaxRates
+): number => {
+  const { reducedBandCeiling, maxInsurableIncome } = rates.nationalInsurance;
   const cappedIncome = Math.min(Math.max(insurableIncome, 0), maxInsurableIncome);
   const reducedPortion = Math.min(cappedIncome, reducedBandCeiling);
   const fullPortion = Math.max(0, cappedIncome - reducedBandCeiling);
@@ -171,8 +227,24 @@ export const calculateNationalInsurance = (
   return roundMoney(reducedPortion * reducedRate + fullPortion * fullRate);
 };
 
-const calculateMonthlyDonationsCredit = (annualDonations: number, rates: IsraelTaxRates): number =>
-  roundMoney((Math.max(annualDonations, 0) * rates.donationTaxCreditRate) / MONTHS_IN_YEAR);
+const calculateMonthlyDonationsCredit = (
+  annualDonations: number,
+  monthlyTaxableIncome: number,
+  rates: IsraelTaxRates
+): number => {
+  const { rate, minAnnualAmount, maxIncomeShare } = rates.donationTaxCredit;
+
+  if (annualDonations <= minAnnualAmount) {
+    return 0;
+  }
+
+  const creditableDonations = Math.min(
+    annualDonations,
+    monthlyTaxableIncome * MONTHS_IN_YEAR * maxIncomeShare
+  );
+
+  return roundMoney((creditableDonations * rate) / MONTHS_IN_YEAR);
+};
 
 export const calculateShareOfGross = (breakdown: NetSalaryBreakdown): number =>
   breakdown.grossSalary > 0 ? Math.round((breakdown.netSalary / breakdown.grossSalary) * 100) : 0;

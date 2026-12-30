@@ -11,10 +11,11 @@ interface GoogleAuthButtonProps {
   mode: AuthMode;
   onCredential: (response: CredentialResponse) => void;
   onError: () => void;
+  onOpen: () => void;
 }
 
 // Google draws this button and takes its width only in pixels, so the column is measured.
-const GoogleAuthButton = ({ mode, onCredential, onError }: GoogleAuthButtonProps) => {
+const GoogleAuthButton = ({ mode, onCredential, onError, onOpen }: GoogleAuthButtonProps) => {
   const { i18n } = useTranslation();
   const frame = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -46,6 +47,7 @@ const GoogleAuthButton = ({ mode, onCredential, onError }: GoogleAuthButtonProps
         key={`${i18n.language}-${width}`}
         onSuccess={onCredential}
         onError={onError}
+        click_listener={onOpen}
         text={mode === 'signup' ? 'signup_with' : 'signin_with'}
         locale={i18n.language}
         shape="pill"

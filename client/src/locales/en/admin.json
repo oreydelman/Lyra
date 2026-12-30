@@ -120,7 +120,10 @@
       "reconcile_answered_no": "Bank check: balance differs",
       "reconcile_files_uploaded": "Bank check: compared card files",
       "reconcile_rows_added": "Bank check: added missing rows",
-      "reconcile_finished": "Finished a bank check"
+      "reconcile_finished": "Finished a bank check",
+      "year_wrap_opened": "opened the yearly wrap",
+      "year_wrap_finished": "finished the yearly wrap",
+      "year_wrap_picture_taken": "took the wrap picture"
     },
     "firstTransactionEntry": {
       "transaction_form": "form",
@@ -246,6 +249,92 @@
       "crashes_other": "{{count}} crashes",
       "neverSaved_one": "{{count}} person never saved a first transaction",
       "neverSaved_other": "{{count}} people never saved a first transaction"
+    }
+  },
+  "yearWrap": {
+    "title": "Yearly wrap",
+    "error": "Couldn't load the wrap numbers",
+    "days": "Last {{count}} days",
+    "entry": {
+      "bell": "bell",
+      "banner": "banner"
+    },
+    "publicPage": {
+      "title": "On the public page",
+      "scope": "An anonymous count of actions, not of people",
+      "step": {
+        "page_viewed_guest": "Visits by guests",
+        "page_viewed_user": "Visits by users",
+        "example_opened": "Opened the example",
+        "file_failed": "File not read",
+        "file_too_small": "Too few purchases",
+        "wrap_opened": "Opened a file wrap",
+        "wrap_finished": "Reached the end",
+        "picture_taken": "Shared or saved",
+        "signed_up": "Signed up from it",
+        "logged_in": "Logged in from it"
+      }
+    },
+    "inApp": {
+      "title": "In the app",
+      "scope": "Number of people, only those who accepted tracking",
+      "step": {
+        "opened": "Opened, {{entry}}",
+        "finished": "Reached the end, {{entry}}",
+        "picture_taken": "Took picture, {{entry}}"
+      }
+    }
+  },
+  "signupReport": {
+    "title": "Sign-ups",
+    "error": "Couldn't load the sign-up numbers",
+    "days": "Last {{count}} days",
+    "steps": {
+      "title": "Where people stop",
+      "scope": "An anonymous count of visits, not of people",
+      "step": {
+        "signup_viewed": "Opened sign-up",
+        "google_chosen": "Chose Google",
+        "email_chosen": "Chose email",
+        "code_sent": "Got a code",
+        "signed_up": "Signed up",
+        "login_viewed": "Opened login",
+        "logged_in": "Logged in"
+      }
+    },
+    "sources": {
+      "title": "Sign-ups by page",
+      "scope": "The page they signed up from",
+      "source": {
+        "home": "Home page",
+        "blog": "Blog",
+        "calculators": "Calculators",
+        "year-wrap": "Yearly wrap",
+        "invitation": "Invitation",
+        "other": "Straight to sign-up"
+      }
+    },
+    "channels": {
+      "title": "Sign-ups by site",
+      "scope": "The site that sent them to Lyra",
+      "channel": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp",
+        "google": "Google",
+        "other": "Another site",
+        "unknown": "Unknown"
+      }
+    },
+    "newAccounts": {
+      "title": "First steps of new accounts",
+      "scope": "Everyone who opened an account and still has it",
+      "step": {
+        "created": "Opened account",
+        "acceptedTerms": "Accepted terms",
+        "onboarded": "Finished setup",
+        "savedFirstEntry": "Saved an entry"
+      }
     }
   }
 }

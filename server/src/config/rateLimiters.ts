@@ -121,3 +121,29 @@ export const attachmentUploadLimiter = rateLimit({
   legacyHeaders: false,
   message: 'Too many file uploads, please wait before uploading again.',
 });
+
+/**
+ * Public yearly wrap step rate limiter
+ * The page has no sign-in, so this is what keeps one visitor from inflating the counts
+ * 60 requests per 15 minutes per IP
+ */
+export const publicWrapStepLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: 'Too many requests, please slow down.',
+});
+
+/**
+ * Rate limiter for the anonymous counts of the sign-up pages
+ * Same reason and limit as the wrap page, counted apart so one page never uses up the other's
+ * 60 requests per 15 minutes per IP
+ */
+export const publicSignupStepLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: 'Too many requests, please slow down.',
+});

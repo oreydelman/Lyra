@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto';
 import { ClientSession, Types } from 'mongoose';
 
 import AnalyticsEvent, { AnalyticsEventType } from '../models/AnalyticsEvent';
@@ -18,6 +19,19 @@ export const insertEvent = async (
   });
 
   return doc.save();
+};
+
+export const insertAnonymousEvent = async (
+  event: AnalyticsEventType,
+  subjectId: string,
+  createdAt: Date
+) => new AnalyticsEvent({ _id: createIdAt(createdAt), event, subjectId, createdAt }).save();
+
+// A regular id holds the exact second it was made, which would undo the rounding of createdAt.
+const createIdAt = (date: Date) => {
+  const seconds = Math.floor(date.getTime() / 1000);
+
+  return new Types.ObjectId(seconds.toString(16).padStart(8, '0') + randomBytes(8).toString('hex'));
 };
 
 export const countByEvent = async (event: AnalyticsEventType, since?: Date): Promise<number> => {
@@ -71,8 +85,12 @@ export interface RecentActivityRow {
   createdAt: Date;
 }
 
+// Visitor counts have no person behind them, so they would only bury what people did.
+const VISITOR_EVENTS: AnalyticsEventType[] = ['year_wrap_public', 'signup_step'];
+const BY_PEOPLE = { event: { $nin: VISITOR_EVENTS } };
+
 export const findRecent = async (limit: number): Promise<RecentActivityRow[]> =>
-  AnalyticsEvent.find()
+  AnalyticsEvent.find(BY_PEOPLE)
     .sort({ createdAt: -1 })
     .limit(limit)
     .select('userName userAvatar event subjectId createdAt -_id')
@@ -82,7 +100,7 @@ export const findRecentBefore = async (
   cursor: Date | undefined,
   limit: number
 ): Promise<RecentActivityRow[]> => {
-  const filter = cursor ? { createdAt: { $lt: cursor } } : {};
+  const filter = cursor ? { ...BY_PEOPLE, createdAt: { $lt: cursor } } : BY_PEOPLE;
 
   return AnalyticsEvent.find(filter)
     .sort({ createdAt: -1 })

@@ -1,4 +1,12 @@
-import { FirstTransactionEntry, ImportFailureReason, toCrashSubject } from '@lyra/shared';
+import {
+  FirstTransactionEntry,
+  ImportFailureReason,
+  PublicWrapStep,
+  SignupStepDTO,
+  toCrashSubject,
+  YearWrapEntry,
+  YearWrapStep,
+} from '@lyra/shared';
 
 import { AnalyticsEventType } from '../models/AnalyticsEvent';
 import User from '../models/User';
@@ -7,6 +15,7 @@ import * as recurringTemplateRepository from '../repositories/recurringTemplateR
 import * as transactionRepository from '../repositories/transactionRepository';
 import { AnnouncementTourOutcome, ShareClickBody } from '../schemas/analyticsSchemas';
 import { isExcludedEmail } from '../utils/excludedEmails';
+import { toSignupSubject } from '../utils/signupSubject';
 
 export interface UserAnalyticsSnapshot {
   userId: string;
@@ -121,6 +130,32 @@ export const recordImportFailure = async (userId: string, reason: ImportFailureR
 export const recordAppCrash = async (userId: string, page: string, description: string) => {
   trackInBackground(userId, 'app_crashed', toCrashSubject(page, description));
 };
+
+export const recordYearWrapStep = async (
+  userId: string,
+  step: YearWrapStep,
+  entry: YearWrapEntry
+) => {
+  trackInBackground(userId, `year_wrap_${step}`, entry);
+};
+
+export const countPublicWrapStep = async (step: PublicWrapStep) => {
+  void analyticsEventRepository
+    .insertAnonymousEvent('year_wrap_public', step, startOfHour(new Date()))
+    .catch(err => console.error('Failed to count a public wrap step:', err));
+};
+
+// The day only: this row also says where the visitor came from, so it gives away less about when.
+export const countSignupStep = async (signupStep: SignupStepDTO) => {
+  void analyticsEventRepository
+    .insertAnonymousEvent('signup_step', toSignupSubject(signupStep), startOfDay(new Date()))
+    .catch(err => console.error('Failed to count a sign-up step:', err));
+};
+
+// An exact time next to a signup would point at the account that was opened at that moment.
+const startOfHour = (date: Date): Date => new Date(new Date(date).setUTCMinutes(0, 0, 0));
+
+const startOfDay = (date: Date): Date => new Date(new Date(date).setUTCHours(0, 0, 0, 0));
 
 export const recordFirstTransactionStarted = async (userId: string, entry: FirstTransactionEntry) => {
   void trackFirstTransactionStartedOnce(userId, entry).catch(err =>

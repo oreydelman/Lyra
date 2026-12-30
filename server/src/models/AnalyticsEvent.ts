@@ -40,6 +40,11 @@ export const ANALYTICS_EVENT_TYPES = [
   'reconcile_rows_added',
   'reconcile_balancing_added',
   'reconcile_finished',
+  'year_wrap_opened',
+  'year_wrap_finished',
+  'year_wrap_picture_taken',
+  'year_wrap_public',
+  'signup_step',
 ] as const;
 
 export type AnalyticsEventType = (typeof ANALYTICS_EVENT_TYPES)[number];
@@ -60,6 +65,9 @@ export interface IAnalyticsEvent {
 // Class: ANALYTICS (product behavior: feature usage, not a security-relevant "who did what").
 // Hence the 365-day TTL on createdAt below, per the privacy policy. Announcement opens and tour
 // outcomes are feature usage too, so they live here rather than in an audit collection.
+// year_wrap_public counts visitors who have no account to consent with, so it never holds a person:
+// only the step in subjectId and the hour in createdAt. signup_step is the same for the sign-up and
+// login pages: subjectId is step:source:channel, and createdAt is only the day.
 const AnalyticsEventSchema = new Schema<IAnalyticsEvent>(
   {
     event: {

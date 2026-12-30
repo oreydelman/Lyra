@@ -23,15 +23,16 @@ const lastLines = () => createShareImage.mock.lastCall![0].lines.map(({ label })
 
 const open = (wrap: ReadyWrap, direction: 'ltr' | 'rtl' = 'ltr') => {
   const close = vi.fn();
+  const reportStep = vi.fn();
   render(
     <ThemeProvider theme={createTheme({ direction })}>
       <SnackbarProvider>
-        <WrapPlayer wrap={wrap} isOpen close={close} currency="ILS" />
+        <WrapPlayer wrap={wrap} isOpen close={close} currency="ILS" reportStep={reportStep} />
       </SnackbarProvider>
     </ThemeProvider>
   );
 
-  return { close };
+  return { close, reportStep };
 };
 
 const goToSummary = () => {
@@ -70,6 +71,19 @@ describe('the wrap player', () => {
     goToSummary();
     const picture = await screen.findByRole('img', { name: /Purchases/ });
     expect(picture.getAttribute('src')).toBe('blob:picture');
+  });
+
+  it('reports reaching the end and saving the picture once, also after a replay', async () => {
+    const { reportStep } = open(YEAR);
+    expect(reportStep).not.toHaveBeenCalled();
+
+    goToSummary();
+    await screen.findByRole('img', { name: /Purchases/ });
+    fireEvent.click(screen.getByRole('button', { name: 'Save picture' }));
+    fireEvent.click(screen.getByRole('button', { name: en.summary.replay }));
+    goToSummary();
+
+    expect(reportStep.mock.calls).toEqual([['finished'], ['picture_taken']]);
   });
 
   it('compares a guess with the answer', () => {

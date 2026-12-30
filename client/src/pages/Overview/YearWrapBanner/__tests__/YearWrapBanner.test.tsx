@@ -35,7 +35,7 @@ describe('the yearly wrap banner', () => {
     expect(screen.getByText('2026').parentElement).toHaveTextContent('הסיכום של 2026 מוכן!');
     await user.click(screen.getByRole('button', { name: 'לצפייה בסיכום' }));
 
-    expect(openYearWrap).toHaveBeenCalledWith(2026);
+    expect(openYearWrap).toHaveBeenCalledWith(2026, 'banner');
   });
 
   it('leads to making a wrap from a file when there is too little to show', () => {

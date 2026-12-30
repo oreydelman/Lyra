@@ -1,4 +1,4 @@
-import type { ReadyWrap } from '@lyra/shared';
+import type { PublicWrapStep, ReadyWrap } from '@lyra/shared';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import PauseIcon from '@mui/icons-material/Pause';
@@ -34,13 +34,14 @@ interface UploadHeroProps {
   isCovered: boolean;
   openWrap: (wrap: ReadyWrap) => void;
   openExample: (wrap: ReadyWrap) => void;
+  countStep: (step: PublicWrapStep) => void;
 }
 
 const TOOLS_HEIGHT = 44;
 const WORDS_GAP = 16;
 
 // Not MyUI's FileDropZone: here the whole moving picture is the place to tap or drop a file.
-const UploadHero = ({ isCovered, openWrap, openExample }: UploadHeroProps) => {
+const UploadHero = ({ isCovered, openWrap, openExample, countStep }: UploadHeroProps) => {
   const { t } = useTranslation('yearWrap');
   const inputRef = useRef<HTMLInputElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -52,7 +53,7 @@ const UploadHero = ({ isCovered, openWrap, openExample }: UploadHeroProps) => {
   const [isStopped, setIsStopped] = useState(false);
   const [isDraggedOver, setIsDraggedOver] = useState(false);
   const { sound, isOn: isSoundOn, toggle: toggleSound } = useWrapSound(false);
-  const { wrap, problems, isReading, addFiles, clear } = useWrapFromFiles(openWrap);
+  const { wrap, problems, isReading, addFiles, clear } = useWrapFromFiles(openWrap, countStep);
   const example = useSampleWrap();
   const view = useDemoLoop(scene, isInView && !isStill && !isStopped && !isCovered);
 

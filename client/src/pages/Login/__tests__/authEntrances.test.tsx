@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -19,7 +19,12 @@ const auth = vi.hoisted(() => ({
   startSession: vi.fn(),
 }));
 
+const countYearWrapSignIn = vi.hoisted(() => vi.fn());
+const post = vi.hoisted(() => vi.fn());
+
+vi.mock('@/hooks/analytics/usePublicWrapCounter', () => ({ countYearWrapSignIn }));
 vi.mock('@/api/passwordAuth');
+vi.mock('@/api/axios', () => ({ default: { post } }));
 vi.mock('@/providers/AuthProvider', () => ({ useAuth: () => auth }));
 vi.mock('@react-oauth/google', () => ({
   GoogleLogin: ({ text }: { text: string }) => <button type="button">{text}</button>,
@@ -48,6 +53,13 @@ const renderAt = (address: string) =>
     </MemoryRouter>
   );
 
+const renderLandingButtons = (path: string) =>
+  renderWithProviders(
+    <MemoryRouter initialEntries={[path]}>
+      <LandingAccountButtons />
+    </MemoryRouter>
+  );
+
 const address = () => screen.getByTestId('address').textContent;
 const emailField = () => screen.getByLabelText(t('login:fields.email'));
 
@@ -62,6 +74,7 @@ const failSignIn = async (user: ReturnType<typeof renderAt>['user']) => {
 describe('sign up and sign in entrances', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    post.mockResolvedValue({});
     auth.user = null;
   });
 
@@ -148,17 +161,48 @@ describe('sign up and sign in entrances', () => {
   });
 
   it('sends the home page buttons to sign up and sign in', () => {
-    renderWithProviders(<LandingAccountButtons />);
+    renderLandingButtons('/');
 
     expect(screen.getByRole('link', { name: t('home:navLogin') })).toHaveAttribute(
       'href',
-      ROUTES.LOGIN_URL
+      `${ROUTES.LOGIN_URL}?from=home`
+    );
+  });
+
+  it.each([
+    ['the yearly wrap page', '?from=year-wrap', 1],
+    ['anywhere else', '', 0],
+  ])('counts a sign in that started from %s', async (_place, search, times) => {
+    vi.mocked(api.loginWithPassword).mockResolvedValue({
+      status: 'signed_in',
+      token: 't',
+      user: { _id: 'u1', email: EMAIL } as never,
+      showTerms: false,
+    });
+    const { user } = renderAt(`${ROUTES.SIGNUP_URL}${search}`);
+
+    await user.click(screen.getByRole('button', { name: t('login:start.signup.switchLink') }));
+    await user.click(screen.getByRole('button', { name: t('login:start.signin.email') }));
+    await user.type(emailField(), EMAIL);
+    await user.type(screen.getByLabelText(t('login:fields.password')), 'Right-Pass-1');
+    await user.click(screen.getByRole('button', { name: t('login:signin.submit') }));
+
+    await waitFor(() => expect(auth.startSession).toHaveBeenCalled());
+    expect(countYearWrapSignIn).toHaveBeenCalledTimes(times);
+  });
+
+  it('remembers that a visitor came from the yearly wrap page', () => {
+    renderLandingButtons(ROUTES.YEAR_WRAP_URL);
+
+    expect(screen.getByRole('link', { name: t('home:navLogin') })).toHaveAttribute(
+      'href',
+      `${ROUTES.LOGIN_URL}?from=year-wrap`
     );
   });
 
   it('offers a signed in visitor the app instead', () => {
     auth.user = { _id: 'u1' };
-    renderWithProviders(<LandingAccountButtons />);
+    renderLandingButtons('/');
 
     expect(screen.getByRole('link', { name: t('home:goToApp') })).toHaveAttribute(
       'href',

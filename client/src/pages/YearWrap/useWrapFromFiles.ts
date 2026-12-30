@@ -2,6 +2,7 @@ import {
   buildWrap,
   FILE_WRAP_MINIMUM,
   ParsedStatement,
+  PublicWrapStep,
   ReadyWrap,
   toWrapEntries,
   Wrap,
@@ -17,7 +18,10 @@ export interface FileProblem {
 }
 
 /** Keeps the files of this visit in memory only: closing the page is what deletes them. */
-export const useWrapFromFiles = (showWrap: (wrap: ReadyWrap) => void) => {
+export const useWrapFromFiles = (
+  showWrap: (wrap: ReadyWrap) => void,
+  countStep: (step: PublicWrapStep) => void
+) => {
   const [statements, setStatements] = useState<ParsedStatement[]>([]);
   const [wrap, setWrap] = useState<Wrap | null>(null);
   const [problems, setProblems] = useState<FileProblem[]>([]);
@@ -37,9 +41,17 @@ export const useWrapFromFiles = (showWrap: (wrap: ReadyWrap) => void) => {
       setStatements(all);
       setWrap(next);
 
+      if (next.kind !== 'ready') {
+        countStep('file_too_small');
+      }
+
       if (next.kind === 'ready' && failed.length === 0) {
         showWrap(next);
       }
+    }
+
+    if (failed.length > 0) {
+      countStep('file_failed');
     }
 
     setProblems(failed);

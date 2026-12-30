@@ -43,4 +43,7 @@ export const EVENT_BADGE_COLOR: Record<AnalyticsEventType, ChipProps['color']> =
   reconcile_rows_added: 'primary',
   reconcile_balancing_added: 'warning',
   reconcile_finished: 'success',
+  year_wrap_opened: 'secondary',
+  year_wrap_finished: 'success',
+  year_wrap_picture_taken: 'primary',
 };

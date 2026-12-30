@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy",
-  "date": "December 28, 2026",
+  "date": "December 30, 2026",
 
   "sections": {
     "intro": {
@@ -61,6 +61,8 @@
       "essentialBody": "Required for authentication, session management, and core app functionality. These cannot be disabled.",
       "analyticsTitle": "Product usage analytics",
       "analyticsBody": "Usage events that help us improve Lyra. Each event is stored with your display name and avatar so we can see how real users interact with the app — these events are not anonymous. Opt-in via the consent banner shown after sign-in. You can change your choice at any time from Settings → Privacy & Data.",
+      "publicCountsTitle": "Yearly wrap, sign-up and login pages (anonymous counts)",
+      "publicCountsBody": "On the public yearly wrap page we count actions, such as opening the page, opening a wrap, saving the picture, and signing up or logging in from the page. Each count holds only the type of action and the hour. It holds no name, IP address, cookie or device identifier, and nothing from the file you chose. While you are signed in without having accepted product usage analytics, your actions on the page are not counted. On the sign-up and login pages we count the steps, such as opening the page, choosing Google or email, getting a code, and finishing. Each count holds only the step, the Lyra page and the kind of site you came from (such as Facebook or Google), and the day. It holds no name, email, IP address, cookie or device identifier.",
       "vercelTitle": "Vercel Analytics (page views)",
       "vercelBody": "Aggregate page-view metrics collected via Vercel Analytics. Only loaded when you have opted in to product usage analytics.",
       "loginTitle": "Login records",

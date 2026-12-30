@@ -13,7 +13,7 @@
     "shortDateFormat": "D.M",
     "fullDateFormat": "[יום] dddd D [ב]MMMM",
     "todayDate": "היום, {{date}}",
-    "range": "\u2066{{startDay}}–{{endDay}}\u2069 ב{{month}}",
+    "range": "⁦{{startDay}}–{{endDay}}⁩ ב{{month}}",
     "rangeAcrossMonths": "{{startDay}} ב{{startMonth}} – {{endDay}} ב{{endMonth}}",
     "rangeInYear": "{{range}} {{year}}",
     "none": "אף אחד לא הצטרף",
@@ -120,7 +120,10 @@
       "reconcile_answered_no": "אימות יתרה: נמצא הפרש",
       "reconcile_files_uploaded": "אימות יתרה: הושוו קבצי אשראי",
       "reconcile_rows_added": "אימות יתרה: נוספו עסקאות",
-      "reconcile_finished": "סיום אימות יתרה"
+      "reconcile_finished": "סיום אימות יתרה",
+      "year_wrap_opened": "פתח את הסיכום השנתי",
+      "year_wrap_finished": "סיים את הסיכום השנתי",
+      "year_wrap_picture_taken": "שמר את תמונת הסיכום"
     },
     "firstTransactionEntry": {
       "transaction_form": "טופס",
@@ -252,6 +255,92 @@
       "neverSaved_one": "אחד לא שמר תנועה ראשונה",
       "neverSaved_two": "2 לא שמרו תנועה ראשונה",
       "neverSaved_other": "{{count}} לא שמרו תנועה ראשונה"
+    }
+  },
+  "yearWrap": {
+    "title": "הסיכום השנתי",
+    "error": "טעינת נתוני הסיכום נכשלה",
+    "days": "{{count}} הימים האחרונים",
+    "entry": {
+      "bell": "פעמון",
+      "banner": "באנר"
+    },
+    "publicPage": {
+      "title": "בעמוד הציבורי",
+      "scope": "ספירה אנונימית של פעולות, לא של אנשים",
+      "step": {
+        "page_viewed_guest": "כניסות של אורחים",
+        "page_viewed_user": "כניסות של רשומים",
+        "example_opened": "פתחו את הדוגמה",
+        "file_failed": "קובץ שלא נקרא",
+        "file_too_small": "מעט מדי קניות",
+        "wrap_opened": "פתחו סיכום מקובץ",
+        "wrap_finished": "הגיעו לסוף",
+        "picture_taken": "שיתפו או שמרו",
+        "signed_up": "נרשמו מהעמוד",
+        "logged_in": "התחברו מהעמוד"
+      }
+    },
+    "inApp": {
+      "title": "בתוך האפליקציה",
+      "scope": "מספר אנשים, רק מי שאישר מעקב",
+      "step": {
+        "opened": "פתחו, {{entry}}",
+        "finished": "הגיעו לסוף, {{entry}}",
+        "picture_taken": "לקחו תמונה, {{entry}}"
+      }
+    }
+  },
+  "signupReport": {
+    "title": "הרשמות",
+    "error": "טעינת נתוני ההרשמות נכשלה",
+    "days": "{{count}} הימים האחרונים",
+    "steps": {
+      "title": "איפה עוצרים",
+      "scope": "ספירה אנונימית של ביקורים, לא של אנשים",
+      "step": {
+        "signup_viewed": "פתחו הרשמה",
+        "google_chosen": "בחרו Google",
+        "email_chosen": "בחרו מייל",
+        "code_sent": "קיבלו קוד",
+        "signed_up": "נרשמו",
+        "login_viewed": "פתחו התחברות",
+        "logged_in": "התחברו"
+      }
+    },
+    "sources": {
+      "title": "הרשמות לפי עמוד",
+      "scope": "העמוד שממנו נרשמו",
+      "source": {
+        "home": "עמוד הבית",
+        "blog": "בלוג",
+        "calculators": "מחשבונים",
+        "year-wrap": "סיכום שנתי",
+        "invitation": "הזמנה",
+        "other": "ישר להרשמה"
+      }
+    },
+    "channels": {
+      "title": "הרשמות לפי אתר",
+      "scope": "האתר שהביא אותם אל Lyra",
+      "channel": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp",
+        "google": "Google",
+        "other": "אתר אחר",
+        "unknown": "לא ידוע"
+      }
+    },
+    "newAccounts": {
+      "title": "הצעדים הראשונים של חשבונות חדשים",
+      "scope": "כל מי שפתח חשבון ועדיין יש לו אותו",
+      "step": {
+        "created": "פתחו חשבון",
+        "acceptedTerms": "אישרו תנאים",
+        "onboarded": "סיימו הגדרה",
+        "savedFirstEntry": "שמרו רישום"
+      }
     }
   }
 }

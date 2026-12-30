@@ -4,12 +4,16 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 
 import { SignedInDto } from '@/api/passwordAuth';
 import { ROUTES } from '@/constants/Routes';
+import { countYearWrapSignIn } from '@/hooks/analytics/usePublicWrapCounter';
+import { useSignupStepCounter } from '@/hooks/analytics/useSignupStepCounter';
 import EmailAuthFlow from '@/pages/Login/email/EmailAuthFlow';
 import { EMAIL_FLOW_STEPS, EmailFlowStep, EMPTY_FLOW_STATE } from '@/pages/Login/email/types';
+import { findSignupStep } from '@/pages/Login/findSignupStep';
 import AuthStartScreen from '@/pages/Login/start/AuthStartScreen';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { isSafeInternalPath } from '@/utils/authUrls';
+import { isFromYearWrap } from '@/utils/signupSource';
 
 const SIGNUP_STEPS: EmailFlowStep[] = ['signup', 'verify', 'existing'];
 
@@ -29,6 +33,9 @@ const LoginPage = () => {
   const nextParam = searchParams.get('next');
   const postLoginTarget = isSafeInternalPath(nextParam) ? nextParam : ROUTES.OVERVIEW_URL;
   const flowStep = readFlowStep(searchParams.get('flow'));
+  const { countStep, countSignIn: countSignupSignIn } = useSignupStepCounter(
+    findSignupStep({ mode, flowStep, hasSentCode: !!flowState.password })
+  );
 
   // Each step is a history entry, so the phone's back button walks back through the flow.
   const openScreen = (path: string, step: EmailFlowStep | null) => {
@@ -47,8 +54,17 @@ const LoginPage = () => {
     openScreen(SIGNUP_STEPS.includes(step) ? ROUTES.SIGNUP_URL : ROUTES.LOGIN_URL, step);
   };
 
+  const countSignIn = (session: Pick<SignedInDto, 'user' | 'showTerms'>) => {
+    countSignupSignIn(session);
+
+    if (isFromYearWrap(searchParams)) {
+      countYearWrapSignIn(session);
+    }
+  };
+
   const finishEmailSignIn = (session: SignedInDto) => {
     startSession(session);
+    countSignIn(session);
     navigate(postLoginTarget, { replace: true });
   };
 
@@ -58,7 +74,7 @@ const LoginPage = () => {
     }
 
     try {
-      await loginWithGoogle(credential);
+      countSignIn(await loginWithGoogle(credential));
       navigate(postLoginTarget);
     } catch (err) {
       console.error('Google login failed:', err);
@@ -87,6 +103,11 @@ const LoginPage = () => {
       mode={mode}
       onGoogleCredential={finishGoogleSignIn}
       onGoogleError={() => alertError('Google login failed')}
+      onGoogleOpen={() => {
+        if (mode === 'signup') {
+          countStep('google_chosen');
+        }
+      }}
       onContinueWithEmail={() => goToFlowStep(mode)}
       onSwitchMode={() =>
         openScreen(mode === 'signup' ? ROUTES.LOGIN_URL : ROUTES.SIGNUP_URL, null)

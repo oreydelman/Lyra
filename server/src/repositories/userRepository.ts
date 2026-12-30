@@ -52,6 +52,18 @@ export const countAll = async (): Promise<number> => User.countDocuments();
 export const countCreatedSince = async (since: Date): Promise<number> =>
   User.countDocuments({ createdAt: { $gte: since } });
 
+export interface FirstStepsRow {
+  _id: Types.ObjectId;
+  email: string;
+  consent?: IUser['consent'];
+  activity?: IUser['activity'];
+}
+
+export const findFirstStepsSince = async (since: Date): Promise<FirstStepsRow[]> =>
+  User.find({ createdAt: { $gte: since } })
+    .select('email consent.termsAt activity.onboarded')
+    .lean<FirstStepsRow[]>();
+
 const activeSinceOrIn = (since: Date, userIds: Types.ObjectId[]) => ({
   $or: [{ 'activity.lastActiveAt': { $gte: since } }, { _id: { $in: userIds } }],
 });

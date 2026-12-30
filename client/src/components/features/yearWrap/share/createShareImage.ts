@@ -1,34 +1,36 @@
 import lyraIcon from '@/assets/lyraIcon.webp';
-import { NOTE_HEIGHT, NOTE_WIDTH } from '@/components/features/yearWrap/engraving';
-import {
-  drawShareCard,
-  SHARE_FONT,
-  ShareCard,
-} from '@/components/features/yearWrap/share/drawShareCard';
+import { drawShareCard, SHARE_FONT } from '@/components/features/yearWrap/share/drawShareCard';
+import { getPictureArt } from '@/components/features/yearWrap/share/getPictureArt';
+import type { SharePicture } from '@/components/features/yearWrap/share/toSharePicture';
+import { PICTURE_SIZE } from '@/components/features/yearWrap/styles';
 
 const FONT_WEIGHTS = [500, 700, 800];
 
-export const createShareImage = async (card: Omit<ShareCard, 'logo'>): Promise<Blob> => {
+export const createShareImage = async (picture: SharePicture): Promise<Blob> => {
   const canvas = document.createElement('canvas');
-  await paintShareCard(canvas, card);
+  await paintSharePicture(canvas, picture);
 
   return toPng(canvas);
 };
 
-export const paintShareCard = async (
+export const paintSharePicture = async (
   canvas: HTMLCanvasElement,
-  card: Omit<ShareCard, 'logo'>
+  { wrap, locale, ...card }: SharePicture
 ): Promise<void> => {
-  const [logo] = await Promise.all([loadLogo(), loadFonts(card)]);
-  canvas.width = NOTE_WIDTH;
-  canvas.height = NOTE_HEIGHT;
+  const [logo, art] = await Promise.all([
+    loadLogo(),
+    getPictureArt(wrap, locale, card.isRtl),
+    loadFonts(card),
+  ]);
+  canvas.width = PICTURE_SIZE.width;
+  canvas.height = PICTURE_SIZE.height;
   const context = canvas.getContext('2d');
 
   if (!context) {
     throw new Error('This browser cannot draw pictures');
   }
 
-  drawShareCard(context, { ...card, logo });
+  drawShareCard(context, { ...card, logo, art });
 };
 
 const toPng = (canvas: HTMLCanvasElement) =>
@@ -51,7 +53,11 @@ const loadLogo = async (): Promise<HTMLImageElement | null> => {
 };
 
 // A canvas draws with whatever is loaded at that moment, so the letters on the card are asked for first.
-const loadFonts = ({ title, subtitle, lines }: Omit<ShareCard, 'logo'>) => {
+const loadFonts = ({
+  title,
+  subtitle,
+  lines,
+}: Pick<SharePicture, 'title' | 'subtitle' | 'lines'>) => {
   const text = [title, subtitle, ...lines.flatMap(({ label, value }) => [label, value])].join('');
 
   return Promise.all(

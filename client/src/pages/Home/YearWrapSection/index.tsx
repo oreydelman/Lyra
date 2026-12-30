@@ -4,7 +4,7 @@ import { Button, Typography } from '@mui/material';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import SampleNote from '@/components/features/yearWrap/sample/SampleNote';
+import SamplePicture from '@/components/features/yearWrap/sample/SamplePicture';
 import IconText from '@/components/shared/ui/IconText';
 import { ROUTES } from '@/constants/Routes';
 import { getSectionLayoutStyle, getSectionTitleStyle } from '@/pages/Home/YearWrapSection/styles';
@@ -40,7 +40,7 @@ const YearWrapSection = () => {
             {t('home.privacy')}
           </IconText>
         </Column>
-        <SampleNote />
+        <SamplePicture />
       </Row>
     </Column>
   );

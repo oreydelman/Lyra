@@ -3,51 +3,46 @@ import { Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import { getMonthLetter, getMonthNameOf } from '@/components/features/yearWrap/format';
-import type { NoteInk } from '@/components/features/yearWrap/inks';
+import { getMonthNameOf } from '@/components/features/yearWrap/format';
 import AnswerTitle from '@/components/features/yearWrap/screens/AnswerTitle';
-import BarChart from '@/components/features/yearWrap/screens/BarChart';
+import { getBodyStyle, getLeadStyle, WRAP_COLORS } from '@/components/features/yearWrap/styles';
+import MovingBlock from '@/components/features/yearWrap/text/MovingBlock';
+import MovingText from '@/components/features/yearWrap/text/MovingText';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 
 interface MonthsContentProps {
   screen: MonthsScreen;
-  ink: NoteInk;
   currency?: string;
 }
 
 const MonthsContent = ({
-  screen: { busiest, calmest, totals, leavesOutBills },
-  ink,
+  screen: { busiest, calmest, leavesOutBills },
   currency,
 }: MonthsContentProps) => {
   const { t, i18n } = useTranslation('yearWrap');
-  const bars = totals.map(({ month, total }) => ({
-    id: month,
-    label: getMonthLetter(month, i18n.language),
-    value: total,
-    isHighlighted: month === busiest.month,
-  }));
+  const notes = [
+    calmest && t('months.calmest', { month: getMonthNameOf(calmest.month, i18n.language) }),
+    leavesOutBills && t('months.leavesOutBills'),
+  ].filter(Boolean);
 
   return (
-    <Column spacing={2}>
-      <Column spacing={0.5}>
-        <Typography variant="h5" component="h2" fontWeight={700}>
-          {t('months.answer')}
-        </Typography>
-        <AnswerTitle ink={ink}>{getMonthNameOf(busiest.month, i18n.language)}</AnswerTitle>
+    <Column spacing={0.75}>
+      <Typography component="h2" sx={getLeadStyle()}>
+        <MovingText>{t('months.answer')}</MovingText>
+      </Typography>
+      <AnswerTitle>{getMonthNameOf(busiest.month, i18n.language)}</AnswerTitle>
+      <MovingBlock alignItems="flex-start">
         <CurrencyText
           value={Math.round(busiest.total)}
           currency={currency}
-          variant="h5"
-          fontWeight={700}
-          sx={{ alignSelf: 'flex-start' }}
+          sx={{ color: WRAP_COLORS.fact, fontSize: '1.5rem', fontWeight: 700 }}
         />
-      </Column>
-      <BarChart bars={bars} ink={ink} />
-      <Typography>
-        {calmest && t('months.calmest', { month: getMonthNameOf(calmest.month, i18n.language) })}{' '}
-        {leavesOutBills && t('months.leavesOutBills')}
-      </Typography>
+      </MovingBlock>
+      {notes.length > 0 && (
+        <Typography sx={getBodyStyle()}>
+          <MovingText>{notes.join(' ')}</MovingText>
+        </Typography>
+      )}
     </Column>
   );
 };

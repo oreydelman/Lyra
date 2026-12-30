@@ -1,13 +1,7 @@
-import type { WrapPattern } from '@lyra/shared';
+import type { WrapDay } from '@lyra/shared';
 
-import {
-  buildRosette,
-  buildWaves,
-  NOTE_HEIGHT,
-  NOTE_WIDTH,
-  ROSETTE_SIZE,
-} from '@/components/features/yearWrap/engraving';
-import { NOTE_INKS } from '@/components/features/yearWrap/inks';
+import type { PictureArt } from '@/components/features/yearWrap/share/getPictureArt';
+import { NUMBER_FONT, PICTURE_SIZE, WRAP_COLORS } from '@/components/features/yearWrap/styles';
 
 export interface ShareCardLine {
   label: string;
@@ -16,109 +10,100 @@ export interface ShareCardLine {
 
 export interface ShareCard {
   title: string;
+  /** A whole year is written by the strips themselves, so its title is not repeated as text. */
+  isYear: boolean;
   subtitle: string;
   lines: ShareCardLine[];
-  pattern: WrapPattern;
+  days: WrapDay[];
   address: string;
   isRtl: boolean;
   logo: CanvasImageSource | null;
+  art: PictureArt | null;
 }
 
-export const SHARE_FONT = '"Nunito", "Heebo", sans-serif';
+export const SHARE_FONT = NUMBER_FONT;
 
-const { paper, ink, line, lineEnd } = NOTE_INKS.violet;
+const { width: WIDTH, height: HEIGHT } = PICTURE_SIZE;
 const MARGIN = 88;
-const TEXT_WIDTH = NOTE_WIDTH - MARGIN * 2;
-const ROSETTE = { size: 1240, fromStart: 0.62, y: 560 };
-const TITLE = { size: 330, smallest: 130, aboveSubtitle: 104 };
-const SUBTITLE = { size: 52, aboveLines: 62 };
-const LINES = { bottom: 1672, height: 112, labelSize: 40, valueSize: 54, smallestValue: 34 };
+const TEXT_WIDTH = WIDTH - MARGIN * 2;
+const ART = { titleTop: -70, daysTop: 530 };
+const FADE = { height: 200, aboveText: 90 };
+const PLAIN_BARS = { bottom: 1180, height: 360 };
+const PLAIN_TITLE_SIZE = 330;
+const SUBTITLE = { size: 84, smallest: 52, aboveLines: 58 };
+const TITLE = { size: 52, aboveSubtitle: 104 };
+const LINES = { bottom: 1672, height: 108, labelSize: 42, valueSize: 54, smallestValue: 34 };
 // Instagram and TikTok cover the bottom of a story with their own buttons.
 const ADDRESS_Y = 1772;
 const LOGO_SIZE = 64;
-const HATCH = { gap: 9, thickness: 6 };
 
-/** Paints the note at 1080x1920, the size of an Instagram or TikTok story. */
+/** Paints the picture at 1080x1920, the size of an Instagram or TikTok story. */
 export const drawShareCard = (context: CanvasRenderingContext2D, card: ShareCard) => {
-  context.fillStyle = paper;
-  context.fillRect(0, 0, NOTE_WIDTH, NOTE_HEIGHT);
+  context.fillStyle = WRAP_COLORS.background;
+  context.fillRect(0, 0, WIDTH, HEIGHT);
   context.direction = card.isRtl ? 'rtl' : 'ltr';
   context.textBaseline = 'alphabetic';
 
-  // The text stands on the bottom of the note, so fewer lines uncover more of the engraving.
-  const linesTop = LINES.bottom - card.lines.length * LINES.height;
+  if (card.art) {
+    drawArt(context, card.art);
+  } else {
+    drawPlainArt(context, card);
+  }
 
-  drawWaves(context, card.pattern);
-  drawRosette(context, card);
-  drawPaperUnderText(context, linesTop);
+  const linesTop = LINES.bottom - card.lines.length * LINES.height;
   drawTitle(context, card, linesTop);
-  card.lines.forEach((row, index) =>
-    drawLine(context, row, linesTop + index * LINES.height, card.isRtl)
+  card.lines.forEach((line, index) =>
+    drawLine(context, line, linesTop + index * LINES.height, card.isRtl)
   );
   drawAddress(context, card);
 };
 
-const drawWaves = (context: CanvasRenderingContext2D, pattern: WrapPattern) => {
-  context.save();
-  context.strokeStyle = line;
-  context.globalAlpha = 0.3;
-  context.lineWidth = 1.4;
-  context.stroke(new Path2D(buildWaves(pattern)));
-  context.restore();
+const drawArt = (context: CanvasRenderingContext2D, { title, days }: PictureArt) => {
+  context.drawImage(days, 0, ART.daysTop);
+  context.drawImage(title, 0, ART.titleTop);
 };
 
-const drawRosette = (context: CanvasRenderingContext2D, { pattern, isRtl }: ShareCard) => {
-  const centerX = NOTE_WIDTH * (isRtl ? 1 - ROSETTE.fromStart : ROSETTE.fromStart);
-  const scale = ROSETTE.size / ROSETTE_SIZE;
+/** For browsers without 3D: the same year, as flat bars. */
+const drawPlainArt = (context: CanvasRenderingContext2D, { title, days, isRtl }: ShareCard) => {
+  context.fillStyle = WRAP_COLORS.title;
+  context.textAlign = 'center';
+  setFont(context, 800, fitText(context, title, PLAIN_TITLE_SIZE, SUBTITLE.size, TEXT_WIDTH));
+  context.fillText(title, WIDTH / 2, ART.titleTop + 480);
 
-  context.save();
-  context.translate(centerX - ROSETTE.size / 2, ROSETTE.y - ROSETTE.size / 2);
-  context.scale(scale, scale);
-  const drift = context.createLinearGradient(0, 0, ROSETTE_SIZE, ROSETTE_SIZE);
-  drift.addColorStop(0.2, line);
-  drift.addColorStop(0.95, lineEnd);
-  context.strokeStyle = drift;
-  buildRosette(pattern).forEach(ring => {
-    if (ring.isBusiest) {
-      context.save();
-      context.globalAlpha = 0.24;
-      context.lineWidth = ring.thickness;
-      context.beginPath();
-      context.arc(ROSETTE_SIZE / 2, ROSETTE_SIZE / 2, ring.radius, 0, Math.PI * 2);
-      context.stroke();
-      context.restore();
-    }
-
-    context.lineWidth = ring.isBusiest ? 2 : 1.3;
-    context.stroke(new Path2D(ring.path));
+  const largest = Math.max(...days.map(({ total }) => total));
+  const step = TEXT_WIDTH / days.length;
+  context.fillStyle = WRAP_COLORS.accent;
+  days.forEach(({ total }, index) => {
+    const height = (total / largest) ** 0.6 * PLAIN_BARS.height;
+    const fromStart = MARGIN + index * step;
+    const left = isRtl ? WIDTH - fromStart - step : fromStart;
+    context.fillRect(left, PLAIN_BARS.bottom - height, step * 0.7, height);
   });
-  context.restore();
-};
-
-const drawPaperUnderText = (context: CanvasRenderingContext2D, linesTop: number) => {
-  const top = linesTop - 480;
-  const fade = context.createLinearGradient(0, top, 0, linesTop - 60);
-  fade.addColorStop(0, `${paper}00`);
-  fade.addColorStop(1, `${paper}F2`);
-  context.fillStyle = fade;
-  context.fillRect(0, top, NOTE_WIDTH, NOTE_HEIGHT - top);
 };
 
 const drawTitle = (
   context: CanvasRenderingContext2D,
-  { title, subtitle, isRtl }: ShareCard,
+  { title, subtitle, isYear, isRtl }: ShareCard,
   linesTop: number
 ) => {
   const subtitleY = linesTop - SUBTITLE.aboveLines;
+  const fadeEnd = subtitleY - FADE.aboveText - (isYear ? 0 : TITLE.aboveSubtitle);
+  const fade = context.createLinearGradient(0, fadeEnd - FADE.height, 0, fadeEnd);
+  fade.addColorStop(0, `${WRAP_COLORS.background}00`);
+  fade.addColorStop(1, WRAP_COLORS.background);
+  context.fillStyle = fade;
+  context.fillRect(0, fadeEnd - FADE.height, WIDTH, HEIGHT);
 
   context.textAlign = 'start';
-  context.fillStyle = toHatch(context);
-  setFont(context, 800, fitText(context, title, TITLE.size, TITLE.smallest, TEXT_WIDTH));
-  context.fillText(title, toStart(isRtl), subtitleY - TITLE.aboveSubtitle);
-
-  context.fillStyle = ink;
-  setFont(context, 700, SUBTITLE.size);
+  context.fillStyle = WRAP_COLORS.title;
+  setFont(context, 800, fitText(context, subtitle, SUBTITLE.size, SUBTITLE.smallest, TEXT_WIDTH));
   context.fillText(subtitle, toStart(isRtl), subtitleY);
+
+  if (!isYear) {
+    context.fillStyle = WRAP_COLORS.accentText;
+    setFont(context, 700, TITLE.size);
+    context.fillText(title, toStart(isRtl), subtitleY - TITLE.aboveSubtitle, TEXT_WIDTH);
+  }
 };
 
 const drawLine = (
@@ -129,18 +114,16 @@ const drawLine = (
 ) => {
   const baseline = top + LINES.height * 0.66;
 
-  context.save();
-  context.globalAlpha = 0.45;
-  context.fillStyle = line;
+  context.fillStyle = WRAP_COLORS.line;
   context.fillRect(MARGIN, top, TEXT_WIDTH, 2);
-  context.restore();
 
-  context.fillStyle = ink;
+  context.fillStyle = WRAP_COLORS.text;
   context.textAlign = 'start';
   setFont(context, 500, LINES.labelSize);
   context.fillText(label, toStart(isRtl), baseline);
   const roomForValue = TEXT_WIDTH - context.measureText(label).width - MARGIN / 2;
 
+  context.fillStyle = WRAP_COLORS.fact;
   context.textAlign = 'end';
   setFont(
     context,
@@ -164,29 +147,10 @@ const drawAddress = (context: CanvasRenderingContext2D, { address, logo, isRtl }
   }
 
   const besideLogo = logo ? LOGO_SIZE + 20 : 0;
-  context.fillStyle = ink;
+  context.fillStyle = WRAP_COLORS.title;
   context.textAlign = 'start';
   setFont(context, 700, 40);
   context.fillText(address, isRtl ? start - besideLogo : start + besideLogo, ADDRESS_Y);
-};
-
-/** Fine horizontal lines inside the digits, the way a note prints its value. */
-const toHatch = (context: CanvasRenderingContext2D): CanvasPattern | string => {
-  const tile = document.createElement('canvas');
-  tile.width = HATCH.gap;
-  tile.height = HATCH.gap;
-  const tileContext = tile.getContext('2d');
-
-  if (!tileContext) {
-    return ink;
-  }
-
-  tileContext.fillStyle = line;
-  tileContext.fillRect(0, 0, HATCH.gap, HATCH.gap);
-  tileContext.fillStyle = ink;
-  tileContext.fillRect(0, 0, HATCH.gap, HATCH.thickness);
-
-  return context.createPattern(tile, 'repeat') ?? ink;
 };
 
 const fitText = (
@@ -206,6 +170,6 @@ const setFont = (context: CanvasRenderingContext2D, weight: number, size: number
   context.font = `${weight} ${size}px ${SHARE_FONT}`;
 };
 
-const toStart = (isRtl: boolean) => (isRtl ? NOTE_WIDTH - MARGIN : MARGIN);
+const toStart = (isRtl: boolean) => (isRtl ? WIDTH - MARGIN : MARGIN);
 
-const toEnd = (isRtl: boolean) => (isRtl ? MARGIN : NOTE_WIDTH - MARGIN);
+const toEnd = (isRtl: boolean) => (isRtl ? MARGIN : WIDTH - MARGIN);

@@ -9,6 +9,7 @@ import WorkspaceSwitcher from '@/components/shared/layout/sidebar/WorkspaceSwitc
 import { ROUTES } from '@/constants/Routes';
 import { useAppNavigation } from '@/hooks/common/useAppNavigation';
 import { BillApprovalProvider } from '@/providers/BillApprovalProvider';
+import { YearWrapProvider } from '@/providers/YearWrapProvider';
 
 const sidebar = {
   brand: {
@@ -28,16 +29,18 @@ const AuthenticatedLayout = () => {
 
   return (
     <BillApprovalProvider>
-      <BackgroundSaveProvider>
-        {/* The theme toggle stays Lyra's until the theme itself comes from MyUI. */}
-        <AppLayout
-          navigation={navigation}
-          sidebar={sidebar}
-          navBarEnd={<NavBarControls />}
-          showThemeToggle={false}
-          createButtonProps={createButtonProps}
-        />
-      </BackgroundSaveProvider>
+      <YearWrapProvider>
+        <BackgroundSaveProvider>
+          {/* The theme toggle stays Lyra's until the theme itself comes from MyUI. */}
+          <AppLayout
+            navigation={navigation}
+            sidebar={sidebar}
+            navBarEnd={<NavBarControls />}
+            showThemeToggle={false}
+            createButtonProps={createButtonProps}
+          />
+        </BackgroundSaveProvider>
+      </YearWrapProvider>
     </BillApprovalProvider>
   );
 };

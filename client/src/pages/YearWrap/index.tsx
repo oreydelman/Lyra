@@ -1,10 +1,8 @@
 import type { ReadyWrap } from '@lyra/shared';
-import { Button, Typography } from '@mui/material';
-import { Column, Row } from '@oreydelman/myui/layout';
+import { Button } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SampleNote from '@/components/features/yearWrap/sample/SampleNote';
 import WrapPlayer from '@/components/features/yearWrap/WrapPlayer';
 import JsonLd from '@/components/seo/JsonLd';
 import PageSeo from '@/components/seo/PageSeo';
@@ -14,11 +12,8 @@ import Breadcrumbs from '@/pages/PublicCalculators/Breadcrumbs';
 import { buildCalculatorSchemas, FaqItem } from '@/pages/PublicCalculators/buildCalculatorSchemas';
 import CalculatorFaq from '@/pages/PublicCalculators/CalculatorFaq';
 import PublicCalculatorShell from '@/pages/PublicCalculators/PublicCalculatorShell';
-import { bodyTextSx, getH1Style } from '@/pages/PublicCalculators/styles';
-import ExampleButtons from '@/pages/YearWrap/ExampleButtons';
 import HowToGetFile from '@/pages/YearWrap/HowToGetFile';
-import { getHeroStyle, getHeroTextStyle } from '@/pages/YearWrap/styles';
-import WrapFromFile from '@/pages/YearWrap/WrapFromFile';
+import UploadHero from '@/pages/YearWrap/UploadHero';
 import WrapSignup from '@/pages/YearWrap/WrapSignup';
 import { useAuth } from '@/providers/AuthProvider';
 
@@ -65,17 +60,11 @@ const YearWrapPage = () => {
       <JsonLd id="year-wrap-faq-jsonld" schema={schemas.faqPage} />
       <PublicCalculatorShell>
         <Breadcrumbs items={breadcrumbs} />
-        <Row component="section" sx={getHeroStyle()}>
-          <Column spacing={3} sx={getHeroTextStyle()}>
-            <Typography component="h1" variant="h3" sx={getH1Style()}>
-              {title}
-            </Typography>
-            <Typography sx={bodyTextSx}>{t('page.intro')}</Typography>
-            <WrapFromFile openWrap={wrap => setPlayed({ wrap, isExample: false })} />
-            <ExampleButtons openExample={wrap => setPlayed({ wrap, isExample: true })} />
-          </Column>
-          <SampleNote />
-        </Row>
+        <UploadHero
+          isCovered={played !== null}
+          openWrap={wrap => setPlayed({ wrap, isExample: false })}
+          openExample={wrap => setPlayed({ wrap, isExample: true })}
+        />
         <HowToGetFile />
         <CalculatorFaq items={faqItems} />
         {!user && <WrapSignup />}

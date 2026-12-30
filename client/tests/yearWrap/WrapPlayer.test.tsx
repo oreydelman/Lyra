@@ -4,20 +4,20 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildSampleWrap } from '@/components/features/yearWrap/sample/buildSampleWrap';
-import type { ShareCard } from '@/components/features/yearWrap/share/drawShareCard';
+import type { SharePicture } from '@/components/features/yearWrap/share/toSharePicture';
 import WrapPlayer from '@/components/features/yearWrap/WrapPlayer';
 import i18n from '@/i18n';
 import en from '@/locales/en/yearWrap.json';
 import { SnackbarProvider } from '@/providers/SnackbarProvider';
 
-const createShareImage = vi.fn<(card: Omit<ShareCard, 'logo'>) => Promise<Blob>>();
+const createShareImage = vi.fn<(picture: SharePicture) => Promise<Blob>>();
 
 vi.mock('@/providers/AuthProvider', () => ({ useAuth: () => ({ user: null }) }));
 vi.mock('@/components/features/yearWrap/share/createShareImage', () => ({
-  createShareImage: (card: Omit<ShareCard, 'logo'>) => createShareImage(card),
+  createShareImage: (picture: SharePicture) => createShareImage(picture),
 }));
 
-const YEAR = buildSampleWrap('year', 2026, en.sample);
+const YEAR = buildSampleWrap(2026, en.sample);
 const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next screen' }));
 const lastLines = () => createShareImage.mock.lastCall![0].lines.map(({ label }) => label);
 
@@ -44,6 +44,16 @@ describe('the wrap player', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('en');
     createShareImage.mockReset().mockResolvedValue(new Blob(['x'], { type: 'image/png' }));
+    // Without motion a screen is gone at once, instead of leaving while the next one arrives.
+    window.matchMedia = query =>
+      ({
+        matches: query.includes('prefers-reduced-motion'),
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+      }) as unknown as MediaQueryList;
     URL.createObjectURL = vi.fn(() => 'blob:picture');
     URL.revokeObjectURL = vi.fn();
   });

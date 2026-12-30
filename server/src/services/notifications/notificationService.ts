@@ -1,6 +1,7 @@
 import { AppNotification } from '../../types/Notification';
 import { findAnnouncementNotifications } from './announcementNotifications';
 import { findBillApprovalNotifications } from './billApprovalNotifications';
+import { findYearWrapNotifications } from './yearWrapNotifications';
 
 type NotificationSource = (userId: string, workspaceId: string) => Promise<AppNotification[]>;
 
@@ -8,6 +9,7 @@ type NotificationSource = (userId: string, workspaceId: string) => Promise<AppNo
 // anywhere in the app removes its notification.
 const SOURCES: NotificationSource[] = [
   findBillApprovalNotifications,
+  findYearWrapNotifications,
   findAnnouncementNotifications,
 ];
 

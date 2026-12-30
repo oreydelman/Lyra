@@ -4,7 +4,9 @@
     "close": "Close",
     "previous": "Previous screen",
     "next": "Next screen",
-    "example": "Example"
+    "example": "Example",
+    "mute": "Mute",
+    "unmute": "Turn sound on"
   },
   "period": {
     "year": "My year in purchases",
@@ -14,7 +16,8 @@
     "partOfYear": "{{from}} to {{to}}"
   },
   "intro": {
-    "start": "Start"
+    "start": "Start",
+    "strips": "Each strip is one day."
   },
   "guess": {
     "exact": "Spot on.",
@@ -24,29 +27,29 @@
     "question": "How many purchases were there in total?",
     "answer": "purchases",
     "pace": {
-      "day": "About {{count}} a day.",
-      "week": "About {{count}} a week.",
-      "month": "About {{count}} a month."
-    }
+      "day": "About <b>{{count}} a day</b>.",
+      "week": "About <b>{{count}} a week</b>.",
+      "month": "About <b>{{count}} a month</b>."
+    },
+    "touch": "Touch the strips to see each day."
   },
   "place": {
     "question": "Which place had the most purchases?",
-    "answer": "The place with the most purchases:",
-    "visits_one": "{{count}} purchase",
-    "visits_other": "{{count}} purchases",
+    "answer": "You bought here the most",
+    "visits_one": "<b>{{count}} purchase</b>",
+    "visits_other": "<b>{{count}} purchases</b>",
     "outOf": "Out of {{count}} different places."
   },
   "weekday": {
-    "answer": "The busiest day of the week:",
-    "purchases": "{{count}} purchases were made on it.",
-    "ring": "Each ring in the drawing is a day of the week. The dark one is this day."
+    "answer": "Your busiest day of the week",
+    "purchases": "<b>{{count}} purchases</b> were made on it."
   },
   "bigDay": {
-    "answer": "The busiest single day:",
-    "purchases": "{{count}} purchases in one day."
+    "answer": "Your busiest single day",
+    "purchases": "<b>{{count}} purchases</b> in one day."
   },
   "months": {
-    "answer": "The most expensive month:",
+    "answer": "The most expensive month",
     "calmest": "The calmest month was {{month}}.",
     "leavesOutBills": "Not counting fixed bills."
   },
@@ -77,17 +80,10 @@
       "description": "Choose a file from your card company and get a wrap of your purchases: how many, where, and which month cost the most. Free, no signup, and the file never leaves your device."
     },
     "h1": "What did your year look like in purchases?",
-    "intro": "Choose a file from your card company and get a wrap you can save and share. One month is enough, and a whole year works too.",
-    "dropTitle": "Drop a file from your card company here",
-    "pickTitle": "Choose a file from your card company",
-    "chooseFiles": "Choose files",
-    "fileHint": "Excel or CSV. You can add several files at once.",
-    "privacy": "The file is read on your device and is never sent anywhere.",
+    "intro": "An Excel or CSV file from your card company. One month is enough.",
+    "privacy": "The file stays on your device and is never sent",
     "reading": "Reading the file…",
-    "noFile": "No file at hand?",
-    "exampleYear": "Example of a year",
-    "exampleMonth": "Example of a month",
-    "previewAlt": "Example wrap: a purple banknote with an engraving drawn from purchases",
+    "previewAlt": "Example wrap picture: the year written in purple and gold metal strips, with a strip for each day under it",
     "result": {
       "ready_one": "Your wrap is ready, from {{count}} purchase.",
       "ready_other": "Your wrap is ready, from {{count}} purchases.",
@@ -135,7 +131,12 @@
       }
     ],
     "breadcrumb": "Purchase wrap",
-    "signup": "Want next year's wrap to build itself? Lyra tracks your spending for free, with no bank connection."
+    "signup": "Want next year's wrap to build itself? Lyra tracks your spending for free, with no bank connection.",
+    "chooseFile": "Choose a file",
+    "example": "No file? See an example",
+    "exampleTag": "Example",
+    "pause": "Pause motion",
+    "play": "Play motion"
   },
   "home": {
     "title": "What did your {{year}} look like in purchases?",
@@ -149,7 +150,10 @@
     "bannerReadyLink": "Watch it",
     "bannerNotEnough": "You can get a {{year}} wrap from a card file.",
     "bannerNotEnoughLink": "Create one",
-    "bannerDismiss": "Hide this message"
+    "bannerDismiss": "Hide this message",
+    "bellTitle": "Your {{year}} in purchases",
+    "bellDetail": "How many purchases, where, and which month cost the most.",
+    "failed": "We couldn't open your wrap. Please try again."
   },
   "sample": {
     "places": [
@@ -166,5 +170,11 @@
       "Internet",
       "Music"
     ]
+  },
+  "day": {
+    "purchases_zero": "No purchases",
+    "purchases_one": "{{count}} purchase",
+    "purchases_other": "{{count}} purchases",
+    "monthly": "a month"
   }
 }

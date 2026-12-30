@@ -1,6 +1,9 @@
 import { Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
+import { WRAP_COLORS } from '@/components/features/yearWrap/styles';
+import MovingBlock from '@/components/features/yearWrap/text/MovingBlock';
+
 interface GuessResultProps {
   guess?: string;
   answer: string;
@@ -14,9 +17,11 @@ const GuessResult = ({ guess, answer }: GuessResultProps) => {
   }
 
   return (
-    <Typography variant="h6" component="p" fontWeight={700}>
-      {guess === answer ? t('guess.exact') : t('guess.other', { guess: isolate(guess) })}
-    </Typography>
+    <MovingBlock>
+      <Typography sx={{ color: WRAP_COLORS.fact, fontSize: '1.1rem', fontWeight: 700 }}>
+        {guess === answer ? t('guess.exact') : t('guess.other', { guess: isolate(guess) })}
+      </Typography>
+    </MovingBlock>
   );
 };
 

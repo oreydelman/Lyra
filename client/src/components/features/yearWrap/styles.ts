@@ -1,196 +1,211 @@
 import type { SxProps, Theme } from '@mui/material/styles';
 
-import { NOTE_INKS, NoteInk } from '@/components/features/yearWrap/inks';
-
 export const NUMBER_FONT = '"Nunito", "Heebo", system-ui, sans-serif';
 
-// A phone held sideways is wide but short, so width alone cannot decide this.
-const FRAMED = '@media (min-width: 600px) and (min-height: 600px)';
-const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
+/** Wide enough for the words to stand beside the picture. */
+export const BESIDE_QUERY = '(min-width: 800px) and (orientation: landscape)';
 
-const LARGEST_TITLE_REM = 7;
-const SMALLEST_TITLE_REM = 2.5;
-const TITLE_ROOM_REM = 28;
+export const PICTURE_SIZE = { width: 1080, height: 1920 };
 
-export const getDialogPaperStyle = (): SxProps<Theme> => ({
-  alignItems: 'center',
-  justifyContent: 'center',
-  background: 'transparent',
-  boxShadow: 'none',
-});
+export const WRAP_COLORS = {
+  background: '#0a0f16',
+  panel: '#171d2a',
+  outline: '#333c50',
+  title: '#f4f2fa',
+  text: '#b1bccc',
+  quiet: '#94a3b8',
+  accent: '#a78bfa',
+  accentText: '#c4b5fd',
+  fact: '#ffc978',
+  line: '#ffffff2b',
+} as const;
 
-export const getScrimStyle = (): SxProps<Theme> => ({ backgroundColor: 'rgba(18, 10, 48, 0.86)' });
+const BESIDE = `@media ${BESIDE_QUERY}`;
+const FOCUS = { outline: `3px solid ${WRAP_COLORS.accentText}`, outlineOffset: 2 };
+const LARGEST_TITLE_REM = 3.1;
+const SMALLEST_TITLE_REM = 2;
+const TITLE_ROOM_REM = 34;
 
-export const getStageStyle = ({ paper, ink }: NoteInk): SxProps<Theme> => ({
+export const getStageStyle = (): SxProps<Theme> => ({
   position: 'relative',
   overflow: 'hidden',
   width: '100%',
   height: '100dvh',
-  color: ink,
-  backgroundColor: paper,
-  transition: 'background-color 0.6s ease',
-  [FRAMED]: {
-    width: 'auto',
-    height: 'min(100dvh - 48px, 860px)',
-    aspectRatio: '9 / 16',
-    borderRadius: '20px',
-  },
-  [REDUCED_MOTION]: { transition: 'none' },
+  color: WRAP_COLORS.text,
+  backgroundColor: WRAP_COLORS.background,
+  userSelect: 'none',
+  WebkitUserSelect: 'none',
 });
-
-export const getBackdropStyle = (): SxProps<Theme> => ({
-  position: 'absolute',
-  inset: 0,
-  pointerEvents: 'none',
-});
-
-export type Coverage = 'low' | 'high' | 'full';
-
-const FADES: Record<Coverage, [start: string, end: string]> = {
-  low: ['34%', '58%'],
-  high: ['20%', '44%'],
-  full: ['0%', '10%'],
-};
-
-/** Paper under the words, so the engraving never runs through them. */
-export const getPaperFadeStyle = ({ paper }: NoteInk, coverage: Coverage): SxProps<Theme> => {
-  const [start, end] = FADES[coverage];
-
-  return {
-    position: 'absolute',
-    inset: 0,
-    background: `linear-gradient(to bottom, ${paper}00 ${start}, ${paper}F2 ${end})`,
-  };
-};
 
 export const getChromeStyle = (): SxProps<Theme> => ({
   position: 'relative',
-  paddingInline: 3,
+  px: 2,
   paddingTop: 'max(12px, env(safe-area-inset-top))',
 });
 
-export const getProgressSegmentStyle = ({ ink }: NoteInk, isReached: boolean): SxProps<Theme> => ({
+export const getProgressSegmentStyle = (isReached: boolean): SxProps<Theme> => ({
   flex: 1,
   height: 3,
   borderRadius: 2,
-  backgroundColor: ink,
-  opacity: isReached ? 1 : 0.22,
+  backgroundColor: isReached ? '#e9e2ff' : WRAP_COLORS.line,
+  transition: 'background-color 0.3s',
 });
 
-export const getContentStyle = (): SxProps<Theme> => ({
+export const getPanesStyle = (): SxProps<Theme> => ({
   position: 'relative',
   flex: 1,
   minHeight: 0,
+  '&[data-dragged="true"] [data-words]': {
+    transform: 'translateX(calc(var(--drag) * 0.35))',
+    opacity: 'calc(1 - var(--drag-far))',
+    transition: 'none',
+  },
+});
+
+export const getPaneStyle = (isScrolling: boolean): SxProps<Theme> => ({
+  position: 'absolute',
+  inset: 0,
   // Not paddingInline: ScrollableColumn sets its own pr, which would win on wide screens.
   pl: 3,
   pr: 3,
-  py: 2,
+  py: 1,
+  // Lets a finger run across the strips in any direction, unless the words need to scroll.
+  touchAction: isScrolling ? 'pan-y' : 'none',
+  [BESIDE]: {
+    width: 'min(50%, 530px)',
+    insetInlineEnd: 'auto',
+    insetInlineStart: 'max(0px, calc(50vw - 720px))',
+    pl: 9,
+    pr: 2,
+  },
+});
+
+export const getWordsStyle = (): SxProps<Theme> => ({
+  mt: 'auto',
+  outline: 'none',
+  transition: 'transform 0.5s cubic-bezier(0.2, 1.2, 0.3, 1), opacity 0.3s',
+  [BESIDE]: { mb: 'auto' },
 });
 
 export const getNavigationStyle = (): SxProps<Theme> => ({
   position: 'relative',
-  paddingInline: 3,
+  px: 2,
+  paddingTop: 1,
   paddingBottom: 'max(16px, env(safe-area-inset-bottom))',
 });
 
-export const getRoundButtonStyle = ({ ink }: NoteInk): SxProps<Theme> => ({
-  width: 44,
-  height: 44,
-  color: ink,
-  border: `1.5px solid ${ink}59`,
-  '&:hover': { backgroundColor: `${ink}14` },
-  '&:focus-visible': { outline: `3px solid ${ink}`, outlineOffset: 2 },
+export const getArrowButtonStyle = (): SxProps<Theme> => ({
+  width: 52,
+  height: 52,
+  borderRadius: '16px',
+  color: '#cfd6e2',
+  backgroundColor: `${WRAP_COLORS.panel}CC`,
+  border: `1px solid ${WRAP_COLORS.outline}`,
+  '&:hover': { backgroundColor: WRAP_COLORS.panel },
+  '&:focus-visible': FOCUS,
 });
 
-export const getFilledButtonStyle = ({ ink, paper }: NoteInk): SxProps<Theme> => ({
-  color: paper,
-  backgroundColor: ink,
+export const getMainButtonStyle = (): SxProps<Theme> => ({
+  minHeight: 60,
+  borderRadius: '18px',
+  fontSize: '1.2rem',
+  fontWeight: 700,
+  color: WRAP_COLORS.background,
+  backgroundColor: WRAP_COLORS.accent,
   backdropFilter: 'none',
-  '&:hover': { backgroundColor: ink, opacity: 0.92 },
-  '&:focus-visible': { outline: `3px solid ${ink}`, outlineOffset: 2 },
-  '&.Mui-disabled': { color: paper, backgroundColor: ink, opacity: 0.45 },
+  '&:hover': { backgroundColor: '#b7a1fb' },
+  '&:active': { transform: 'scale(0.98)' },
+  '&:focus-visible': FOCUS,
+  '&.Mui-disabled': {
+    color: WRAP_COLORS.background,
+    backgroundColor: WRAP_COLORS.accent,
+    opacity: 0.45,
+  },
 });
 
-export const getOutlinedButtonStyle = ({ ink, paper }: NoteInk): SxProps<Theme> => ({
-  color: ink,
-  backgroundColor: `${paper}CC`,
-  border: `1.5px solid ${ink}80`,
+export const getQuietButtonStyle = (): SxProps<Theme> => ({
+  minHeight: 52,
+  borderRadius: '14px',
+  fontSize: '1.1rem',
+  color: WRAP_COLORS.title,
+  backgroundColor: WRAP_COLORS.panel,
+  border: `1px solid ${WRAP_COLORS.outline}`,
   backdropFilter: 'none',
-  '&:hover': { backgroundColor: paper, borderColor: ink },
-  '&:focus-visible': { outline: `3px solid ${ink}`, outlineOffset: 2 },
+  '&:hover': { backgroundColor: '#20283a', borderColor: WRAP_COLORS.accent },
+  '&:focus-visible': FOCUS,
 });
 
-export const getLineToggleStyle = ({ ink, paper }: NoteInk, isShown: boolean): SxProps<Theme> => ({
-  height: 36,
+export const getLeadStyle = (): SxProps<Theme> => ({
+  color: WRAP_COLORS.accentText,
+  fontSize: '1.2rem',
   fontWeight: 600,
-  color: isShown ? paper : ink,
-  backgroundColor: isShown ? ink : `${paper}CC`,
-  border: `1.5px solid ${ink}80`,
-  '& .MuiChip-icon': { color: 'inherit' },
-  '&:hover, &.Mui-focusVisible': { backgroundColor: isShown ? ink : paper },
-  '&:focus-visible': { outline: `3px solid ${ink}`, outlineOffset: 2 },
+  lineHeight: 1.4,
 });
 
-export const getPictureStyle = ({ ink }: NoteInk): SxProps<Theme> => ({
-  alignSelf: 'center',
-  // Kept small enough that the share button is on screen without scrolling.
-  height: 'min(38dvh, 340px)',
-  aspectRatio: '9 / 16',
-  borderRadius: '12px',
-  border: `1px solid ${ink}26`,
-  boxShadow: `0 12px 28px ${ink}33`,
+export const getBodyStyle = (): SxProps<Theme> => ({
+  color: WRAP_COLORS.text,
+  fontSize: '1.1rem',
+  lineHeight: 1.5,
 });
 
-export const getSampleNoteStyle = (): SxProps<Theme> => ({
-  width: { xs: 248, md: 312 },
-  aspectRatio: '9 / 16',
-  flexShrink: 0,
-  borderRadius: '20px',
-  backgroundColor: NOTE_INKS.violet.paper,
-  boxShadow: `0 24px 60px ${NOTE_INKS.violet.ink}40`,
-});
-
-export const getBarTrackStyle = (): SxProps<Theme> => ({ width: '100%', height: 96 });
-
-export const getBarStyle = (
-  { ink, line }: NoteInk,
-  share: number,
-  isHighlighted: boolean
-): SxProps<Theme> => ({
-  width: '100%',
-  minHeight: 3,
-  height: `${share * 100}%`,
-  borderRadius: '3px 3px 0 0',
-  backgroundColor: isHighlighted ? ink : line,
-  opacity: isHighlighted ? 1 : 0.45,
-});
-
-export const getRuledLineStyle = ({ line }: NoteInk): SxProps<Theme> => ({
-  paddingBlock: 1.5,
-  borderTop: `1px solid ${line}73`,
-});
-
-/** Long names shrink to stay on the note, and the longest ones wrap. */
+/** Long names shrink to stay on the screen, and the longest ones wrap. */
 export const getTitleStyle = (length: number): SxProps<Theme> => {
   const size = Math.min(LARGEST_TITLE_REM, Math.max(SMALLEST_TITLE_REM, TITLE_ROOM_REM / length));
 
   return {
     fontFamily: NUMBER_FONT,
-    fontSize: { xs: `${size}rem`, sm: `${size * 1.15}rem` },
+    fontSize: `min(${size}rem, 18vh)`,
     fontWeight: 800,
-    lineHeight: 1.05,
-    // Keeps the tails of letters such as ץ inside the area the hatching is painted on.
-    paddingBottom: '0.08em',
+    lineHeight: 1.1,
+    color: WRAP_COLORS.title,
     overflowWrap: 'anywhere',
+    [BESIDE]: { fontSize: `min(${size * 1.25}rem, 16vh)` },
   };
 };
 
-/** Fine lines inside large print, the way a note prints its value. */
-export const getHatchStyle = ({ ink, line }: NoteInk): SxProps<Theme> => ({
-  color: 'transparent',
-  backgroundImage: `repeating-linear-gradient(to bottom, ${ink} 0 2px, ${line} 2px 3px)`,
-  backgroundClip: 'text',
-  WebkitBackgroundClip: 'text',
-  // Backgrounds are dropped in high contrast mode, which would leave the text invisible.
-  '@media (forced-colors: active)': { color: 'CanvasText' },
+export const getCountStyle = (): SxProps<Theme> => ({
+  fontFamily: NUMBER_FONT,
+  fontSize: 'min(7rem, 30vw, 24vh)',
+  fontWeight: 800,
+  lineHeight: 1,
+  color: WRAP_COLORS.title,
+  fontVariantNumeric: 'tabular-nums',
+  [BESIDE]: { fontSize: 'min(10rem, 30vh)' },
+});
+
+export const getRuledLineStyle = (): SxProps<Theme> => ({
+  py: 1.25,
+  borderTop: `1px solid ${WRAP_COLORS.line}`,
+  fontSize: '1.05rem',
+});
+
+export const getLineToggleStyle = (isShown: boolean): SxProps<Theme> => ({
+  height: 40,
+  px: 0.5,
+  fontSize: '0.95rem',
+  fontWeight: 600,
+  color: isShown ? WRAP_COLORS.background : WRAP_COLORS.title,
+  backgroundColor: isShown ? WRAP_COLORS.accentText : WRAP_COLORS.panel,
+  border: `1px solid ${isShown ? WRAP_COLORS.accentText : WRAP_COLORS.outline}`,
+  '& .MuiChip-icon': { color: 'inherit' },
+  '&:hover, &.Mui-focusVisible': { backgroundColor: isShown ? '#d3c8fd' : '#20283a' },
+  '&:focus-visible': FOCUS,
+});
+
+export const getPictureStyle = (): SxProps<Theme> => ({
+  flexShrink: 0,
+  height: 'min(30dvh, 250px)',
+  aspectRatio: '9 / 16',
+  borderRadius: '12px',
+  border: `1px solid ${WRAP_COLORS.outline}`,
+  backgroundColor: WRAP_COLORS.panel,
+});
+
+export const getSamplePictureStyle = (): SxProps<Theme> => ({
+  width: { xs: 248, md: 312 },
+  aspectRatio: '9 / 16',
+  flexShrink: 0,
+  borderRadius: '20px',
+  backgroundColor: WRAP_COLORS.background,
+  boxShadow: '0 24px 60px rgba(10, 15, 22, 0.35)',
 });

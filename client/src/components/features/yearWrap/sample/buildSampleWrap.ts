@@ -1,14 +1,11 @@
 import { buildWrap, FILE_WRAP_MINIMUM, ReadyWrap, WrapEntry } from '@lyra/shared';
 
-export type SampleKind = 'year' | 'month';
-
 export interface SampleNames {
   places: string[];
   bills: string[];
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const SAMPLE_MONTH = 3;
 const PURCHASES_A_DAY = 0.92;
 const WEEKDAY_WEIGHTS = [0.9, 0.7, 0.8, 0.95, 1.7, 1.35, 0.35];
 const MONTH_WEIGHTS = [0.8, 0.7, 0.95, 1.05, 0.9, 1, 1.25, 1.5, 1.1, 0.9, 1, 0.85];
@@ -18,8 +15,8 @@ const BILL_PRICES = [199, 99, 21];
 const BILL_DAY = 10;
 
 /** Made-up purchases for visitors without a file. The same year always gives the same wrap. */
-export const buildSampleWrap = (kind: SampleKind, year: number, names: SampleNames): ReadyWrap => {
-  const months = kind === 'month' ? [SAMPLE_MONTH] : MONTH_WEIGHTS.map((_, index) => index + 1);
+export const buildSampleWrap = (year: number, names: SampleNames): ReadyWrap => {
+  const months = MONTH_WEIGHTS.map((_, index) => index + 1);
   const wrap = buildWrap(
     months.flatMap(month => [
       ...buildPurchases(year, month, names),

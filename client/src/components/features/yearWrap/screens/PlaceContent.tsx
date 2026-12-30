@@ -3,32 +3,33 @@ import { Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
-import type { NoteInk } from '@/components/features/yearWrap/inks';
 import AnswerTitle from '@/components/features/yearWrap/screens/AnswerTitle';
 import GuessResult from '@/components/features/yearWrap/screens/GuessResult';
+import { getBodyStyle, getLeadStyle } from '@/components/features/yearWrap/styles';
+import MovingText from '@/components/features/yearWrap/text/MovingText';
 
 interface PlaceContentProps {
   screen: PlaceScreen;
   places: number;
-  ink: NoteInk;
   guess?: string;
 }
 
-const PlaceContent = ({ screen: { name, visits }, places, ink, guess }: PlaceContentProps) => {
+const PlaceContent = ({ screen: { name, visits }, places, guess }: PlaceContentProps) => {
   const { t } = useTranslation('yearWrap');
+  const visited = t('place.visits', { count: visits });
 
   return (
-    <Column spacing={1.5}>
-      <Typography variant="h5" component="h2" fontWeight={700}>
-        {t('place.answer')}
+    <Column spacing={0.75}>
+      <Typography component="h2" sx={getLeadStyle()}>
+        <MovingText>{t('place.answer')}</MovingText>
       </Typography>
-      <AnswerTitle ink={ink}>{name}</AnswerTitle>
-      <Column spacing={0.5}>
-        <GuessResult guess={guess} answer={name} />
-        <Typography>
-          {t('place.visits', { count: visits })} {places > 1 && t('place.outOf', { count: places })}
-        </Typography>
-      </Column>
+      <AnswerTitle>{name}</AnswerTitle>
+      <GuessResult guess={guess} answer={name} />
+      <Typography sx={getBodyStyle()}>
+        <MovingText>
+          {places > 1 ? `${visited} ${t('place.outOf', { count: places })}` : visited}
+        </MovingText>
+      </Typography>
     </Column>
   );
 };

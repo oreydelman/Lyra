@@ -1,5 +1,5 @@
 import { daysBetween, distinctSorted, toMonth, toYear } from './days';
-import { groupByPlace } from './places';
+import { groupByPlace, Place } from './places';
 import {
   buildBigDayScreen,
   buildCountScreen,
@@ -8,14 +8,12 @@ import {
   buildRepeatsScreen,
   buildWeekdayScreen,
   canClaimDays,
-  countByWeekday,
-  totalByMonth,
 } from './screens';
 import type {
   Wrap,
+  WrapDay,
   WrapEntry,
   WrapMinimum,
-  WrapPattern,
   WrapPeriod,
   WrapPeriodKind,
   WrapScreen,
@@ -29,7 +27,6 @@ export const FILE_WRAP_MINIMUM = { purchases: 5, days: 2 } as const satisfies Wr
 export const MIN_MONTHS_FOR_FULL_WRAP = 3;
 
 const MAX_WEEK_SPAN_DAYS = 10;
-const MONTHS_IN_YEAR = 12;
 
 export interface BuildWrapOptions {
   /** Purchases after this day are ignored. 'YYYY-MM-DD'. */
@@ -63,7 +60,7 @@ export const buildWrap = (entries: WrapEntry[], { asOf, minimum }: BuildWrapOpti
     purchases: purchases.length,
     places: places.length,
     screens: pickScreens(purchases, expenses, period, asOf),
-    pattern: toPattern(purchases),
+    days: toWrapDays(purchases, places[0]),
   };
 };
 
@@ -126,21 +123,20 @@ const toPeriodKind = (from: string, to: string, months: number): WrapPeriodKind 
   return months < MIN_MONTHS_FOR_FULL_WRAP ? 'months' : 'year';
 };
 
-const toPattern = (purchases: WrapEntry[]): WrapPattern => {
-  const months = Array<number>(MONTHS_IN_YEAR).fill(0);
-  totalByMonth(purchases).forEach(({ month, total }) => {
-    months[Number(month.slice(5)) - 1] += total;
+const toWrapDays = (purchases: WrapEntry[], topPlace?: Place): WrapDay[] => {
+  const atTopPlace = new Set(topPlace?.entries);
+  const days = new Map<string, WrapDay>();
+
+  purchases.forEach((entry) => {
+    const { day, amount } = entry;
+    const known = days.get(day) ?? { day, purchases: 0, total: 0, isAtTopPlace: false };
+    days.set(day, {
+      day,
+      purchases: known.purchases + 1,
+      total: known.total + amount,
+      isAtTopPlace: known.isAtTopPlace || atTopPlace.has(entry),
+    });
   });
 
-  return {
-    weekdays: toShares(countByWeekday(purchases)),
-    months: toShares(months),
-    purchases: purchases.length,
-  };
-};
-
-const toShares = (values: number[]): number[] => {
-  const largest = Math.max(...values);
-
-  return values.map((value) => Math.round((value / largest) * 1000) / 1000);
+  return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
 };

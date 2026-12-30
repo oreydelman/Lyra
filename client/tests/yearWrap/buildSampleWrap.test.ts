@@ -12,7 +12,7 @@ describe('the sample wrap', () => {
     'shows every screen in %i',
     year => {
       [he.sample, en.sample].forEach(names => {
-        const wrap = buildSampleWrap('year', year, names);
+        const wrap = buildSampleWrap(year, names);
 
         expect(kindsOf(wrap)).toEqual(['count', 'place', 'weekday', 'bigDay', 'months', 'repeats']);
         expect(wrap.screens[1]).toMatchObject({ choices: { length: 3 } });
@@ -22,17 +22,7 @@ describe('the sample wrap', () => {
     }
   );
 
-  it('is a short wrap for one month', () => {
-    const wrap = buildSampleWrap('month', 2026, he.sample);
-
-    expect(wrap.period.kind).toBe('month');
-    expect(kindsOf(wrap)).toEqual(expect.arrayContaining(['count', 'place']));
-    expect(kindsOf(wrap)).not.toContain('months');
-  });
-
   it('is the same on every visit', () => {
-    expect(buildSampleWrap('year', 2026, he.sample)).toEqual(
-      buildSampleWrap('year', 2026, he.sample)
-    );
+    expect(buildSampleWrap(2026, he.sample)).toEqual(buildSampleWrap(2026, he.sample));
   });
 });

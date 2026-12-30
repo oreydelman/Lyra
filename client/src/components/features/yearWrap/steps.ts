@@ -1,7 +1,6 @@
 import type { CountScreen, PlaceScreen, ReadyWrap, WrapScreen } from '@lyra/shared';
 
-import { NOTE_INKS, NoteInk } from '@/components/features/yearWrap/inks';
-import type { Coverage } from '@/components/features/yearWrap/styles';
+import type { SceneName } from '@/components/features/yearWrap/scene/layouts';
 
 export type GuessableScreen = CountScreen | PlaceScreen;
 
@@ -13,13 +12,13 @@ export type WrapStep =
   | { kind: 'answer'; screen: WrapScreen }
   | { kind: 'summary' };
 
-const SCREEN_INKS: Record<WrapScreen['kind'], NoteInk> = {
-  count: NOTE_INKS.green,
-  place: NOTE_INKS.orange,
-  weekday: NOTE_INKS.blue,
-  bigDay: NOTE_INKS.rose,
-  months: NOTE_INKS.violet,
-  repeats: NOTE_INKS.green,
+const ANSWER_SCENES: Record<WrapScreen['kind'], SceneName> = {
+  count: 'timeline',
+  place: 'place',
+  weekday: 'weekdays',
+  bigDay: 'bigDay',
+  months: 'months',
+  repeats: 'repeats',
 };
 
 export const buildSteps = ({ screens }: ReadyWrap): WrapStep[] => [
@@ -35,22 +34,12 @@ export const buildSteps = ({ screens }: ReadyWrap): WrapStep[] => [
   { kind: 'summary' },
 ];
 
-export const getStepInk = (step: WrapStep): NoteInk =>
-  step.kind === 'question' || step.kind === 'answer'
-    ? SCREEN_INKS[step.screen.kind]
-    : NOTE_INKS.violet;
-
-/** How much of the note the words of a step need. */
-export const getStepCoverage = (step: WrapStep): Coverage => {
-  if (step.kind === 'summary') {
-    return 'full';
+export const getStepScene = (step: WrapStep): SceneName => {
+  if (step.kind === 'question') {
+    return 'ribbon';
   }
 
-  const isTall =
-    step.kind === 'question' ||
-    (step.kind === 'answer' && ['weekday', 'months', 'repeats'].includes(step.screen.kind));
-
-  return isTall ? 'high' : 'low';
+  return step.kind === 'answer' ? ANSWER_SCENES[step.screen.kind] : 'title';
 };
 
 const hasQuestion = (screen: WrapScreen): screen is GuessableScreen =>

@@ -71,3 +71,20 @@ export const getMonthLetter = (month: string, locale: string): string =>
   new Intl.DateTimeFormat(locale, { month: 'narrow', timeZone: 'UTC' }).format(
     toDate(`${month}-01`)
   );
+
+/** 'Thursday, July 30', or the first and last day when there are several. */
+export const getDaysName = (from: string, to: string, locale: string): string =>
+  from === to
+    ? new Intl.DateTimeFormat(locale, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        timeZone: 'UTC',
+      }).format(toDate(from))
+    : keepRangeOrder(
+        formatRange({ kind: 'week', from, to, year: null }, locale, {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      );

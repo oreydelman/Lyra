@@ -18,6 +18,8 @@ dayjs.extend(timezone);
 const ISRAEL_TZ = 'Asia/Jerusalem';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+export const getCurrentWrapSeason = () => getWrapSeason(toIsraelDay(new Date()));
+
 export const getYearWrap = async (workspaceId: string): Promise<YearWrapResponse> => {
   const today = toIsraelDay(new Date());
   const { year } = getWrapSeason(today);

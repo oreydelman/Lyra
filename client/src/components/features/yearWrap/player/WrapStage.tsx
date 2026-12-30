@@ -2,29 +2,31 @@ import type { ReadyWrap } from '@lyra/shared';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import CloseIcon from '@mui/icons-material/Close';
-import { IconButton, Typography } from '@mui/material';
+import { IconButton, Typography, useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { Column, Row, ScrollableColumn } from '@oreydelman/myui/layout';
-import { motion, useReducedMotion } from 'framer-motion';
-import { KeyboardEvent, MouseEvent, ReactNode, useMemo, useState } from 'react';
+import { Column, Row } from '@oreydelman/myui/layout';
+import { useReducedMotion } from 'framer-motion';
+import { CSSProperties, KeyboardEvent, ReactNode, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getPeriodTitle } from '@/components/features/yearWrap/format';
-import NoteBackdrop from '@/components/features/yearWrap/player/NoteBackdrop';
+import StepPane from '@/components/features/yearWrap/player/StepPane';
+import { useStepGestures } from '@/components/features/yearWrap/player/useStepGestures';
+import { useStepScene } from '@/components/features/yearWrap/player/useStepScene';
 import WrapProgress from '@/components/features/yearWrap/player/WrapProgress';
 import WrapStepContent from '@/components/features/yearWrap/player/WrapStepContent';
+import type { YearScene as Scene } from '@/components/features/yearWrap/scene/createYearScene';
+import YearScene from '@/components/features/yearWrap/scene/YearScene';
+import { getPictureArt } from '@/components/features/yearWrap/share/getPictureArt';
+import SoundButton from '@/components/features/yearWrap/sound/SoundButton';
+import { useWrapSound } from '@/components/features/yearWrap/sound/useWrapSound';
+import { buildSteps, GuessableScreen, WrapGuesses } from '@/components/features/yearWrap/steps';
 import {
-  buildSteps,
-  getStepCoverage,
-  getStepInk,
-  GuessableScreen,
-  WrapGuesses,
-} from '@/components/features/yearWrap/steps';
-import {
+  BESIDE_QUERY,
+  getArrowButtonStyle,
   getChromeStyle,
-  getContentStyle,
   getNavigationStyle,
-  getRoundButtonStyle,
+  getPanesStyle,
   getStageStyle,
 } from '@/components/features/yearWrap/styles';
 
@@ -36,30 +38,79 @@ interface WrapStageProps {
   summaryFooter?: ReactNode;
 }
 
-const CONTROLS = 'button, a, input, label';
-const BACK_ZONE = 1 / 3;
+interface Leaving {
+  index: number;
+  isGoingBack: boolean;
+}
+
+const LEAVING_MS = 600;
+const PICTURE_READY_AFTER_MS = 3000;
+const BARS_HEIGHT = { top: 84, bottom: 92 };
+const FAR_DRAG = 260;
 
 const WrapStage = ({ wrap, close, isExample, currency, summaryFooter }: WrapStageProps) => {
   const { t, i18n } = useTranslation('yearWrap');
   const isRtl = useTheme().direction === 'rtl';
-  const isStill = useReducedMotion();
+  const isStill = useReducedMotion() ?? false;
+  const isBeside = useMediaQuery(BESIDE_QUERY);
   const steps = useMemo(() => buildSteps(wrap), [wrap]);
   const [stepIndex, setStepIndex] = useState(0);
+  const [leaving, setLeaving] = useState<Leaving | null>(null);
   const [guesses, setGuesses] = useState<WrapGuesses>({});
+  const [scene, setScene] = useState<Scene | null>(null);
+  const [wordsHeight, setWordsHeight] = useState(0);
+  const { sound, isOn: isSoundOn, toggle: toggleSound } = useWrapSound(true);
 
   const step = steps[stepIndex];
-  const ink = getStepInk(step);
+  const view = useStepScene(step, scene, wrap);
   const isLast = stepIndex === steps.length - 1;
   const [BackIcon, ForwardIcon] = isRtl
     ? [ChevronRightIcon, ChevronLeftIcon]
     : [ChevronLeftIcon, ChevronRightIcon];
 
-  const goBack = () => setStepIndex(index => Math.max(0, index - 1));
-  const goForward = () => setStepIndex(index => Math.min(steps.length - 1, index + 1));
+  useEffect(() => {
+    scene?.setRoom({
+      top: BARS_HEIGHT.top,
+      bottom: BARS_HEIGHT.bottom + wordsHeight,
+      isBeside,
+    });
+  }, [scene, wordsHeight, isBeside]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLeaving(null), LEAVING_MS);
+
+    return () => clearTimeout(timer);
+  }, [leaving]);
+
+  // Drawn while the screen before the last one rests, so that it does not interrupt the finale.
+  useEffect(() => {
+    if (stepIndex !== steps.length - 2) {
+      return;
+    }
+
+    const timer = setTimeout(
+      () => getPictureArt(wrap, i18n.language, isRtl),
+      PICTURE_READY_AFTER_MS
+    );
+
+    return () => clearTimeout(timer);
+  }, [stepIndex, steps.length, wrap, i18n.language, isRtl]);
+
+  const goTo = (index: number) => {
+    if (index === stepIndex || !steps[index]) {
+      return;
+    }
+
+    setLeaving(isStill ? null : { index: stepIndex, isGoingBack: index < stepIndex });
+    setStepIndex(index);
+  };
+
+  const goBack = () => goTo(stepIndex - 1);
+  const goForward = () => goTo(stepIndex + 1);
 
   const replay = () => {
     setGuesses({});
-    setStepIndex(0);
+    goTo(0);
   };
 
   const guess = (kind: GuessableScreen['kind'], answer: string) => {
@@ -67,22 +118,15 @@ const WrapStage = ({ wrap, close, isExample, currency, summaryFooter }: WrapStag
     goForward();
   };
 
-  const turnPageByTap = (event: MouseEvent<HTMLElement>) => {
-    if (event.target instanceof Element && event.target.closest(CONTROLS)) {
-      return;
-    }
-
-    const { left, width } = event.currentTarget.getBoundingClientRect();
-    const fromLeft = (event.clientX - left) / width;
-    const fromStart = isRtl ? 1 - fromLeft : fromLeft;
-
-    if (fromStart < BACK_ZONE) {
-      goBack();
-    } else if (step.kind !== 'question') {
-      // A stray tap would otherwise give the answer away.
-      goForward();
-    }
-  };
+  const { dragged, gestures } = useStepGestures({
+    scene,
+    sound,
+    isRtl,
+    goBack,
+    goForward,
+    // A stray tap would otherwise give the answer away.
+    goForwardByTap: step.kind === 'question' ? null : goForward,
+  });
 
   const turnPageByArrow = (event: KeyboardEvent) => {
     if (event.key === (isRtl ? 'ArrowLeft' : 'ArrowRight')) {
@@ -94,67 +138,64 @@ const WrapStage = ({ wrap, close, isExample, currency, summaryFooter }: WrapStag
     }
   };
 
-  // On opening, and when an answer removes the button that had focus, the keyboard is left outside
-  // the stage and the arrow keys would do nothing.
-  const catchLostFocus = (content: HTMLDivElement | null) => {
-    if (content && !content.closest('[role="dialog"]')?.contains(document.activeElement)) {
-      content.focus({ preventScroll: true });
-    }
-  };
+  const shownSteps = [...(leaving ? [leaving.index] : []), stepIndex];
 
   return (
-    <Column sx={getStageStyle(ink)} onClick={turnPageByTap} onKeyDown={turnPageByArrow}>
-      <NoteBackdrop
-        pattern={wrap.pattern}
-        ink={ink}
-        stepIndex={stepIndex}
-        coverage={getStepCoverage(step)}
-        isRtl={isRtl}
-      />
-      <Column spacing={1} sx={getChromeStyle()}>
-        <WrapProgress stepIndex={stepIndex} stepCount={steps.length} ink={ink} />
-        <Row alignItems="center" justifyContent="space-between" spacing={1}>
-          <Typography variant="body2" fontWeight={700} noWrap>
+    <Column sx={getStageStyle()} onKeyDown={turnPageByArrow} {...gestures}>
+      <YearScene wrap={wrap} view={view} sound={sound} currency={currency} setScene={setScene} />
+      <Column spacing={0.5} sx={getChromeStyle()}>
+        <WrapProgress stepIndex={stepIndex} stepCount={steps.length} />
+        <Row alignItems="center">
+          <Typography variant="body2" noWrap sx={{ marginInlineEnd: 'auto' }}>
             {isExample ? t('player.example') : getPeriodTitle(wrap.period, i18n.language)}
           </Typography>
+          <SoundButton isOn={isSoundOn} toggle={toggleSound} />
           <IconButton
             onClick={close}
             aria-label={t('player.close')}
             edge="end"
-            sx={{ color: 'inherit' }}
+            sx={{ width: 44, height: 44, color: 'inherit' }}
           >
             <CloseIcon />
           </IconButton>
         </Row>
       </Column>
-      <ScrollableColumn sx={getContentStyle()} aria-live="polite">
-        <motion.div
-          key={stepIndex}
-          ref={catchLostFocus}
-          tabIndex={-1}
-          initial={isStill ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-          style={{ marginTop: 'auto', outline: 'none' }}
-        >
-          <WrapStepContent
-            step={step}
-            wrap={wrap}
-            ink={ink}
-            guesses={guesses}
-            currency={currency}
-            summaryFooter={summaryFooter}
-            goForward={goForward}
-            replay={replay}
-            guess={guess}
-          />
-        </motion.div>
-      </ScrollableColumn>
+      <Column
+        aria-live="polite"
+        sx={getPanesStyle()}
+        data-dragged={dragged !== 0}
+        style={
+          {
+            '--drag': `${dragged}px`,
+            '--drag-far': Math.min(0.7, Math.abs(dragged) / FAR_DRAG),
+          } as CSSProperties
+        }
+      >
+        {shownSteps.map(index => (
+          <StepPane
+            key={index}
+            isLeaving={index !== stepIndex}
+            isGoingBack={leaving?.isGoingBack ?? false}
+            setWordsHeight={setWordsHeight}
+          >
+            <WrapStepContent
+              step={steps[index]}
+              wrap={wrap}
+              guesses={guesses}
+              currency={currency}
+              summaryFooter={summaryFooter}
+              goForward={goForward}
+              replay={replay}
+              guess={guess}
+            />
+          </StepPane>
+        ))}
+      </Column>
       <Row justifyContent="space-between" sx={getNavigationStyle()}>
         <IconButton
           onClick={goBack}
           aria-label={t('player.previous')}
-          sx={getRoundButtonStyle(ink)}
+          sx={getArrowButtonStyle()}
           style={{ visibility: stepIndex === 0 ? 'hidden' : 'visible' }}
         >
           <BackIcon />
@@ -162,7 +203,7 @@ const WrapStage = ({ wrap, close, isExample, currency, summaryFooter }: WrapStag
         <IconButton
           onClick={goForward}
           aria-label={t('player.next')}
-          sx={getRoundButtonStyle(ink)}
+          sx={getArrowButtonStyle()}
           style={{ visibility: isLast ? 'hidden' : 'visible' }}
         >
           <ForwardIcon />

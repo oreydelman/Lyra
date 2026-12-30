@@ -4,24 +4,26 @@ import { Column } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
 import { getDayName } from '@/components/features/yearWrap/format';
-import type { NoteInk } from '@/components/features/yearWrap/inks';
 import AnswerTitle from '@/components/features/yearWrap/screens/AnswerTitle';
+import { getBodyStyle, getLeadStyle } from '@/components/features/yearWrap/styles';
+import MovingText from '@/components/features/yearWrap/text/MovingText';
 
 interface BigDayContentProps {
   screen: BigDayScreen;
-  ink: NoteInk;
 }
 
-const BigDayContent = ({ screen: { day, purchases }, ink }: BigDayContentProps) => {
+const BigDayContent = ({ screen: { day, purchases } }: BigDayContentProps) => {
   const { t, i18n } = useTranslation('yearWrap');
 
   return (
-    <Column spacing={1.5}>
-      <Typography variant="h5" component="h2" fontWeight={700}>
-        {t('bigDay.answer')}
+    <Column spacing={0.75}>
+      <Typography component="h2" sx={getLeadStyle()}>
+        <MovingText>{t('bigDay.answer')}</MovingText>
       </Typography>
-      <AnswerTitle ink={ink}>{getDayName(day, i18n.language)}</AnswerTitle>
-      <Typography>{t('bigDay.purchases', { count: purchases })}</Typography>
+      <AnswerTitle>{getDayName(day, i18n.language)}</AnswerTitle>
+      <Typography sx={getBodyStyle()}>
+        <MovingText>{t('bigDay.purchases', { count: purchases })}</MovingText>
+      </Typography>
     </Column>
   );
 };

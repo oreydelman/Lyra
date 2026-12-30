@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { createShareImage } from '@/components/features/yearWrap/share/createShareImage';
-import type { ShareCard } from '@/components/features/yearWrap/share/drawShareCard';
+import type { SharePicture } from '@/components/features/yearWrap/share/toSharePicture';
 
 interface ShareImage {
   file: File;
@@ -10,15 +10,15 @@ interface ShareImage {
 
 const FILE_NAME = 'lyra-wrap.png';
 
-/** `card` must keep its identity between renders, otherwise the picture is drawn again each time. */
-export const useShareImage = (card: Omit<ShareCard, 'logo'>) => {
+/** `picture` must keep its identity between renders, otherwise the picture is drawn again each time. */
+export const useShareImage = (picture: SharePicture) => {
   const [image, setImage] = useState<ShareImage | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
 
   useEffect(() => {
     let isCurrent = true;
 
-    createShareImage(card).then(
+    createShareImage(picture).then(
       blob => {
         if (isCurrent) {
           setHasFailed(false);
@@ -38,7 +38,7 @@ export const useShareImage = (card: Omit<ShareCard, 'logo'>) => {
     return () => {
       isCurrent = false;
     };
-  }, [card]);
+  }, [picture]);
 
   useEffect(() => {
     if (!image) {

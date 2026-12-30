@@ -129,6 +129,20 @@ describe('buildWrap: what is counted', () => {
     expect(wrap.purchases).toBe(YEAR_OF_CARD_USE.length);
   });
 
+  it('gives every day with purchases its own count and total, in order', () => {
+    const { days, purchases } = readyWrapOf([
+      ...YEAR_OF_CARD_USE,
+      buy(dayOf(4, 9), { type: 'Income', amount: 9000 }),
+      buy(dayOf(4, 10), { isRecurring: true, amount: 5000 }),
+    ]);
+    const ninth = days.find(({ day }) => day === dayOf(4, 9));
+
+    expect(ninth).toEqual({ day: dayOf(4, 9), purchases: 3, total: 137, isAtTopPlace: true });
+    expect(days.map(({ day }) => day)).not.toContain(dayOf(4, 10));
+    expect(days.map(({ day }) => day)).toEqual(days.map(({ day }) => day).sort());
+    expect(days.reduce((sum, day) => sum + day.purchases, 0)).toBe(purchases);
+  });
+
   it('counts saved bills as repeating charges, not as purchases', () => {
     const rent = ALL_YEAR.map((month) =>
       buy(dayOf(month, 5), { name: 'Rent', amount: 4000, isRecurring: true })

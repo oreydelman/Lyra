@@ -86,11 +86,13 @@ export interface RepeatsScreen {
 export type WrapScreen =
   CountScreen | PlaceScreen | WeekdayScreen | BigDayScreen | MonthsScreen | RepeatsScreen;
 
-/** The numbers the engraving is drawn from. Each value is a share of the largest one, 0 to 1. */
-export interface WrapPattern {
-  weekdays: number[];
-  months: number[];
+/** One day with purchases. Days without any are left out. */
+export interface WrapDay {
+  /** 'YYYY-MM-DD' */
+  day: string;
   purchases: number;
+  total: number;
+  isAtTopPlace: boolean;
 }
 
 export interface ReadyWrap {
@@ -99,7 +101,7 @@ export interface ReadyWrap {
   purchases: number;
   places: number;
   screens: WrapScreen[];
-  pattern: WrapPattern;
+  days: WrapDay[];
 }
 
 export interface NotEnoughWrap {

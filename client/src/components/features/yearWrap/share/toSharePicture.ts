@@ -8,16 +8,22 @@ import { SITE_URL } from '@/constants/Site';
 
 const ADDRESS = `${new URL(SITE_URL).host}${ROUTES.YEAR_WRAP_URL}`;
 
-export const toShareCard = (
-  { period, pattern }: ReadyWrap,
+/** What the picture is made from. The strips and the logo are added when it is drawn. */
+export type SharePicture = Omit<ShareCard, 'logo' | 'art'> & { wrap: ReadyWrap; locale: string };
+
+export const toSharePicture = (
+  wrap: ReadyWrap,
   lines: ShareCardLine[],
   t: TFunction<'yearWrap'>,
   locale: string
-): Omit<ShareCard, 'logo'> => ({
-  title: getPeriodTitle(period, locale),
-  subtitle: t(`period.${period.kind}`),
+): SharePicture => ({
+  wrap,
+  locale,
+  title: getPeriodTitle(wrap.period, locale),
+  isYear: wrap.period.year !== null && wrap.period.kind === 'year',
+  subtitle: t(`period.${wrap.period.kind}`),
   lines,
-  pattern,
+  days: wrap.days,
   address: ADDRESS,
   isRtl: locale === 'he',
 });

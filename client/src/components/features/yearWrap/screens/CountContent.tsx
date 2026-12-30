@@ -1,48 +1,40 @@
 import type { CountScreen } from '@lyra/shared';
-import { Box, Typography } from '@mui/material';
-import { visuallyHidden } from '@mui/utils';
+import { Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
-import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-import type { NoteInk } from '@/components/features/yearWrap/inks';
 import GuessResult from '@/components/features/yearWrap/screens/GuessResult';
-import { useCountUp } from '@/components/features/yearWrap/screens/useCountUp';
-import { getHatchStyle, getTitleStyle } from '@/components/features/yearWrap/styles';
+import { getBodyStyle, getCountStyle, getTitleStyle } from '@/components/features/yearWrap/styles';
+import MovingText from '@/components/features/yearWrap/text/MovingText';
+import RollingCount from '@/components/features/yearWrap/text/RollingCount';
 
 interface CountContentProps {
   screen: CountScreen;
-  ink: NoteInk;
   guess?: string;
 }
 
-const CountContent = ({ screen: { purchases, pace }, ink, guess }: CountContentProps) => {
+const LONG_ENOUGH_TO_SHRINK = 15;
+
+const CountContent = ({ screen: { purchases, pace }, guess }: CountContentProps) => {
   const { t } = useTranslation('yearWrap');
-  const isStill = useReducedMotion() ?? false;
-  const count = useCountUp(purchases, isStill);
 
   return (
-    <Column spacing={1.5}>
-      <Column>
-        {/* Screen readers get the final number once instead of every number on the way to it. */}
-        <Typography
-          component="p"
-          aria-hidden
-          sx={[getTitleStyle(String(purchases).length), getHatchStyle(ink)].flat()}
-        >
-          {count}
+    <Column spacing={0.75}>
+      <Typography component="p" sx={getCountStyle()}>
+        <RollingCount value={purchases} />
+      </Typography>
+      <Typography component="h2" sx={getTitleStyle(LONG_ENOUGH_TO_SHRINK)}>
+        <MovingText by="letter">{t('count.answer')}</MovingText>
+      </Typography>
+      <GuessResult guess={guess} answer={String(purchases)} />
+      {pace && (
+        <Typography sx={getBodyStyle()}>
+          <MovingText>{t(`count.pace.${pace.unit}`, { count: pace.purchases })}</MovingText>
         </Typography>
-        <Box component="span" sx={visuallyHidden}>
-          {purchases}
-        </Box>
-        <Typography variant="h5" component="h2" fontWeight={700}>
-          {t('count.answer')}
-        </Typography>
-      </Column>
-      <Column spacing={0.5}>
-        <GuessResult guess={guess} answer={String(purchases)} />
-        {pace && <Typography>{t(`count.pace.${pace.unit}`, { count: pace.purchases })}</Typography>}
-      </Column>
+      )}
+      <Typography sx={getBodyStyle()}>
+        <MovingText>{t('count.touch')}</MovingText>
+      </Typography>
     </Column>
   );
 };

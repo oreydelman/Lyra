@@ -2,11 +2,10 @@ import type { ReadyWrap } from '@lyra/shared';
 import { Dialog } from '@mui/material';
 import { ThemeProvider, useTheme } from '@mui/material/styles';
 import { createAppTheme, defaultBrand } from '@oreydelman/myui/theme';
-import { MouseEvent, ReactNode, useMemo } from 'react';
+import { ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import WrapStage from '@/components/features/yearWrap/player/WrapStage';
-import { getDialogPaperStyle, getScrimStyle } from '@/components/features/yearWrap/styles';
 
 interface WrapPlayerProps {
   wrap: ReadyWrap;
@@ -29,27 +28,12 @@ const WrapPlayer = ({
 }: WrapPlayerProps) => {
   const { t } = useTranslation('yearWrap');
   const { direction } = useTheme();
-  // The notes are printed on light paper in both color modes.
-  const theme = useMemo(() => createAppTheme(defaultBrand, 'light', { direction }), [direction]);
-
-  const closeFromOutside = (event: MouseEvent<HTMLElement>) => {
-    if (event.target === event.currentTarget) {
-      close();
-    }
-  };
+  // The strips are lit for a dark room in both color modes.
+  const theme = useMemo(() => createAppTheme(defaultBrand, 'dark', { direction }), [direction]);
 
   return (
     <ThemeProvider theme={theme}>
-      <Dialog
-        open={isOpen}
-        onClose={close}
-        fullScreen
-        aria-label={t('player.label')}
-        slotProps={{
-          paper: { sx: getDialogPaperStyle(), onClick: closeFromOutside },
-          backdrop: { sx: getScrimStyle() },
-        }}
-      >
+      <Dialog open={isOpen} onClose={close} fullScreen aria-label={t('player.label')}>
         <WrapStage
           wrap={wrap}
           close={close}

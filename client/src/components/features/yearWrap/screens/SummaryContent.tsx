@@ -6,7 +6,6 @@ import { Column, Row } from '@oreydelman/myui/layout';
 import { ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { NoteInk } from '@/components/features/yearWrap/inks';
 import ShareLineToggle from '@/components/features/yearWrap/screens/ShareLineToggle';
 import {
   buildShareLines,
@@ -18,31 +17,33 @@ import {
   saveFile,
   shareFile,
 } from '@/components/features/yearWrap/share/deliverImage';
-import { toShareCard } from '@/components/features/yearWrap/share/toShareCard';
+import { toSharePicture } from '@/components/features/yearWrap/share/toSharePicture';
 import { useShareImage } from '@/components/features/yearWrap/share/useShareImage';
 import {
-  getFilledButtonStyle,
-  getOutlinedButtonStyle,
+  getLeadStyle,
+  getMainButtonStyle,
   getPictureStyle,
+  getQuietButtonStyle,
 } from '@/components/features/yearWrap/styles';
+import MovingBlock from '@/components/features/yearWrap/text/MovingBlock';
+import MovingText from '@/components/features/yearWrap/text/MovingText';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 
 interface SummaryContentProps {
   wrap: ReadyWrap;
-  ink: NoteInk;
   replay: () => void;
   footer?: ReactNode;
 }
 
-const SummaryContent = ({ wrap, ink, replay, footer }: SummaryContentProps) => {
+const SummaryContent = ({ wrap, replay, footer }: SummaryContentProps) => {
   const { t, i18n } = useTranslation('yearWrap');
   const { alertError } = useSnackbar();
   const [shownKinds, setShownKinds] = useState(LINES_SHOWN_AT_FIRST);
   const lines = useMemo(() => buildShareLines(wrap, t, i18n.language), [wrap, t, i18n.language]);
 
-  const card = useMemo(
+  const picture = useMemo(
     () =>
-      toShareCard(
+      toSharePicture(
         wrap,
         lines.filter(({ kind }) => shownKinds.includes(kind)),
         t,
@@ -50,7 +51,7 @@ const SummaryContent = ({ wrap, ink, replay, footer }: SummaryContentProps) => {
       ),
     [wrap, lines, shownKinds, t, i18n.language]
   );
-  const { image, hasFailed } = useShareImage(card);
+  const { image, hasFailed } = useShareImage(picture);
 
   const toggleLine = (kind: ShareLineKind) =>
     setShownKinds(current =>
@@ -73,62 +74,74 @@ const SummaryContent = ({ wrap, ink, replay, footer }: SummaryContentProps) => {
 
   return (
     <Column spacing={2}>
-      <Typography variant="h5" component="h2" fontWeight={800}>
-        {t('summary.title')}
-      </Typography>
+      <Row alignItems="flex-end" spacing={2}>
+        <Column spacing={1.5} sx={{ flex: 1, minWidth: 0 }}>
+          <Typography component="h2" sx={getLeadStyle()}>
+            <MovingText>{t('summary.title')}</MovingText>
+          </Typography>
+          <MovingBlock spacing={1}>
+            <Typography variant="body2">{t('summary.chooseLines')}</Typography>
+            <Row flexWrap="wrap" useFlexGap spacing={1}>
+              {lines.map(({ kind, label }) => (
+                <ShareLineToggle
+                  key={kind}
+                  label={label}
+                  isShown={shownKinds.includes(kind)}
+                  toggle={() => toggleLine(kind)}
+                />
+              ))}
+            </Row>
+          </MovingBlock>
+        </Column>
+        {!hasFailed && (
+          <MovingBlock>
+            {image ? (
+              <Box
+                component="img"
+                src={image.url}
+                alt={t('summary.imageAlt', {
+                  lines: picture.lines.map(({ label, value }) => `${label} ${value}`).join(', '),
+                })}
+                sx={getPictureStyle()}
+              />
+            ) : (
+              <Box sx={getPictureStyle()} />
+            )}
+          </MovingBlock>
+        )}
+      </Row>
       {hasFailed && <Typography>{t('summary.failed')}</Typography>}
-      {!hasFailed && !image && <Box sx={getPictureStyle(ink)} />}
-      {!hasFailed && image && (
-        <Box
-          component="img"
-          src={image.url}
-          alt={t('summary.imageAlt', {
-            lines: card.lines.map(({ label, value }) => `${label} ${value}`).join(', '),
-          })}
-          sx={getPictureStyle(ink)}
-        />
-      )}
-      <Column spacing={1}>
-        <Typography variant="body2">{t('summary.chooseLines')}</Typography>
-        <Row flexWrap="wrap" useFlexGap spacing={1}>
-          {lines.map(({ kind, label }) => (
-            <ShareLineToggle
-              key={kind}
-              label={label}
-              isShown={shownKinds.includes(kind)}
-              ink={ink}
-              toggle={() => toggleLine(kind)}
-            />
-          ))}
-        </Row>
-      </Column>
-      <Row spacing={1.25}>
-        {canShare && (
+      <MovingBlock>
+        <Row spacing={1.25}>
+          {canShare && (
+            <Button
+              fullWidth
+              startIcon={<IosShareIcon />}
+              onClick={sharePicture}
+              sx={getMainButtonStyle()}
+            >
+              {t('summary.share')}
+            </Button>
+          )}
           <Button
             fullWidth
-            size="large"
-            startIcon={<IosShareIcon />}
-            onClick={sharePicture}
-            sx={getFilledButtonStyle(ink)}
+            startIcon={<DownloadIcon />}
+            disabled={!image}
+            onClick={savePicture}
+            sx={canShare ? getQuietButtonStyle() : getMainButtonStyle()}
           >
-            {t('summary.share')}
+            {t('summary.save')}
           </Button>
-        )}
-        <Button
-          fullWidth
-          size="large"
-          startIcon={<DownloadIcon />}
-          disabled={!image}
-          onClick={savePicture}
-          sx={canShare ? getOutlinedButtonStyle(ink) : getFilledButtonStyle(ink)}
-        >
-          {t('summary.save')}
-        </Button>
-      </Row>
-      {footer}
-      <Button onClick={replay} sx={{ color: 'inherit', alignSelf: 'center' }}>
-        {t('summary.replay')}
-      </Button>
+        </Row>
+      </MovingBlock>
+      <MovingBlock>
+        <Row justifyContent="center" flexWrap="wrap" useFlexGap spacing={1}>
+          {footer}
+          <Button onClick={replay} sx={{ color: 'inherit' }}>
+            {t('summary.replay')}
+          </Button>
+        </Row>
+      </MovingBlock>
     </Column>
   );
 };

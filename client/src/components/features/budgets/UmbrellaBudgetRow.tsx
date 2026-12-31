@@ -1,7 +1,7 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { ButtonBase, Collapse, Typography } from '@mui/material';
 import { Column } from '@oreydelman/myui/layout';
-import { ReactNode, useState } from 'react';
+import { ReactNode, useRef, useState } from 'react';
 
 import BudgetAmounts from '@/components/features/budgets/BudgetAmounts';
 import BudgetBar from '@/components/features/budgets/BudgetBar';
@@ -16,6 +16,8 @@ interface UmbrellaBudgetRowProps {
   // A few words at the end of the row, across from the amounts.
   note?: ReactNode;
   isOpenAtFirst?: boolean;
+  // Gets the whole row once it is fully open, for a list that has to scroll to show it.
+  onOpened?: (row: HTMLElement) => void;
   children: ReactNode;
 }
 
@@ -23,12 +25,20 @@ const UmbrellaBudgetRow = ({
   umbrella,
   note,
   isOpenAtFirst = false,
+  onOpened,
   children,
 }: UmbrellaBudgetRowProps) => {
   const [isOpen, setIsOpen] = useState(isOpenAtFirst);
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  const reportOpened = () => {
+    if (rowRef.current) {
+      onOpened?.(rowRef.current);
+    }
+  };
 
   return (
-    <Column spacing={0.5}>
+    <Column ref={rowRef} spacing={0.5}>
       <ButtonBase
         onClick={() => setIsOpen(previous => !previous)}
         aria-expanded={isOpen}
@@ -38,7 +48,12 @@ const UmbrellaBudgetRow = ({
           width: '100%',
           textAlign: 'start',
           borderRadius: 1,
-          '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' },
+          // Drawn inside the row, or a list that scrolls would cut its sides off.
+          '&:focus-visible': {
+            outline: '2px solid',
+            outlineColor: 'primary.main',
+            outlineOffset: -2,
+          },
         }}
       >
         <ListRowLayout
@@ -66,7 +81,7 @@ const UmbrellaBudgetRow = ({
       </ButtonBase>
       {umbrella.limit !== null && <BudgetBar percent={umbrella.percent} />}
       <UmbrellaBudgetNotes {...umbrella} />
-      <Collapse in={isOpen} unmountOnExit>
+      <Collapse in={isOpen} unmountOnExit onEntered={reportOpened}>
         <Column spacing={2} sx={{ pt: 1.5, paddingInlineStart: 2 }}>
           {children}
         </Column>

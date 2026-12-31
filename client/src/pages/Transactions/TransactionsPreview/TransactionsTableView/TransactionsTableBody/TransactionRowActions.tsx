@@ -1,11 +1,11 @@
-import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import { Button, IconButton } from '@mui/material';
+import { Button } from '@mui/material';
 import { Row } from '@oreydelman/myui/layout';
-import { ActionMenu, type ActionMenuItem } from '@oreydelman/myui/ui';
-import { MouseEvent, useState } from 'react';
+import type { ActionMenuItem } from '@oreydelman/myui/ui';
+import { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
+import RowActionsMenu from '@/pages/Transactions/TransactionsPreview/RowActionsMenu';
 import { useLinkedGoal } from '@/pages/Transactions/useLinkedGoal';
 import { ExpandedTransactionDto } from '@/types/Transaction';
 
@@ -32,10 +32,6 @@ const TransactionRowActions = ({
   const { t: tGoals } = useTranslation('goals');
   const navigate = useNavigate();
   const linkedGoal = useLinkedGoal(transaction);
-  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
-
-  const openActionsMenu = (event: MouseEvent<HTMLElement>) => setMenuAnchor(event.currentTarget);
-  const closeActionsMenu = () => setMenuAnchor(null);
 
   const menuItems: ActionMenuItem[] = [
     { label: t('rowActions.edit'), onClick: onEdit },
@@ -62,20 +58,7 @@ const TransactionRowActions = ({
     );
   }
 
-  return (
-    // The menu is portalled but its clicks still bubble here, so the row never opens by accident.
-    <Row alignItems="center" justifyContent="flex-end" onClick={stopRowClick}>
-      <IconButton onClick={openActionsMenu} aria-label={t('rowActions.more')}>
-        <MoreHorizIcon fontSize="small" />
-      </IconButton>
-      <ActionMenu
-        anchorEl={menuAnchor}
-        open={!!menuAnchor}
-        onClose={closeActionsMenu}
-        items={menuItems}
-      />
-    </Row>
-  );
+  return <RowActionsMenu items={menuItems} />;
 };
 
 export default TransactionRowActions;

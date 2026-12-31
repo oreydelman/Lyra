@@ -69,11 +69,9 @@ export const forecastBalance = (
   anchor: BalanceAnchor,
   throughMonth: string
 ): BalanceForecast => {
-  const { currentBalance, now } = anchor;
+  const { currentBalance } = anchor;
   const upcoming = deltas.filter(
-    delta =>
-      (delta.effectiveDate > now || isOverdueApproval(delta, anchor)) &&
-      delta.budgetMonth <= throughMonth
+    delta => isStillExpected(delta, anchor) && delta.budgetMonth <= throughMonth
   );
   const expectedIncome = sumAmounts(upcoming.filter(delta => delta.amount > 0));
   const expectedExpenses = Math.abs(sumAmounts(upcoming.filter(delta => delta.amount < 0)));
@@ -85,6 +83,10 @@ export const forecastBalance = (
     projectedBalance: currentBalance + expectedIncome - expectedExpenses,
   };
 };
+
+// What the current balance doesn't include yet.
+export const isStillExpected = (delta: BalanceDelta, anchor: BalanceAnchor) =>
+  delta.effectiveDate > anchor.now || isOverdueApproval(delta, anchor);
 
 export const balanceAt = (moment: Date, deltas: BalanceDelta[], anchor: BalanceAnchor) => {
   if (moment >= anchor.now) {

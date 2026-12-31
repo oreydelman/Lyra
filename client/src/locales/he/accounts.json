@@ -7,6 +7,8 @@
   "fields": {
     "name": "שם",
     "balance": "יתרה",
+    "overdraftLimit": "מסגרת אשראי (לא חובה)",
+    "overdraftLimitHint": "עד כמה הבנק מאפשר לחשבון להיות במינוס",
     "currency": "מטבע",
     "institution": "מוסד",
     "accountNumber": "מספר חשבון",

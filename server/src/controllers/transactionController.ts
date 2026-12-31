@@ -5,12 +5,14 @@ import { ApiResponse } from '../http/ApiResponse';
 import { asyncHandler } from '../middlewares/asyncHandler';
 import { ExportTransactionsQuery } from '../schemas/transactionExportSchemas';
 import {
+  GetCashTimelineQuery,
   GetCategoryTrendsQuery,
   GetTransactionCalendarQuery,
   GetTransactionsQuery,
   GetTransactionSummaryQuery,
   ReviewTransactionsDTO,
 } from '../schemas/transactionSchemas';
+import * as cashTimelineService from '../services/transactions/cashTimelineService';
 import * as categoryTrendsService from '../services/transactions/categoryTrendsService';
 import * as exportTransactionsService from '../services/transactions/exportTransactionsService';
 import * as quickChipsService from '../services/transactions/quickChipsService';
@@ -64,6 +66,15 @@ export const getTransactionCalendar = asyncHandler(async (req: Request, res: Res
   );
 
   return ApiResponse.ok(res, calendar);
+});
+
+export const getCashTimeline = asyncHandler(async (req: Request, res: Response) => {
+  const timeline = await cashTimelineService.getCashTimeline(
+    req.workspaceId,
+    req.validatedQuery as GetCashTimelineQuery
+  );
+
+  return ApiResponse.ok(res, timeline);
 });
 
 export const getTransactionCount = asyncHandler(async (req: Request, res: Response) => {

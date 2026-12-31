@@ -9,7 +9,6 @@ import SectionLayout from '@/components/shared/ui/SectionLayout';
 import SkeletonText from '@/components/shared/ui/SkeletonText';
 import EventDotsSkeleton from '@/pages/Overview/MoneyCalendar/EventDotsSkeleton';
 import MoneyCalendarGrid from '@/pages/Overview/MoneyCalendar/MoneyCalendarGrid';
-import MoneyCalendarHeader from '@/pages/Overview/MoneyCalendar/MoneyCalendarHeader';
 import MoneyCalendarLayout from '@/pages/Overview/MoneyCalendar/MoneyCalendarLayout';
 import { getSideTitleKey, SIDE_LIST_LIMIT } from '@/pages/Overview/MoneyCalendar/sideList';
 import {
@@ -34,7 +33,6 @@ const MoneyCalendarSkeleton = ({ month, selectedDate }: MoneyCalendarSkeletonPro
 
   return (
     <MoneyCalendarLayout
-      header={<MoneyCalendarHeader month={month} remainingTotal={null} />}
       grid={
         <MoneyCalendarGrid month={month} days={[]} today={today} dots={<EventDotsSkeleton />} />
       }

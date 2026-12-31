@@ -130,6 +130,7 @@
     "biggestMovements": "הגדולים החודש",
     "cardBill": "חיוב {{name}}{{lastFour}}",
     "purchases_one": "רכישה אחת",
+    "purchases_two": "2 רכישות",
     "purchases_other": "{{count}} רכישות",
     "scheduled": "מתוכנן",
     "nothingScheduled": "אין תנועות ביום הזה",
@@ -138,6 +139,7 @@
     "endOfDayBalance": "יתרה",
     "projectedBalance": "יתרה צפויה",
     "purchasesSoFar_one": "רכישה אחת עד כה",
+    "purchasesSoFar_two": "2 רכישות עד כה",
     "purchasesSoFar_other": "{{count}} רכישות עד כה",
     "nothingNext30Days": "אין תנועות ב-30 הימים הקרובים",
     "demo": {
@@ -151,6 +153,63 @@
       "income": "הכנסה",
       "expense": "הוצאה",
       "cardBill": "חיוב כרטיס"
+    }
+  },
+  "moneyView": {
+    "label": "תצוגה",
+    "calendar": "יומן",
+    "timeline": "ציר זמן"
+  },
+  "timeline": {
+    "until": "עד סוף {{month}}",
+    "dateFormat": "D [ב]MMMM",
+    "lowestPoint": "הנקודה הנמוכה:",
+    "onDate": "ב-{{date}}",
+    "onToday": "היום",
+    "today": "היום",
+    "balanceNow": "היתרה עכשיו",
+    "balanceAfter": "היתרה אחרי",
+    "estimate": "הערכה",
+    "transfer": "העברה",
+    "waitingSince": "ממתין לאישור מ-{{date}}",
+    "installment": "תשלום {{number}} מתוך {{total}}",
+    "frequency": {
+      "Bimonthly": "פעם בחודשיים",
+      "Yearly": "פעם בשנה"
+    },
+    "unnamed": {
+      "Income": "הכנסה",
+      "Expense": "הוצאה",
+      "Transfer": "העברה"
+    },
+    "limit": "מסגרת {{amount}}",
+    "status": {
+      "belowZero": "במינוס",
+      "pastLimit": "מעבר למסגרת"
+    },
+    "bill": {
+      "alreadyBought": "כבר נקנה",
+      "recurring": "קבוע ותשלומים",
+      "leftInBudgets": "נשאר בתקציבים",
+      "moreCategories": "ועוד {{count}}",
+      "seeBudgets": "לתקציבים",
+      "seePurchases": "לרכישות בכרטיס"
+    },
+    "chart": {
+      "label": "גרף היתרה הצפויה",
+      "date": "{{day}} ב{{month}}",
+      "now": "עכשיו",
+      "afterCharges": "אחרי החיובים",
+      "endOfDay": "בסוף היום"
+    },
+    "nothingUntil": "אין תנועות צפויות עד סוף {{month}}",
+    "showMore": "הצגת {{first}} ו{{second}}",
+    "error": "לא הצלחנו לטעון את ציר הזמן",
+    "empty": {
+      "title": "אין עדיין תנועות צפויות",
+      "description": "הוסיפו משכורת או חיוב קבוע, ותראו כאן כמה כסף יישאר אחרי כל אחד מהם.",
+      "addSalary": "הוספת משכורת",
+      "addCharge": "הוספת חיוב קבוע"
     }
   },
   "recentTransactions": {

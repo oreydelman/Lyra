@@ -132,9 +132,7 @@
   "ghosts": {
     "plannedLabel": "Planned",
     "shortBy": "{{amount}} ₪ to go",
-    "paidMark": "✓ Paid",
-    "dueEndOfMonth": "By end of month",
-    "satisfiedDate": "Done this month",
+    "dueEndOfMonth": "by month end",
     "actions": {
       "logContribution": "Mark as paid",
       "openGoal": "Open goal"

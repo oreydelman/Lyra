@@ -9,6 +9,7 @@ import { ApiResponse, fetchApi } from '@/hooks/common/useFetch';
 import { ACCOUNTS_REQUEST } from '@/hooks/entities/useAccounts';
 import { getBalanceForecastRequest } from '@/hooks/entities/useBalanceForecast';
 import { getBudgetsRequest } from '@/hooks/entities/useBudgets';
+import { getCashTimelineRequest } from '@/hooks/entities/useCashTimeline';
 import { CATEGORIES_REQUEST } from '@/hooks/entities/useCategories';
 import { getCategoryTrendsRequest } from '@/hooks/entities/useCategoryTrends';
 import { PAYMENT_METHODS_REQUEST } from '@/hooks/entities/usePaymentMethods';
@@ -18,6 +19,7 @@ import { REVIEW_COUNT_REQUEST } from '@/hooks/entities/useTransactionReview';
 import { getTransactionsPageRequest } from '@/hooks/entities/useTransactions';
 import { getTransactionSummaryRequest } from '@/hooks/entities/useTransactionSummary';
 import { getAccountTransactionsCountRequest } from '@/hooks/reconcile/useHasAccountTransactions';
+import { readMoneyView } from '@/pages/Overview/MoneyCard/useMoneyView';
 import { AccountDto } from '@/types/Account';
 import { sortPrimaryFirst } from '@/utils/entities/account';
 import { MONTHS_NEEDED_FOR_DELTA, toMonthKey } from '@/utils/entities/categoryTrends';
@@ -95,7 +97,9 @@ const getAccountRequests = (
 ): OpeningRequest[] => [
   getBalanceForecastRequest(month.year(), month.month() + 1, account),
   getTransactionSummaryRequest(month.year(), month.month() + 1, account._id),
-  getTransactionCalendarRequest(month, account._id),
+  readMoneyView() === 'timeline'
+    ? getCashTimelineRequest(account)
+    : getTransactionCalendarRequest(month, account._id),
   getRecentTransactionsRequest(account._id, recentRowLimit),
   getAccountTransactionsCountRequest(account._id),
 ];

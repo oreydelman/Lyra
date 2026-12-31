@@ -1,7 +1,6 @@
 import { TableBody, TableCell, TableRow } from '@mui/material';
 import { Fragment } from 'react';
 
-import { useCategories } from '@/hooks/entities/useCategories';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilteredEmptyState from '@/pages/Transactions/TransactionsPreview/FilteredEmptyState';
 import GhostTransactionRow from '@/pages/Transactions/TransactionsPreview/GhostTransactionRow';
@@ -21,8 +20,6 @@ interface TransactionTableBodyProps {
   onOpenGhostDialog: (ghost: GhostContributionDto) => void;
 }
 
-const FALLBACK_GOAL_COLOR = '#9ca3af';
-
 const TransactionTableBody = ({
   dayGroups,
   columns,
@@ -30,11 +27,7 @@ const TransactionTableBody = ({
   onLogContribution,
   onOpenGhostDialog,
 }: TransactionTableBodyProps) => {
-  const { categories } = useCategories();
   const { hasActiveFilters } = useTransactionPageData();
-
-  const resolveGoalColor = (categoryId: string): string =>
-    categories.find(c => c._id === categoryId)?.color ?? FALLBACK_GOAL_COLOR;
 
   const columnCount = countTableColumns(columns);
   const pendingGhosts = ghosts.filter(ghost => !ghost.satisfied);
@@ -47,7 +40,6 @@ const TransactionTableBody = ({
         <GhostTransactionRow
           key={`ghost-${ghost.goalId}`}
           ghost={ghost}
-          color={resolveGoalColor(ghost.categoryId)}
           hasMultipleAccounts={columns.hasMultipleAccounts}
           onLogContribution={onLogContribution}
           onOpenDialog={onOpenGhostDialog}

@@ -86,6 +86,7 @@ const EditTransactionDialog = ({
       ['transactionSummary'],
       queryKeys.quickChips(),
       queryKeys.categories(),
+      queryKeys.allGoals(),
     ],
     options: {
       onSuccess: response => {
@@ -109,6 +110,7 @@ const EditTransactionDialog = ({
       queryKeys.quickChips(),
       queryKeys.categories(),
       queryKeys.accounts(),
+      queryKeys.allGoals(),
     ],
   });
 
@@ -124,6 +126,7 @@ const EditTransactionDialog = ({
       queryKeys.quickChips(),
       queryKeys.categories(),
       queryKeys.accounts(),
+      queryKeys.allGoals(),
     ],
   });
 

@@ -12,8 +12,14 @@ export const COLUMN_WIDTHS = {
 // English's "Waiting for approval" under the amount is much longer than Hebrew's, so the column grows.
 const ENGLISH_AMOUNT_WIDTH = { xs: 170, lg: 180 };
 
+// It takes the room from the account, or the columns would not fit side by side on a small laptop.
+const ENGLISH_ACCOUNT_WIDTH = { xs: 130, lg: 150, xl: 180 };
+
 export const getAmountColumnWidth = (language: string) =>
   language.startsWith('en') ? ENGLISH_AMOUNT_WIDTH : COLUMN_WIDTHS.amount;
+
+export const getAccountColumnWidth = (language: string) =>
+  language.startsWith('en') ? ENGLISH_ACCOUNT_WIDTH : COLUMN_WIDTHS.account;
 
 export const getTableStyle = (isFillingHeight: boolean): SxProps<Theme> => ({
   tableLayout: 'fixed',

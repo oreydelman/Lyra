@@ -132,9 +132,7 @@
   "ghosts": {
     "plannedLabel": "מתוכנן",
     "shortBy": "חסר {{amount}} ₪",
-    "paidMark": "✓ שולם",
     "dueEndOfMonth": "עד סוף החודש",
-    "satisfiedDate": "הושלם החודש",
     "actions": {
       "logContribution": "סמן כשולם",
       "openGoal": "פתח את היעד"

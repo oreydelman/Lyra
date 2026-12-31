@@ -4,6 +4,7 @@ export interface AccountDto {
   _id: string;
   name: string;
   balance: number;
+  overdraftLimit?: number | null;
   institution?: string;
   accountNumber?: string;
   icon?: string;

@@ -16,6 +16,7 @@ import { AttachmentsController } from '@/pages/Transactions/components/Attachmen
 import { useUploadPendingFiles } from '@/pages/Transactions/components/Attachments/useUploadPendingFiles';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { RecurringTemplateCreationResult, TransactionMutationResult } from '@/types/Transaction';
+import { isBeforeBillingDay } from '@/utils/entities/cardCycle';
 import { markJustAdded } from '@/utils/entities/justAddedTransactions';
 import { mapToCreatePayload, mapToRecurringTemplatePayload } from '@/utils/entities/transaction';
 
@@ -37,6 +38,7 @@ export const useCreateTransaction = (attachments: AttachmentsController) => {
       ['transactionSummary'],
       queryKeys.quickChips(),
       queryKeys.categories(),
+      queryKeys.allGoals(),
     ],
     options: {
       onSuccess: response => {
@@ -61,6 +63,7 @@ export const useCreateTransaction = (attachments: AttachmentsController) => {
       queryKeys.quickChips(),
       queryKeys.categories(),
       queryKeys.accounts(),
+      queryKeys.allGoals(),
     ],
   });
 
@@ -69,7 +72,7 @@ export const useCreateTransaction = (attachments: AttachmentsController) => {
     const billingDay = selectedPm?.type === 'Credit Card' ? selectedPm.billingDay : undefined;
     const parsedDate = date && dayjs(date).isValid() ? dayjs(date) : null;
 
-    if (billingDay && parsedDate && parsedDate.date() < billingDay) {
+    if (billingDay && parsedDate && isBeforeBillingDay(parsedDate, billingDay)) {
       const prevMonth = parsedDate.subtract(1, 'month').locale(i18n.language).format('MMMM');
       alertSuccess(t('messages.createSuccessBillingCycle', { month: prevMonth }));
     } else {

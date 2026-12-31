@@ -5,6 +5,7 @@ export interface IAccount {
   _id: string;
   name: string;
   balance: number;
+  overdraftLimit?: number | null;
   institution?: string;
   accountNumber?: string;
   icon?: string;
@@ -22,6 +23,8 @@ const AccountSchema: Schema = new Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 40 },
     balance: { type: Number, required: true, default: 0 },
+    // In cents, as a positive number. No default: a missing limit means the person never gave one.
+    overdraftLimit: { type: Number, min: 0 },
     institution: { type: String },
     accountNumber: { type: String },
     icon: { type: String },

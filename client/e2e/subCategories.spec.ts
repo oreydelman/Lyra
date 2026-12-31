@@ -123,6 +123,42 @@ test('a category gets sub-categories, hands over its budget and its expenses mov
   await expect(page.getByText('כללי', { exact: true })).toBeVisible();
 });
 
+test('on a computer, a budget that opens scrolls inside its card and never stretches it', async ({
+  page,
+}) => {
+  const { token, lisaId } = await signUpWithBudgetedCategory();
+  const subs = Array.from({ length: 14 }, (_, index) => ({ name: `תת ${index + 1}` }));
+  await createVia(`/api/categories/${lisaId}/subs`, { subs, budgetTo: 0 }, token);
+  const now = new Date();
+
+  for (const { name, _id } of await getData('/api/categories', token)) {
+    if (name.startsWith('תת ') && name !== 'תת 1') {
+      await createVia(
+        '/api/budgets',
+        { categoryId: _id, year: now.getFullYear(), month: now.getMonth() + 1, limit: 50 },
+        token
+      );
+    }
+  }
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openSignedIn(page, token);
+  const umbrella = page.locator('[aria-expanded]').filter({ hasText: 'ליסה' });
+  const card = page.locator('.MuiCard-root').filter({ has: umbrella });
+  const getCardHeight = async () => (await card.boundingBox())!.height;
+  await expect(umbrella).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  const closedHeight = await getCardHeight();
+
+  await umbrella.click();
+  await expect(page.getByText('תת 1', { exact: true })).toBeVisible();
+  await page.getByText('תת 14', { exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.getByText('תת 14', { exact: true })).toBeInViewport();
+
+  // A banner that arrives late leaves the cards less room, so the card may only have become shorter.
+  expect(await getCardHeight()).toBeLessThanOrEqual(closedHeight);
+});
+
 test('a sub is picked in one tap, and deleting it leaves its expenses with the umbrella', async ({
   page,
 }) => {

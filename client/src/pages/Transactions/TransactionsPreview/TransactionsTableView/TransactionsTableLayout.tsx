@@ -1,5 +1,5 @@
 import { Table, TableContainer, TablePagination, TablePaginationProps } from '@mui/material';
-import { Column } from '@oreydelman/myui/layout';
+import { Column, getScrollbarStyle } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -25,7 +25,7 @@ const TransactionsTableLayout = ({
 
   return (
     <Column flex={1} minHeight={0} sx={{ overflow: 'hidden' }}>
-      <TableContainer sx={{ flex: 1, minHeight: 0 }}>
+      <TableContainer sx={[{ flex: 1, minHeight: 0 }, getScrollbarStyle]}>
         <Table stickyHeader aria-label="transactions table" sx={getTableStyle(isFillingHeight)}>
           <TransactionTableHeaders hasMultipleAccounts={hasMultipleAccounts} />
           {children}

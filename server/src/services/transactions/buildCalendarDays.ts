@@ -9,7 +9,7 @@ import {
   CalendarEvent,
   DatedCalendarEvent,
 } from '../../types/TransactionCalendar';
-import { getEffectiveBalanceDate } from '../../utils/transaction';
+import { getEffectiveBalanceDate, isPaidByCardBill } from '../../utils/transaction';
 import { buildDailyBalances } from './buildDailyBalances';
 
 dayjs.extend(utc);
@@ -93,13 +93,10 @@ const isCalendarCandidate = (tx: ITransactionPopulated, accountId?: string) => {
   return !accountId || tx.account?._id.toString() === accountId;
 };
 
-const isCardBillTransaction = (tx: ITransactionPopulated) =>
-  tx.paymentMethod?.type === 'Credit Card' && typeof tx.paymentMethod.billingDay === 'number';
-
 const signedAmount = (tx: ITransactionPopulated) => (tx.type === 'Income' ? tx.amount : -tx.amount);
 
 const addToDay = (dayEvents: Map<string, CalendarEvent>, tx: ITransactionPopulated) => {
-  if (!isCardBillTransaction(tx)) {
+  if (!isPaidByCardBill(tx)) {
     const id = String(tx._id);
     dayEvents.set(id, {
       id,

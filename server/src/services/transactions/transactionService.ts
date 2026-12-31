@@ -150,7 +150,7 @@ export const findAll = async (workspaceId: string, options: GetTransactionsOptio
 };
 
 // Saved payments only point to their series, which knows how many payments there are.
-const withInstallments = async <Row extends ITransactionPopulated>(
+export const withInstallments = async <Row extends ITransactionPopulated>(
   rows: Row[],
   workspaceId: string
 ): Promise<Row[]> => {

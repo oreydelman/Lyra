@@ -29,6 +29,14 @@ const AccountForm = () => {
           />
         </Box>
       </Row>
+      <TextInput
+        name="overdraftLimit"
+        label={t('fields.overdraftLimit')}
+        type="number"
+        min={0}
+        thousandSeparators
+        helperText={t('fields.overdraftLimitHint')}
+      />
       <Grid container spacing={2}>
         <Grid size={{ xs: 6 }}>
           <TextInput name="institution" label={t('fields.institution')} />

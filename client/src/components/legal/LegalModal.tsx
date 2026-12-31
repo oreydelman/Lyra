@@ -1,5 +1,6 @@
 import CloseIcon from '@mui/icons-material/Close';
 import { Dialog, DialogContent, IconButton, useMediaQuery, useTheme } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 import LegalContentRenderer from './LegalContentRenderer';
 
@@ -12,6 +13,7 @@ interface LegalModalProps {
 }
 
 const LegalModal = ({ isOpen, onClose, type }: LegalModalProps) => {
+  const { t } = useTranslation('common');
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -41,6 +43,7 @@ const LegalModal = ({ isOpen, onClose, type }: LegalModalProps) => {
     >
       <IconButton
         onClick={onClose}
+        aria-label={t('buttons.close')}
         sx={{
           position: 'absolute',
           top: { xs: 8, md: 16 },

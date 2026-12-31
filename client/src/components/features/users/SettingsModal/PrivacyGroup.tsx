@@ -30,7 +30,7 @@ const PrivacyGroup = () => {
           checked={user?.analyticsConsent === 'accepted'}
           onChange={(_, checked) => toggleAnalyticsConsent(checked)}
           disabled={updateConsent.isPending}
-          inputProps={{ 'aria-label': t('settingsModal.analyticsLabel') }}
+          slotProps={{ input: { 'aria-label': t('settingsModal.analyticsLabel') } }}
           sx={{ flexShrink: 0 }}
         />
       </SettingsRow>
@@ -42,7 +42,7 @@ const PrivacyGroup = () => {
         <Switch
           checked
           disabled
-          inputProps={{ 'aria-label': t('settingsModal.essentialLabel') }}
+          slotProps={{ input: { 'aria-label': t('settingsModal.essentialLabel') } }}
           sx={{ flexShrink: 0 }}
         />
       </SettingsRow>

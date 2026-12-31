@@ -14,7 +14,7 @@ interface LanguageSelectProps {
 
 const LanguageSelect = ({ sx, menuDirection = 'down' }: LanguageSelectProps) => {
   const theme = useTheme();
-  const { i18n } = useTranslation('common');
+  const { t, i18n } = useTranslation('a11y');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const isRtl = i18n.language === 'he';
@@ -37,10 +37,15 @@ const LanguageSelect = ({ sx, menuDirection = 'down' }: LanguageSelectProps) => 
 
   return (
     <>
-      <IconButton onClick={handleClick} sx={{ borderRadius: '8px', ...sx }}>
+      <IconButton
+        onClick={handleClick}
+        aria-label={t('chooseLanguage')}
+        sx={{ borderRadius: '8px', ...sx }}
+      >
         <ReactCountryFlag
           countryCode={currentFlag}
           svg
+          alt=""
           style={{
             fontSize: '1em',
             borderRadius: '4px',
@@ -81,6 +86,7 @@ const LanguageSelect = ({ sx, menuDirection = 'down' }: LanguageSelectProps) => 
               <ReactCountryFlag
                 countryCode={lang.flag}
                 svg
+                alt=""
                 style={{
                   fontSize: '1.5em',
                   borderRadius: '4px',

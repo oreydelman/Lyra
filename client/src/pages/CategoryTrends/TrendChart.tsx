@@ -33,6 +33,7 @@ const TrendChart = ({ rows, selectedPeriod, color, onSelectMonth }: TrendChartPr
     <Column sx={getChartFrameStyle()}>
       <ResponsiveContainer width="100%" height="100%" style={{ direction: 'ltr' }}>
         <ComposedChart
+          aria-label={t('chart.title')}
           data={rows}
           margin={{ top: 16, right: 16, bottom: 0, left: 16 }}
           onClick={selectRowAtCursor}

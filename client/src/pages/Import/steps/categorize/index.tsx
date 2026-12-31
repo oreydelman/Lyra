@@ -258,6 +258,7 @@ const CategorizeStep = () => {
         <LinearProgress
           variant="determinate"
           value={progress}
+          aria-label={t('importWizard.categorize.progress', { categorized: categorizedCount, total })}
           sx={{ borderRadius: 1, height: 6 }}
         />
       </Column>

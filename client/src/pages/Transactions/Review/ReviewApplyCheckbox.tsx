@@ -1,5 +1,6 @@
 import { Checkbox } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 interface ReviewApplyCheckboxProps {
   name: string;
@@ -7,6 +8,7 @@ interface ReviewApplyCheckboxProps {
 
 const ReviewApplyCheckbox = ({ name }: ReviewApplyCheckboxProps) => {
   const { control } = useFormContext();
+  const { t } = useTranslation('transactions');
 
   return (
     <Controller
@@ -16,6 +18,7 @@ const ReviewApplyCheckbox = ({ name }: ReviewApplyCheckboxProps) => {
         <Checkbox
           checked={!!field.value}
           onChange={(_, checked) => field.onChange(checked)}
+          slotProps={{ input: { 'aria-label': t('review.applyToFuture') } }}
         />
       )}
     />

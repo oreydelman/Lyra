@@ -34,6 +34,7 @@ const TransactionSearchInput = () => {
               <InputAdornment position="end">
                 <IconButton
                   onClick={() => setValue('searchValue', '')}
+                  aria-label={t('a11y:clearSearch')}
                   edge="end"
                   sx={{ width: 44, height: 44 }}
                 >

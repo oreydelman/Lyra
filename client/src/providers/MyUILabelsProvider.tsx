@@ -7,7 +7,7 @@ interface MyUILabelsProviderProps {
 }
 
 const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
-  const { t } = useTranslation(['sidebar', 'common', 'reconcile', 'login']);
+  const { t } = useTranslation(['sidebar', 'common', 'reconcile', 'login', 'a11y']);
 
   return (
     <MyUIProvider
@@ -21,6 +21,17 @@ const MyUILabelsProvider = ({ children }: MyUILabelsProviderProps) => {
         expandSidebar: t('a11y.expandSidebar'),
         increase: t('a11y.increase'),
         decrease: t('a11y.decrease'),
+        toggleTheme: t('a11y:toggleTheme'),
+        edit: t('a11y:edit'),
+        quickActions: t('a11y:quickActions'),
+        previousDay: t('a11y:previousDay'),
+        nextDay: t('a11y:nextDay'),
+        previousMonth: t('a11y:previousMonth'),
+        nextMonth: t('a11y:nextMonth'),
+        previousYear: t('a11y:previousYear'),
+        nextYear: t('a11y:nextYear'),
+        openCalendar: t('a11y:openCalendar'),
+        more: t('a11y:moreActions'),
         create: t('common:buttons.create'),
         update: t('common:buttons.update'),
         cancel: t('common:buttons.cancel'),

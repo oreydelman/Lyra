@@ -20,7 +20,7 @@ const LegalHeader = ({ title, date, showBackButton = false }: LegalHeaderProps) 
       <Row spacing={1}>
         {showBackButton && (
           <Box sx={{ display: { xs: 'flex', sm: 'none' }, mb: 2 }}>
-            <IconButton onClick={() => navigate(-1)} aria-label="back" edge="start">
+            <IconButton onClick={() => navigate(-1)} aria-label={t('a11y:back')} edge="start">
               <ArrowBackIcon
                 sx={{ transform: theme => (theme.direction === 'rtl' ? 'rotate(180deg)' : 'none') }}
               />

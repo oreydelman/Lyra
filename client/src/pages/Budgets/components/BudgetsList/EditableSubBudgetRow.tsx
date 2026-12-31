@@ -58,7 +58,7 @@ const EditableSubBudgetRow = ({ sub, budget, onEdit, onCreate }: EditableSubBudg
           )
         }
       />
-      {sub.limit !== null && <BudgetBar percent={(sub.spent / sub.limit) * 100} />}
+      {sub.limit !== null && <BudgetBar percent={(sub.spent / sub.limit) * 100} label={sub.name} />}
     </Column>
   );
 };

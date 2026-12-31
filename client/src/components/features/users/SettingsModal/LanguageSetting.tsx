@@ -9,7 +9,7 @@ import { LANGUAGES } from '@/constants/languages';
 const languageOptions = LANGUAGES.map(language => ({
   value: language.code,
   label: language.label,
-  adornment: <ReactCountryFlag countryCode={language.flag} svg style={{ fontSize: '1.25em' }} />,
+  adornment: <ReactCountryFlag countryCode={language.flag} svg alt="" style={{ fontSize: '1.25em' }} />,
 }));
 
 const LanguageSetting = () => {

@@ -92,6 +92,7 @@ const GoalCard = ({ goal }: GoalCardProps) => {
         <LinearProgress
           variant="determinate"
           value={percent}
+          aria-label={goal.name}
           sx={{
             ...GOAL_BAR_SIZE,
             backgroundColor: 'action.hover',

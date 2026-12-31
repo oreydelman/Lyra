@@ -91,7 +91,12 @@ const BudgetCard = ({
       transactionCount={`${categoryTransactions.length} ${t('transactions.title')}`}
       expandButton={
         categoryTransactions.length > 0 && (
-          <IconButton size="small">
+          <IconButton
+            size="small"
+            aria-label={t(isExpanded ? 'transactions.hide' : 'transactions.show', {
+              name: getCategoryName(category),
+            })}
+          >
             {isExpanded ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
           </IconButton>
         )

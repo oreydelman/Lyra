@@ -143,6 +143,7 @@ const CreateCategoryBottomSheet = ({
                     type="button"
                     size="small"
                     onClick={() => setShowFullColors(false)}
+                    aria-label={t('a11y:showFewerOptions')}
                   >
                     <RemoveIcon fontSize="small" />
                   </IconButton>
@@ -166,6 +167,7 @@ const CreateCategoryBottomSheet = ({
                     type="button"
                     size="small"
                     onClick={() => setShowFullIcons(false)}
+                    aria-label={t('a11y:showFewerOptions')}
                   >
                     <RemoveIcon fontSize="small" />
                   </IconButton>

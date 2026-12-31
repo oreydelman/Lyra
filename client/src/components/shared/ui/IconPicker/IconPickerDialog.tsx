@@ -16,6 +16,7 @@ import { ChangeEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import IconOption from '@/components/shared/ui/IconPicker/IconOption';
+import { usePaginationLabel } from '@/hooks/common/usePaginationLabel';
 
 const iconsPerPage = 30;
 
@@ -34,6 +35,7 @@ const IconPickerDialog = ({
 }: IconPickerDialogProps) => {
   const theme = useTheme();
   const { t } = useTranslation('common');
+  const getPageLabel = usePaginationLabel();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
 
@@ -51,6 +53,7 @@ const IconPickerDialog = ({
       <DialogTitle>{t('iconPicker.title')}</DialogTitle>
       <IconButton
         onClick={closeDialog}
+        aria-label={t('buttons.close')}
         sx={theme => ({
           position: 'absolute',
           right: 8,
@@ -86,7 +89,13 @@ const IconPickerDialog = ({
           </Column>
           {totalPages > 1 && (
             <Grid container justifyContent="center">
-              <Pagination count={totalPages} page={page} onChange={(_, value) => setPage(value)} />
+              <Pagination
+                count={totalPages}
+                page={page}
+                onChange={(_, value) => setPage(value)}
+                aria-label={t('a11y:pagination')}
+                getItemAriaLabel={getPageLabel}
+              />
             </Grid>
           )}
         </Column>

@@ -32,7 +32,7 @@ const LandingNavbar = () => {
         alignItems="center"
         spacing={{ xs: 1, sm: 4 }}
         component="nav"
-        aria-label="Main navigation"
+        aria-label={t('sidebar:a11y.mainNavigation')}
       >
         <AppearanceSettings />
         <LandingAccountButtons />

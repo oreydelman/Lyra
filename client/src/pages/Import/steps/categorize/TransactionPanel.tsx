@@ -136,6 +136,7 @@ const TransactionPanel = ({
                       checked={allSelected}
                       indeterminate={someSelected && !allSelected}
                       onChange={onToggleAll}
+                      slotProps={{ input: { 'aria-label': t('a11y:selectAll') } }}
                     />
                   </TableCell>
                   {someSelected ? (

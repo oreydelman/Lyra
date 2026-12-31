@@ -41,7 +41,11 @@ const GrowthChart = ({ points }: GrowthChartProps) => {
         </Typography>
         <Box sx={{ height: 280 }}>
           <ResponsiveContainer width="100%" height="100%" style={{ direction: 'ltr' }}>
-            <AreaChart data={points} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+            <AreaChart
+              aria-label={t('compoundInterest.chartTitle')}
+              data={points}
+              margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+            >
               <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
               <XAxis dataKey="year" tick={{ fontSize: 11 }} />
               <YAxis

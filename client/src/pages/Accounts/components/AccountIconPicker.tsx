@@ -3,11 +3,13 @@ import EditIcon from '@mui/icons-material/Edit';
 import { Box, IconButton } from '@mui/material';
 import { useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import IconPickerDialog from '@/components/shared/ui/IconPicker/IconPickerDialog';
 import { bankAccountIconMap, bankAccountIcons } from '@/constants/BankAccountIcons';
 
 const AccountIconPicker = () => {
+  const { t } = useTranslation('a11y');
   const { control } = useFormContext();
   const [isDialogOpen, setDialogOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -47,6 +49,7 @@ const AccountIconPicker = () => {
               <IconComponent sx={{ color: 'white', fontSize: 32 }} />
               {isHovered && (
                 <IconButton
+                  aria-label={t('changeIcon')}
                   size="small"
                   sx={{
                     position: 'absolute',

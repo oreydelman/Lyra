@@ -43,6 +43,7 @@ const InvestmentReturnSection = ({
         <Checkbox
           checked={invested}
           onChange={e => toggleInvested(e.target.checked)}
+          slotProps={{ input: { 'aria-label': t('dialog.advanced.investedTitle') } }}
           size="small"
           sx={{ mt: -0.5 }}
         />
@@ -72,6 +73,7 @@ const InvestmentReturnSection = ({
               onChange={(_, next) => onChange(Array.isArray(next) ? next[0] : next)}
               min={0}
               max={20}
+              aria-label={t('dialog.advanced.returnLabel')}
               step={0.5}
               size="small"
             />

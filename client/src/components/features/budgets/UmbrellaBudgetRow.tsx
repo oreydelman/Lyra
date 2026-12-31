@@ -64,7 +64,7 @@ const UmbrellaBudgetRow = ({
           }
         />
       </ButtonBase>
-      {umbrella.limit !== null && <BudgetBar percent={umbrella.percent} />}
+      {umbrella.limit !== null && <BudgetBar percent={umbrella.percent} label={umbrella.name} />}
       <UmbrellaBudgetNotes {...umbrella} />
       <Collapse in={isOpen} unmountOnExit>
         <Column spacing={2} sx={{ pt: 1.5, paddingInlineStart: 2 }}>

@@ -11,6 +11,7 @@ interface IncomeUsageMeterProps {
 const IncomeUsageMeter = ({ income, expenses }: IncomeUsageMeterProps) => {
   const { t } = useTranslation('overview');
   const usage = income > 0 ? Math.min((expenses / income) * 100, 100) : 0;
+  const usageText = t('incomeUsageMeter.percentSpent', { percent: usage.toFixed(0) });
   const theme = useTheme();
 
   const backgroundColor =
@@ -21,6 +22,7 @@ const IncomeUsageMeter = ({ income, expenses }: IncomeUsageMeterProps) => {
       <LinearProgress
         variant="determinate"
         value={usage}
+        aria-label={usageText}
         sx={{
           height: USAGE_BAR_HEIGHT,
           borderRadius: 4,
@@ -33,7 +35,7 @@ const IncomeUsageMeter = ({ income, expenses }: IncomeUsageMeterProps) => {
         }}
       />
       <Typography variant="caption" color="text.secondary">
-        {t('incomeUsageMeter.percentSpent', { percent: usage.toFixed(0) })}
+        {usageText}
       </Typography>
     </>
   );

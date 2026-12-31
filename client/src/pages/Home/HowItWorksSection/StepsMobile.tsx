@@ -19,7 +19,7 @@ interface StepsMobileProps {
 
 const StepsMobile = ({ steps, activeStage, onSelectStage }: StepsMobileProps) => {
   const theme = useTheme();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation('a11y');
   const isRtl = i18n.language === 'he';
   const activeStep = steps[activeStage];
   const PrevIcon = isRtl ? ChevronRightIcon : ChevronLeftIcon;
@@ -50,7 +50,7 @@ const StepsMobile = ({ steps, activeStage, onSelectStage }: StepsMobileProps) =>
       <Row alignItems="center" justifyContent="center" spacing={1.25}>
         <IconButton
           onClick={() => onSelectStage(activeStage - 1)}
-          aria-label="Previous step"
+          aria-label={t('previousStep')}
           size="small"
           sx={{ color: 'text.secondary', p: 0.5 }}
         >
@@ -77,7 +77,7 @@ const StepsMobile = ({ steps, activeStage, onSelectStage }: StepsMobileProps) =>
 
         <IconButton
           onClick={() => onSelectStage(activeStage + 1)}
-          aria-label="Next step"
+          aria-label={t('nextStep')}
           size="small"
           sx={{ color: 'text.secondary', p: 0.5 }}
         >

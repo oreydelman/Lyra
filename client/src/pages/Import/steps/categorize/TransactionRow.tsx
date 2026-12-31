@@ -84,6 +84,7 @@ const TransactionRow = ({
           size="small"
           checked={row.selected}
           onChange={onToggleSelected}
+          slotProps={{ input: { 'aria-label': row.name } }}
           onClick={e => e.stopPropagation()}
         />
       </TableCell>

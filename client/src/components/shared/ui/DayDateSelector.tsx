@@ -7,6 +7,7 @@ import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { Row } from '@oreydelman/myui/layout';
 import { Dayjs } from 'dayjs';
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface DaySelectorMobileProps {
   value: Dayjs;
@@ -17,6 +18,7 @@ interface DaySelectorMobileProps {
 const flipIconForRtl = (theme: Theme) => (theme.direction === 'rtl' ? 'scaleX(-1)' : 'none');
 
 const DaySelectorMobile = ({ value, onChange, label }: DaySelectorMobileProps) => {
+  const { t } = useTranslation('a11y');
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLDivElement>(null);
 
@@ -37,7 +39,7 @@ const DaySelectorMobile = ({ value, onChange, label }: DaySelectorMobileProps) =
         '&:has([data-day-trigger]:hover)': { backgroundColor: 'action.hover' },
       }}
     >
-      <IconButton onClick={handlePrevDay} size="small" color="primary">
+      <IconButton onClick={handlePrevDay} aria-label={t('previousDay')} size="small" color="primary">
         <ArrowBackIosNewIcon fontSize="small" sx={{ transform: flipIconForRtl }} />
       </IconButton>
 
@@ -79,7 +81,7 @@ const DaySelectorMobile = ({ value, onChange, label }: DaySelectorMobileProps) =
         }}
       />
 
-      <IconButton onClick={handleNextDay} size="small" color="primary">
+      <IconButton onClick={handleNextDay} aria-label={t('nextDay')} size="small" color="primary">
         <ArrowForwardIosIcon fontSize="small" sx={{ transform: flipIconForRtl }} />
       </IconButton>
     </Row>

@@ -4,6 +4,7 @@ import { Row } from '@oreydelman/myui/layout';
 
 import ExpandPickerButton from '@/components/features/categories/ExpandPickerButton';
 import { getSwatchStyle } from '@/components/features/categories/styles';
+import { usePickerNames } from '@/hooks/common/usePickerNames';
 import ColorGridPicker from '@/pages/Categories/components/CategoryForm/ColorGridPicker';
 import { getContrastColor } from '@/utils/color';
 
@@ -22,6 +23,8 @@ const QuickColorPicker = ({
   onSelect,
   onExpand,
 }: QuickColorPickerProps) => {
+  const { getColorName } = usePickerNames();
+
   if (expanded) {
     return <ColorGridPicker value={selected} onChange={onSelect} />;
   }
@@ -35,6 +38,7 @@ const QuickColorPicker = ({
           <IconButton
             key={color}
             type="button"
+            aria-label={getColorName(color)}
             onClick={() => onSelect(color)}
             sx={{
               ...getSwatchStyle(isSelected),

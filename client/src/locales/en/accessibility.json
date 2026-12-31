@@ -1,26 +1,33 @@
 {
   "title": "Accessibility Statement",
-  "date": "April 2026",
+  "date": "December 31, 2026",
   "sections": {
     "general": {
       "title": "General Statement",
-      "body": "Lyra is committed to providing a website that is accessible to the widest possible audience, regardless of technology or ability. We are actively working to increase the accessibility and usability of our website and in doing so adhere to many of the available standards and guidelines."
+      "body": "We want everyone to be able to manage their money in Lyra, including people with disabilities. We work towards Israeli Standard 5568 at level AA, which is based on the WCAG guidelines."
     },
     "status": {
       "title": "Website Status",
-      "body": "This website endeavors to conform to level Double-A of the World Wide Web Consortium (W3C) Web Content Accessibility Guidelines 2.1. These guidelines explain how to make web content more accessible for people with disabilities. Conformance with these guidelines will help make the web more user friendly for all people. This site has been built using code compliant with W3C standards for HTML and CSS and Israeli Standard 5568. Features include keyboard navigation, screen reader compatibility, and contrast adjustments."
+      "body": "Lyra does not fully meet the standard yet. We checked it in December 2026. What already works: you can zoom in, the site fits narrow screens, keyboard focus is clearly marked, and errors in the transaction and sign-in forms are linked to their fields. The check did not include using a real screen reader."
+    },
+    "limitations": {
+      "title": "What is not accessible yet",
+      "items": [
+        "On a phone, screen readers do not announce that a transaction in the list can be opened, and deleting one is only possible by swiping. On a computer you can edit and delete a transaction with the keyboard, from the actions menu in its row.",
+        "On a computer, assigning transactions to categories while importing a file requires a mouse.",
+        "The calendar in the transaction form and the money calendar in the overview do not open with the keyboard.",
+        "In light mode, some text has lower contrast than required. On most screens the contrast is better in dark mode.",
+        "In the transactions list, income and expenses differ only by color.",
+        "Charts have no text description of their data."
+      ]
     },
     "exemptions": {
-      "title": "Exemptions",
-      "body": "While Lyra strives to adhere to the accepted guidelines and standards for accessibility and usability, it is not always possible to do so in all areas of the website. We are continually seeking out solutions that will bring all areas of the site up to the same level of overall web accessibility. If you experience any inaccessible content, please contact us."
+      "title": "Ran into a problem?",
+      "body": "If something does not work for you, tell us what you were trying to do and on which device. We will help you complete it and use your report to fix it."
     },
     "contact": {
       "title": "Contact Information",
       "body": "If you have any feedback or encounter any accessibility barriers, please contact our Accessibility Coordinator:"
-    },
-    "date": {
-      "title": "Update Date",
-      "body": "This statement was last updated in April 2026."
     }
   }
 }

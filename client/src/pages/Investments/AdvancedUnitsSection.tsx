@@ -21,7 +21,7 @@ const AdvancedUnitsSection = ({ hasInitialValue }: AdvancedUnitsSectionProps) =>
     <Column sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, px: 1.5, py: 1 }}>
       <Row alignItems="center" justifyContent="space-between" onClick={toggleExpanded} sx={{ cursor: 'pointer' }}>
         <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>{t('dialog.advanced')}</Typography>
-        <IconButton size="small" aria-expanded={isExpanded}>
+        <IconButton size="small" aria-label={t('dialog.advanced')} aria-expanded={isExpanded}>
           {isExpanded ? <ArrowDropUpSharpIcon /> : <ArrowDropDownSharpIcon />}
         </IconButton>
       </Row>

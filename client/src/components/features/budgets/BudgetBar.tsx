@@ -7,10 +7,11 @@ import { BUDGET_BAR_STYLE, BUDGET_PERCENT_SIZE } from '@/components/features/bud
 
 interface BudgetBarProps {
   percent: number;
+  label: string;
   actions?: ReactNode;
 }
 
-const BudgetBar = ({ percent, actions }: BudgetBarProps) => {
+const BudgetBar = ({ percent, label, actions }: BudgetBarProps) => {
   const theme = useTheme();
   const progressColor = getBudgetProgressColor(percent, theme);
 
@@ -22,6 +23,7 @@ const BudgetBar = ({ percent, actions }: BudgetBarProps) => {
       <LinearProgress
         variant="determinate"
         value={Math.min(percent, 100)}
+        aria-label={label}
         sx={{
           ...BUDGET_BAR_STYLE,
           backgroundColor,

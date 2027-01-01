@@ -153,6 +153,7 @@
     "bannerDismiss": "Hide this message",
     "bellTitle": "Your {{year}} in purchases",
     "bellDetail": "How many purchases, where, and which month cost the most.",
+    "profileLink": "Your {{year}} wrap",
     "failed": "We couldn't open your wrap. Please try again."
   },
   "sample": {

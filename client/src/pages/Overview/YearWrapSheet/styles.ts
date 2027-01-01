@@ -5,44 +5,56 @@ import { NUMBER_FONT, WRAP_COLORS } from '@/components/features/yearWrap/styles'
 const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 const NIGHT = '#1b1240';
 
-export const ENTRANCE_MS = 420;
-/** The space the overview keeps between its cards. */
-const CARD_GAP = '32px';
+const SHEET_WIDTH = 460;
+/** Ends where the cards begin, so the sheet covers nothing on the page. */
+const SHEET_HEIGHT = 68;
+const DROP = 'transform 460ms cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0s';
+const RISE = 'transform 280ms cubic-bezier(0.3, 0, 0.3, 1), visibility 0s 280ms';
 
-/** Opens and closes the gap below together with the banner, so the cards under it never jump. */
-export const getEntranceStyle = (isLeaving: boolean): SxProps<Theme> => ({
-  '@keyframes wrapBannerGapOpens': { from: { marginBottom: `-${CARD_GAP}` } },
-  '@keyframes wrapBannerGapCloses': { to: { marginBottom: `-${CARD_GAP}` } },
-  flexShrink: 0,
-  animation: `${isLeaving ? 'wrapBannerGapCloses' : 'wrapBannerGapOpens'} ${ENTRANCE_MS}ms cubic-bezier(0.4, 0, 0.2, 1) forwards`,
-  [REDUCED_MOTION]: { animationDuration: '1ms', transition: 'none !important' },
+/** Takes no height, so the bar around it never moves. */
+export const getPlaceStyle = (): SxProps<Theme> => ({
+  height: 0,
+  position: { xs: 'fixed', md: 'relative' },
+  top: 0,
+  insetInline: { xs: 8, md: 'auto' },
+  zIndex: theme => ({ xs: theme.zIndex.appBar + 1, md: 1 }),
+  flex: { md: 1 },
+  alignSelf: { md: 'flex-start' },
+  mx: { md: 2 },
 });
 
 // The same night in light and dark mode, because it is the way into the wrap and the wrap is dark.
-export const getBannerStyle = (): SxProps<Theme> => ({
-  position: 'relative',
+export const getSheetStyle = (isOpen: boolean): SxProps<Theme> => ({
+  position: 'absolute',
+  top: 0,
+  left: { xs: 0, md: `calc(50% - ${SHEET_WIDTH / 2}px)` },
+  width: { xs: '100%', md: SHEET_WIDTH },
+  height: SHEET_HEIGHT,
   overflow: 'hidden',
   alignItems: 'center',
   justifyContent: 'center',
-  flexDirection: { xs: 'column', md: 'row' },
-  textAlign: 'center',
-  columnGap: 3,
-  rowGap: 1.5,
-  py: 2.5,
-  px: 5.5,
-  borderRadius: 4,
+  gap: { xs: 1.25, md: 2.5 },
+  paddingInlineStart: { xs: 2, md: 5 },
+  paddingInlineEnd: 5,
+  borderRadius: '0 0 20px 20px',
   border: `1px solid ${alpha(WRAP_COLORS.accent, 0.45)}`,
+  borderTop: 0,
   backgroundColor: NIGHT,
   backgroundImage: `radial-gradient(ellipse 75% 110% at 50% 115%, ${alpha(WRAP_COLORS.accent, 0.5)}, transparent)`,
+  boxShadow: isOpen ? '0 10px 28px rgba(8, 4, 30, 0.45)' : 'none',
+  transform: isOpen ? 'none' : 'translateY(-110%)',
+  visibility: isOpen ? 'visible' : 'hidden',
+  transition: isOpen ? DROP : RISE,
+  [REDUCED_MOTION]: { transition: 'none' },
 });
 
 export const getFireworkStyle = (size: number, delay: number): SxProps<Theme> => ({
-  '@keyframes wrapBannerBurst': {
+  '@keyframes wrapSheetBurst': {
     '0%': { strokeDashoffset: 1, opacity: 0 },
     '12%': { opacity: 1 },
     '55%': { strokeDashoffset: 0, opacity: 1 },
   },
-  '@keyframes wrapBannerGlow': {
+  '@keyframes wrapSheetGlow': {
     '0%': { opacity: 0, transform: 'scale(0.2)' },
     '30%': { opacity: 1, transform: 'scale(1.1)' },
   },
@@ -57,12 +69,12 @@ export const getFireworkStyle = (size: number, delay: number): SxProps<Theme> =>
     strokeLinecap: 'round',
     strokeDasharray: 1,
     opacity: 0.85,
-    animation: `wrapBannerBurst 1.5s cubic-bezier(0.15, 0.8, 0.3, 1) ${delay}s backwards`,
+    animation: `wrapSheetBurst 1.5s cubic-bezier(0.15, 0.8, 0.3, 1) ${delay}s backwards`,
     [REDUCED_MOTION]: { animation: 'none' },
   },
   '& circle': {
     opacity: 0.6,
-    animation: `wrapBannerGlow 1.5s ease-out ${delay}s backwards`,
+    animation: `wrapSheetGlow 1.5s ease-out ${delay}s backwards`,
     [REDUCED_MOTION]: { animation: 'none' },
   },
 });
@@ -70,7 +82,7 @@ export const getFireworkStyle = (size: number, delay: number): SxProps<Theme> =>
 export const getTitleStyle = (isHeadline: boolean): SxProps<Theme> => ({
   position: 'relative',
   fontFamily: NUMBER_FONT,
-  fontSize: isHeadline ? '1.5rem' : '1.2rem',
+  fontSize: isHeadline ? { xs: '1rem', md: '1.1875rem' } : { xs: '0.875rem', md: '1rem' },
   fontWeight: isHeadline ? 800 : 700,
   lineHeight: 1.25,
   color: WRAP_COLORS.title,
@@ -81,11 +93,12 @@ export const getYearStyle = (): SxProps<Theme> => ({ color: WRAP_COLORS.fact });
 
 export const getActionStyle = (): SxProps<Theme> => ({
   minHeight: 40,
-  px: 2.5,
+  px: { xs: 1.5, md: 2 },
   flexShrink: 0,
   borderRadius: '20px',
-  fontSize: '1rem',
+  fontSize: '0.9375rem',
   fontWeight: 700,
+  whiteSpace: 'nowrap',
   color: NIGHT,
   backgroundColor: WRAP_COLORS.fact,
   backdropFilter: 'none',
@@ -95,8 +108,10 @@ export const getActionStyle = (): SxProps<Theme> => ({
 
 export const getDismissStyle = (): SxProps<Theme> => ({
   position: 'absolute',
-  top: 4,
-  insetInlineEnd: 4,
+  top: 14,
+  insetInlineEnd: 2,
+  width: 40,
+  height: 40,
   color: WRAP_COLORS.text,
   '&:hover': { color: WRAP_COLORS.title },
 });

@@ -115,7 +115,8 @@ export const getEligibility = async (
   const year = parseInt(yearStr, 10);
   const monthOneBased = parseInt(monthStr, 10);
   const from = new Date(Date.UTC(year, monthOneBased - 1, 1));
-  const to = new Date(Date.UTC(year, monthOneBased, 1));
+  // The search includes its last moment, and an expense on the 1st is saved at midnight exactly.
+  const to = dayjs.utc(from).endOf('month').toDate();
 
   const transactions = await transactionRepository.findMany(workspaceId, { from, to });
 

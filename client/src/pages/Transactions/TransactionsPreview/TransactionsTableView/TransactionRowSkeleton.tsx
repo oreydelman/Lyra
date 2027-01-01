@@ -8,6 +8,7 @@ import ListRowSkeleton from '@/components/shared/ui/ListRowSkeleton';
 import SkeletonText from '@/components/shared/ui/SkeletonText';
 import { TRANSACTION_ROW } from '@/pages/Transactions/TransactionsPreview/styles';
 import TransactionIconSkeleton from '@/pages/Transactions/TransactionsPreview/TransactionIconSkeleton';
+import { CATEGORY_CELL_PILL } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 import TransactionRowLayout, {
   ROW_AMOUNT_TEXT,
 } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionRowLayout';
@@ -33,7 +34,7 @@ const TransactionRowSkeleton = ({ columns }: TransactionRowSkeletonProps) => {
       amount={<SkeletonText {...ROW_AMOUNT_TEXT} width={56} />}
       category={
         <Skeleton variant="rounded" sx={{ borderRadius: 999 }}>
-          <CategoryPill name={t('table.category')} size="small" />
+          <CategoryPill {...CATEGORY_CELL_PILL} name={t('table.category')} />
         </Skeleton>
       }
       hasAccountColumn={columns.hasMultipleAccounts}

@@ -6,7 +6,10 @@ import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 import GhostRowActions from '@/pages/Transactions/TransactionsPreview/GhostRowActions';
 import { TRANSACTION_ROW } from '@/pages/Transactions/TransactionsPreview/styles';
 import TransactionCategoryIcon from '@/pages/Transactions/TransactionsPreview/TransactionCategoryIcon';
-import { getRowStyle } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
+import {
+  CATEGORY_CELL_PILL,
+  getRowStyle,
+} from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 import TransactionRowLayout, {
   ROW_AMOUNT_TEXT,
 } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionRowLayout';
@@ -53,7 +56,12 @@ const GhostTransactionRow = ({
         />
       }
       category={
-        <CategoryPill name={ghost.goalName} color={color} icon={iconName} size="small" />
+        <CategoryPill
+          {...CATEGORY_CELL_PILL}
+          name={ghost.goalName}
+          color={color}
+          icon={iconName}
+        />
       }
       hasAccountColumn={hasMultipleAccounts}
       actions={<GhostRowActions ghost={ghost} onLogContribution={onLogContribution} />}

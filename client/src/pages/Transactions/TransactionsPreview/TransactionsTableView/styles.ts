@@ -9,6 +9,9 @@ export const COLUMN_WIDTHS = {
   actions: 72,
 };
 
+// Wide enough for every built-in Hebrew category, so only longer names stand out.
+export const CATEGORY_CELL_PILL = { size: 'small', sx: { minWidth: 128 } } as const;
+
 // English's "Waiting for approval" under the amount is much longer than Hebrew's, so the column grows.
 const ENGLISH_AMOUNT_WIDTH = { xs: 170, lg: 180 };
 

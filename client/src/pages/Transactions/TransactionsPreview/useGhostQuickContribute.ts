@@ -13,6 +13,7 @@ import { useApiMutation } from '@/hooks/useApiMutation';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import type { GhostContributionDto } from '@/types/Goal';
 import { TransactionMutationResult } from '@/types/Transaction';
+import { pickMethodForSavings } from '@/utils/entities/paymentMethod';
 
 interface PendingContribution {
   transactionId: string;
@@ -35,9 +36,11 @@ export const useGhostQuickContribute = () => {
   const { t } = useTranslation('goals');
   const { alertError } = useSnackbar();
   const { accounts, primaryAccount } = useAccounts();
-  const { paymentMethods, primaryPaymentMethod } = usePaymentMethods();
+  const { paymentMethods } = usePaymentMethods();
+  const paymentMethod = pickMethodForSavings(paymentMethods);
 
   const [pending, setPending] = useState<PendingContribution | null>(null);
+  const savingGoalIds = useRef(new Set<string>());
   const pendingRef = useRef<PendingContribution | null>(null);
 
   const createTransaction = useApiMutation<
@@ -58,12 +61,13 @@ export const useGhostQuickContribute = () => {
     Promise.all(TX_RELATED_KEYS.map(key => queryClient.invalidateQueries({ queryKey: key })));
 
   const contribute = async (ghost: GhostContributionDto) => {
-    if (ghost.satisfied || ghost.remainingAmount <= 0) {
+    const isSaving = savingGoalIds.current.has(ghost.goalId);
+
+    if (isSaving || ghost.satisfied || ghost.remainingAmount <= 0) {
       return;
     }
 
     const account = primaryAccount ?? accounts[0];
-    const paymentMethod = primaryPaymentMethod ?? paymentMethods[0];
 
     if (!account?._id || !paymentMethod?._id) {
       alertError(t('ghosts.errors.missingAccount'));
@@ -81,6 +85,8 @@ export const useGhostQuickContribute = () => {
       name: t('ghosts.txName', { name: ghost.goalName }),
     };
 
+    savingGoalIds.current.add(ghost.goalId);
+
     try {
       const response = await createTransaction.mutateAsync(payload);
       const createdId = response.data.transaction._id;
@@ -90,8 +96,12 @@ export const useGhostQuickContribute = () => {
         goalName: ghost.goalName,
         amount: ghost.remainingAmount,
       });
+      // Until the row is gone, another press would save the same payment twice.
+      await queryClient.invalidateQueries({ queryKey: queryKeys.allGoalGhosts() });
     } catch (err) {
       console.error('Failed to contribute', err);
+    } finally {
+      savingGoalIds.current.delete(ghost.goalId);
     }
   };
 
@@ -115,7 +125,7 @@ export const useGhostQuickContribute = () => {
   const dismiss = () => updatePending(null);
 
   const defaultAccountId = (primaryAccount ?? accounts[0])?._id ?? '';
-  const defaultPaymentMethodId = (primaryPaymentMethod ?? paymentMethods[0])?._id ?? '';
+  const defaultPaymentMethodId = paymentMethod?._id ?? '';
 
   return {
     contribute,

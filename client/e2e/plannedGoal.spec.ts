@@ -40,7 +40,7 @@ test('a planned goal payment fits in the table and can be marked as paid', async
   await page.setViewportSize({ width: 1280, height: 800 });
   await openSignedIn(page, token, '/transactions');
 
-  const planned = page.getByText(/^מתוכנן · /);
+  const planned = page.getByText('צריך להפריש עד סוף החודש');
   await expect(planned).toBeVisible();
   await expect(page.getByText(`חיסכון ל${GOAL_NAME}`)).toBeVisible();
 
@@ -57,8 +57,7 @@ test('a planned goal payment fits in the table and can be marked as paid', async
   });
   expect(sidewaysScroll).toBe(0);
 
-  await page.getByRole('button', { name: 'פעולות נוספות' }).first().click();
-  await page.getByRole('menuitem', { name: 'סמן כשולם' }).click();
+  await page.getByRole('button', { name: 'הפרשתי' }).click();
 
   await expect(planned).toHaveCount(0);
   await expect(page.getByText(`חיסכון ל${GOAL_NAME}`).first()).toBeVisible();

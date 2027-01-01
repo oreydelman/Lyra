@@ -55,7 +55,7 @@ const TransactionsTableView = () => {
     <Column spacing={2} flex={1} minHeight={0}>
       <TransactionsTableLayout
         hasMultipleAccounts={columns.hasMultipleAccounts}
-        isFillingHeight={dayGroups.length === 0}
+        isFillingHeight={dayGroups.length === 0 && ghosts.every(ghost => ghost.satisfied)}
         pagination={{
           count: pagination?.total ?? 0,
           page: page - 1,

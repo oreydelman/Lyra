@@ -1,7 +1,11 @@
 import { Column } from '@oreydelman/myui/layout';
 
+import GhostSectionHeader from '@/pages/Transactions/TransactionsPreview/GhostSectionHeader';
 import GhostTransactionCard from '@/pages/Transactions/TransactionsPreview/GhostTransactionCard';
-import { getDayCardStyle } from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/styles';
+import {
+  getDayCardStyle,
+  getDayHeaderStyle,
+} from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/styles';
 import type { GhostContributionDto } from '@/types/Goal';
 
 interface GhostCardsGroupProps {
@@ -17,6 +21,9 @@ const GhostCardsGroup = ({ ghosts, onLogContribution, onOpenDialog }: GhostCards
 
   return (
     <Column sx={{ flexShrink: 0 }}>
+      <Column sx={getDayHeaderStyle()}>
+        <GhostSectionHeader ghosts={ghosts} isShort />
+      </Column>
       <Column sx={getDayCardStyle()}>
         {ghosts.map(ghost => (
           <GhostTransactionCard

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
+import { getAmountToSetAside } from '@/pages/Transactions/TransactionsPreview/getAmountToSetAside';
 import type { GhostContributionDto } from '@/types/Goal';
 
 const FALLBACK_ICON = 'TrackChanges';
@@ -18,17 +19,19 @@ export const useGhostRow = (ghost: GhostContributionDto) => {
   const iconName = getIconName(ghost.goalIcon);
   const Icon: ElementType = categoryIconMap[iconName];
 
-  const whatIsLeft =
+  const note =
     ghost.actualAmount > 0
-      ? t('ghosts.shortBy', { amount: formatGoalAmount(ghost.remainingAmount) })
-      : t('ghosts.dueEndOfMonth');
+      ? t('ghosts.partlySetAside', {
+          saved: formatGoalAmount(ghost.actualAmount),
+          planned: formatGoalAmount(ghost.plannedAmount),
+        })
+      : t('ghosts.setAsideByMonthEnd');
 
   return {
     Icon,
     iconName,
     color: categories.find(({ _id }) => _id === ghost.categoryId)?.color ?? FALLBACK_COLOR,
-    note: `${t('ghosts.plannedLabel')} · ${whatIsLeft}`,
-    // Goals are shown in whole shekels everywhere.
-    amount: Math.round(ghost.plannedAmount),
+    note,
+    amount: getAmountToSetAside(ghost),
   };
 };

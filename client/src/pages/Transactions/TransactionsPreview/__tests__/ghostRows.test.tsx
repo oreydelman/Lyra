@@ -66,27 +66,26 @@ describe.each(LOOKS)('a planned goal payment shown as a %s', (_look, renderGhost
     markAsPaid.mockClear();
   });
 
-  it('says it is planned, and what is still missing once part of it was paid', () => {
+  it('shows what is still to set aside, which is less once part of it was paid', () => {
     const { unmount } = show();
-    expect(screen.getByText('מתוכנן · עד סוף החודש')).toBeInTheDocument();
-    expect(screen.getByText(/1,500/)).toBeInTheDocument();
+    expect(screen.getByText(/עד סוף החודש/)).toBeInTheDocument();
+    expect(screen.getByText(/^\D*1,500\D*$/)).toBeInTheDocument();
     unmount();
 
-    show({ actualAmount: 500, remainingAmount: 1000 });
-    expect(screen.getByText(/מתוכנן · חסר 1,000/)).toBeInTheDocument();
+    show({ actualAmount: 500, remainingAmount: 1000.4 });
+    expect(screen.getByText(/^\D*1,000\D*$/)).toBeInTheDocument();
   });
 
   it('opens the form when it is pressed', async () => {
     const { user } = show();
-    await user.click(screen.getByText('מתוכנן · עד סוף החודש'));
+    await user.click(screen.getByText(/עד סוף החודש/));
 
     expect(openForm).toHaveBeenCalledWith(GHOST);
   });
 
-  it('can be marked as paid from its menu, without opening the form', async () => {
+  it('is marked as set aside by its button, without opening the form', async () => {
     const { user } = show();
-    await user.click(screen.getByRole('button', { name: 'פעולות נוספות' }));
-    await user.click(screen.getByRole('menuitem', { name: 'סמן כשולם' }));
+    await user.click(screen.getByRole('button', { name: 'הפרשתי' }));
 
     expect(markAsPaid).toHaveBeenCalledWith(GHOST);
     expect(openForm).not.toHaveBeenCalled();

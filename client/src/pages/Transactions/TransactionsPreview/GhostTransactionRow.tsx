@@ -4,11 +4,11 @@ import CategoryPill from '@/components/features/categories/CategoryPill';
 import CurrencyText from '@/components/shared/ui/CurrencyText';
 import ListRowLayout from '@/components/shared/ui/ListRowLayout';
 import GhostRowActions from '@/pages/Transactions/TransactionsPreview/GhostRowActions';
-import { TRANSACTION_ROW } from '@/pages/Transactions/TransactionsPreview/styles';
+import { GHOST_ROW } from '@/pages/Transactions/TransactionsPreview/styles';
 import TransactionCategoryIcon from '@/pages/Transactions/TransactionsPreview/TransactionCategoryIcon';
 import {
-  CATEGORY_CELL_PILL,
   getRowStyle,
+  GHOST_CATEGORY_CELL_PILL,
 } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 import TransactionRowLayout, {
   ROW_AMOUNT_TEXT,
@@ -23,7 +23,7 @@ interface GhostTransactionRowProps {
   onOpenDialog: (ghost: GhostContributionDto) => void;
 }
 
-// Looks like the transaction it will become. The gray amount says no money has moved yet.
+// Dashed and gray, because no money has moved yet.
 const GhostTransactionRow = ({
   ghost,
   hasMultipleAccounts,
@@ -40,9 +40,9 @@ const GhostTransactionRow = ({
       sx={getRowStyle(false, false, false)}
       details={
         <ListRowLayout
-          {...TRANSACTION_ROW}
-          titleProps={{ ...TRANSACTION_ROW.titleProps, title }}
-          icon={<TransactionCategoryIcon Icon={Icon} color={color} />}
+          {...GHOST_ROW}
+          titleProps={{ ...GHOST_ROW.titleProps, title }}
+          icon={<TransactionCategoryIcon Icon={Icon} color={color} isGhost />}
           title={title}
           subtitle={note}
         />
@@ -57,13 +57,14 @@ const GhostTransactionRow = ({
       }
       category={
         <CategoryPill
-          {...CATEGORY_CELL_PILL}
+          {...GHOST_CATEGORY_CELL_PILL}
           name={ghost.goalName}
           color={color}
           icon={iconName}
         />
       }
       hasAccountColumn={hasMultipleAccounts}
+      hasWideActions
       actions={<GhostRowActions ghost={ghost} onLogContribution={onLogContribution} />}
     />
   );

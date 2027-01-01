@@ -18,6 +18,7 @@ interface Row {
   _id: string;
   name: string;
   parentId?: string | null;
+  type?: string;
 }
 
 const getData = async (path: string, token: string) => {
@@ -38,7 +39,9 @@ const signUpWithBudgetedCategory = async () => {
   const { token } = await signUpViaApi(uniqueEmail('subs'), PASSWORD);
   await finishSetupViaApi(token);
   const [account] = await getData('/api/accounts', token);
-  const [paymentMethod] = await getData('/api/payment-methods', token);
+  const paymentMethods = await getData('/api/payment-methods', token);
+  // Before its billing day, a card purchase counts toward the previous month and would not show here.
+  const paymentMethod = paymentMethods.find(({ type }) => type === 'Bank Transfer')!;
   const today = new Date();
   const lisa = await createVia(
     '/api/categories',

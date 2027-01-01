@@ -5,7 +5,7 @@ interface FoldAwayProps {
   items: { key: string; content: ReactNode }[];
 }
 
-// Lyra-only: MyUI animates a row that arrives, and here rows leave when their expenses move.
+// Lyra-only: MyUI animates a row that arrives, and here rows leave too.
 const FoldAway = ({ items }: FoldAwayProps) => (
   <MotionConfig reducedMotion="user" transition={{ duration: 0.25, ease: 'easeOut' }}>
     <AnimatePresence initial={false}>

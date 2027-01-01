@@ -9,12 +9,11 @@
     "categoriesLoadError": "Failed to load categories",
     "transactionsLoadError": "Failed to load transactions",
     "budgetsLoadError": "Failed to load budgets",
-    "budgetUpdated": "Budget updated successfully",
     "budgetCreated": "Budget created successfully",
     "budgetSetForMonths": "Budget set for {{number}} months",
     "budgetSaveFailed": "Failed to save budget",
-    "budgetDeleted": "Budget deleted successfully",
-    "budgetDeleteFailed": "Failed to delete budget"
+    "budgetDeleteFailed": "Failed to delete budget",
+    "budgetOfDeleted": "{{name}} budget deleted"
   },
   "categories": {
     "title": "Categories",
@@ -28,7 +27,6 @@
   },
   "dialog": {
     "setTitle": "Set Budget",
-    "editTitle": "Edit Budget",
     "categoryLabel": "Category",
     "limitLabel": "Monthly Budget Limit",
     "limitHelper": "Budget for {{monthYear}}",
@@ -45,9 +43,9 @@
     "replaceWarning": "{{number}} of the selected months already have a budget, which will be replaced",
     "selectedCount": "{{number}} months selected",
     "perMonth": "per month",
-    "saveForMonths": "Save for {{number}} months"
+    "saveForMonths": "Save for {{number}} months",
+    "restOfYearShort": "Rest of the year"
   },
-  "editBudget": "Edit Budget",
   "deleteBudget": "Delete Budget",
   "noBudget": "No budget set",
   "vsLastMonth": "vs last month",
@@ -56,5 +54,27 @@
   "withoutBudget": "Plus {{amount}} without a budget ({{names}})",
   "overIn": "Over budget: {{names}}",
   "sumOfSubs": "Sum of subs",
-  "setBudget": "Set a budget"
+  "setBudget": "Set a budget",
+  "usedUp": "Fully used",
+  "previousSpent": "You spent {{amount}} in {{month}}",
+  "limitFor": "Budget for {{month}}",
+  "monthlyLimit": "Monthly budget",
+  "unbudgeted": "Spending without a budget",
+  "spentOf": "{{spent}} of {{limit}}",
+  "moreActions": "More actions",
+  "insights": {
+    "title": "Worth your attention",
+    "over": "{{name}}: {{amount}} over",
+    "fast": "{{name}}: {{amount}} left for {{count}} days",
+    "fast_one": "{{name}}: {{amount}} left for one day",
+    "unplanned": "{{amount}} on {{name}}, no budget",
+    "calm": "Everything is within budget"
+  },
+  "ring": {
+    "over": "Over by",
+    "left": "Left",
+    "spent": "Spent",
+    "daysLeft": "{{count}} days left this month",
+    "daysLeft_one": "One day left this month"
+  }
 }

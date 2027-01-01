@@ -1,76 +1,91 @@
 import { Column } from '@oreydelman/myui/layout';
+import { AddTile } from '@oreydelman/myui/ui';
+import { useTranslation } from 'react-i18next';
 
-import { useSortedBudgetCategories } from '@/hooks/business/useSortedBudgetCategories';
-import { useBudgets } from '@/hooks/entities/useBudgets';
-import { useCategories } from '@/hooks/entities/useCategories';
-import { useTransactions } from '@/hooks/entities/useTransactions';
-import BudgetCard from '@/pages/Budgets/components/BudgetsList/BudgetCard';
-import UmbrellaBudgetCard from '@/pages/Budgets/components/BudgetsList/UmbrellaBudgetCard';
-import { BudgetDto } from '@/types/Budget';
-import { CategoryDto } from '@/types/Category';
+import FoldAway from '@/components/shared/ui/FoldAway';
+import BudgetInsights from '@/pages/Budgets/components/BudgetInsights';
+import BudgetRow from '@/pages/Budgets/components/BudgetsList/BudgetRow';
+import { useBudgetsList } from '@/pages/Budgets/components/BudgetsList/BudgetsListContext';
 import {
-  calculateCategorySpent,
-  computePreviousMonth,
+  getBudgetListStyle,
+  getBudgetPageStyle,
+} from '@/pages/Budgets/components/BudgetsList/styles';
+import UmbrellaRow from '@/pages/Budgets/components/BudgetsList/UmbrellaRow';
+import UnbudgetedSection from '@/pages/Budgets/components/BudgetsList/UnbudgetedSection';
+import { revealElement } from '@/pages/Budgets/components/revealElement';
+import {
+  BudgetListItem,
   isUmbrellaItem,
+  UmbrellaBudgetItem,
+  UnbudgetedCategory,
 } from '@/utils/entities/budget';
+import { BudgetInsight } from '@/utils/entities/budgetInsights';
+
+const ROW_OPENING_MS = 300;
 
 interface BudgetsListProps {
-  year: number;
-  month: number;
-  onSetBudget: (category: CategoryDto, budget: BudgetDto) => void;
-  onCreateBudget: (categoryId: string) => void;
+  budgeted: BudgetListItem[];
+  umbrellasWithoutBudget: UmbrellaBudgetItem[];
+  unbudgeted: UnbudgetedCategory[];
+  insights: BudgetInsight[];
+  daysLeft: number;
+  openCreateDialog: () => void;
 }
 
-const BudgetsList = ({ year, month, onSetBudget, onCreateBudget }: BudgetsListProps) => {
-  const { categories } = useCategories();
-  const { transactions } = useTransactions(year, month);
-  const { budgets } = useBudgets(year, month);
+const BudgetsList = ({
+  budgeted,
+  umbrellasWithoutBudget,
+  unbudgeted,
+  insights,
+  daysLeft,
+  openCreateDialog,
+}: BudgetsListProps) => {
+  const { t } = useTranslation('budgets');
+  const { budgets, transactions, open } = useBudgetsList();
 
-  const { year: prevYear, month: prevMonth } = computePreviousMonth(year, month);
-  const { budgets: prevBudgets } = useBudgets(prevYear, prevMonth);
-  const { transactions: prevTransactions } = useTransactions(prevYear, prevMonth);
+  const revealBudget = ({ categoryId, umbrellaId }: BudgetInsight) => {
+    open([categoryId, ...(umbrellaId ? [umbrellaId] : [])]);
+    setTimeout(
+      () => revealElement(document.getElementById(`budget-${categoryId}`)),
+      ROW_OPENING_MS
+    );
+  };
 
-  const prevSpentMap = calculateCategorySpent(prevTransactions);
-  const sortedBudgets = useSortedBudgetCategories(categories, transactions, budgets);
+  const renderRow = (item: BudgetListItem) => {
+    if (isUmbrellaItem(item)) {
+      return <UmbrellaRow umbrella={item} />;
+    }
+
+    const budget = budgets.find(({ categoryId }) => categoryId === item.id);
+
+    return (
+      budget && (
+        <BudgetRow
+          name={item.name}
+          icon={item.icon}
+          color={item.color}
+          spent={item.spent}
+          budget={budget}
+        />
+      )
+    );
+  };
 
   return (
-    <Column spacing={2}>
-      {sortedBudgets.map(item => {
-        if (isUmbrellaItem(item)) {
-          return (
-            <UmbrellaBudgetCard
-              key={item.id}
-              umbrella={item}
-              categories={categories}
-              budgets={budgets}
-              onSetBudget={onSetBudget}
-              onCreateBudget={onCreateBudget}
-            />
-          );
-        }
-
-        const category = categories.find(c => c._id === item.id);
-        const budget = budgets.find(b => b.categoryId === item.id);
-        const prevBudget = prevBudgets.find(b => b.categoryId === item.id);
-        const categoryTransactions = transactions.filter(tx => tx.category?._id === item.id);
-
-        if (!category || !budget) {
-          return null;
-        }
-
-        return (
-          <BudgetCard
-            key={item.id}
-            category={category}
-            spent={item.spent}
-            budget={budget}
-            prevBudget={prevBudget}
-            prevSpent={prevSpentMap.get(item.id)}
-            transactions={categoryTransactions}
-            onEditBudget={() => onSetBudget(category, budget)}
-          />
-        );
-      })}
+    <Column spacing={2} sx={getBudgetPageStyle()}>
+      <BudgetInsights
+        insights={insights}
+        daysLeft={daysLeft}
+        hasSpending={transactions.length > 0}
+        reveal={revealBudget}
+      />
+      <Column component="section" sx={getBudgetListStyle()}>
+        <FoldAway items={budgeted.map(item => ({ key: item.id, content: renderRow(item) }))} />
+      </Column>
+      {umbrellasWithoutBudget.length + unbudgeted.length > 0 && (
+        <UnbudgetedSection umbrellas={umbrellasWithoutBudget} categories={unbudgeted} />
+      )}
+      <AddTile variant="bar" label={t('createBudget')} onClick={openCreateDialog} />
     </Column>
   );
 };

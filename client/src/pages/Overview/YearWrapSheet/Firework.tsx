@@ -5,8 +5,8 @@ import { useId } from 'react';
 import {
   buildFireworkStreaks,
   FIREWORK_REACH,
-} from '@/pages/Overview/YearWrapBanner/buildFireworkStreaks';
-import { getFireworkStyle } from '@/pages/Overview/YearWrapBanner/styles';
+} from '@/pages/Overview/YearWrapSheet/buildFireworkStreaks';
+import { getFireworkStyle } from '@/pages/Overview/YearWrapSheet/styles';
 
 interface FireworkProps {
   color: string;

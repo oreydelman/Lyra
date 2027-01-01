@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const YEAR_WRAP_ENTRIES = ['bell', 'banner'] as const;
+export const YEAR_WRAP_ENTRIES = ['bell', 'banner', 'profile'] as const;
 export type YearWrapEntry = (typeof YEAR_WRAP_ENTRIES)[number];
 
 export const YEAR_WRAP_STEPS = ['opened', 'finished', 'picture_taken'] as const;

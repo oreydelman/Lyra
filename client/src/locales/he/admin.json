@@ -263,7 +263,8 @@
     "days": "{{count}} הימים האחרונים",
     "entry": {
       "bell": "פעמון",
-      "banner": "באנר"
+      "banner": "באנר",
+      "profile": "פרופיל"
     },
     "publicPage": {
       "title": "בעמוד הציבורי",

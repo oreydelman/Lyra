@@ -68,13 +68,16 @@ describe('toWrapEntries', () => {
 
 describe('getWrapSeason', () => {
   it.each([
-    ['2026-12-19', 2025, false],
-    ['2026-12-20', 2026, true],
-    ['2027-01-31', 2026, true],
-    ['2027-02-01', 2026, false],
-    ['2027-12-20', 2027, true],
-    ['2031-12-31', 2031, true],
-  ])('%s sums up %i, open: %s', (today, year, isOpen) => {
-    expect(getWrapSeason(today)).toEqual({ year, isOpen });
+    ['2026-12-19', 2025, false, false],
+    ['2026-12-20', 2026, true, true],
+    ['2027-01-07', 2026, true, true],
+    ['2027-01-08', 2026, true, false],
+    ['2027-01-31', 2026, true, false],
+    ['2027-02-01', 2026, false, false],
+    ['2027-02-05', 2026, false, false],
+    ['2027-12-20', 2027, true, true],
+    ['2031-12-31', 2031, true, true],
+  ])('%s sums up %i, open: %s, announced: %s', (today, year, isOpen, isAnnounced) => {
+    expect(getWrapSeason(today)).toEqual({ year, isOpen, isAnnounced });
   });
 });

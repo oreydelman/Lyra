@@ -33,10 +33,13 @@ describe('the yearly wrap in the bell', () => {
     expect((await getFromBell(other.id)).data.isSeen).toBe(false);
   });
 
-  it('is gone when the season is over', async () => {
-    vi.setSystemTime(new Date('2027-02-01T10:00:00Z'));
+  it('is there through January 7 in Israel and gone after it', async () => {
     const world = await createWorld();
 
+    vi.setSystemTime(new Date('2027-01-07T21:59:00Z'));
+    expect(await getFromBell(world.id)).toBeDefined();
+
+    vi.setSystemTime(new Date('2027-01-07T22:01:00Z'));
     expect(await getFromBell(world.id)).toBeUndefined();
   });
 

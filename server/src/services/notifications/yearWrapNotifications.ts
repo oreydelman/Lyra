@@ -7,9 +7,9 @@ import { getCurrentWrapSeason } from '../yearWrapService';
 const DECEMBER_INDEX = 11;
 
 export const findYearWrapNotifications = async (userId: string): Promise<AppNotification[]> => {
-  const { year, isOpen } = getCurrentWrapSeason();
+  const { year, isAnnounced } = getCurrentWrapSeason();
 
-  if (!isOpen) {
+  if (!isAnnounced) {
     return [];
   }
 

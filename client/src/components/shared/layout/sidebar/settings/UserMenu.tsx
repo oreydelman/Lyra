@@ -1,4 +1,6 @@
+import { getWrapSeason } from '@lyra/shared';
 import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
+import BarChartRoundedIcon from '@mui/icons-material/BarChartRounded';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import LogoutIcon from '@mui/icons-material/Logout';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -11,12 +13,15 @@ import LegalModal from '@/components/legal/LegalModal';
 import { useOpen } from '@/hooks/common/useOpen';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSettingsDialog } from '@/providers/SettingsDialogProvider';
+import { useOpenYearWrap } from '@/providers/YearWrapProvider';
+import { getIsraelToday } from '@/utils/israelToday';
 
 const UserMenu = () => {
-  const { t } = useTranslation(['sidebar', 'user']);
+  const { t } = useTranslation(['sidebar', 'user', 'yearWrap']);
   const { user, logout } = useAuth();
   const { expanded } = useSidebar();
   const { openSettings } = useSettingsDialog();
+  const openYearWrap = useOpenYearWrap();
   const [isHelpOpen, openHelp, closeHelp] = useOpen();
   const [isAccessibilityOpen, openAccessibility, closeAccessibility] = useOpen();
 
@@ -24,7 +29,14 @@ const UserMenu = () => {
     return null;
   }
 
+  const { year } = getWrapSeason(getIsraelToday());
+
   const accountActions = [
+    {
+      label: t('yearWrap:app.profileLink', { year }),
+      icon: BarChartRoundedIcon,
+      onClick: () => openYearWrap(year, 'profile'),
+    },
     { label: t('settings.title'), icon: SettingsIcon, onClick: () => openSettings() },
     { label: t('settings.help'), icon: HelpOutlineIcon, onClick: openHelp },
     {

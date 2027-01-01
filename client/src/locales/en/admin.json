@@ -257,7 +257,8 @@
     "days": "Last {{count}} days",
     "entry": {
       "bell": "bell",
-      "banner": "banner"
+      "banner": "banner",
+      "profile": "profile"
     },
     "publicPage": {
       "title": "On the public page",

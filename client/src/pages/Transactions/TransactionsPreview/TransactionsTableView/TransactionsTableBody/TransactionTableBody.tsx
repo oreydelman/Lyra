@@ -1,12 +1,13 @@
 import { TableBody, TableCell, TableRow } from '@mui/material';
 import { Fragment } from 'react';
 
-import { useCategories } from '@/hooks/entities/useCategories';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilteredEmptyState from '@/pages/Transactions/TransactionsPreview/FilteredEmptyState';
+import GhostSectionHeader from '@/pages/Transactions/TransactionsPreview/GhostSectionHeader';
 import GhostTransactionRow from '@/pages/Transactions/TransactionsPreview/GhostTransactionRow';
 import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
 import { countTableColumns } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/countTableColumns';
+import { getDayCellStyle } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 import TransactionDayRow from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionDayRow';
 import TransactionTableRow from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableBody/TransactionTableRow';
 import { TransactionListColumns } from '@/pages/Transactions/useTransactionListColumns';
@@ -21,8 +22,6 @@ interface TransactionTableBodyProps {
   onOpenGhostDialog: (ghost: GhostContributionDto) => void;
 }
 
-const FALLBACK_GOAL_COLOR = '#9ca3af';
-
 const TransactionTableBody = ({
   dayGroups,
   columns,
@@ -30,11 +29,7 @@ const TransactionTableBody = ({
   onLogContribution,
   onOpenGhostDialog,
 }: TransactionTableBodyProps) => {
-  const { categories } = useCategories();
   const { hasActiveFilters } = useTransactionPageData();
-
-  const resolveGoalColor = (categoryId: string): string =>
-    categories.find(c => c._id === categoryId)?.color ?? FALLBACK_GOAL_COLOR;
 
   const columnCount = countTableColumns(columns);
   const pendingGhosts = ghosts.filter(ghost => !ghost.satisfied);
@@ -43,11 +38,17 @@ const TransactionTableBody = ({
 
   return (
     <TableBody>
+      {pendingGhosts.length > 0 && (
+        <TableRow>
+          <TableCell colSpan={columnCount} sx={getDayCellStyle()}>
+            <GhostSectionHeader ghosts={pendingGhosts} />
+          </TableCell>
+        </TableRow>
+      )}
       {pendingGhosts.map(ghost => (
         <GhostTransactionRow
           key={`ghost-${ghost.goalId}`}
           ghost={ghost}
-          color={resolveGoalColor(ghost.categoryId)}
           hasMultipleAccounts={columns.hasMultipleAccounts}
           onLogContribution={onLogContribution}
           onOpenDialog={onOpenGhostDialog}

@@ -45,6 +45,18 @@ export const flattenCalendarEvents = (days: CalendarDayDto[]): DatedCalendarEven
 export const selectEventsFrom = (days: CalendarDayDto[], fromDate: string) =>
   flattenCalendarEvents(days.filter(day => day.date >= fromDate));
 
+// What is still expected in the month, from today on.
+export const selectRemainingEvents = (days: CalendarDayDto[], month: Dayjs, today: Dayjs) => {
+  if (month.isBefore(today, 'month')) {
+    return [];
+  }
+
+  return selectEventsFrom(
+    days.filter(day => isInMonth(day.date, month)),
+    month.isSame(today, 'month') ? today.format('YYYY-MM-DD') : ''
+  );
+};
+
 export const selectLargestEvents = (days: CalendarDayDto[], limit: number) =>
   flattenCalendarEvents(days)
     .sort((a, b) => b.event.amount - a.event.amount)

@@ -6,7 +6,6 @@ import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useTransactionCalendar } from '@/hooks/entities/useTransactionCalendar';
 import CalendarDayDetails from '@/pages/Overview/MoneyCalendar/CalendarDayDetails';
 import MoneyCalendarGrid from '@/pages/Overview/MoneyCalendar/MoneyCalendarGrid';
-import MoneyCalendarHeader from '@/pages/Overview/MoneyCalendar/MoneyCalendarHeader';
 import MoneyCalendarLayout from '@/pages/Overview/MoneyCalendar/MoneyCalendarLayout';
 import MoneyCalendarSkeleton from '@/pages/Overview/MoneyCalendar/MoneyCalendarSkeleton';
 import MoneyCalendarUpcoming from '@/pages/Overview/MoneyCalendar/MoneyCalendarUpcoming';
@@ -16,9 +15,8 @@ import {
   findDay,
   isInMonth,
   keepDateInView,
-  selectEventsFrom,
   selectLargestEvents,
-  sumSignedAmounts,
+  selectRemainingEvents,
 } from '@/utils/entities/calendar';
 
 const MoneyCalendar = () => {
@@ -40,10 +38,7 @@ const MoneyCalendar = () => {
   const isCurrentMonth = date.isSame(today, 'month');
   const monthDays = days.filter(day => isInMonth(day.date, date));
   const hasAnyEvents = monthDays.some(day => day.events.length > 0);
-  const remainingEvents = isPastMonth
-    ? []
-    : selectEventsFrom(monthDays, isCurrentMonth ? today.format('YYYY-MM-DD') : '');
-  const remainingTotal = remainingEvents.length > 0 ? sumSignedAmounts(remainingEvents) : null;
+  const remainingEvents = selectRemainingEvents(days, date, today);
   const sideEvents = isPastMonth
     ? selectLargestEvents(monthDays, SIDE_LIST_LIMIT)
     : (isCurrentMonth ? upcoming : remainingEvents).slice(0, SIDE_LIST_LIMIT);
@@ -53,7 +48,6 @@ const MoneyCalendar = () => {
 
   return (
     <MoneyCalendarLayout
-      header={<MoneyCalendarHeader month={date} remainingTotal={remainingTotal} />}
       grid={
         isSmallScreen ? (
           <MoneyCalendarGrid

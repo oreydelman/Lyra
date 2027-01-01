@@ -7,6 +7,8 @@
   "fields": {
     "name": "Name",
     "balance": "Balance",
+    "overdraftLimit": "Overdraft limit (optional)",
+    "overdraftLimitHint": "How far below zero the bank lets this account go",
     "currency": "Currency",
     "institution": "Institution",
     "accountNumber": "Account Number",

@@ -130,17 +130,17 @@
     "deleteFailed": "מחיקת היעד נכשלה"
   },
   "ghosts": {
-    "plannedLabel": "מתוכנן",
-    "shortBy": "חסר {{amount}} ₪",
-    "paidMark": "✓ שולם",
+    "section": "עוד לא קרה · כדי לעמוד ביעדים החודש",
+    "sectionShort": "עוד לא קרה · כדי לעמוד ביעדים",
+    "setAsideByMonthEnd": "צריך להפריש עד סוף החודש",
+    "partlySetAside": "הפרשת {{saved}} ₪ מתוך {{planned}} ₪",
     "dueEndOfMonth": "עד סוף החודש",
-    "satisfiedDate": "הושלם החודש",
     "actions": {
-      "logContribution": "סמן כשולם",
+      "logContribution": "הפרשתי",
       "openGoal": "פתח את היעד"
     },
     "toast": {
-      "contributed": "תרמת {{amount}} ₪ ל{{name}}"
+      "contributed": "הפרשת {{amount}} ₪ ל{{name}}"
     },
     "errors": {
       "missingAccount": "צריך לפחות חשבון אחד ואמצעי תשלום אחד כדי לרשום תרומה"

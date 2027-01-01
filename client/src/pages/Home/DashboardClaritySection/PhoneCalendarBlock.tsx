@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { buildDemoCalendarDays, DEMO_SELECTED_DAY } from '@/pages/Home/DashboardClaritySection/constants';
 import CalendarDayDetails from '@/pages/Overview/MoneyCalendar/CalendarDayDetails';
 import MoneyCalendarGrid from '@/pages/Overview/MoneyCalendar/MoneyCalendarGrid';
-import MoneyCalendarHeader from '@/pages/Overview/MoneyCalendar/MoneyCalendarHeader';
+import MoneyCardHeader from '@/pages/Overview/MoneyCard/MoneyCardHeader';
 import { findDay } from '@/utils/entities/calendar';
 
 const PhoneCalendarBlock = () => {
@@ -19,7 +19,7 @@ const PhoneCalendarBlock = () => {
   return (
     <Card sx={{ p: 2 }}>
       <Column spacing={1}>
-        <MoneyCalendarHeader month={month} remainingTotal={null} />
+        <MoneyCardHeader title={month.format('MMMM')} />
         <MoneyCalendarGrid month={month} days={days} today={demoToday} selectedDate={selectedDate} />
         <Divider />
         <CalendarDayDetails day={findDay(days, selectedDate)} />

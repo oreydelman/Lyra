@@ -1,15 +1,19 @@
 import { Column } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 
+import { getIconFrameStyle } from '@/pages/Transactions/TransactionsPreview/styles';
+
 interface TransactionIconFrameProps {
   children: ReactNode;
+  // For something that hasn't happened yet.
+  isGhost?: boolean;
 }
 
-const TransactionIconFrame = ({ children }: TransactionIconFrameProps) => (
+const TransactionIconFrame = ({ children, isGhost = false }: TransactionIconFrameProps) => (
   <Column
     alignItems="center"
     justifyContent="center"
-    sx={{ width: 40, height: 40, borderRadius: '10px', bgcolor: 'action.selected', flexShrink: 0 }}
+    sx={getIconFrameStyle(isGhost)}
   >
     {children}
   </Column>

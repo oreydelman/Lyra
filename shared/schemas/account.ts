@@ -12,9 +12,17 @@ const balanceSchema = z
     message: 'validation.amountOutOfRange',
   });
 
+// How far below zero the bank lets the account go. Empty means the person didn't say.
+const overdraftLimitSchema = z
+  .number({ invalid_type_error: 'validation.invalidNumber' })
+  .min(0, 'validation.amountOutOfRange')
+  .max(999_999_999, 'validation.amountOutOfRange')
+  .nullish();
+
 export const CreateAccountSchema = z.object({
   name: nameSchema(40),
   balance: balanceSchema,
+  overdraftLimit: overdraftLimitSchema,
   institution: z.string().max(50).trim().optional(),
   accountNumber: z
     .string()

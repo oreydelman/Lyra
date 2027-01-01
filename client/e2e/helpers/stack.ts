@@ -56,6 +56,16 @@ export const latestCodeFor = async (email: string) => {
 export const uniqueEmail = (prefix = 'e2e') =>
   `${prefix}.${Date.now().toString(36)}${crypto.randomBytes(3).toString('hex')}@example.com`;
 
+let ipSequence = 0;
+
+// The API limits sign-in calls by address, and one run makes more of them than one address may.
+// Each call from here gets an address of its own, so only the browser's calls count together.
+const freshIp = () => {
+  ipSequence += 1;
+
+  return `10.0.${Math.floor(ipSequence / 256) % 256}.${ipSequence % 256}`;
+};
+
 const fakeGoogleToken = (payload: object) =>
   `e2e-fake-google:${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
 
@@ -67,7 +77,7 @@ export const googleSignIn = async (payload: {
 }) => {
   const res = await fetch(`${API_URL}/api/auth/google-login`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': freshIp() },
     body: JSON.stringify({ token: fakeGoogleToken(payload) }),
   });
 
@@ -79,6 +89,7 @@ const postJson = async (url: string, body: object, token?: string) => {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'X-Forwarded-For': freshIp(),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify(body),
@@ -128,7 +139,7 @@ export const openSignedIn = async (
   path = '/overview'
 ) => {
   const me = await fetch(`${API_URL}/api/auth/me`, {
-    headers: { Authorization: `Bearer ${token}` },
+    headers: { Authorization: `Bearer ${token}`, 'X-Forwarded-For': freshIp() },
   });
   const user = ((await me.json()) as { data: unknown }).data;
   await page.goto('/login');

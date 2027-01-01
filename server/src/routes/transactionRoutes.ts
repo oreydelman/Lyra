@@ -11,6 +11,7 @@ import {
   createTransaction,
   deleteTransaction,
   exportTransactions,
+  getCashTimeline,
   getCategoryTrends,
   getQuickChips,
   getReviewCount,
@@ -28,6 +29,7 @@ import { requirePremium } from '../middlewares/requirePremium';
 import { validateBody, validateQuery } from '../middlewares/validate';
 import { ExportTransactionsSchema } from '../schemas/transactionExportSchemas';
 import {
+  GetCashTimelineSchema,
   GetCategoryTrendsSchema,
   GetTransactionCalendarSchema,
   GetTransactionsSchema,
@@ -44,6 +46,7 @@ router.get('/review', getReviewList);
 router.post('/review', validateBody(ReviewTransactionsSchema), reviewTransactions);
 router.get('/export', validateQuery(ExportTransactionsSchema), exportTransactions);
 router.get('/calendar', validateQuery(GetTransactionCalendarSchema), getTransactionCalendar);
+router.get('/timeline', validateQuery(GetCashTimelineSchema), getCashTimeline);
 router.get('/category-trends', validateQuery(GetCategoryTrendsSchema), getCategoryTrends);
 router.get('/summary', validateQuery(GetTransactionSummarySchema), getTransactionSummary);
 router.get('/', validateQuery(GetTransactionsSchema), getTransactions);

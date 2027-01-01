@@ -147,6 +147,63 @@
       "cardBill": "Card bill"
     }
   },
+  "moneyView": {
+    "label": "View",
+    "calendar": "Calendar",
+    "timeline": "Timeline"
+  },
+  "timeline": {
+    "until": "Through {{month}}",
+    "dateFormat": "D MMMM",
+    "lowestPoint": "Lowest point:",
+    "onDate": "on {{date}}",
+    "onToday": "today",
+    "today": "Today",
+    "balanceNow": "Balance now",
+    "balanceAfter": "Balance after",
+    "estimate": "Estimate",
+    "transfer": "Transfer",
+    "waitingSince": "Waiting for approval since {{date}}",
+    "installment": "Payment {{number}} of {{total}}",
+    "frequency": {
+      "Bimonthly": "Every two months",
+      "Yearly": "Once a year"
+    },
+    "unnamed": {
+      "Income": "Income",
+      "Expense": "Expense",
+      "Transfer": "Transfer"
+    },
+    "limit": "Limit {{amount}}",
+    "status": {
+      "belowZero": "Below zero",
+      "pastLimit": "Past the limit"
+    },
+    "bill": {
+      "alreadyBought": "Bought",
+      "recurring": "Recurring and installments",
+      "leftInBudgets": "Left in budgets",
+      "moreCategories": "+{{count}} more",
+      "seeBudgets": "Go to budgets",
+      "seePurchases": "See the card's purchases"
+    },
+    "chart": {
+      "label": "Expected balance graph",
+      "date": "{{day}} {{month}}",
+      "now": "Now",
+      "afterCharges": "After charges",
+      "endOfDay": "End of day"
+    },
+    "nothingUntil": "Nothing expected until the end of {{month}}",
+    "showMore": "Show {{first}} and {{second}}",
+    "error": "We couldn't load the timeline",
+    "empty": {
+      "title": "Nothing coming up yet",
+      "description": "Add a salary or a recurring charge to see how much money is left after each one.",
+      "addSalary": "Add a salary",
+      "addCharge": "Add a recurring charge"
+    }
+  },
   "recentTransactions": {
     "title": "Recent transactions",
     "seeAll": "See all",

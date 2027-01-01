@@ -16,7 +16,7 @@ const BudgetsCard = ({ children }: BudgetsCardProps) => {
 
   return (
     <Grid size={{ xs: 12, md: 6, lg: 4 }} sx={{ display: 'flex', minHeight: 0 }}>
-      <Card sx={{ height: '100%', display: 'flex', flex: 1, minHeight: 0 }}>
+      <Card sx={{ height: '100%', display: 'flex', flex: 1, minHeight: 0, minWidth: 0 }}>
         <CardContent
           sx={{
             height: '100%',

@@ -9,6 +9,7 @@ const protectedPrefixes = [
   '/api/invitations',
   '/api/users',
   '/api/transactions',
+  '/api/transactions/timeline',
   '/api/accounts',
   '/api/categories',
   '/api/budgets',

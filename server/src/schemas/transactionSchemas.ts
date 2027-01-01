@@ -1,3 +1,4 @@
+import { objectIdSchema } from '@lyra/shared';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import { z } from 'zod';
@@ -108,6 +109,16 @@ export const GetTransactionCalendarSchema = z
   );
 
 export type GetTransactionCalendarQuery = z.infer<typeof GetTransactionCalendarSchema>;
+
+const MAX_TIMELINE_MONTHS = 6;
+
+// Counts the current month: 2 is until the end of next month.
+export const GetCashTimelineSchema = z.object({
+  accountId: objectIdSchema,
+  months: z.coerce.number().int().min(1).max(MAX_TIMELINE_MONTHS).default(MAX_TIMELINE_MONTHS),
+});
+
+export type GetCashTimelineQuery = z.infer<typeof GetCashTimelineSchema>;
 
 export const ReviewTransactionsSchema = z.object({
   items: z

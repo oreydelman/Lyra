@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 
 interface OverviewCardsLayoutProps {
   balance: ReactNode;
-  calendar: ReactNode;
+  money: ReactNode;
   budgets: ReactNode;
   topCategories: ReactNode;
   recentTransactions: ReactNode;
@@ -11,7 +11,7 @@ interface OverviewCardsLayoutProps {
 
 const OverviewCardsLayout = ({
   balance,
-  calendar,
+  money,
   budgets,
   topCategories,
   recentTransactions,
@@ -19,7 +19,7 @@ const OverviewCardsLayout = ({
   <>
     <Grid container spacing={4} size={{ xs: 12 }}>
       {balance}
-      {calendar}
+      {money}
     </Grid>
     <Grid
       container

@@ -104,6 +104,8 @@ export const API_ROUTES = {
 
     return `/api/transactions/calendar?${params.toString()}`;
   },
+  CASH_TIMELINE: (accountId: string) =>
+    `/api/transactions/timeline?${new URLSearchParams({ accountId })}`,
   TRANSACTION_SUMMARY: (year: number, month?: number, accountId?: string) => {
     const params = new URLSearchParams({ year: String(year) });
 

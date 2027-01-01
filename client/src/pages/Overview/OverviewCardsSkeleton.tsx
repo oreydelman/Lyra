@@ -1,5 +1,5 @@
 import BudgetsOverviewSkeleton from '@/pages/Overview/BudgetsOverview/BudgetsOverviewSkeleton';
-import MoneyCalendarSkeleton from '@/pages/Overview/MoneyCalendar/MoneyCalendarSkeleton';
+import MoneyCardSkeleton from '@/pages/Overview/MoneyCard/MoneyCardSkeleton';
 import BalanceCardSkeleton from '@/pages/Overview/MonthlyFinancialOverview/BalanceCardSkeleton';
 import OverviewCardsLayout from '@/pages/Overview/OverviewCardsLayout';
 import { useOverviewFilters } from '@/pages/Overview/OverviewFiltersProvider';
@@ -12,7 +12,7 @@ const OverviewCardsSkeleton = () => {
   return (
     <OverviewCardsLayout
       balance={<BalanceCardSkeleton month={date} />}
-      calendar={<MoneyCalendarSkeleton month={date} />}
+      money={<MoneyCardSkeleton month={date} />}
       budgets={<BudgetsOverviewSkeleton />}
       topCategories={<TopCategoriesChartSkeleton month={date} />}
       recentTransactions={<RecentTransactionsSkeleton />}

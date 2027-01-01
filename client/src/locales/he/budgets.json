@@ -9,12 +9,11 @@
     "categoriesLoadError": "נכשל בטעינת קטגוריות",
     "transactionsLoadError": "נכשל בטעינת עסקאות",
     "budgetsLoadError": "נכשל בטעינת תקציבים",
-    "budgetUpdated": "התקציב עודכן בהצלחה",
     "budgetCreated": "התקציב נוצר בהצלחה",
     "budgetSetForMonths": "התקציב הוגדר ל-{{number}} חודשים",
     "budgetSaveFailed": "נכשל בשמירת התקציב",
-    "budgetDeleted": "התקציב נמחק בהצלחה",
-    "budgetDeleteFailed": "נכשל במחיקת התקציב"
+    "budgetDeleteFailed": "נכשל במחיקת התקציב",
+    "budgetOfDeleted": "התקציב של {{name}} נמחק"
   },
   "categories": {
     "title": "קטגוריות",
@@ -28,7 +27,6 @@
   },
   "dialog": {
     "setTitle": "הגדר תקציב",
-    "editTitle": "ערוך תקציב",
     "categoryLabel": "קטגוריה",
     "limitLabel": "מגבלת תקציב חודשי",
     "limitHelper": "תקציב עבור {{monthYear}}",
@@ -45,9 +43,9 @@
     "replaceWarning": "ל-{{number}} מהחודשים שבחרת כבר יש תקציב, והוא יוחלף",
     "selectedCount": "{{number}} חודשים נבחרו",
     "perMonth": "לחודש",
-    "saveForMonths": "שמור ל-{{number}} חודשים"
+    "saveForMonths": "שמור ל-{{number}} חודשים",
+    "restOfYearShort": "שאר השנה"
   },
-  "editBudget": "ערוך תקציב",
   "deleteBudget": "מחק תקציב",
   "noBudget": "לא הוגדר תקציב",
   "vsLastMonth": "לעומת חודש קודם",
@@ -56,5 +54,27 @@
   "withoutBudget": "ועוד {{amount}} בלי תקציב ({{names}})",
   "overIn": "חריגה ב{{names}}",
   "sumOfSubs": "סכום תתי־הקטגוריות",
-  "setBudget": "הגדר תקציב"
+  "setBudget": "הגדר תקציב",
+  "usedUp": "נוצל במלואו",
+  "previousSpent": "ב{{month}} הוצאת {{amount}}",
+  "limitFor": "תקציב ל{{month}}",
+  "monthlyLimit": "תקציב לחודש",
+  "unbudgeted": "הוצאות בלי תקציב",
+  "spentOf": "{{spent}} מתוך {{limit}}",
+  "moreActions": "עוד פעולות",
+  "insights": {
+    "title": "כדאי לשים לב",
+    "over": "{{name}}: עברת ב {{amount}}",
+    "fast": "{{name}}: נשארו {{amount}} ל {{count}} ימים",
+    "fast_one": "{{name}}: נשארו {{amount}} ליום אחד",
+    "unplanned": "{{amount}} על {{name}}, בלי תקציב",
+    "calm": "הכל לפי התקציב"
+  },
+  "ring": {
+    "over": "חריגה של",
+    "left": "נשארו",
+    "spent": "הוצאת",
+    "daysLeft": "נשארו עוד {{count}} ימים לחודש",
+    "daysLeft_one": "נשאר עוד יום אחד לחודש"
+  }
 }

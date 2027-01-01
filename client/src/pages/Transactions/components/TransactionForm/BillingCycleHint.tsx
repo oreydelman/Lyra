@@ -7,6 +7,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import { usePaymentMethods } from '@/hooks/entities/usePaymentMethods';
+import { isBeforeBillingDay } from '@/utils/entities/cardCycle';
 
 const BillingCycleHint = () => {
   const { t, i18n } = useTranslation('transactions');
@@ -21,7 +22,7 @@ const BillingCycleHint = () => {
   const billingDay = paymentMethod?.type === 'Credit Card' ? paymentMethod.billingDay : undefined;
 
   const parsedDate = date && dayjs(date).isValid() ? dayjs(date) : null;
-  const show = !!billingDay && !!parsedDate && parsedDate.date() < billingDay;
+  const show = !!billingDay && !!parsedDate && isBeforeBillingDay(parsedDate, billingDay);
 
   const prevMonth = show
     ? parsedDate!.subtract(1, 'month').locale(i18n.language).format('MMMM')

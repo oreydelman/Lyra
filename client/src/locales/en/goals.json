@@ -130,17 +130,17 @@
     "deleteFailed": "Failed to delete the goal"
   },
   "ghosts": {
-    "plannedLabel": "Planned",
-    "shortBy": "{{amount}} ₪ to go",
-    "paidMark": "✓ Paid",
-    "dueEndOfMonth": "By end of month",
-    "satisfiedDate": "Done this month",
+    "section": "Not done yet · to stay on track this month",
+    "sectionShort": "Not done yet · to stay on track",
+    "setAsideByMonthEnd": "Set aside by month end",
+    "partlySetAside": "{{saved}} ₪ of {{planned}} ₪ set aside",
+    "dueEndOfMonth": "by month end",
     "actions": {
-      "logContribution": "Mark as paid",
+      "logContribution": "Done",
       "openGoal": "Open goal"
     },
     "toast": {
-      "contributed": "Contributed {{amount}} ₪ to {{name}}"
+      "contributed": "Set aside {{amount}} ₪ for {{name}}"
     },
     "errors": {
       "missingAccount": "You need at least one account and one payment method to log a contribution"

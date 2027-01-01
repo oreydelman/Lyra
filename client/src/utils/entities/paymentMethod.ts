@@ -77,6 +77,19 @@ export const PAYMENT_TYPE_GROUPS: PaymentTypeGroup[] = [
 export const sortPrimaryFirst = (paymentMethods: PaymentMethodDto[]) =>
   [...paymentMethods].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
 
+// Money set aside leaves the bank right away. On a credit card it would wait for the next bill and
+// show up in the month of that bill instead.
+export const pickMethodForSavings = (
+  paymentMethods: PaymentMethodDto[]
+): PaymentMethodDto | undefined => {
+  const primaryFirst = sortPrimaryFirst(paymentMethods);
+  const withoutCreditCards = primaryFirst.filter(({ type }) => type !== 'Credit Card');
+  const primary = withoutCreditCards.find(({ isPrimary }) => isPrimary);
+  const bankTransfer = withoutCreditCards.find(({ type }) => type === 'Bank Transfer');
+
+  return primary ?? bankTransfer ?? withoutCreditCards[0] ?? primaryFirst[0];
+};
+
 const DISPLAY_GROUP_KEYS = ['cards', 'banking', 'digitalAndCash'];
 
 const DISPLAY_GROUPS = DISPLAY_GROUP_KEYS.map(key =>

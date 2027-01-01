@@ -18,7 +18,7 @@ import { assertRefsBelongToWorkspace } from './workspaceRefsService';
 export const findAll = async (workspaceId: string) => {
   const accounts = await findAccountsWithFreshBalances(workspaceId);
 
-  return accounts.map(a => ({ ...a, balance: fromCents(a.balance) }));
+  return accounts.map(toShekels);
 };
 
 export const getAccountById = async (id: string, workspaceId: string) => {
@@ -34,7 +34,7 @@ export const getAccountById = async (id: string, workspaceId: string) => {
     throw ApiError.notFound('Account not found');
   }
 
-  return { ...account, balance: fromCents(account.balance) };
+  return toShekels(account);
 };
 
 export const create = async (data: CreateAccountDTO, userId: string, workspaceId: string) => {
@@ -45,6 +45,7 @@ export const create = async (data: CreateAccountDTO, userId: string, workspaceId
     balance: toCents(data.balance),
     checkpointBalance: toCents(data.balance),
     checkpointDate: new Date(),
+    overdraftLimit: typeof data.overdraftLimit === 'number' ? toCents(data.overdraftLimit) : undefined,
     institution: data.institution,
     accountNumber: data.accountNumber,
     icon: data.icon,
@@ -60,13 +61,11 @@ export const create = async (data: CreateAccountDTO, userId: string, workspaceId
 
   const created = await accountRepository.insert(mapped);
 
-  created.balance = fromCents(created.balance);
-
   void analyticsService
     .track(userId, 'account_created')
     .catch(err => console.error('Failed to track account_created:', err));
 
-  return created;
+  return toShekels(created.toObject());
 };
 
 export const update = async (id: string, data: UpdateAccountDTO, workspaceId: string) => {
@@ -84,8 +83,13 @@ export const update = async (id: string, data: UpdateAccountDTO, workspaceId: st
     await setBalanceCheckpoint(workspaceId, id, data.balance);
   }
 
-  const { balance: _stripped, ...rest } = data as UpdateAccountDTO & { balance?: number };
-  const mapped: Partial<IAccount> = { ...rest };
+  const { balance: _stripped, overdraftLimit, ...rest } = data;
+  const mapped: Partial<IAccount> = {
+    ...rest,
+    ...(overdraftLimit !== undefined && {
+      overdraftLimit: overdraftLimit === null ? null : toCents(overdraftLimit),
+    }),
+  };
 
   const updated = await accountRepository.updateById(id, mapped, workspaceId);
 
@@ -93,7 +97,7 @@ export const update = async (id: string, data: UpdateAccountDTO, workspaceId: st
     throw ApiError.internal('Unexpected error updating account');
   }
 
-  return { ...updated, balance: fromCents(updated.balance) };
+  return toShekels(updated);
 };
 
 export const setPrimary = async (id: string, workspaceId: string) => {
@@ -115,7 +119,7 @@ export const setPrimary = async (id: string, workspaceId: string) => {
     throw ApiError.internal('Unexpected error setting primary account');
   }
 
-  return { ...updated, balance: fromCents(updated.balance) };
+  return toShekels(updated);
 };
 
 // Transfers between the two accounts would become transfers from an account to itself.
@@ -202,3 +206,11 @@ export const getLinkedTransactionsCount = async (workspaceId: string, accountId:
 
   return transactionRepository.countByAccountId(workspaceId, accountId);
 };
+
+const toShekels = (account: IAccount) => ({
+  ...account,
+  balance: fromCents(account.balance),
+  ...(typeof account.overdraftLimit === 'number' && {
+    overdraftLimit: fromCents(account.overdraftLimit),
+  }),
+});

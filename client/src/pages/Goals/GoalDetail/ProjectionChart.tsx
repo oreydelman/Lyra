@@ -89,7 +89,11 @@ const ProjectionChart = ({ projection, goalColor, targetAmount }: ProjectionChar
     <GoalSectionCard title={t('chart.title')}>
       <Box sx={{ height: PROJECTION_CHART_HEIGHT }}>
         <ResponsiveContainer width="100%" height="100%" style={{ direction: 'ltr' }}>
-          <LineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+          <LineChart
+            aria-label={t('chart.title')}
+            data={data}
+            margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+          >
             <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
             <XAxis dataKey="date" tick={{ fontSize: 11 }} />
             <YAxis

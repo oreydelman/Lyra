@@ -1,5 +1,6 @@
 import { ButtonBase } from '@mui/material';
 import { ElementType, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { categoryIcons } from '@/constants/CategoryIcons';
@@ -18,6 +19,7 @@ const resolveIcon = (icon?: string | null): ElementType =>
   (icon && categoryIconMap[icon]) || categoryIconMap[DEFAULT_ICON];
 
 const GoalStyleTrigger = ({ icon, color, onIconUserSelected }: GoalStyleTriggerProps) => {
+  const { t } = useTranslation('a11y');
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const IconComponent = resolveIcon(icon);
   const tint = color ?? FALLBACK_COLOR;
@@ -42,7 +44,7 @@ const GoalStyleTrigger = ({ icon, color, onIconUserSelected }: GoalStyleTriggerP
           '&:hover': { backgroundColor: `${tint}30` },
           '&:active': { transform: 'scale(0.97)' },
         }}
-        aria-label="Pick icon and color"
+        aria-label={t('chooseIconAndColor')}
       >
         <IconComponent sx={{ color: tint, fontSize: 28 }} />
       </ButtonBase>

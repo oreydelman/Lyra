@@ -5,6 +5,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 import { householdIconMap } from '@/constants/householdIconMap';
 import { householdIcons } from '@/constants/HouseholdIcons';
+import { usePickerNames } from '@/hooks/common/usePickerNames';
 
 interface HouseholdIconPopoverProps {
   anchorEl: HTMLElement | null;
@@ -13,6 +14,7 @@ interface HouseholdIconPopoverProps {
 
 const HouseholdIconPopover = ({ anchorEl, onClose }: HouseholdIconPopoverProps) => {
   const { control } = useFormContext();
+  const { getIconName } = usePickerNames();
 
   return (
     <Popover
@@ -50,6 +52,7 @@ const HouseholdIconPopover = ({ anchorEl, onClose }: HouseholdIconPopoverProps) 
                   <Grid key={name} size={1}>
                     <IconButton
                       type="button"
+                      aria-label={getIconName(name)}
                       onClick={() => {
                         field.onChange(name);
                         onClose();

@@ -24,7 +24,9 @@
     "title": "עסקאות",
     "selectCategory": "בחר קטגוריה כדי לראות עסקאות",
     "noTransactions": "אין עסקאות עבור קטגוריה זו",
-    "totalSpent": "סה״כ הוצא"
+    "totalSpent": "סה״כ הוצא",
+    "show": "הצגת העסקאות של {{name}}",
+    "hide": "הסתרת העסקאות של {{name}}"
   },
   "dialog": {
     "setTitle": "הגדר תקציב",

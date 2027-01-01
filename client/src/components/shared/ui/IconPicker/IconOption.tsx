@@ -1,6 +1,8 @@
 import { SvgIconComponent } from '@mui/icons-material';
 import { Grid, IconButton, Tooltip } from '@mui/material';
 
+import { usePickerNames } from '@/hooks/common/usePickerNames';
+
 interface IconOptionProps {
   name: string;
   selectIcon: (iconName: string) => void;
@@ -9,6 +11,7 @@ interface IconOptionProps {
 }
 
 const IconOption = ({ name, selectIcon, closeDialog, iconMap }: IconOptionProps) => {
+  const { getIconName } = usePickerNames();
   const IconComponent = iconMap[name];
 
   if (!IconComponent) {
@@ -19,6 +22,7 @@ const IconOption = ({ name, selectIcon, closeDialog, iconMap }: IconOptionProps)
     <Grid key={name} size={{ xs: 2 }}>
       <Tooltip title={name}>
         <IconButton
+          aria-label={getIconName(name)}
           onClick={() => {
             selectIcon(name);
             closeDialog();

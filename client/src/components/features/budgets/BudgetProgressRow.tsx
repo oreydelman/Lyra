@@ -24,7 +24,7 @@ const BudgetProgressRow = ({ budget, usageChange = null, actions }: BudgetProgre
       badge={usageChange !== null && <BudgetChangeBadge usageChange={usageChange} />}
       subtitle={<BudgetAmounts spent={budget.spent} limit={budget.limit} />}
     />
-    <BudgetBar percent={budget.percent} actions={actions} />
+    <BudgetBar percent={budget.percent} label={budget.name} actions={actions} />
   </Column>
 );
 

@@ -29,7 +29,7 @@ const GoalDetailMenu = ({ onEdit, onDelete }: GoalDetailMenuProps) => {
 
   return (
     <>
-      <IconButton onClick={openMenu}>
+      <IconButton onClick={openMenu} aria-label={t('a11y:moreActions')}>
         <MoreVertIcon />
       </IconButton>
       <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={closeMenu}>

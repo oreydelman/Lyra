@@ -3,6 +3,7 @@ import { Column } from '@oreydelman/myui/layout';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { usePaginationLabel } from '@/hooks/common/usePaginationLabel';
 import { getTableStyle } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 import TransactionTableHeaders from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionTableHeaders';
 
@@ -22,11 +23,12 @@ const TransactionsTableLayout = ({
   children,
 }: TransactionsTableLayoutProps) => {
   const { t } = useTranslation('transactions');
+  const getPageLabel = usePaginationLabel();
 
   return (
     <Column flex={1} minHeight={0} sx={{ overflow: 'hidden' }}>
       <TableContainer sx={{ flex: 1, minHeight: 0 }}>
-        <Table stickyHeader aria-label="transactions table" sx={getTableStyle(isFillingHeight)}>
+        <Table stickyHeader aria-label={t('pageTitle')} sx={getTableStyle(isFillingHeight)}>
           <TransactionTableHeaders hasMultipleAccounts={hasMultipleAccounts} />
           {children}
         </Table>
@@ -35,6 +37,7 @@ const TransactionsTableLayout = ({
         component="div"
         rowsPerPageOptions={PAGE_SIZES}
         labelRowsPerPage={t('table.rowsPerPage')}
+        getItemAriaLabel={getPageLabel}
         {...pagination}
       />
     </Column>

@@ -57,6 +57,7 @@ const AndroidInstallDialog = () => {
       >
         <IconButton
           onClick={dismiss}
+          aria-label={t('buttons.close')}
           size="small"
           sx={theme => ({
             position: 'absolute',

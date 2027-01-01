@@ -24,7 +24,9 @@
     "title": "Transactions",
     "selectCategory": "Select a category to view transactions",
     "noTransactions": "No transactions for this category",
-    "totalSpent": "Total spent"
+    "totalSpent": "Total spent",
+    "show": "Show transactions in {{name}}",
+    "hide": "Hide transactions in {{name}}"
   },
   "dialog": {
     "setTitle": "Set Budget",

@@ -61,6 +61,7 @@ const IosInstallGuideDialog = () => {
       >
         <IconButton
           onClick={dismiss}
+          aria-label={t('buttons.close')}
           size="small"
           sx={theme => ({
             position: 'absolute',
@@ -78,7 +79,7 @@ const IosInstallGuideDialog = () => {
             <Box
               component="img"
               src={lyraIcon}
-              alt="Lyra Icon"
+              alt="Lyra"
               sx={{
                 width: 64,
                 height: 64,

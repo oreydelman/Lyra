@@ -1,7 +1,9 @@
 import { Box, Grid, IconButton } from '@mui/material';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { categoryIconMap } from '@/constants/categoryIconMap';
+import { usePickerNames } from '@/hooks/common/usePickerNames';
 
 const ICONS_PER_PAGE = 18;
 
@@ -12,6 +14,8 @@ interface IconGridPickerProps {
 }
 
 const IconGridPicker = ({ icons, value, onChange }: IconGridPickerProps) => {
+  const { t } = useTranslation('a11y');
+  const { getIconName } = usePickerNames();
   const [page, setPage] = useState(0);
 
   const totalPages = Math.ceil(icons.length / ICONS_PER_PAGE);
@@ -38,6 +42,7 @@ const IconGridPicker = ({ icons, value, onChange }: IconGridPickerProps) => {
               <IconButton
                 type="button"
                 onClick={() => onChange(name)}
+                aria-label={getIconName(name)}
                 sx={{
                   width: 40,
                   height: 40,
@@ -72,6 +77,7 @@ const IconGridPicker = ({ icons, value, onChange }: IconGridPickerProps) => {
             size="small"
             disabled={page === 0}
             onClick={() => setPage(p => Math.max(0, p - 1))}
+            aria-label={t('previousPage')}
           >
             ‹
           </IconButton>
@@ -90,6 +96,7 @@ const IconGridPicker = ({ icons, value, onChange }: IconGridPickerProps) => {
             size="small"
             disabled={page === totalPages - 1}
             onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
+            aria-label={t('nextPage')}
           >
             ›
           </IconButton>

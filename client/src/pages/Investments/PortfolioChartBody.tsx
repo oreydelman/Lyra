@@ -58,7 +58,11 @@ const PortfolioChartBody = ({ history, purchaseViews, colors, height }: Portfoli
   return (
     <div dir="ltr" style={{ width: '100%', height }}>
       <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart data={history.series} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+        <ComposedChart
+          aria-label={t('chart.title')}
+          data={history.series}
+          margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
+        >
           <CartesianGrid vertical={false} stroke={SLATE} strokeOpacity={0.15} />
           <XAxis
             dataKey="date"

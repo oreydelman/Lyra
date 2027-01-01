@@ -39,6 +39,7 @@ const MonthlyReportCategoryRow = ({
         <LinearProgress
           variant="determinate"
           value={getBarFillPercent(category.amount, largestAmount)}
+          aria-label={category.name}
           sx={getCategoryBarStyle(overrun !== null)}
         />
         {overrun && (

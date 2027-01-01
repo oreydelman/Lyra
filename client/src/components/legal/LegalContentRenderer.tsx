@@ -27,6 +27,11 @@ const AccessibilityContent = ({ showBackButton }: ContentProps) => {
           {t('sections.general.body')}
         </LegalSection>
         <LegalSection title={t('sections.status.title')}>{t('sections.status.body')}</LegalSection>
+        <LegalSection title={t('sections.limitations.title')}>
+          <LegalBulletList
+            items={t('sections.limitations.items', { returnObjects: true }) as string[]}
+          />
+        </LegalSection>
         <LegalSection title={t('sections.exemptions.title')}>
           {t('sections.exemptions.body')}
         </LegalSection>

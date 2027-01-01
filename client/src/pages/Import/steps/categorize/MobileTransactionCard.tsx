@@ -89,6 +89,7 @@ const MobileTransactionCard = ({
             size="small"
             checked={isSelected}
             onChange={onToggleSelect}
+            slotProps={{ input: { 'aria-label': row.name } }}
             onClick={e => e.stopPropagation()}
             sx={{ mt: -0.5, ml: -1 }}
           />

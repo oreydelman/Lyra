@@ -1,5 +1,6 @@
 import { DefaultCategoryKey, TrendDelta } from '@lyra/shared';
 import { useTheme } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
 import { getTrendColor } from '@/components/shared/ui/trendColor';
@@ -40,6 +41,7 @@ const TopCategoriesChart = ({
   viewAllUrl,
 }: TopCategoriesContentProps) => {
   const theme = useTheme();
+  const { t } = useTranslation('overview');
   const getCategoryName = useCategoryName();
   const getDeltaLabel = useTrendDeltaLabel();
 
@@ -76,6 +78,7 @@ const TopCategoriesChart = ({
     <TopCategoriesCard viewAllUrl={viewAllUrl} rowCount={dataset.length}>
       <ResponsiveContainer width="100%" height={'100%'} style={{ direction: 'ltr' }}>
         <BarChart
+          aria-label={t('topSpendingCategories.title')}
           layout="vertical"
           data={dataset}
           margin={{ top: 0, right: VALUE_MARGIN, bottom: 0, left: 0 }}

@@ -26,7 +26,7 @@ const SubBudgetRow = ({ sub }: { sub: UmbrellaSubItem }) => {
           dir: 'ltr',
         }}
       />
-      {sub.limit !== null && <BudgetBar percent={(sub.spent / sub.limit) * 100} />}
+      {sub.limit !== null && <BudgetBar percent={(sub.spent / sub.limit) * 100} label={sub.name} />}
       {left !== null && (
         <Typography variant="body2" color={left < 0 ? 'error.main' : 'text.secondary'}>
           {describeLeft(left)}

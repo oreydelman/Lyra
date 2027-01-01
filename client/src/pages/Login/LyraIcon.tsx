@@ -35,7 +35,7 @@ const LyraIcon = ({ size = 100 }: LyraIconProps) => (
   >
     <img
       src={lyraIcon}
-      alt="Lyra Icon"
+      alt="Lyra"
       width={size}
       height={size}
       style={{

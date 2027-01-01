@@ -24,7 +24,11 @@ const ThemeToggle = () => {
     const isDark = theme.palette.mode === 'dark';
 
     return (
-      <IconButton onClick={toggleColorMode} size="small">
+      <IconButton
+        onClick={toggleColorMode}
+        aria-label={t('a11y:toggleTheme')}
+        size="small"
+      >
         {isDark ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
       </IconButton>
     );

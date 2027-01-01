@@ -5,6 +5,7 @@ import ExpandPickerButton from '@/components/features/categories/ExpandPickerBut
 import { getSwatchStyle } from '@/components/features/categories/styles';
 import { categoryIconMap } from '@/constants/categoryIconMap';
 import { categoryIcons } from '@/constants/CategoryIcons';
+import { usePickerNames } from '@/hooks/common/usePickerNames';
 import IconGridPicker from '@/pages/Categories/components/CategoryForm/IconGridPicker';
 
 interface QuickIconPickerProps {
@@ -23,6 +24,7 @@ const QuickIconPicker = ({
   onExpand,
 }: QuickIconPickerProps) => {
   const theme = useTheme();
+  const { getIconName } = usePickerNames();
 
   if (expanded) {
     return (
@@ -49,6 +51,7 @@ const QuickIconPicker = ({
           <IconButton
             key={iconName}
             type="button"
+            aria-label={getIconName(iconName)}
             onClick={() => onSelect(iconName)}
             sx={{
               ...getSwatchStyle(isSelected),

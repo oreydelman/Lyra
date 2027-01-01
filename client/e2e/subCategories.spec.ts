@@ -18,6 +18,7 @@ interface Row {
   _id: string;
   name: string;
   parentId?: string | null;
+  type?: string;
 }
 
 const getData = async (path: string, token: string) => {
@@ -38,7 +39,9 @@ const signUpWithBudgetedCategory = async () => {
   const { token } = await signUpViaApi(uniqueEmail('subs'), PASSWORD);
   await finishSetupViaApi(token);
   const [account] = await getData('/api/accounts', token);
-  const [paymentMethod] = await getData('/api/payment-methods', token);
+  const paymentMethods = await getData('/api/payment-methods', token);
+  // Before its billing day, a card purchase counts toward the previous month and would not show here.
+  const paymentMethod = paymentMethods.find(({ type }) => type === 'Bank Transfer')!;
   const today = new Date();
   const lisa = await createVia(
     '/api/categories',
@@ -209,4 +212,37 @@ test('deleting a category moves its expenses and budget to a new one', async ({ 
     expenseCount: 2,
     budgets: [{ limit: 1500 }],
   });
+});
+
+test('on a computer, a long list of budgets scrolls inside its card and not the page', async ({
+  page,
+}) => {
+  const { token } = await signUpWithBudgetedCategory();
+  const now = new Date();
+
+  for (let number = 1; number <= 16; number += 1) {
+    const { _id } = await createVia(
+      '/api/categories',
+      { name: `תקציב ${number}`, type: 'Expense', color: '#e91e63', icon: 'Favorite' },
+      token
+    );
+    await createVia(
+      '/api/budgets',
+      { categoryId: _id, year: now.getFullYear(), month: now.getMonth() + 1, limit: 50 },
+      token
+    );
+  }
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openSignedIn(page, token);
+  const lastBudget = page.getByText('תקציב 16', { exact: true });
+  const card = page.locator('.MuiCard-root').filter({ has: lastBudget });
+  await expect(lastBudget).toBeAttached();
+  await page.waitForLoadState('networkidle');
+
+  await expect
+    .poll(async () => (await card.boundingBox())!.height)
+    .toBeLessThan(page.viewportSize()!.height);
+  await lastBudget.scrollIntoViewIfNeeded();
+  await expect(lastBudget).toBeInViewport();
 });

@@ -8,7 +8,6 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
-import { useBackStep } from '@/hooks/common/useBackStep';
 import { useBudgetFromNowText } from '@/hooks/entities/useBudgetFromNowText';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useDeleteCategory, useReplaceCategory } from '@/hooks/entities/useCategoryChanges';
@@ -55,12 +54,6 @@ const DeleteRegularCategoryDialog = ({
     mode: 'onChange',
   });
   const [existingId, newName] = useWatch({ control: form.control, name: ['category', 'name'] });
-
-  useBackStep(() => {
-    closeDialog();
-
-    return false;
-  });
 
   const needsDestination = !!impact && impact.expenseCount + impact.recurringCount > 0;
   const isReplacing = needsDestination && destination === 'new';

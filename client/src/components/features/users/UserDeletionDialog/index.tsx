@@ -1,5 +1,6 @@
 import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
 import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -70,6 +71,12 @@ const UserDeletionDialog = ({
     closeDialog();
   };
 
+  const returnToReason = () => setStep('feedback');
+  const leaveConfirm = () => setStep(shouldAskFollowUp ? 'followUp' : 'feedback');
+
+  useBackLayer(isOpen && step === 'followUp', returnToReason);
+  useBackLayer(isOpen && step === 'confirm', leaveConfirm);
+
   const startDeletion = () => {
     setStep('deleting');
   };
@@ -115,13 +122,13 @@ const UserDeletionDialog = ({
           onSubReasonsChange={setSubReasons}
           onCommentChange={setComment}
           onWantsReplyChange={setWantsReply}
-          onBack={() => setStep('feedback')}
+          onBack={returnToReason}
           onNext={() => setStep('confirm')}
         />
       )}
       {step === 'confirm' && (
         <ConfirmStep
-          onBack={() => setStep(shouldAskFollowUp ? 'followUp' : 'feedback')}
+          onBack={leaveConfirm}
           onConfirm={startDeletion}
         />
       )}

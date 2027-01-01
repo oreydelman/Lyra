@@ -13,6 +13,7 @@ import {
   IconButton,
   Typography,
 } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
@@ -22,6 +23,8 @@ import { useMobileInstallation } from '@/hooks/installation/useMobileInstallatio
 const AndroidInstallDialog = () => {
   const { t } = useTranslation('common');
   const { canShow, install, dismiss } = useMobileInstallation();
+
+  useBackLayer(canShow, dismiss);
 
   const handleInstall = async () => {
     await install();

@@ -1,3 +1,4 @@
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column } from '@oreydelman/myui/layout';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -68,6 +69,10 @@ const OnboardingShell = ({ onDone }: OnboardingShellProps) => {
     setStep('billingDay');
   };
 
+  const returnToBalance = () => setStep('balance');
+
+  useBackLayer(step === 'billingDay', returnToBalance);
+
   const renderBalanceStep = () => {
     if (isLoading) {
       return <OnboardingSkeleton />;
@@ -88,7 +93,7 @@ const OnboardingShell = ({ onDone }: OnboardingShellProps) => {
 
   return (
     <Column sx={{ width: '100%', height: '100%', minHeight: 0 }}>
-      <OnboardingTopBar onBack={step === 'billingDay' ? () => setStep('balance') : undefined} />
+      <OnboardingTopBar onBack={step === 'billingDay' ? returnToBalance : undefined} />
       <OnboardingStepBar activeStep={step === 'balance' ? 0 : 1} />
 
       {step === 'balance' ? (

@@ -1,9 +1,9 @@
 import { AppDialog } from '@oreydelman/myui/dialogs';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { SlideOnChange } from '@oreydelman/myui/ui';
 import { FormProvider } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { useBackStep } from '@/hooks/common/useBackStep';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import BudgetStep from '@/pages/Categories/components/dialogs/AddSubCategoriesDialog/BudgetStep';
 import NamesStep from '@/pages/Categories/components/dialogs/AddSubCategoriesDialog/NamesStep';
@@ -22,10 +22,10 @@ interface AddSubCategoriesDialogProps {
 const AddSubCategoriesDialog = ({ category, closeDialog }: AddSubCategoriesDialogProps) => {
   const { t } = useTranslation('categories');
   const getCategoryName = useCategoryName();
-  const { step, form, subNames, impact, isSaving, submitNames, giveBudgetTo, goBack } =
+  const { step, form, subNames, impact, isSaving, submitNames, giveBudgetTo, returnToNames } =
     useAddSubsSteps({ category, closeDialog });
 
-  useBackStep(goBack);
+  useBackLayer(step === 'budget', returnToNames);
 
   const name = getCategoryName(category);
   const titles = {

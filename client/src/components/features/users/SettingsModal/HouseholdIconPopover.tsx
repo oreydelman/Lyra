@@ -1,5 +1,6 @@
 import { Grid, IconButton, Popover } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column } from '@oreydelman/myui/layout';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -13,6 +14,8 @@ interface HouseholdIconPopoverProps {
 
 const HouseholdIconPopover = ({ anchorEl, onClose }: HouseholdIconPopoverProps) => {
   const { control } = useFormContext();
+
+  useBackLayer(Boolean(anchorEl), onClose);
 
   return (
     <Popover

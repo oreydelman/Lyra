@@ -1,5 +1,6 @@
 import { IconButton, Menu, MenuItem, Typography,useTheme } from '@mui/material';
 import { SxProps, Theme } from '@mui/material/styles';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Row } from '@oreydelman/myui/layout';
 import React, { useState } from 'react';
 import ReactCountryFlag from 'react-country-flag';
@@ -26,6 +27,8 @@ const LanguageSelect = ({ sx, menuDirection = 'down' }: LanguageSelectProps) => 
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  useBackLayer(open, handleClose);
 
   const handleLanguageChange = (langCode: string) => {
     i18n.changeLanguage(langCode);

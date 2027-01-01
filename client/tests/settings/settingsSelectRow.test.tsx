@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -67,7 +67,7 @@ describe('a settings select on a phone', () => {
     fireEvent.click(screen.getByText('Currency'));
     await screen.findByRole('listbox');
 
-    await act(() => router.navigate(-1));
+    window.history.back();
 
     await menuIsGone();
     expect(router.state.location.pathname).toBe('/settings');

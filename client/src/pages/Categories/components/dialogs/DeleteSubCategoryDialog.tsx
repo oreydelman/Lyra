@@ -4,7 +4,6 @@ import { ConfirmDialog } from '@oreydelman/myui/dialogs';
 import { ErrorState } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
-import { useBackStep } from '@/hooks/common/useBackStep';
 import { useBudgetFromNowText } from '@/hooks/entities/useBudgetFromNowText';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useDeleteCategory } from '@/hooks/entities/useCategoryChanges';
@@ -28,12 +27,6 @@ const DeleteSubCategoryDialog = ({ category, closeDialog }: DeleteSubCategoryDia
   const alertCategoryError = useCategoryErrorAlert();
   const { mutateAsync: deleteCategory } = useDeleteCategory();
   const { data: impact, error, refetch } = useCategoryImpact(category._id);
-
-  useBackStep(() => {
-    closeDialog();
-
-    return false;
-  });
 
   const parent = categories.find(({ _id }) => _id === category.parentId);
   const umbrella = parent ? getCategoryName(parent) : '';

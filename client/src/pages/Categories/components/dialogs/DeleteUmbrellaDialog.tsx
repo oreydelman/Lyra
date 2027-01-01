@@ -8,7 +8,6 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import GroupedCategorySelect from '@/components/features/categories/GroupedCategorySelect';
-import { useBackStep } from '@/hooks/common/useBackStep';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useDeleteCategory } from '@/hooks/entities/useCategoryChanges';
 import { useCategoryImpact } from '@/hooks/entities/useCategoryImpact';
@@ -39,12 +38,6 @@ const DeleteUmbrellaDialog = ({ category, closeDialog }: DeleteUmbrellaDialogPro
   const [choice, setChoice] = useState(subs[0]?._id ?? OTHER_CATEGORY);
   const form = useForm({ defaultValues: { category: '' } });
   const otherCategoryId = form.watch('category');
-
-  useBackStep(() => {
-    closeDialog();
-
-    return false;
-  });
 
   const subIds = new Set(subs.map(({ _id }) => _id));
   const otherCategories = expenseCategories.filter(

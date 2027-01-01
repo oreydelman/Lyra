@@ -1,6 +1,7 @@
 import type { ReadyWrap } from '@lyra/shared';
 import { Dialog } from '@mui/material';
 import { ThemeProvider, useTheme } from '@mui/material/styles';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { createAppTheme, defaultBrand } from '@oreydelman/myui/theme';
 import { ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -33,6 +34,8 @@ const WrapPlayer = ({
   const { direction } = useTheme();
   // The strips are lit for a dark room in both color modes.
   const theme = useMemo(() => createAppTheme(defaultBrand, 'dark', { direction }), [direction]);
+
+  useBackLayer(isOpen, close);
 
   return (
     <ThemeProvider theme={theme}>

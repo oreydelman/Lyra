@@ -1,5 +1,6 @@
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { Button, Paper, Typography } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -48,6 +49,8 @@ const DuplicateReviewPanel = () => {
   const goBack = () => {
     setIsReviewingDuplicates(false);
   };
+
+  useBackLayer(!isClosed, goBack);
 
   const proceed = () => {
     if (isEmptyImport) {

@@ -4,7 +4,6 @@ import { ConfirmDialog } from '@oreydelman/myui/dialogs';
 import { useTranslation } from 'react-i18next';
 
 import { useCurrencyFormatter } from '@/hooks/business/useCurrencyFormatter';
-import { useBackStep } from '@/hooks/common/useBackStep';
 import { useBudgetFromNowText } from '@/hooks/entities/useBudgetFromNowText';
 import { useMoveCategory } from '@/hooks/entities/useCategoryChanges';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
@@ -36,12 +35,6 @@ const MoveUnderDialog = ({
   const { alertSuccess } = useSnackbar();
   const alertCategoryError = useCategoryErrorAlert();
   const { mutateAsync: moveCategory } = useMoveCategory();
-
-  useBackStep(() => {
-    closeDialog();
-
-    return false;
-  });
 
   const names = { name: getCategoryName(category), umbrella: getCategoryName(umbrella) };
   const shared = incomingBudgets

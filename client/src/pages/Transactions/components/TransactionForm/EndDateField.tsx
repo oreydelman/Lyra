@@ -2,6 +2,7 @@ import { TransactionFormValues } from '@lyra/shared';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import { ButtonBase, FormHelperText, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column } from '@oreydelman/myui/layout';
 import dayjs from 'dayjs';
 import { useState } from 'react';
@@ -19,6 +20,10 @@ const EndDateField = () => {
   const date = useWatch({ control, name: 'date' });
   const [isOpen, setIsOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+
+  const closeCalendar = () => setIsOpen(false);
+
+  useBackLayer(isOpen, closeCalendar);
 
   const endDate = field.value ? dayjs(field.value) : null;
   const earliestEnd = dayjs(date).add(1, 'day');
@@ -54,7 +59,7 @@ const EndDateField = () => {
           referenceDate={earliestEnd}
           minDate={earliestEnd}
           onChange={next => field.onChange(next?.isValid() ? next.format('YYYY-MM-DD') : undefined)}
-          onClose={() => setIsOpen(false)}
+          onClose={closeCalendar}
           localeText={{ clearButtonLabel: t('fixed.noEnd') }}
           slotProps={{
             textField: { sx: { display: 'none' } },

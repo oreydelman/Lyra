@@ -6,12 +6,12 @@ import { MouseEvent, ReactNode, useId, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { getMenuPlacement } from '@/components/features/users/SettingsModal/getMenuPlacement';
-import { useHistoryBackedMenu } from '@/components/features/users/SettingsModal/hooks/useHistoryBackedMenu';
 import {
   getSettingsRowStyle,
   getSettingsSelectStyle,
 } from '@/components/features/users/SettingsModal/styles';
 import { PickerOption } from '@/components/features/users/SettingsModal/types';
+import { useOpen } from '@/hooks/common/useOpen';
 
 interface SettingsSelectRowProps {
   name: string;
@@ -35,7 +35,7 @@ const SettingsSelectRow = ({
   const labelId = useId();
   const selectRef = useRef<HTMLDivElement>(null);
   const form = useForm({ values: { [name]: selectedValue } });
-  const { isOpen, openMenu, closeMenu } = useHistoryBackedMenu(name);
+  const [isOpen, openMenu, closeMenu] = useOpen();
 
   const openFromRow = (event: MouseEvent<HTMLElement>) => {
     const target = event.target as Node;

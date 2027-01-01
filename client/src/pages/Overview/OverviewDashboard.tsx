@@ -7,7 +7,7 @@ import CreateTransactionDialog from '@/components/features/transactions/CreateTr
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { useOpen } from '@/hooks/common/useOpen';
 import BudgetsOverview from '@/pages/Overview/BudgetsOverview';
-import MoneyCalendar from '@/pages/Overview/MoneyCalendar';
+import MoneyCard from '@/pages/Overview/MoneyCard';
 import MonthlyFinancialOverview from '@/pages/Overview/MonthlyFinancialOverview';
 import OverviewCardsLayout from '@/pages/Overview/OverviewCardsLayout';
 import OverviewCardsSkeleton from '@/pages/Overview/OverviewCardsSkeleton';
@@ -51,7 +51,7 @@ const OverviewDashboard = ({ isLoading }: { isLoading: boolean }) => {
             <SlideOnChange position={getMonthPosition(date)} sx={{ flex: 1, minHeight: 0, gap: 4 }}>
               <OverviewCardsLayout
                 balance={<MonthlyFinancialOverview />}
-                calendar={<MoneyCalendar />}
+                money={<MoneyCard />}
                 budgets={<BudgetsOverview />}
                 topCategories={<TopSpendingCategories />}
                 recentTransactions={<RecentTransactions onAddTransaction={openCreateTransaction} />}

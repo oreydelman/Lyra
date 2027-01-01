@@ -3,23 +3,22 @@ import { useBudgets } from '@/hooks/entities/useBudgets';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useTransactions } from '@/hooks/entities/useTransactions';
 import BudgetsEmptyState from '@/pages/Budgets/components/BudgetsEmptyState';
-import BudgetsList from '@/pages/Budgets/components/BudgetsList';
 import BudgetsSkeleton from '@/pages/Budgets/components/BudgetsSkeleton';
+import BudgetsView from '@/pages/Budgets/components/BudgetsView';
 import { BudgetDto } from '@/types/Budget';
-import { CategoryDto } from '@/types/Category';
 
 interface BudgetsPageContentProps {
   year: number;
   month: number;
-  onSetBudget: (category: CategoryDto, budget: BudgetDto) => void;
-  onCreateBudget: (categoryId?: string) => void;
+  openCreateDialog: () => void;
+  removeBudget: (budget: BudgetDto, name: string) => void;
 }
 
 const BudgetsPageContent = ({
   year,
   month,
-  onSetBudget,
-  onCreateBudget,
+  openCreateDialog,
+  removeBudget,
 }: BudgetsPageContentProps) => {
   const { isLoading: isCategoriesLoading, error, refetch } = useCategories();
   const { isLoading: isTransactionsLoading } = useTransactions(year, month);
@@ -36,15 +35,16 @@ const BudgetsPageContent = ({
   }
 
   if (!budgets.length) {
-    return <BudgetsEmptyState onCreateBudget={() => onCreateBudget()} />;
+    return <BudgetsEmptyState onCreateBudget={openCreateDialog} />;
   }
 
   return (
-    <BudgetsList
+    <BudgetsView
+      key={`${year}-${month}`}
       year={year}
       month={month}
-      onSetBudget={onSetBudget}
-      onCreateBudget={onCreateBudget}
+      openCreateDialog={openCreateDialog}
+      removeBudget={removeBudget}
     />
   );
 };

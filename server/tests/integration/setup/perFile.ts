@@ -26,10 +26,17 @@ vi.mock('../../../src/services/analyticsService', async importOriginal => ({
 
 vi.mock('../../../src/repositories/r2Store', () => import('../helpers/fakeR2Store'));
 
+// Longer than any test file. The tests freeze the clock, and Mongoose takes a connection whose last
+// heartbeat was dated by a frozen clock for a lost one.
+const HEARTBEAT_FREQUENCY_MS = 60 * 60 * 1000;
+
 // One database per test file keeps files independent when they run in parallel.
 beforeAll(async () => {
   const dbName = `lyra-test-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  await mongoose.connect(process.env.TEST_MONGO_URI!, { dbName });
+  await mongoose.connect(process.env.TEST_MONGO_URI!, {
+    dbName,
+    heartbeatFrequencyMS: HEARTBEAT_FREQUENCY_MS,
+  });
   // Not syncIndexes(): UserActivityEvent declares one index twice with conflicting TTL options.
   await Promise.all(
     [

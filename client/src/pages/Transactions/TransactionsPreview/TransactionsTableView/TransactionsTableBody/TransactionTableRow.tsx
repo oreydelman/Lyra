@@ -9,7 +9,10 @@ import RecurrenceBadge from '@/pages/Transactions/components/RecurrenceBadge';
 import { TRANSACTION_ROW } from '@/pages/Transactions/TransactionsPreview/styles';
 import TransactionAttachmentIcon from '@/pages/Transactions/TransactionsPreview/TransactionAttachmentIcon';
 import TransactionCategoryIcon from '@/pages/Transactions/TransactionsPreview/TransactionCategoryIcon';
-import { getRowStyle } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
+import {
+  CATEGORY_CELL_PILL,
+  getRowStyle,
+} from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/styles';
 import TransactionRowLayout, {
   ROW_AMOUNT_TEXT,
 } from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionRowLayout';
@@ -79,10 +82,10 @@ const TransactionTableRow = ({ transaction, columns }: TransactionTableRowProps)
       }
       category={
         <CategoryPill
+          {...CATEGORY_CELL_PILL}
           name={row.categoryName}
           color={row.isTransfer ? theme.palette.info.main : transaction.category?.color}
           icon={transaction.category?.icon}
-          size="small"
         />
       }
       hasAccountColumn={hasMultipleAccounts}

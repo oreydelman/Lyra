@@ -13,6 +13,8 @@ interface TransactionRowLayoutProps {
   account?: ReactNode;
   note?: ReactNode;
   actions: ReactNode;
+  // For a row without an account or a note, whose actions need their room.
+  hasWideActions?: boolean;
   sx?: SxProps<Theme>;
   onClick?: () => void;
 }
@@ -26,6 +28,7 @@ const TransactionRowLayout = ({
   account,
   note,
   actions,
+  hasWideActions = false,
   sx,
   onClick,
 }: TransactionRowLayoutProps) => (
@@ -38,9 +41,15 @@ const TransactionRowLayout = ({
       </Column>
     </TableCell>
     <TableCell>{category}</TableCell>
-    {hasAccountColumn && <TableCell>{account}</TableCell>}
-    <TableCell>{note}</TableCell>
-    <TableCell>{actions}</TableCell>
+    {hasWideActions ? (
+      <TableCell colSpan={hasAccountColumn ? 3 : 2}>{actions}</TableCell>
+    ) : (
+      <>
+        {hasAccountColumn && <TableCell>{account}</TableCell>}
+        <TableCell>{note}</TableCell>
+        <TableCell>{actions}</TableCell>
+      </>
+    )}
   </TableRow>
 );
 

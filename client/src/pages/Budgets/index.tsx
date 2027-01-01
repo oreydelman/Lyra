@@ -1,68 +1,52 @@
 import { PageLayout } from '@oreydelman/myui/layout';
-import { usePrimaryAction } from '@oreydelman/myui/shell';
+import { usePageHeader, usePrimaryAction } from '@oreydelman/myui/shell';
+import { UndoSnackbar } from '@oreydelman/myui/ui';
 import dayjs, { Dayjs } from 'dayjs';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
+import { useNavBarMonth } from '@/hooks/common/useNavBarMonth';
 import { useOpen } from '@/hooks/common/useOpen';
-import BudgetDialogManager from '@/pages/Budgets/BudgetDialogManager';
-import BudgetHeader from '@/pages/Budgets/BudgetHeader';
 import BudgetsPageContent from '@/pages/Budgets/BudgetsPageContent';
-import { BudgetDto } from '@/types/Budget';
-import { CategoryDto } from '@/types/Category';
+import CreateBudgetDialog from '@/pages/Budgets/components/dialogs/CreateBudgetDialog';
+import { useRemovableBudgets } from '@/pages/Budgets/useRemovableBudgets';
 
 const Budgets = () => {
+  const { t } = useTranslation(['budgets', 'common']);
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs().startOf('month'));
-  const [selectedCategory, setSelectedCategory] = useState<CategoryDto | null>(null);
-  const [selectedBudget, setSelectedBudget] = useState<BudgetDto | null>(null);
-  const [newBudgetCategoryId, setNewBudgetCategoryId] = useState<string>();
-  const [isCreateDialogOpen, openCreate, closeCreateDialog] = useOpen();
-  const [isEditDialogOpen, openEditDialog, closeEditDialogOpen] = useOpen();
+  const [isCreateDialogOpen, openCreateDialog, closeCreateDialog] = useOpen();
+  const { removed, removeBudget, restoreBudget, forgetRemoved } = useRemovableBudgets();
+  const year = selectedDate.year();
+  const month = selectedDate.month();
 
-  const currentYear = selectedDate.year();
-  const currentMonth = selectedDate.month();
+  const changeDate = useCallback((date: Dayjs) => {
+    if (date) {
+      setSelectedDate(date.startOf('month'));
+    }
+  }, []);
 
-  const openCreateDialog = (categoryId?: string) => {
-    setNewBudgetCategoryId(categoryId);
-    openCreate();
-  };
-
-  const selectBudget = (category: CategoryDto, budget: BudgetDto) => {
-    setSelectedCategory(category);
-    setSelectedBudget(budget);
-    openEditDialog();
-  };
-
-  const closeEditDialog = () => {
-    closeEditDialogOpen();
-    setSelectedCategory(null);
-    setSelectedBudget(null);
-  };
-
-  usePrimaryAction(() => openCreateDialog());
+  usePageHeader(t('pageTitle'));
+  useNavBarMonth(selectedDate, changeDate);
+  usePrimaryAction(openCreateDialog);
 
   return (
     <PageLayout>
-      <BudgetHeader
-        date={selectedDate}
-        onDateChange={setSelectedDate}
-        onCreateBudget={() => openCreateDialog()}
-      />
       <BudgetsPageContent
-        year={currentYear}
-        month={currentMonth}
-        onSetBudget={selectBudget}
-        onCreateBudget={openCreateDialog}
+        year={year}
+        month={month}
+        openCreateDialog={openCreateDialog}
+        removeBudget={removeBudget}
       />
-      <BudgetDialogManager
-        selectedCategory={selectedCategory}
-        selectedBudget={selectedBudget}
-        newBudgetCategoryId={newBudgetCategoryId}
-        isCreateOpen={isCreateDialogOpen}
-        isEditOpen={isEditDialogOpen}
-        year={currentYear}
-        month={currentMonth}
-        closeCreateDialog={closeCreateDialog}
-        closeEditDialog={closeEditDialog}
+      {isCreateDialogOpen && (
+        <CreateBudgetDialog isOpen closeDialog={closeCreateDialog} year={year} month={month} />
+      )}
+      <UndoSnackbar
+        open={!!removed}
+        actionKey={removed?.budget._id}
+        message={removed ? t('messages.budgetOfDeleted', { name: removed.name }) : ''}
+        undoLabel={t('common:buttons.undo')}
+        onUndo={restoreBudget}
+        onExpire={forgetRemoved}
       />
     </PageLayout>
   );

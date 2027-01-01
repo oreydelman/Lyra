@@ -221,3 +221,27 @@ export const countBudgetRows = (categories: CategoryDto[], budgets: BudgetDto[])
 
   return new Set(budgets.map(({ categoryId }) => parentById.get(categoryId) ?? categoryId)).size;
 };
+
+export interface UnbudgetedCategory {
+  category: CategoryDto;
+  spent: number;
+}
+
+// Umbrellas and their subs are left out: an umbrella shows its own subs.
+export const listUnbudgetedCategories = (
+  categories: CategoryDto[],
+  spentMap: Map<string, number>,
+  budgets: BudgetDto[]
+): UnbudgetedCategory[] => {
+  const umbrellaIds = collectUmbrellaIds(categories);
+  const budgetedIds = new Set(budgets.map(({ categoryId }) => categoryId));
+
+  return categories
+    .filter(
+      ({ _id, type, parentId }) =>
+        type === 'Expense' && !parentId && !umbrellaIds.has(_id) && !budgetedIds.has(_id)
+    )
+    .map(category => ({ category, spent: spentMap.get(category._id) ?? 0 }))
+    .filter(({ spent }) => spent > 0)
+    .sort((a, b) => b.spent - a.spent);
+};

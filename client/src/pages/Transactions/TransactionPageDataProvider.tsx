@@ -35,7 +35,7 @@ const monthFromParam = (value: string | null): Dayjs | null => {
   return dayjs(new Date(year, monthIndex, 1));
 };
 
-const categoryIdsFromParam = (value: string | null): string[] => {
+const idsFromParam = (value: string | null): string[] => {
   if (!value) {
     return [];
   }
@@ -90,10 +90,12 @@ export const TransactionPageDataProvider = ({ children }: { children: ReactNode 
     () => monthFromParam(searchParams.get('month')) ?? dayjs()
   );
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>(() =>
-    categoryIdsFromParam(searchParams.get('categoryIds'))
+    idsFromParam(searchParams.get('categoryIds'))
   );
   const [selectedAccountIds, setSelectedAccountIds] = useState<string[]>([]);
-  const [selectedPaymentMethodIds, setSelectedPaymentMethodIds] = useState<string[]>([]);
+  const [selectedPaymentMethodIds, setSelectedPaymentMethodIds] = useState<string[]>(() =>
+    idsFromParam(searchParams.get('paymentMethodIds'))
+  );
   const [selectedType, setSelectedType] = useState<TransactionTypeFilter>('All');
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [pageState, setPageState] = useState({ key: '', page: 1 });

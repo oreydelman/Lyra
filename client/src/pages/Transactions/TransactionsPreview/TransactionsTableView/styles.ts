@@ -9,11 +9,25 @@ export const COLUMN_WIDTHS = {
   actions: 72,
 };
 
+// Wide enough for every built-in Hebrew category, so only longer names stand out.
+export const CATEGORY_CELL_PILL = { size: 'small', sx: { minWidth: 128 } } as const;
+
+export const GHOST_CATEGORY_CELL_PILL = {
+  size: 'small',
+  sx: { ...CATEGORY_CELL_PILL.sx, borderStyle: 'dashed', color: 'text.secondary' },
+} as const;
+
 // English's "Waiting for approval" under the amount is much longer than Hebrew's, so the column grows.
 const ENGLISH_AMOUNT_WIDTH = { xs: 170, lg: 180 };
 
+// It takes the room from the account, or the columns would not fit side by side on a small laptop.
+const ENGLISH_ACCOUNT_WIDTH = { xs: 130, lg: 150, xl: 180 };
+
 export const getAmountColumnWidth = (language: string) =>
   language.startsWith('en') ? ENGLISH_AMOUNT_WIDTH : COLUMN_WIDTHS.amount;
+
+export const getAccountColumnWidth = (language: string) =>
+  language.startsWith('en') ? ENGLISH_ACCOUNT_WIDTH : COLUMN_WIDTHS.account;
 
 export const getTableStyle = (isFillingHeight: boolean): SxProps<Theme> => ({
   tableLayout: 'fixed',

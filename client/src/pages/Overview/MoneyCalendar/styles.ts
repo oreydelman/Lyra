@@ -4,16 +4,19 @@ import { ListRowLayoutProps } from '@/components/shared/ui/ListRowLayout';
 import { SectionLayoutProps } from '@/components/shared/ui/SectionLayout';
 
 export const MAX_WEEK_COUNT = 6;
-export const CALENDAR_HEADER_HEIGHT = 24;
 export const WEEKDAY_ROW_HEIGHT = 18;
 export const MIN_DAY_CELL_HEIGHT = 28;
+const WEEK_GAP = 4;
+
+export const getMinCalendarHeight = (weekCount: number) =>
+  WEEKDAY_ROW_HEIGHT + weekCount * (MIN_DAY_CELL_HEIGHT + WEEK_GAP);
 
 export const getCalendarGridStyle = (weekCount: number) => ({
   flex: 1,
   display: 'grid',
   gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
   gridTemplateRows: `${WEEKDAY_ROW_HEIGHT}px repeat(${weekCount}, minmax(${MIN_DAY_CELL_HEIGHT}px, 1fr))`,
-  rowGap: 0.5,
+  rowGap: `${WEEK_GAP}px`,
   columnGap: 0.25,
   textAlign: 'center',
 });

@@ -3,12 +3,12 @@ import { Column } from '@oreydelman/myui/layout';
 import { EmptyState, ErrorState, UndoSnackbar } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
+import FoldAway from '@/components/shared/ui/FoldAway';
 import { useInViewTrigger } from '@/hooks/common/useInViewTrigger';
 import { useCategories } from '@/hooks/entities/useCategories';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { useMovableExpenses } from '@/hooks/entities/useMovableExpenses';
 import ExpenseMonthSection from '@/pages/Categories/MoveExpenses/ExpenseMonthSection';
-import FoldAway from '@/pages/Categories/MoveExpenses/FoldAway';
 import { groupByMonth } from '@/pages/Categories/MoveExpenses/groupByMonth';
 import MoveExpensesSkeleton from '@/pages/Categories/MoveExpenses/MoveExpensesSkeleton';
 import MoveTargets from '@/pages/Categories/MoveExpenses/MoveTargets';

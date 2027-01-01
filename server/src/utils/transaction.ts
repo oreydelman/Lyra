@@ -238,6 +238,10 @@ export const sortAndPaginate = (
   };
 };
 
+// A card billed on the 31st closes on the last day of a month that has no 31st.
+const getBillingDayIn = (month: dayjs.Dayjs, billingDay: number) =>
+  Math.min(billingDay, month.daysInMonth());
+
 export function getEffectiveMonth(tx: ITransactionPopulated) {
   const date = dayjs(tx.date);
 
@@ -245,9 +249,7 @@ export function getEffectiveMonth(tx: ITransactionPopulated) {
     const pm = tx.paymentMethod;
 
     if (pm && pm.type === 'Credit Card' && typeof pm.billingDay === 'number') {
-      const billingDay = pm.billingDay;
-
-      if (date.date() < billingDay) {
+      if (date.date() < getBillingDayIn(date, pm.billingDay)) {
         const prev = date.subtract(1, 'month');
 
         return { year: prev.year(), month: prev.month() };
@@ -266,17 +268,23 @@ export function getEffectiveMonth(tx: ITransactionPopulated) {
   return { year: date.year(), month: date.month() };
 }
 
+// Bought on a card, so it leaves the account with the rest of that card's bill.
+export const isPaidByCardBill = (tx: ITransactionPopulated) =>
+  tx.type !== 'Transfer' &&
+  tx.paymentMethod?.type === 'Credit Card' &&
+  typeof tx.paymentMethod.billingDay === 'number';
+
 export const getCardChargeDate = (purchaseDate: Date, billingDay: number): Date => {
   const date = dayjs.utc(purchaseDate);
+  const billingDayThisMonth = getBillingDayIn(date, billingDay);
 
-  if (date.date() < billingDay) {
-    return date.date(billingDay).toDate();
+  if (date.date() < billingDayThisMonth) {
+    return date.date(billingDayThisMonth).toDate();
   }
 
   const nextMonth = date.add(1, 'month');
-  const safeDay = Math.min(billingDay, nextMonth.daysInMonth());
 
-  return nextMonth.date(safeDay).toDate();
+  return nextMonth.date(getBillingDayIn(nextMonth, billingDay)).toDate();
 };
 
 export function getEffectiveBalanceDate(tx: ITransactionPopulated): Date {

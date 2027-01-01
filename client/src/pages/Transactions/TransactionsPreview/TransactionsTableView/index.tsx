@@ -1,10 +1,9 @@
 import { Column } from '@oreydelman/myui/layout';
 import { UndoSnackbar } from '@oreydelman/myui/ui';
-import { ChangeEvent, useMemo, useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
-import { useGhosts } from '@/hooks/entities/useGoals';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import TransactionsError from '@/pages/Transactions/TransactionsPreview/TransactionsError';
@@ -12,6 +11,7 @@ import TransactionTableBody from '@/pages/Transactions/TransactionsPreview/Trans
 import TransactionsTableLayout from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableLayout';
 import TransactionsTableSkeleton from '@/pages/Transactions/TransactionsPreview/TransactionsTableView/TransactionsTableSkeleton';
 import { useGhostQuickContribute } from '@/pages/Transactions/TransactionsPreview/useGhostQuickContribute';
+import { useCurrentMonthGhosts } from '@/pages/Transactions/useCurrentMonthGhosts';
 import { useTransactionDayGroups } from '@/pages/Transactions/useTransactionDayGroups';
 import { useTransactionListColumns } from '@/pages/Transactions/useTransactionListColumns';
 import { useTransactionsPageQuery } from '@/pages/Transactions/useTransactionsPageQuery';
@@ -23,11 +23,10 @@ const TransactionsTableView = () => {
   const { t: tCommon } = useTranslation('common');
   const [dialogGhost, setDialogGhost] = useState<GhostContributionDto | null>(null);
   const { selectedMonth, page, setPage, pageSize, setPageSize } = useTransactionPageData();
-  const selectedYearMonth = useMemo(() => selectedMonth.format('YYYY-MM'), [selectedMonth]);
 
   const { transactions, pagination, isLoading, error, refetch } = useTransactionsPageQuery();
 
-  const { ghosts } = useGhosts(selectedYearMonth);
+  const { ghosts } = useCurrentMonthGhosts(selectedMonth);
   const { contribute, undo, dismiss, pending, defaultAccountId, defaultPaymentMethodId } =
     useGhostQuickContribute();
 
@@ -55,7 +54,7 @@ const TransactionsTableView = () => {
     <Column spacing={2} flex={1} minHeight={0}>
       <TransactionsTableLayout
         hasMultipleAccounts={columns.hasMultipleAccounts}
-        isFillingHeight={dayGroups.length === 0}
+        isFillingHeight={dayGroups.length === 0 && ghosts.every(ghost => ghost.satisfied)}
         pagination={{
           count: pagination?.total ?? 0,
           page: page - 1,

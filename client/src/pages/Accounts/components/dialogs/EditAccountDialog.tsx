@@ -24,6 +24,7 @@ const EditAccountDialog = ({ isOpen, closeDialog, account }: EditAccountDialogPr
     defaultValues: {
       name: account.name,
       balance: account.balance,
+      overdraftLimit: account.overdraftLimit,
       institution: account.institution,
       accountNumber: account.accountNumber,
       icon: account.icon,

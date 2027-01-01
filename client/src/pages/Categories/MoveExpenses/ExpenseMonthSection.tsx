@@ -1,7 +1,7 @@
 import { Column } from '@oreydelman/myui/layout';
 
+import FoldAway from '@/components/shared/ui/FoldAway';
 import SectionLayout from '@/components/shared/ui/SectionLayout';
-import FoldAway from '@/pages/Categories/MoveExpenses/FoldAway';
 import { ExpenseMonth } from '@/pages/Categories/MoveExpenses/groupByMonth';
 import MovableExpenseRow from '@/pages/Categories/MoveExpenses/MovableExpenseRow';
 import { getExpenseListStyle, MONTH_SECTION } from '@/pages/Categories/MoveExpenses/styles';

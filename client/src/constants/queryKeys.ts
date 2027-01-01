@@ -40,6 +40,15 @@ export const queryKeys = {
     to,
     accountId,
   ],
+  allCashTimelines: () => ['transactions', 'timeline'],
+  // The balance is part of the key, so correcting it asks for the timeline again.
+  cashTimeline: (account: AccountDto) => [
+    'transactions',
+    'timeline',
+    account._id,
+    account.balance,
+    account.checkpointDate,
+  ],
   recentTransactions: (accountId: string, limit: number) => [
     'transactions',
     'recent',

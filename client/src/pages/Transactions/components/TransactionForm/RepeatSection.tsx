@@ -12,12 +12,7 @@ import InstallmentDetails from '@/pages/Transactions/components/TransactionForm/
 import { isFixedRecurrence } from '@/pages/Transactions/components/TransactionForm/recurrence';
 import RepeatButton from '@/pages/Transactions/components/TransactionForm/RepeatButton';
 import { getRepeatBoxStyle } from '@/pages/Transactions/components/TransactionForm/styles';
-
-const scrollIntoViewIfHidden = (box: HTMLElement) => {
-  const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  box.scrollIntoView({ block: 'nearest', behavior: isMotionReduced ? 'auto' : 'smooth' });
-};
+import { scrollIntoViewIfHidden } from '@/utils/scrollIntoViewIfHidden';
 
 const RepeatSection = () => {
   const { t } = useTranslation('transactions');

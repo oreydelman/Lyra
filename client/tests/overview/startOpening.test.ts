@@ -46,6 +46,7 @@ beforeEach(() => {
   const accountsReleased = new Promise<void>(resolve => {
     releaseAccounts = resolve;
   });
+  localStorage.clear();
   get.mockReset();
   // Only the accounts ever answer: nothing else may hold up the rest.
   get.mockImplementation((url: string) =>
@@ -76,6 +77,16 @@ describe('opening the app on the overview', () => {
     ]);
     expect(new Set(sent()).size).toBe(sent().length);
     expect(sent().some(url => url.includes(savings._id))).toBe(false);
+  });
+
+  it('asks for the timeline instead of the calendar when that is the view left open', async () => {
+    localStorage.setItem('lyra_overview_money_view', 'timeline');
+    open();
+    releaseAccounts();
+    await settle();
+
+    expect(sentPaths()).toContain('/api/transactions/timeline');
+    expect(sentPaths()).not.toContain('/api/transactions/calendar');
   });
 
   it('loads the overview from the home address too, which sends signed in people there', () => {

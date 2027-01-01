@@ -7,35 +7,31 @@ import { useTranslation } from 'react-i18next';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import { useInViewTrigger } from '@/hooks/common/useInViewTrigger';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
-import { useCategories } from '@/hooks/entities/useCategories';
-import { useGhosts } from '@/hooks/entities/useGoals';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import MobileTransactionsTotals from '@/pages/Transactions/components/MobileTransactionsTotals';
 import MobileTransactionsTotalsSkeleton from '@/pages/Transactions/components/MobileTransactionsTotalsSkeleton';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import FilteredEmptyState from '@/pages/Transactions/TransactionsPreview/FilteredEmptyState';
-import GhostTransactionCard from '@/pages/Transactions/TransactionsPreview/GhostTransactionCard';
 import MonthEmptyState from '@/pages/Transactions/TransactionsPreview/MonthEmptyState';
 import CardsPagination from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/CardsPagination';
+import GhostCardsGroup from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/GhostCardsGroup';
 import TransactionDayCard from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionDayCard';
 import TransactionsCardsLayout from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionsCardsLayout';
 import TransactionsCardsSkeleton from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionsCardsSkeleton';
 import TransactionsError from '@/pages/Transactions/TransactionsPreview/TransactionsError';
 import { useGhostQuickContribute } from '@/pages/Transactions/TransactionsPreview/useGhostQuickContribute';
+import { useCurrentMonthGhosts } from '@/pages/Transactions/useCurrentMonthGhosts';
 import { useTransactionDayGroups } from '@/pages/Transactions/useTransactionDayGroups';
 import { useTransactionListColumns } from '@/pages/Transactions/useTransactionListColumns';
 import { useTransactionsFeed } from '@/pages/Transactions/useTransactionsFeed';
 import type { GhostContributionDto } from '@/types/Goal';
 import { sumLoadedTransactions } from '@/utils/entities/transaction';
 
-const FALLBACK_GOAL_COLOR = '#9ca3af';
-
 const TransactionsCardsView = () => {
   const { t: tGoals } = useTranslation('goals');
   const { t: tCommon } = useTranslation('common');
   const [dialogGhost, setDialogGhost] = useState<GhostContributionDto | null>(null);
   const { selectedMonth, page, setPage, hasActiveFilters } = useTransactionPageData();
-  const selectedYearMonth = useMemo(() => selectedMonth.format('YYYY-MM'), [selectedMonth]);
 
   const isSmallScreen = useIsSmallScreen();
   const {
@@ -59,29 +55,22 @@ const TransactionsCardsView = () => {
   const dayGroups = useTransactionDayGroups(transactions);
   const columns = useTransactionListColumns();
 
-  const { ghosts } = useGhosts(selectedYearMonth);
-  const { categories } = useCategories();
+  const { ghosts } = useCurrentMonthGhosts(selectedMonth);
   const { contribute, undo, dismiss, pending, defaultAccountId, defaultPaymentMethodId } =
     useGhostQuickContribute();
-
-  const resolveGoalColor = (categoryId: string): string =>
-    categories.find(c => c._id === categoryId)?.color ?? FALLBACK_GOAL_COLOR;
 
   const openGhostDialog = (ghost: GhostContributionDto) => setDialogGhost(ghost);
   const closeGhostDialog = () => setDialogGhost(null);
 
   const pendingGhosts = useMemo(() => ghosts.filter(ghost => !ghost.satisfied), [ghosts]);
 
-  const renderGhostCards = (ghostList: GhostContributionDto[]) =>
-    ghostList.map(ghost => (
-      <GhostTransactionCard
-        key={`ghost-${ghost.goalId}`}
-        ghost={ghost}
-        color={resolveGoalColor(ghost.categoryId)}
-        onLogContribution={contribute}
-        onOpenDialog={openGhostDialog}
-      />
-    ));
+  const ghostCards = (
+    <GhostCardsGroup
+      ghosts={pendingGhosts}
+      onLogContribution={contribute}
+      onOpenDialog={openGhostDialog}
+    />
+  );
 
   // The key keeps an open form alive when a save switches the list between its two layouts.
   const renderOverlays = () => (
@@ -129,7 +118,7 @@ const TransactionsCardsView = () => {
         totals={isSmallScreen && <MobileTransactionsTotalsSkeleton />}
         footer={!isSmallScreen && <CardsPagination count={1} disabled />}
       >
-        <Column inert>{renderGhostCards(pendingGhosts)}</Column>
+        <Column inert>{ghostCards}</Column>
         <TransactionsCardsSkeleton />
       </TransactionsCardsLayout>
     );
@@ -147,7 +136,7 @@ const TransactionsCardsView = () => {
     return (
       <Column spacing={1} flex={1} minHeight={0} overflow="hidden">
         <ScrollableColumn flex={1} sx={{ pr: 0.5 }}>
-          {renderGhostCards(pendingGhosts)}
+          {ghostCards}
           {hasActiveFilters && <FilteredEmptyState />}
         </ScrollableColumn>
         {renderOverlays()}
@@ -173,7 +162,7 @@ const TransactionsCardsView = () => {
         </>
       }
     >
-      {renderGhostCards(pendingGhosts)}
+      {ghostCards}
       {dayGroups.map(group => (
         <TransactionDayCard key={group.dayKey} group={group} columns={columns} />
       ))}

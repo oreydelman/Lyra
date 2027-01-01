@@ -27,7 +27,7 @@ describe('the calendar and timeline card', () => {
 
   it('remembers the view that was chosen last', async () => {
     const { user, unmount } = renderWithProviders(<MoneyCard />);
-    await user.click(screen.getByText('ציר זמן'));
+    await user.click(screen.getByRole('button', { name: 'ציר זמן' }));
     expect(screen.getByText('timeline')).toBeInTheDocument();
     unmount();
 
@@ -39,13 +39,13 @@ describe('the calendar and timeline card', () => {
 
   it('shows only the calendar for a past month, and keeps the choice for later', async () => {
     const { user, unmount } = renderWithProviders(<MoneyCard />);
-    await user.click(screen.getByText('ציר זמן'));
+    await user.click(screen.getByRole('button', { name: 'ציר זמן' }));
     unmount();
     filters.date = dayjs().subtract(1, 'month');
 
     const past = renderWithProviders(<MoneyCard />);
     expect(screen.getByText('calendar')).toBeInTheDocument();
-    expect(screen.queryByText('ציר זמן')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'ציר זמן' })).not.toBeInTheDocument();
     past.unmount();
 
     filters.date = dayjs().add(1, 'month');

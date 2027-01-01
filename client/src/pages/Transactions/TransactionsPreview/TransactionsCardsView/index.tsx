@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
 import { useInViewTrigger } from '@/hooks/common/useInViewTrigger';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
-import { useGhosts } from '@/hooks/entities/useGoals';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import MobileTransactionsTotals from '@/pages/Transactions/components/MobileTransactionsTotals';
 import MobileTransactionsTotalsSkeleton from '@/pages/Transactions/components/MobileTransactionsTotalsSkeleton';
@@ -21,6 +20,7 @@ import TransactionsCardsLayout from '@/pages/Transactions/TransactionsPreview/Tr
 import TransactionsCardsSkeleton from '@/pages/Transactions/TransactionsPreview/TransactionsCardsView/TransactionsCardsSkeleton';
 import TransactionsError from '@/pages/Transactions/TransactionsPreview/TransactionsError';
 import { useGhostQuickContribute } from '@/pages/Transactions/TransactionsPreview/useGhostQuickContribute';
+import { useCurrentMonthGhosts } from '@/pages/Transactions/useCurrentMonthGhosts';
 import { useTransactionDayGroups } from '@/pages/Transactions/useTransactionDayGroups';
 import { useTransactionListColumns } from '@/pages/Transactions/useTransactionListColumns';
 import { useTransactionsFeed } from '@/pages/Transactions/useTransactionsFeed';
@@ -32,7 +32,6 @@ const TransactionsCardsView = () => {
   const { t: tCommon } = useTranslation('common');
   const [dialogGhost, setDialogGhost] = useState<GhostContributionDto | null>(null);
   const { selectedMonth, page, setPage, hasActiveFilters } = useTransactionPageData();
-  const selectedYearMonth = useMemo(() => selectedMonth.format('YYYY-MM'), [selectedMonth]);
 
   const isSmallScreen = useIsSmallScreen();
   const {
@@ -56,7 +55,7 @@ const TransactionsCardsView = () => {
   const dayGroups = useTransactionDayGroups(transactions);
   const columns = useTransactionListColumns();
 
-  const { ghosts } = useGhosts(selectedYearMonth);
+  const { ghosts } = useCurrentMonthGhosts(selectedMonth);
   const { contribute, undo, dismiss, pending, defaultAccountId, defaultPaymentMethodId } =
     useGhostQuickContribute();
 

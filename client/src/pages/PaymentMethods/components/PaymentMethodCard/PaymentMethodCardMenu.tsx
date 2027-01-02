@@ -30,6 +30,7 @@ const PaymentMethodCardMenu = ({
   const { paymentMethods } = usePaymentMethods();
   const [isDeleteDialogOpen, openDeleteDialog, closeDeleteDialog] = useOpen();
 
+  const displayName = getPaymentMethodDisplayName(paymentMethod, tPM);
   const isOnlyMethod = paymentMethods.length <= 1;
 
   const replacementOptions = paymentMethods
@@ -41,7 +42,7 @@ const PaymentMethodCardMenu = ({
     buildUrl: ({ id }) => `${API_ROUTES.PAYMENT_METHODS}/${id}/primary`,
     queryKeysToInvalidate: [queryKeys.paymentMethods()],
     options: {
-      onSuccess: () => alertSuccess(t('messages.setPrimarySuccess')),
+      onSuccess: () => alertSuccess(t('messages.setPrimarySuccess'), { detail: displayName }),
       onError: () => alertError(t('messages.setPrimaryError')),
     },
   });
@@ -53,7 +54,7 @@ const PaymentMethodCardMenu = ({
     options: {
       onSuccess: () => {
         closeDeleteDialog();
-        alertSuccess(t('messages.deleteSuccess'));
+        alertSuccess(t('messages.deleteSuccess'), { detail: displayName });
       },
       onError: () => alertError(t('messages.deleteError')),
     },
@@ -82,7 +83,7 @@ const PaymentMethodCardMenu = ({
         onConfirm={replacementId =>
           deletePaymentMethod.mutate({ id: paymentMethod._id, replacementId })
         }
-        itemName={getPaymentMethodDisplayName(paymentMethod, tPM)}
+        itemName={displayName}
         itemType="paymentMethod"
         itemId={paymentMethod._id}
         replacementOptions={replacementOptions}

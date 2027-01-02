@@ -45,14 +45,12 @@
   },
   "cannotDeleteLast": "לא ניתן למחוק את אמצעי התשלום היחיד",
   "messages": {
-    "createSuccess": "אמצעי התשלום נוצרה בהצלחה",
-    "createError": "יצירת אמצעי התשלום נכשלה",
-    "updateSuccess": "אמצעי התשלום עודכן בהצלחה",
-    "updateError": "עדכון אמצעי התשלום נכשל",
-    "setPrimarySuccess": "אמצעי התשלום הוגדר כברירת מחדל",
-    "setPrimaryError": "לא ניתן להגדיר את אמצעי התשלום כברירת מחדל",
-    "deleteSuccess": "אמצעי התשלום נמחק בהצלחה",
-    "deleteError": "מחיקת אמצעי התשלום נכשלה"
+    "createError": "אמצעי התשלום לא נוצר. אפשר לנסות שוב.",
+    "updateError": "אמצעי התשלום לא עודכן. אפשר לנסות שוב.",
+    "setPrimarySuccess": "אמצעי התשלום הוגדר כראשי",
+    "setPrimaryError": "אמצעי התשלום לא הוגדר כראשי. אפשר לנסות שוב.",
+    "deleteSuccess": "אמצעי התשלום נמחק",
+    "deleteError": "אמצעי התשלום לא נמחק. אפשר לנסות שוב."
   },
   "billingDayLabel": "יום חיוב {{day}}",
   "addInGroup": {

@@ -54,6 +54,7 @@ export const usePendingDelete = () => {
       const transactionId = transaction.originalId ?? transaction._id;
       const pending: PendingDelete = {
         transactionId,
+        transaction,
         request,
         restoreCache: markTransactionPendingDelete(queryClient, transactionId),
       };

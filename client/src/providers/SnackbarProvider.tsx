@@ -1,94 +1,56 @@
-import { Alert, alpha, Box, Snackbar, useTheme } from '@mui/material';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
-const AUTO_HIDE_DURATION = 4000;
-
-import { useIsMobile } from '@/hooks/common/useIsMobile';
-
-type AlertSeverity = 'success' | 'error' | 'warning' | 'info';
+import RingToast from '@/components/shared/feedback/RingToast/RingToast';
+import { ToastContent, ToastSubject } from '@/components/shared/feedback/RingToast/types';
+import { BudgetAfterExpense } from '@/utils/entities/budgetAfterExpense';
 
 interface SnackbarContextValue {
-  alertSuccess: (message: string) => void;
+  alertSuccess: (message: string, subject?: ToastSubject) => void;
   alertError: (message: string) => void;
+  // Part of it worked, or one thing is missing before it can.
   alertWarning: (message: string) => void;
-  alertInfo: (message: string) => void;
+  // There is no room for more. The icon says of what.
+  alertLimit: (message: string, icon: string) => void;
+  alertInfo: (message: string, subject?: ToastSubject) => void;
+  alertBudget: (budget: BudgetAfterExpense) => void;
+}
+
+interface ShownToast {
+  key: number;
+  content: ToastContent;
 }
 
 const SnackbarContext = createContext<SnackbarContextValue | undefined>(undefined);
 
 export const SnackbarProvider = ({ children }: { children: ReactNode }) => {
-  const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState('');
-  const [severity, setSeverity] = useState<AlertSeverity>('info');
-  const [snackbarKey, setSnackbarKey] = useState(0);
-  const isMobile = useIsMobile();
-  const theme = useTheme();
+  const [toast, setToast] = useState<ShownToast | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
 
-  const severityColor: Record<AlertSeverity, string> = {
-    success: theme.palette.success.main,
-    error: theme.palette.error.main,
-    warning: theme.palette.warning.main,
-    info: theme.palette.info.main,
+  const show = (content: ToastContent) => {
+    setToast(previous => ({ key: (previous?.key ?? 0) + 1, content }));
+    setIsOpen(true);
   };
-
-  const showAlert = (msg: string, sev: AlertSeverity) => {
-    setMessage(msg);
-    setSeverity(sev);
-    setOpen(true);
-    setSnackbarKey(k => k + 1);
-  };
-
-  const handleClose = () => setOpen(false);
 
   const value: SnackbarContextValue = {
-    alertSuccess: msg => showAlert(msg, 'success'),
-    alertError: msg => showAlert(msg, 'error'),
-    alertWarning: msg => showAlert(msg, 'warning'),
-    alertInfo: msg => showAlert(msg, 'info'),
+    alertSuccess: (message, subject) => show({ tone: 'success', message, ...subject }),
+    alertError: message => show({ tone: 'error', message }),
+    alertWarning: message => show({ tone: 'warning', message }),
+    alertLimit: (message, icon) => show({ tone: 'limit', message, icon }),
+    alertInfo: (message, subject) => show({ tone: 'info', message, ...subject }),
+    alertBudget: budget => show({ budget }),
   };
 
   return (
     <SnackbarContext.Provider value={value}>
       {children}
-      <Snackbar
-        open={open}
-        autoHideDuration={4000}
-        onClose={handleClose}
-        anchorOrigin={{ vertical: isMobile ? 'top' : 'bottom', horizontal: 'right' }}
-      >
-        <Alert
-          onClose={handleClose}
-          severity={severity}
-          sx={{
-            width: '100%',
-            alignItems: 'center',
-            position: 'relative',
-            overflow: 'hidden',
-            bgcolor: alpha(severityColor[severity], 0.12),
-            border: `1px solid ${alpha(severityColor[severity], 0.25)}`,
-            color: severityColor[severity],
-            '& .MuiAlert-icon': { color: severityColor[severity] },
-            '& .MuiAlert-action': { pt: 0, color: severityColor[severity] },
-          }}
-        >
-          {message}
-          <Box
-            key={snackbarKey}
-            sx={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              height: '3px',
-              bgcolor: severityColor[severity],
-              '@keyframes snackbarProgress': {
-                from: { width: '100%' },
-                to: { width: '0%' },
-              },
-              animation: `snackbarProgress ${AUTO_HIDE_DURATION}ms linear forwards`,
-            }}
-          />
-        </Alert>
-      </Snackbar>
+      {toast && (
+        <RingToast
+          isOpen={isOpen}
+          toastKey={toast.key}
+          content={toast.content}
+          close={() => setIsOpen(false)}
+        />
+      )}
     </SnackbarContext.Provider>
   );
 };
@@ -99,5 +61,6 @@ export const useSnackbar = () => {
   if (!ctx) {
     throw new Error('useSnackbar must be used within a SnackbarProvider');
   }
+
   return ctx;
 };

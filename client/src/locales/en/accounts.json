@@ -35,12 +35,12 @@
     "accountNumberFormat": "Account number must be exactly 4 digits"
   },
   "messages": {
-    "createSuccess": "Account created successfully",
-    "createError": "Failed to create account",
-    "updateSuccess": "Account updated successfully",
-    "updateError": "Failed to update account",
-    "deleteSuccess": "Account deleted successfully",
-    "deleteError": "Failed to delete account"
+    "createError": "The account wasn't created. Please try again.",
+    "updateError": "The account wasn't updated. Please try again.",
+    "deleteSuccess": "Account deleted",
+    "deleteError": "The account wasn't deleted. Please try again.",
+    "setPrimarySuccess": "Account set as primary",
+    "setPrimaryError": "The account wasn't set as primary. Please try again."
   },
   "newAccount": "New account",
   "singleAccountHint": "This is where your balance starts from. You can add more accounts, like savings or a dollar account."

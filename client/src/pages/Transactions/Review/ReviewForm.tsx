@@ -42,7 +42,7 @@ const ReviewForm = ({ transactions, categories }: ReviewFormProps) => {
   const { t } = useTranslation('transactions');
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('lg'));
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertSuccess, alertError, alertWarning } = useSnackbar();
   const saveReview = useSaveReview();
 
   const methods = useForm<ReviewFormValues>({
@@ -75,7 +75,7 @@ const ReviewForm = ({ transactions, categories }: ReviewFormProps) => {
       .map(toPayload);
 
     if (!items.length) {
-      alertError(t('review.messages.categoryRequired'));
+      alertWarning(t('review.messages.categoryRequired'));
       return;
     }
 

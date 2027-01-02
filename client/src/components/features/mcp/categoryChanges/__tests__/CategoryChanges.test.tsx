@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import api from '@/api/axios';
 import CategoryChangesSection from '@/components/features/mcp/categoryChanges/CategoryChangesSection';
 import { API_ROUTES } from '@/constants/Routes';
+import { alertTitle } from '@/test/alertTitle';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { t } from '@/test/t';
 import { McpCategoryBatch, McpCategoryChange } from '@/types/McpCategoryBatch';
@@ -103,7 +104,7 @@ describe('changes made through AI', () => {
       within(await screen.findByRole('dialog')).getByRole('button', { name: text('undo') })
     );
 
-    expect(await screen.findByText(text('undoDialog.error'))).toBeInTheDocument();
+    expect(await screen.findByText(alertTitle(text('undoDialog.error')))).toBeInTheDocument();
     expect(screen.queryByText(text('undone'))).not.toBeInTheDocument();
   });
 

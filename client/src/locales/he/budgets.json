@@ -9,10 +9,10 @@
     "categoriesLoadError": "נכשל בטעינת קטגוריות",
     "transactionsLoadError": "נכשל בטעינת עסקאות",
     "budgetsLoadError": "נכשל בטעינת תקציבים",
-    "budgetCreated": "התקציב נוצר בהצלחה",
+    "budgetCreated": "התקציב נוצר",
     "budgetSetForMonths": "התקציב הוגדר ל-{{number}} חודשים",
-    "budgetSaveFailed": "נכשל בשמירת התקציב",
-    "budgetDeleteFailed": "נכשל במחיקת התקציב",
+    "budgetSaveFailed": "התקציב לא נשמר. אפשר לנסות שוב.",
+    "budgetDeleteFailed": "התקציב לא נמחק. אפשר לנסות שוב.",
     "budgetOfDeleted": "התקציב של {{name}} נמחק"
   },
   "categories": {

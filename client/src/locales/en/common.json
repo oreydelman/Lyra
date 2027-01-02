@@ -164,7 +164,7 @@
     },
     "messages": {
       "success": "Thanks for the feedback 🙌",
-      "error": "Failed to send feedback"
+      "error": "Your feedback wasn't sent. Please try again."
     }
   },
   "monthlyReport": {

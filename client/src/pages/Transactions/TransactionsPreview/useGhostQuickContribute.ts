@@ -34,7 +34,7 @@ const TX_RELATED_KEYS = [
 export const useGhostQuickContribute = () => {
   const queryClient = useQueryClient();
   const { t } = useTranslation('goals');
-  const { alertError } = useSnackbar();
+  const { alertWarning } = useSnackbar();
   const { accounts, primaryAccount } = useAccounts();
   const { paymentMethods } = usePaymentMethods();
   const paymentMethod = pickMethodForSavings(paymentMethods);
@@ -70,7 +70,7 @@ export const useGhostQuickContribute = () => {
     const account = primaryAccount ?? accounts[0];
 
     if (!account?._id || !paymentMethod?._id) {
-      alertError(t('ghosts.errors.missingAccount'));
+      alertWarning(t('ghosts.errors.missingAccount'));
 
       return;
     }

@@ -83,6 +83,7 @@
     "EMAIL_SEND_FAILED": "We couldn't send the email. Try again.",
     "NETWORK": "No connection right now. Check your internet and try again.",
     "GENERIC": "Something went wrong. Try again.",
+    "googleFailed": "Signing in with Google didn't work. Please try again.",
     "GOOGLE_EMAIL_NOT_VERIFIED": "Google didn't confirm this email, so we didn't connect it to the existing account. Sign in with your email and password.",
     "retry": "Try again"
   },

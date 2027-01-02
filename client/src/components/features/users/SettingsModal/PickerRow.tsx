@@ -1,5 +1,6 @@
 import CheckIcon from '@mui/icons-material/Check';
 import { Menu, MenuItem } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Row } from '@oreydelman/myui/layout';
 import { ReactNode, useState } from 'react';
 
@@ -33,6 +34,8 @@ const PickerRow = ({
   const isSmallScreen = useIsSmallScreen();
 
   const closeMenu = () => setAnchor(null);
+
+  useBackLayer(!!anchor, closeMenu);
 
   const pickValue = (value: string) => {
     closeMenu();

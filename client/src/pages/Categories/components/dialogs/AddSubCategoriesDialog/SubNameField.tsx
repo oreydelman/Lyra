@@ -1,6 +1,7 @@
 import { AddSubCategoriesDTO, MAX_CATEGORY_NAME_LENGTH } from '@lyra/shared';
 import CloseIcon from '@mui/icons-material/Close';
 import { IconButton, InputAdornment, Popover } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { TextInput } from '@oreydelman/myui/inputs';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useState } from 'react';
@@ -22,6 +23,10 @@ const SubNameField = ({ index, color, onRemove }: SubNameFieldProps) => {
   const { control, setValue } = useFormContext<AddSubCategoriesDTO>();
   const icon = useWatch({ control, name: `subs.${index}.icon` });
   const [iconAnchor, setIconAnchor] = useState<HTMLElement | null>(null);
+
+  const closeIcons = () => setIconAnchor(null);
+
+  useBackLayer(!!iconAnchor, closeIcons);
 
   return (
     <>
@@ -58,7 +63,7 @@ const SubNameField = ({ index, color, onRemove }: SubNameFieldProps) => {
       <Popover
         open={!!iconAnchor}
         anchorEl={iconAnchor}
-        onClose={() => setIconAnchor(null)}
+        onClose={closeIcons}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
         slotProps={{ paper: { sx: { p: 2, borderRadius: 2, width: 280 } } }}
       >
@@ -67,7 +72,7 @@ const SubNameField = ({ index, color, onRemove }: SubNameFieldProps) => {
           value={icon}
           onChange={nextIcon => {
             setValue(`subs.${index}.icon`, nextIcon);
-            setIconAnchor(null);
+            closeIcons();
           }}
         />
       </Popover>

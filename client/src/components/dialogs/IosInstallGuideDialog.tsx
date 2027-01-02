@@ -13,6 +13,7 @@ import {
   IconButton,
   Typography,
 } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
@@ -26,6 +27,8 @@ const STEP_ICONS = [IosShareIcon, SwipeUpIcon, AddToHomeScreenIcon, CheckIcon];
 const IosInstallGuideDialog = () => {
   const { t } = useTranslation('common');
   const { canShow, dismiss } = useIosInstallGuide();
+
+  useBackLayer(canShow, dismiss);
 
   const steps = [
     { key: 'step1', Icon: STEP_ICONS[0] },

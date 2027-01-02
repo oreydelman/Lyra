@@ -11,6 +11,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column } from '@oreydelman/myui/layout';
 import { ChangeEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +37,8 @@ const IconPickerDialog = ({
   const { t } = useTranslation('common');
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
+
+  useBackLayer(isOpen, closeDialog);
 
   const filteredIcons = icons.filter(name => name.toLowerCase().includes(search.toLowerCase()));
   const totalPages = Math.ceil(filteredIcons.length / iconsPerPage);

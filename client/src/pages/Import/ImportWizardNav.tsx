@@ -1,4 +1,5 @@
 import { Button, CircularProgress, Divider, Tooltip } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -24,6 +25,8 @@ const ImportWizardNav = () => {
 
   const isFirstStep = activeStep === 0;
   const isLastStep = activeStep === TOTAL_STEPS - 1;
+
+  useBackLayer(!isFirstStep && !isReviewingDuplicates && !isImportComplete, goToPrevStep);
 
   if (isReviewingDuplicates || isImportComplete) {
     return null;

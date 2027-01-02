@@ -28,10 +28,9 @@ const OfferStep = ({ title, category, expenseCount, onSkip }: OfferStepProps) =>
           <Button variant="outlined" onClick={onSkip}>
             {t('subs.offerSkip')}
           </Button>
-          {/* Replaces the entry the open dialog holds, so back returns straight to the categories. */}
           <Button
             variant="contained"
-            onClick={() => navigate(buildMoveExpensesUrl(category._id), { replace: true })}
+            onClick={() => navigate(buildMoveExpensesUrl(category._id))}
           >
             {t('subs.offerChoose')}
           </Button>

@@ -2,6 +2,7 @@ import AddIcon from '@mui/icons-material/Add';
 import CameraAltOutlinedIcon from '@mui/icons-material/CameraAltOutlined';
 import FolderOpenOutlinedIcon from '@mui/icons-material/FolderOpenOutlined';
 import { ListItemIcon, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Row } from '@oreydelman/myui/layout';
 import { ChangeEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +22,8 @@ const AttachmentSourceMenu = ({ addFiles }: AttachmentSourceMenuProps) => {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 
   const closeMenu = () => setAnchor(null);
+
+  useBackLayer(!!anchor, closeMenu);
 
   const pickFromFiles = () => {
     closeMenu();

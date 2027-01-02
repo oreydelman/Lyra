@@ -1,4 +1,5 @@
 import { Badge, Checkbox, Divider, FormControlLabel, Popover, Typography } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,6 +30,8 @@ const FundFilterDropdown = ({
   const { t } = useTranslation('investments');
   const [isOpen, openMenu, closeMenu] = useOpen();
   const anchorRef = useRef<HTMLButtonElement>(null);
+
+  useBackLayer(isOpen, closeMenu);
 
   const label = isAllSelected
     ? t('filter.allFunds')

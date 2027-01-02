@@ -1,4 +1,5 @@
 import { Button, Divider, Popover, useTheme } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column, Row } from '@oreydelman/myui/layout';
 import { useTranslation } from 'react-i18next';
 
@@ -22,6 +23,8 @@ const TransactionFiltersPopover = ({ anchorEl, closePopover }: TransactionFilter
   const { activeFilterCount, resetFilters } = useTransactionPageData();
   // Popover positions are computed in script, so the RTL style plugin can't mirror them.
   const endSide = theme.direction === 'rtl' ? 'left' : 'right';
+
+  useBackLayer(!!anchorEl, closePopover);
 
   return (
     <Popover

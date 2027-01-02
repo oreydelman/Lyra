@@ -1,5 +1,6 @@
 import CloseIcon from '@mui/icons-material/Close';
 import { Dialog, DialogContent, IconButton, useMediaQuery, useTheme } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 
 import LegalContentRenderer from './LegalContentRenderer';
 
@@ -14,6 +15,8 @@ interface LegalModalProps {
 const LegalModal = ({ isOpen, onClose, type }: LegalModalProps) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+  useBackLayer(isOpen, onClose);
 
   return (
     <Dialog

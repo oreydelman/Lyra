@@ -9,6 +9,7 @@ import {
   Typography,
 } from '@mui/material';
 import { AppDialog, type BaseDialogProps } from '@oreydelman/myui/dialogs';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column } from '@oreydelman/myui/layout';
 import type { TFunction } from 'i18next';
 import { useState } from 'react';
@@ -59,6 +60,8 @@ const DeleteGoalDialog = ({
     resetState();
     closeDialog();
   };
+
+  useBackLayer(isOpen && step === 'confirm', () => setStep('choice'));
 
   const goToConfirmStep = () => setStep('confirm');
 

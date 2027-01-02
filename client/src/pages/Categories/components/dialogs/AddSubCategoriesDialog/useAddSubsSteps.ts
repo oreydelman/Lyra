@@ -116,20 +116,10 @@ export const useAddSubsSteps = ({ category, closeDialog }: AddSubsStepsOptions) 
       }
     });
 
-  const goBack = () => {
-    if (isSaving) {
-      return true;
-    }
-
-    if (step === 'budget') {
+  const returnToNames = () => {
+    if (!isSaving) {
       setStep('names');
-
-      return true;
     }
-
-    closeDialog();
-
-    return false;
   };
 
   return {
@@ -140,6 +130,6 @@ export const useAddSubsSteps = ({ category, closeDialog }: AddSubsStepsOptions) 
     isSaving,
     submitNames,
     giveBudgetTo,
-    goBack,
+    returnToNames,
   };
 };

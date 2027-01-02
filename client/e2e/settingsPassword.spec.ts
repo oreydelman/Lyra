@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
+import { allowPhoneBack, pressPhoneBack } from './helpers/phoneBack';
 import {
   closeDb,
   db,
@@ -123,6 +124,7 @@ test('every Settings row opens its page, and back returns one level with the scr
 });
 
 test('the language and currency pickers mark the current choice', async ({ page }) => {
+  await allowPhoneBack(page);
   await googleAccount(page, 'settings.pickers');
   await openSecuritySettings(page, 'Maya');
 
@@ -134,7 +136,7 @@ test('the language and currency pickers mark the current choice', async ({ page 
     'aria-selected',
     'true'
   );
-  await page.goBack();
+  await pressPhoneBack(page);
   await expect(page.getByRole('listbox')).toHaveCount(0);
   await expect(page).toHaveURL(/\/settings$/);
 

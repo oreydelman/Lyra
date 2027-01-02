@@ -1,4 +1,5 @@
 import { Divider, Popover } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Column } from '@oreydelman/myui/layout';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -13,6 +14,8 @@ interface CategoryStylePopoverProps {
 
 const CategoryStylePopover = ({ anchorEl, onClose, icons }: CategoryStylePopoverProps) => {
   const { control } = useFormContext();
+
+  useBackLayer(Boolean(anchorEl), onClose);
 
   return (
     <Popover

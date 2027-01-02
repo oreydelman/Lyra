@@ -1,5 +1,6 @@
 import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
 import { Popover, useTheme } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { TextInput } from '@oreydelman/myui/inputs';
 import { KeyboardEvent, useRef, useState } from 'react';
 import { useController } from 'react-hook-form';
@@ -26,6 +27,8 @@ const DayOfMonthField = ({ name, label }: DayOfMonthFieldProps) => {
 
   const openMenu = () => setIsOpen(true);
   const closeMenu = () => setIsOpen(false);
+
+  useBackLayer(isOpen, closeMenu);
 
   const openMenuFromKeyboard = (event: KeyboardEvent) => {
     if (OPEN_KEYS.includes(event.key)) {

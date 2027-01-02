@@ -1,6 +1,7 @@
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import { Button, ListItemText, Menu, MenuItem } from '@mui/material';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +20,8 @@ const UserSortMenu = ({ sort, onChange }: UserSortMenuProps) => {
   const DirectionIcon = sort.direction === 'desc' ? ArrowDownwardIcon : ArrowUpwardIcon;
 
   const closeMenu = () => setAnchorEl(null);
+
+  useBackLayer(anchorEl !== null, closeMenu);
 
   const chooseSort = (key: UserSortKey) => {
     onChange?.(key);

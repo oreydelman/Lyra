@@ -1,4 +1,5 @@
 import { AnnouncementDestination, AnnouncementId, findAnnouncement } from '@lyra/shared';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import {
   createContext,
   ReactNode,
@@ -186,6 +187,8 @@ export const FeatureTourProvider = ({ children }: { children: ReactNode }) => {
   }, [activeTour, endTour, showStep]);
 
   const skipTour = useCallback(() => finishTour('skipped'), [finishTour]);
+
+  useBackLayer(activeTour?.mode === 'tour', skipTour);
 
   // Leaving the screen ends the tour for good; reopening the announcement starts it again.
   useEffect(() => {

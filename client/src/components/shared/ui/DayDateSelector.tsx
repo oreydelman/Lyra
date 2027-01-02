@@ -4,6 +4,7 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import { IconButton, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { Row } from '@oreydelman/myui/layout';
 import { Dayjs } from 'dayjs';
 import { useRef, useState } from 'react';
@@ -19,6 +20,10 @@ const flipIconForRtl = (theme: Theme) => (theme.direction === 'rtl' ? 'scaleX(-1
 const DaySelectorMobile = ({ value, onChange, label }: DaySelectorMobileProps) => {
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLDivElement>(null);
+
+  const closeCalendar = () => setOpen(false);
+
+  useBackLayer(open, closeCalendar);
 
   const handlePrevDay = () => onChange(value.subtract(1, 'day').startOf('day'));
   const handleNextDay = () => onChange(value.add(1, 'day').startOf('day'));
@@ -66,10 +71,10 @@ const DaySelectorMobile = ({ value, onChange, label }: DaySelectorMobileProps) =
         value={value}
         onChange={date => {
           if (date) onChange(date.startOf('day'));
-          setOpen(false);
+          closeCalendar();
         }}
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={closeCalendar}
         slotProps={{
           textField: { sx: { display: 'none' } },
           popper: {

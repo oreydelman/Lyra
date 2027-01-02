@@ -1,6 +1,7 @@
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import { IconButton, Popover, useTheme } from '@mui/material';
 import { AppDialog } from '@oreydelman/myui/dialogs';
+import { useBackLayer } from '@oreydelman/myui/hooks';
 import { MouseEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -32,6 +33,8 @@ const NotificationBell = () => {
   };
 
   const closePanel = () => setAnchor(null);
+
+  useBackLayer(isOpen && !isSmallScreen, closePanel);
 
   const panel = (
     <NotificationPanel

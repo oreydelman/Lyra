@@ -1,9 +1,9 @@
 import { Column } from '@oreydelman/myui/layout';
-import { UndoSnackbar } from '@oreydelman/myui/ui';
 import { ChangeEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
+import UndoToast from '@/components/shared/feedback/RingToast/UndoToast';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import TransactionsError from '@/pages/Transactions/TransactionsPreview/TransactionsError';
@@ -20,7 +20,6 @@ import type { GhostContributionDto } from '@/types/Goal';
 const TransactionsTableView = () => {
   const { t } = useTranslation('transactions');
   const { t: tGoals } = useTranslation('goals');
-  const { t: tCommon } = useTranslation('common');
   const [dialogGhost, setDialogGhost] = useState<GhostContributionDto | null>(null);
   const { selectedMonth, page, setPage, pageSize, setPageSize } = useTransactionPageData();
 
@@ -88,9 +87,11 @@ const TransactionsTableView = () => {
           }}
         />
       )}
-      <UndoSnackbar
-        open={!!pending}
-        message={
+      <UndoToast
+        isOpen={!!pending}
+        actionKey={pending?.transactionId}
+        icon="Savings"
+        title={
           pending
             ? tGoals('ghosts.toast.contributed', {
                 amount: formatGoalAmount(pending.amount),
@@ -98,7 +99,6 @@ const TransactionsTableView = () => {
               })
             : ''
         }
-        undoLabel={tCommon('buttons.undo')}
         onUndo={undo}
         onExpire={dismiss}
       />

@@ -30,7 +30,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const InvitePartnerForm = ({ workspaceId, isFull }: InvitePartnerFormProps) => {
   const { t } = useTranslation('user');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertSuccess, alertError, alertLimit } = useSnackbar();
 
   const methods = useForm<InvitePartnerFormValues>({
     defaultValues: { email: '' },
@@ -69,7 +69,7 @@ const InvitePartnerForm = ({ workspaceId, isFull }: InvitePartnerFormProps) => {
             alertError(t('sharedHousehold.invite.errorAlreadyInvited'));
             break;
           case 'MEMBER_CAP_REACHED':
-            alertError(t('sharedHousehold.invite.errorMemberCap'));
+            alertLimit(t('sharedHousehold.invite.errorMemberCap'), 'Home');
             break;
           default:
             alertError(t('sharedHousehold.invite.errorGeneric'));

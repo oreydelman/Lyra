@@ -1,11 +1,13 @@
-import { UndoSnackbar } from '@oreydelman/myui/ui';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
+import UndoToast from '@/components/shared/feedback/RingToast/UndoToast';
 import { API_ROUTES } from '@/constants/Routes';
+import { useCurrencyFormatter } from '@/hooks/business/useCurrencyFormatter';
 import { useAccounts } from '@/hooks/entities/useAccounts';
 import { useCategories } from '@/hooks/entities/useCategories';
+import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import EditTransactionDialog from '@/pages/Transactions/components/EditTransactionDialog';
 import { useTransactionPageData } from '@/pages/Transactions/TransactionPageDataProvider';
 import DeleteRecurringTransactionDialog from '@/pages/Transactions/TransactionsDialogs/DeleteRecurringTransactionDialog';
@@ -33,6 +35,8 @@ const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: Transacti
   } = useTransactionPageData();
   const { accounts } = useAccounts();
   const { categories } = useCategories();
+  const getCategoryName = useCategoryName();
+  const formatAmount = useCurrencyFormatter();
 
   const hasSelectedTransaction = !!selectedTransaction;
   const isEditOpen = hasSelectedTransaction && transactionAction === 'edit';
@@ -44,6 +48,12 @@ const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: Transacti
   const isFilesDeleteConfirmOpen = isSingleDeleteOpen && hasAttachments;
   const isRecurringDeleteOpen = isDeleteOpen && isRecurringTransaction;
   const needsSetup = !accounts?.length || !categories?.length;
+
+  const describeDeleted = ({ name, amount, category }: ExpandedTransactionDto) => ({
+    icon: category?.icon,
+    color: category?.color,
+    detail: [name || (category && getCategoryName(category)), formatAmount(amount)].filter(Boolean).join(' · '),
+  });
 
   const resetSelectedTransaction = () => {
     setSelectedTransaction(undefined);
@@ -141,10 +151,11 @@ const TransactionDialogs = ({ isCreateDialogOpen, closeCreateDialog }: Transacti
           }}
         />
       )}
-      <UndoSnackbar
-        open={!!pendingDelete}
-        message={t('messages.transactionDeleted')}
-        undoLabel={t('common:buttons.undo')}
+      <UndoToast
+        isOpen={!!pendingDelete}
+        actionKey={pendingDelete?.transactionId}
+        title={t('messages.transactionDeleted')}
+        {...(pendingDelete && describeDeleted(pendingDelete.transaction))}
         onUndo={undoDelete}
         onExpire={onExpire}
       />

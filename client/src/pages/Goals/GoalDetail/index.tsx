@@ -54,7 +54,11 @@ const GoalDetail = () => {
   const markAchieved = async () => {
     try {
       await updateGoal.mutateAsync({ goalId: goal._id, patch: { status: 'achieved' } });
-      alertSuccess(t('toast.statusAchieved'));
+      alertSuccess(t('toast.statusAchieved'), {
+        icon: goal.icon ?? undefined,
+        color: goalColor,
+        detail: goal.name,
+      });
       navigate('/goals');
     } catch {
       alertError(t('errors.updateFailed'));

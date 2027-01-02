@@ -17,7 +17,7 @@ import { useSnackbar } from '@/providers/SnackbarProvider';
 const CreateGoalDialog = ({ isOpen, closeDialog }: BaseDialogProps) => {
   const { t } = useTranslation('goals');
   const { t: tCommon } = useTranslation('common');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
   const navigate = useNavigate();
   const createGoal = useCreateGoal();
 
@@ -35,7 +35,6 @@ const CreateGoalDialog = ({ isOpen, closeDialog }: BaseDialogProps) => {
   const submitNewGoal = async (data: CreateGoalDTO) => {
     try {
       const created = await createGoal.mutateAsync(data);
-      alertSuccess(t('toast.created'));
       closeAndReset();
       navigate(`/goals/${created._id}`);
     } catch (err) {

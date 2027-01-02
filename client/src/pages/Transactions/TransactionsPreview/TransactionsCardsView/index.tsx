@@ -1,10 +1,10 @@
 import { Box, CircularProgress } from '@mui/material';
 import { Column, ScrollableColumn } from '@oreydelman/myui/layout';
-import { UndoSnackbar } from '@oreydelman/myui/ui';
 import { ChangeEvent, Fragment, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import CreateTransactionDialog from '@/components/features/transactions/CreateTransactionDialog';
+import UndoToast from '@/components/shared/feedback/RingToast/UndoToast';
 import { useInViewTrigger } from '@/hooks/common/useInViewTrigger';
 import { useIsSmallScreen } from '@/hooks/common/useIsSmallScreen';
 import { formatGoalAmount } from '@/pages/Goals/utils/goalFormatters';
@@ -29,7 +29,6 @@ import { sumLoadedTransactions } from '@/utils/entities/transaction';
 
 const TransactionsCardsView = () => {
   const { t: tGoals } = useTranslation('goals');
-  const { t: tCommon } = useTranslation('common');
   const [dialogGhost, setDialogGhost] = useState<GhostContributionDto | null>(null);
   const { selectedMonth, page, setPage, hasActiveFilters } = useTransactionPageData();
 
@@ -90,9 +89,11 @@ const TransactionsCardsView = () => {
           }}
         />
       )}
-      <UndoSnackbar
-        open={!!pending}
-        message={
+      <UndoToast
+        isOpen={!!pending}
+        actionKey={pending?.transactionId}
+        icon="Savings"
+        title={
           pending
             ? tGoals('ghosts.toast.contributed', {
                 amount: formatGoalAmount(pending.amount),
@@ -100,7 +101,6 @@ const TransactionsCardsView = () => {
               })
             : ''
         }
-        undoLabel={tCommon('buttons.undo')}
         onUndo={undo}
         onExpire={dismiss}
       />

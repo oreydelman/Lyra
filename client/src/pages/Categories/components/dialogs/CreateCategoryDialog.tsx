@@ -19,7 +19,7 @@ interface CreateCategoryDialogProps extends BaseDialogProps {
 
 const CreateCategoryDialog = ({ isOpen, closeDialog, onCreated, categoryType }: CreateCategoryDialogProps) => {
   const { t } = useTranslation('categories');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
   const methods = useForm<CreateCategoryDTO>({
     resolver: zodResolver(CreateCategorySchema),
     defaultValues: { color: '#9ca3af', ...(categoryType && { type: categoryType }) },
@@ -35,7 +35,6 @@ const CreateCategoryDialog = ({ isOpen, closeDialog, onCreated, categoryType }: 
   const createNewCategory = async (data: CreateCategoryDTO) => {
     try {
       const result = await createCategory.mutateAsync(data);
-      alertSuccess(t('messages.createSuccess'));
       onCreated?.(result.data);
     } catch (err) {
       alertError(t('messages.createError'));

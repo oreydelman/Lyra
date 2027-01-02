@@ -21,7 +21,7 @@ const EditPaymentMethodDialog = ({
   paymentMethod,
 }: EditPaymentMethodDialogProps) => {
   const { t } = useTranslation('paymentMethods');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
 
   const methods = useForm<UpdatePaymentMethodDTO>({
     resolver: zodResolver(UpdatePaymentMethodSchema),
@@ -44,7 +44,6 @@ const EditPaymentMethodDialog = ({
   const update = async (data: UpdatePaymentMethodDTO) => {
     try {
       await updatePaymentMethod.mutateAsync(data);
-      alertSuccess(t('messages.updateSuccess'));
     } catch (err) {
       alertError(t('messages.updateError'));
       console.error(err);

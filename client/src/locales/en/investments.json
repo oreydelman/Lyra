@@ -78,8 +78,6 @@
     "foreignUnavailable": "Foreign funds are unavailable right now — Israeli funds only"
   },
   "toast": {
-    "added": "Purchase added",
-    "updated": "Purchase updated",
     "deleted": "Purchase deleted"
   },
   "delete": {
@@ -92,10 +90,10 @@
     "futureDate": "You can't pick a future date",
     "invalidDate": "That date isn't valid",
     "noPriceForDate": "No price for this fund on that date",
-    "marketDataUnavailable": "Market data is unavailable right now, try again in a moment",
+    "marketDataUnavailable": "Market data is unavailable right now. Please try again in a moment.",
     "purchaseNotFound": "Purchase not found",
-    "saveFailed": "Couldn't save the purchase",
-    "deleteFailed": "Couldn't delete the purchase",
+    "saveFailed": "The purchase wasn't saved. Please try again.",
+    "deleteFailed": "The purchase wasn't deleted. Please try again.",
     "fundRequired": "Pick a fund",
     "instrumentNotFound": "We couldn't find that fund"
   },

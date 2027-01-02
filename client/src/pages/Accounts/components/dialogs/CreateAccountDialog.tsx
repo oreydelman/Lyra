@@ -13,7 +13,7 @@ import { AccountDto } from '@/types/Account';
 
 const CreateAccountDialog = ({ isOpen, closeDialog }: BaseDialogProps) => {
   const { t } = useTranslation('accounts');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
 
   const methods = useForm<CreateAccountDTO>({
     resolver: zodResolver(CreateAccountSchema),
@@ -30,7 +30,6 @@ const CreateAccountDialog = ({ isOpen, closeDialog }: BaseDialogProps) => {
   const createNewAccount = async (data: CreateAccountDTO) => {
     try {
       await createAccount.mutateAsync(data);
-      alertSuccess(t('messages.createSuccess'));
     } catch (err) {
       alertError(t('messages.createError'));
       console.error(err);

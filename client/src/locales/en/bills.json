@@ -15,6 +15,6 @@
     "confirm": "Approve",
     "success": "Bill approved",
     "alreadyHandled": "This bill was already handled",
-    "error": "We couldn't approve the bill. Try again."
+    "error": "The bill wasn't approved. Please try again."
   }
 }

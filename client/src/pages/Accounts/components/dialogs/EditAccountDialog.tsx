@@ -17,7 +17,7 @@ interface EditAccountDialogProps extends BaseDialogProps {
 
 const EditAccountDialog = ({ isOpen, closeDialog, account }: EditAccountDialogProps) => {
   const { t } = useTranslation('accounts');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
 
   const methods = useForm<UpdateAccountDTO>({
     resolver: zodResolver(UpdateAccountSchema),
@@ -42,7 +42,6 @@ const EditAccountDialog = ({ isOpen, closeDialog, account }: EditAccountDialogPr
   const update = async (data: UpdateAccountDTO) => {
     try {
       await updateAccount.mutateAsync(data);
-      alertSuccess(t('messages.updateSuccess'));
     } catch (err) {
       alertError(t('messages.updateError'));
       console.error(err);

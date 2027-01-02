@@ -13,7 +13,7 @@ import { PaymentMethodDto } from '@/types/PaymentMethod';
 
 const CreatePaymentMethodDialog = ({ isOpen, closeDialog }: BaseDialogProps) => {
   const { t } = useTranslation('paymentMethods');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
   const methods = useForm<CreatePaymentMethodDTO>({
     resolver: zodResolver(CreatePaymentMethodSchema),
     mode: 'all',
@@ -28,7 +28,6 @@ const CreatePaymentMethodDialog = ({ isOpen, closeDialog }: BaseDialogProps) => 
   const createNewPaymentMethod = async (data: CreatePaymentMethodDTO) => {
     try {
       await createPaymentMethod.mutateAsync(data);
-      alertSuccess(t('messages.createSuccess'));
     } catch (err) {
       alertError(t('messages.createError'));
       console.error(err);

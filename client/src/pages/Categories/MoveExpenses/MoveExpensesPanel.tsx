@@ -1,8 +1,9 @@
 import DoneAllIcon from '@mui/icons-material/DoneAll';
 import { Column } from '@oreydelman/myui/layout';
-import { EmptyState, ErrorState, UndoSnackbar } from '@oreydelman/myui/ui';
+import { EmptyState, ErrorState } from '@oreydelman/myui/ui';
 import { useTranslation } from 'react-i18next';
 
+import UndoToast from '@/components/shared/feedback/RingToast/UndoToast';
 import FoldAway from '@/components/shared/ui/FoldAway';
 import { useInViewTrigger } from '@/hooks/common/useInViewTrigger';
 import { useCategories } from '@/hooks/entities/useCategories';
@@ -18,7 +19,6 @@ import { listMoveTargets } from '@/utils/entities/categoryTree';
 
 const MoveExpensesPanel = ({ category }: { category: CategoryDto }) => {
   const { t } = useTranslation('categories');
-  const { t: tCommon } = useTranslation('common');
   const getCategoryName = useCategoryName();
   const { categories } = useCategories();
   const { expenses, isLoading, error, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
@@ -77,16 +77,14 @@ const MoveExpensesPanel = ({ category }: { category: CategoryDto }) => {
           />
         </Column>
       )}
-      <UndoSnackbar
-        open={!!selection.lastMove}
+      <UndoToast
+        isOpen={!!selection.lastMove}
         actionKey={selection.lastMove?.transactionIds[0]}
-        message={selection.lastMove?.message ?? ''}
-        undoLabel={tCommon('buttons.undo')}
+        title={selection.lastMove?.message ?? ''}
         onUndo={selection.undoLastMove}
         onExpire={selection.forgetLastMove}
         // At the top, so the next expenses can be moved while it is still open.
-        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-        sx={{ bottom: { xs: 'auto', md: 'auto' } }}
+        place="top"
       />
     </>
   );

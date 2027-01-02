@@ -49,7 +49,7 @@ const buildPatchFromForm = (data: CreateGoalDTO): UpdateGoalDTO => ({
 const EditGoalDialog = ({ isOpen, closeDialog, goal, currentValue }: EditGoalDialogProps) => {
   const { t } = useTranslation('goals');
   const { t: tCommon } = useTranslation('common');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
   const updateGoal = useUpdateGoal();
 
   const methods = useForm<CreateGoalDTO>({
@@ -61,7 +61,6 @@ const EditGoalDialog = ({ isOpen, closeDialog, goal, currentValue }: EditGoalDia
   const submitEdit = async (data: CreateGoalDTO) => {
     try {
       await updateGoal.mutateAsync({ goalId: goal._id, patch: buildPatchFromForm(data) });
-      alertSuccess(t('toast.updated'));
       closeDialog();
     } catch (err) {
       if (extractApiErrorCode(err) === 'GOAL_NAME_TAKEN') {

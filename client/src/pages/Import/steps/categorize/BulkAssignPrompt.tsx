@@ -1,5 +1,6 @@
-import { Button, Snackbar, SnackbarContent } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+
+import QuestionToast from '@/components/shared/feedback/RingToast/QuestionToast';
 
 interface BulkAssignPromptProps {
   merchantName: string;
@@ -12,24 +13,15 @@ const BulkAssignPrompt = ({ merchantName, count, onConfirm, onDismiss }: BulkAss
   const { t } = useTranslation('transactions');
 
   return (
-    <Snackbar open anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
-      <SnackbarContent
-        message={t('importWizard.categorize.bulkAssign.message', {
-          name: merchantName,
-          count,
-        })}
-        action={
-          <>
-            <Button size="small" sx={{ mr: 1 }} onClick={onDismiss}>
-              {t('importWizard.categorize.bulkAssign.dismiss')}
-            </Button>
-            <Button size="small" color="primary" variant="contained" onClick={onConfirm}>
-              {t('importWizard.categorize.bulkAssign.confirm')}
-            </Button>
-          </>
-        }
-      />
-    </Snackbar>
+    <QuestionToast
+      count={count}
+      title={t('importWizard.categorize.moreOfName', { name: merchantName, count })}
+      question={t('importWizard.categorize.bulkAssign.question', { count })}
+      confirmLabel={t('importWizard.categorize.bulkAssign.confirm', { count })}
+      dismissLabel={t('importWizard.categorize.bulkAssign.dismiss')}
+      onConfirm={onConfirm}
+      onDismiss={onDismiss}
+    />
   );
 };
 

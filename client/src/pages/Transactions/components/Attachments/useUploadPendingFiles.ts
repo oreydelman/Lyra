@@ -6,14 +6,14 @@ import { useSnackbar } from '@/providers/SnackbarProvider';
 
 export const useUploadPendingFiles = (attachments: AttachmentsController) => {
   const { t } = useTranslation('transactions');
-  const { alertError } = useSnackbar();
+  const { alertWarning } = useSnackbar();
   const hasPending = attachments.items.some(({ status }) => status === 'pending');
 
   const uploadToTransaction = async (transactionId: string) => {
     const failedCount = await attachments.uploadPending(transactionId);
 
     if (failedCount > 0) {
-      alertError(t('attachments.errors.savedButUploadFailed'));
+      alertWarning(t('attachments.errors.savedButUploadFailed'));
     }
   };
 
@@ -27,7 +27,7 @@ export const useUploadPendingFiles = (attachments: AttachmentsController) => {
       const saved = await saveOccurrence(templateId, occurrenceDate);
       await uploadToTransaction(saved._id);
     } catch {
-      alertError(t('attachments.errors.savedButUploadFailed'));
+      alertWarning(t('attachments.errors.savedButUploadFailed'));
     }
   };
 

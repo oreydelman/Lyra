@@ -11,7 +11,6 @@ import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { useApiMutation } from '@/hooks/useApiMutation';
 import CategoryForm from '@/pages/Categories/components/CategoryForm';
 import { useCategoryErrorAlert } from '@/pages/Categories/useCategoryErrorAlert';
-import { useSnackbar } from '@/providers/SnackbarProvider';
 import { CategoryDto } from '@/types/Category';
 import { isUmbrella } from '@/utils/entities/categoryTree';
 
@@ -21,7 +20,6 @@ interface EditCategoryDialogProps extends BaseDialogProps {
 
 const EditCategoryDialog = ({ isOpen, closeDialog, category }: EditCategoryDialogProps) => {
   const { t } = useTranslation('categories');
-  const { alertSuccess } = useSnackbar();
   const alertCategoryError = useCategoryErrorAlert();
   const getCategoryName = useCategoryName();
   const { categories } = useCategories();
@@ -48,7 +46,6 @@ const EditCategoryDialog = ({ isOpen, closeDialog, category }: EditCategoryDialo
   const update = async (data: UpdateCategoryDTO) => {
     try {
       await updateCategory.mutateAsync(data);
-      alertSuccess(t('messages.updateSuccess'));
     } catch (err) {
       alertCategoryError(err, 'messages.updateError');
     }

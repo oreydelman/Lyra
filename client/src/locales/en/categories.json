@@ -66,24 +66,20 @@
     "moveExpenses": "Move expenses"
   },
   "messages": {
-    "createSuccess": "Category created successfully",
-    "createError": "Failed to create category",
+    "createError": "The category wasn't created. Please try again.",
     "duplicateName": "A category with this name already exists",
-    "updateSuccess": "Category updated successfully",
-    "updateError": "Failed to update category",
-    "deleteSuccess": "Category deleted successfully",
-    "subsAdded_one": "Sub-category added",
-    "subsAdded_other": "{{count}} sub-categories added",
+    "updateError": "The category wasn't updated. Please try again.",
+    "deleteSuccess": "Category deleted",
     "movedUnder": "{{name}} is now under {{umbrella}}",
     "tookOut": "{{name}} is now a regular category",
     "nameTaken": "There is already a sub-category with this name",
     "nameReserved": "This name is kept for expenses saved on the category itself",
     "changeError": "The change wasn't saved. Please try again.",
     "deletedAndMoved": {
-      "Expense_one": "Category deleted, one expense moved to {{name}}",
-      "Expense_other": "Category deleted, {{count}} expenses moved to {{name}}",
-      "Income_one": "Category deleted, one income moved to {{name}}",
-      "Income_other": "Category deleted, {{count}} incomes moved to {{name}}"
+      "Expense_one": "Category deleted. One expense moved to {{name}}",
+      "Expense_other": "Category deleted. {{count}} expenses moved to {{name}}",
+      "Income_one": "Category deleted. One income moved to {{name}}",
+      "Income_other": "Category deleted. {{count}} incomes moved to {{name}}"
     }
   },
   "defaults": {

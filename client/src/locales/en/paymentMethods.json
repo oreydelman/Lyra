@@ -45,14 +45,12 @@
   },
   "cannotDeleteLast": "Cannot delete the only payment method",
   "messages": {
-    "createSuccess": "Payment method created successfully",
-    "createError": "Failed to create payment method",
-    "updateSuccess": "Payment method updated successfully",
-    "updateError": "Failed to update payment method",
+    "createError": "The payment method wasn't created. Please try again.",
+    "updateError": "The payment method wasn't updated. Please try again.",
     "setPrimarySuccess": "Payment method set as primary",
-    "setPrimaryError": "Failed to set payment method as primary",
-    "deleteSuccess": "Payment method deleted successfully",
-    "deleteError": "Failed to delete payment method"
+    "setPrimaryError": "The payment method wasn't set as primary. Please try again.",
+    "deleteSuccess": "Payment method deleted",
+    "deleteError": "The payment method wasn't deleted. Please try again."
   },
   "billingDayLabel": "Billing day {{day}}",
   "addInGroup": {

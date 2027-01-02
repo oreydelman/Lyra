@@ -15,7 +15,7 @@ interface EditFixedExpenseDialogProps extends BaseDialogProps {
 
 const EditFixedExpenseDialog = ({ isOpen, closeDialog, item }: EditFixedExpenseDialogProps) => {
   const { t } = useTranslation('fixedExpenses');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
   const updateDetails = useUpdateFixedExpenseDetails();
 
   const methods = useForm<UpdateFixedExpenseDetailsDTO>({
@@ -32,7 +32,6 @@ const EditFixedExpenseDialog = ({ isOpen, closeDialog, item }: EditFixedExpenseD
   const saveDetails = async (details: UpdateFixedExpenseDetailsDTO) => {
     try {
       await updateDetails.mutateAsync({ id: item._id, ...details });
-      alertSuccess(t('toast.updated'));
     } catch {
       alertError(t('errors.updateFailed'));
     }

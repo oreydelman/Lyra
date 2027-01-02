@@ -66,27 +66,22 @@
     "moveExpenses": "העברת הוצאות"
   },
   "messages": {
-    "createSuccess": "הקטגוריה נוצרה בהצלחה",
-    "createError": "יצירת הקטגוריה נכשלה",
+    "createError": "הקטגוריה לא נוצרה. אפשר לנסות שוב.",
     "duplicateName": "קטגוריה עם שם זה כבר קיימת",
-    "updateSuccess": "הקטגוריה עודכנה בהצלחה",
-    "updateError": "עדכון הקטגוריה נכשל",
-    "deleteSuccess": "הקטגוריה נמחקה בהצלחה",
-    "subsAdded_one": "תת־הקטגוריה נוספה",
-    "subsAdded_two": "{{count}} תתי־קטגוריות נוספו",
-    "subsAdded_other": "{{count}} תתי־קטגוריות נוספו",
+    "updateError": "הקטגוריה לא עודכנה. אפשר לנסות שוב.",
+    "deleteSuccess": "הקטגוריה נמחקה",
     "movedUnder": "{{name}} עברה תחת {{umbrella}}",
     "tookOut": "{{name}} היא עכשיו קטגוריה רגילה",
     "nameTaken": "כבר יש כאן תת־קטגוריה בשם הזה",
     "nameReserved": "השם הזה שמור להוצאות שנרשמות על הקטגוריה עצמה",
     "changeError": "השינוי לא נשמר. אפשר לנסות שוב.",
     "deletedAndMoved": {
-      "Expense_one": "הקטגוריה נמחקה, הוצאה אחת עברה ל{{name}}",
-      "Expense_two": "הקטגוריה נמחקה, {{count}} הוצאות עברו ל{{name}}",
-      "Expense_other": "הקטגוריה נמחקה, {{count}} הוצאות עברו ל{{name}}",
-      "Income_one": "הקטגוריה נמחקה, הכנסה אחת עברה ל{{name}}",
-      "Income_two": "הקטגוריה נמחקה, {{count}} הכנסות עברו ל{{name}}",
-      "Income_other": "הקטגוריה נמחקה, {{count}} הכנסות עברו ל{{name}}"
+      "Expense_one": "הקטגוריה נמחקה. הוצאה אחת עברה ל{{name}}",
+      "Expense_two": "הקטגוריה נמחקה. {{count}} הוצאות עברו ל{{name}}",
+      "Expense_other": "הקטגוריה נמחקה. {{count}} הוצאות עברו ל{{name}}",
+      "Income_one": "הקטגוריה נמחקה. הכנסה אחת עברה ל{{name}}",
+      "Income_two": "הקטגוריה נמחקה. {{count}} הכנסות עברו ל{{name}}",
+      "Income_other": "הקטגוריה נמחקה. {{count}} הכנסות עברו ל{{name}}"
     }
   },
   "defaults": {

@@ -79,7 +79,7 @@ test('the timeline shows what is left after each charge, and is there again next
   const { token, paydayText } = await signUpWithRentAndSalary();
   await openSignedIn(page, token);
 
-  await page.getByText('ציר זמן').click();
+  await page.getByRole('button', { name: 'ציר זמן' }).click();
 
   // The charge counts before the income of the same day, so the lowest point is below zero.
   const lowestPoint = page.getByText('הנקודה הנמוכה:');
@@ -99,6 +99,6 @@ test('the timeline shows what is left after each charge, and is there again next
   await page.reload();
   await expect(lowestPoint).toBeVisible();
 
-  await page.getByText('יומן', { exact: true }).click();
+  await page.getByRole('button', { name: 'יומן', exact: true }).click();
   await expect(lowestPoint).toHaveCount(0);
 });

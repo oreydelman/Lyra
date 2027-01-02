@@ -1,3 +1,5 @@
+import CalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
+import Timeline from '@mui/icons-material/Timeline';
 import { SegmentedToggle } from '@oreydelman/myui/inputs';
 import { useTranslation } from 'react-i18next';
 
@@ -9,6 +11,7 @@ interface MoneyViewSwitchProps {
 }
 
 const VIEWS: MoneyView[] = ['calendar', 'timeline'];
+const VIEW_ICONS = { calendar: CalendarMonthOutlined, timeline: Timeline };
 
 const MoneyViewSwitch = ({ view, selectView = () => {} }: MoneyViewSwitchProps) => {
   const { t } = useTranslation('overview');
@@ -16,10 +19,14 @@ const MoneyViewSwitch = ({ view, selectView = () => {} }: MoneyViewSwitchProps) 
   return (
     <SegmentedToggle
       ariaLabel={t('moneyView.label')}
-      options={VIEWS.map(value => ({ value, label: t(`moneyView.${value}`) }))}
+      options={VIEWS.map(value => ({
+        value,
+        label: t(`moneyView.${value}`),
+        icon: VIEW_ICONS[value],
+        iconOnly: true,
+      }))}
       value={view}
       onChange={selectView}
-      equalWidth
       flexShrink={0}
     />
   );

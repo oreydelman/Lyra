@@ -33,14 +33,13 @@
   },
   "toast": {
     "cancelled": "{{name}} stopped",
-    "updated": "Fixed expense updated",
     "classified": "{{name}} marked as {{kind}}"
   },
   "errors": {
     "loadFailed": "Couldn't load your fixed expenses",
     "retry": "Try again",
-    "cancelFailed": "Couldn't stop this expense. Try again.",
-    "updateFailed": "Couldn't save the changes. Try again."
+    "cancelFailed": "Couldn't stop this expense. Please try again.",
+    "updateFailed": "The changes weren't saved. Please try again."
   },
   "when": {
     "today": "today",

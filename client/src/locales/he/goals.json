@@ -118,16 +118,14 @@
     "errorHasTransactions": "הקטגוריה מכילה תרומות. בחר 'שמור על הקטגוריה' או מחק קודם את התרומות."
   },
   "toast": {
-    "created": "היעד נוצר בהצלחה",
-    "updated": "היעד עודכן",
     "deleted": "היעד נמחק",
-    "statusAchieved": "סומן כהושג"
+    "statusAchieved": "היעד סומן כהושג"
   },
   "errors": {
     "nameTaken": "כבר קיים יעד בשם הזה",
-    "createFailed": "יצירת היעד נכשלה",
-    "updateFailed": "עדכון היעד נכשל",
-    "deleteFailed": "מחיקת היעד נכשלה"
+    "createFailed": "היעד לא נוצר. אפשר לנסות שוב.",
+    "updateFailed": "היעד לא עודכן. אפשר לנסות שוב.",
+    "deleteFailed": "היעד לא נמחק. אפשר לנסות שוב."
   },
   "ghosts": {
     "section": "עוד לא קרה · כדי לעמוד ביעדים החודש",

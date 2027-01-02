@@ -28,7 +28,7 @@ export const useAttachmentItems = ({
   initialAttachments = [],
 }: UseAttachmentItemsProps): AttachmentsController => {
   const { t } = useTranslation('transactions');
-  const { alertError } = useSnackbar();
+  const { alertError, alertLimit } = useSnackbar();
   const queryClient = useQueryClient();
   const [items, setItems] = useState<AttachmentItem[]>(() =>
     initialAttachments.map(toUploadedItem)
@@ -51,7 +51,7 @@ export const useAttachmentItems = ({
     if (status === HTTP_FORBIDDEN) {
       alertError(t('attachments.errors.premiumRequired'));
     } else if (status === HTTP_PAYLOAD_TOO_LARGE) {
-      alertError(t('attachments.errors.storageFull'));
+      alertLimit(t('attachments.errors.storageFull'), 'Folder');
     } else if (status === HTTP_BAD_REQUEST) {
       alertError(t('attachments.errors.notAllowed'));
     } else {
@@ -111,7 +111,10 @@ export const useAttachmentItems = ({
     const room = ATTACHMENT_MAX_PER_TRANSACTION - items.length;
 
     if (files.length > room) {
-      alertError(t('attachments.errors.tooMany', { max: ATTACHMENT_MAX_PER_TRANSACTION }));
+      alertLimit(
+        t('attachments.errors.tooMany', { max: ATTACHMENT_MAX_PER_TRANSACTION }),
+        'Folder'
+      );
     }
 
     // A file is not listed until it is prepared, so preparing has to count as busy on its own.

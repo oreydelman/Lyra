@@ -7,6 +7,7 @@ import DesktopGeneralSection from '@/components/features/users/SettingsModal/Des
 import SignInSecurityGroup from '@/components/features/users/SettingsModal/SignInSecurityGroup';
 import { apiError } from '@/pages/Login/email/__tests__/flowHarness';
 import { useAuth } from '@/providers/AuthProvider';
+import { alertTitle } from '@/test/alertTitle';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { t } from '@/test/t';
 
@@ -110,7 +111,9 @@ describe('sign-in and security settings', () => {
       expect(updateUser).toHaveBeenCalledWith(expect.objectContaining({ hasPassword: true }))
     );
     expect(vi.mocked(api.setPassword).mock.calls[0][0]).toEqual({ password: 'Settings-Pass-55' });
-    expect(await screen.findByText(t('user:settingsModal.security.saved'))).toBeInTheDocument();
+    expect(
+      await screen.findByText(alertTitle(t('user:settingsModal.security.saved')))
+    ).toBeInTheDocument();
   });
 
   it('asks for an emailed code when the sign-in is old, and sends it with the password', async () => {

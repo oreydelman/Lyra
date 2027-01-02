@@ -1,10 +1,10 @@
 import { PageLayout } from '@oreydelman/myui/layout';
 import { usePageHeader, usePrimaryAction } from '@oreydelman/myui/shell';
-import { UndoSnackbar } from '@oreydelman/myui/ui';
 import dayjs, { Dayjs } from 'dayjs';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import UndoToast from '@/components/shared/feedback/RingToast/UndoToast';
 import { useNavBarMonth } from '@/hooks/common/useNavBarMonth';
 import { useOpen } from '@/hooks/common/useOpen';
 import BudgetsPageContent from '@/pages/Budgets/BudgetsPageContent';
@@ -12,7 +12,7 @@ import CreateBudgetDialog from '@/pages/Budgets/components/dialogs/CreateBudgetD
 import { useRemovableBudgets } from '@/pages/Budgets/useRemovableBudgets';
 
 const Budgets = () => {
-  const { t } = useTranslation(['budgets', 'common']);
+  const { t } = useTranslation('budgets');
   const [selectedDate, setSelectedDate] = useState<Dayjs>(dayjs().startOf('month'));
   const [isCreateDialogOpen, openCreateDialog, closeCreateDialog] = useOpen();
   const { removed, removeBudget, restoreBudget, forgetRemoved } = useRemovableBudgets();
@@ -40,11 +40,10 @@ const Budgets = () => {
       {isCreateDialogOpen && (
         <CreateBudgetDialog isOpen closeDialog={closeCreateDialog} year={year} month={month} />
       )}
-      <UndoSnackbar
-        open={!!removed}
+      <UndoToast
+        isOpen={!!removed}
         actionKey={removed?.budget._id}
-        message={removed ? t('messages.budgetOfDeleted', { name: removed.name }) : ''}
-        undoLabel={t('common:buttons.undo')}
+        title={removed ? t('messages.budgetOfDeleted', { name: removed.name }) : ''}
         onUndo={restoreBudget}
         onExpire={forgetRemoved}
       />

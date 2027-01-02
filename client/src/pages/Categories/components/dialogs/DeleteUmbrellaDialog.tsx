@@ -54,7 +54,11 @@ const DeleteUmbrellaDialog = ({ category, closeDialog }: DeleteUmbrellaDialogPro
       freeSubs: true,
       moveTo: needsDestination ? destination : undefined,
     });
-    alertSuccess(t('messages.deleteSuccess'));
+    alertSuccess(t('messages.deleteSuccess'), {
+      icon: category.icon,
+      color: category.color,
+      detail: getCategoryName(category),
+    });
   };
 
   return (

@@ -6,6 +6,7 @@ import api from '@/api/axios';
 import { queryKeys } from '@/constants/queryKeys';
 import { markTransactionPendingDelete } from '@/hooks/common/transactionCacheSnapshot';
 import { useSnackbar } from '@/providers/SnackbarProvider';
+import { ExpandedTransactionDto } from '@/types/Transaction';
 
 // Plain data rather than a callback, so a closing page can send the very same request.
 export interface DeleteRequest {
@@ -16,6 +17,7 @@ export interface DeleteRequest {
 
 export interface PendingDelete {
   transactionId: string;
+  transaction: ExpandedTransactionDto;
   request: DeleteRequest;
   restoreCache: () => void;
 }

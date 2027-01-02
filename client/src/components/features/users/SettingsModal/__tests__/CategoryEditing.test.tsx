@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import api from '@/api/axios';
 import ConnectedAppRow from '@/components/features/users/SettingsModal/ConnectedAppRow';
 import { API_ROUTES } from '@/constants/Routes';
+import { alertTitle } from '@/test/alertTitle';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { t } from '@/test/t';
 import { McpConnection } from '@/types/McpConnection';
@@ -89,7 +90,7 @@ describe('the switch for changing categories', () => {
 
     await user.click(screen.getByRole('switch'));
 
-    expect(await screen.findByText(t('mcp:connectedApps.editing.error'))).toBeInTheDocument();
+    expect(await screen.findByText(alertTitle(t('mcp:connectedApps.editing.error')))).toBeInTheDocument();
     expect(screen.getByRole('switch')).toBeChecked();
   });
 

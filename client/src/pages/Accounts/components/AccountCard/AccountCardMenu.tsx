@@ -40,7 +40,7 @@ const AccountCardMenu = ({ account, open, handleMenuClose, anchorEl }: AccountCa
     buildUrl: ({ id }) => `${API_ROUTES.ACCOUNTS}/${id}/primary`,
     queryKeysToInvalidate: [queryKeys.accounts()],
     options: {
-      onSuccess: () => alertSuccess(t('messages.setPrimarySuccess')),
+      onSuccess: () => alertSuccess(t('messages.setPrimarySuccess'), { detail: account.name }),
       onError: () => alertError(t('messages.setPrimaryError')),
     },
   });
@@ -52,7 +52,7 @@ const AccountCardMenu = ({ account, open, handleMenuClose, anchorEl }: AccountCa
     options: {
       onSuccess: () => {
         setDeleteDialogOpen(false);
-        alertSuccess(t('messages.deleteSuccess'));
+        alertSuccess(t('messages.deleteSuccess'), { detail: account.name });
       },
       onError: () => alertError(t('messages.deleteError')),
     },

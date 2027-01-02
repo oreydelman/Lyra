@@ -4,16 +4,17 @@ import { useTranslation } from 'react-i18next';
 
 import { useDeleteInvestmentPurchase } from '@/hooks/entities/useInvestmentMutations';
 import { useSnackbar } from '@/providers/SnackbarProvider';
+import { InvestmentPurchaseDto } from '@/types/Investment';
 
 interface DeletePurchaseDialogProps extends BaseDialogProps {
-  purchaseId: string;
+  purchase: InvestmentPurchaseDto;
   onDeleted: () => void;
 }
 
 const DeletePurchaseDialog = ({
   isOpen,
   closeDialog,
-  purchaseId,
+  purchase,
   onDeleted,
 }: DeletePurchaseDialogProps) => {
   const { t } = useTranslation('investments');
@@ -23,8 +24,8 @@ const DeletePurchaseDialog = ({
 
   const confirmDelete = async () => {
     try {
-      await deletePurchase.mutateAsync(purchaseId);
-      alertSuccess(t('toast.deleted'));
+      await deletePurchase.mutateAsync(purchase.id);
+      alertSuccess(t('toast.deleted'), { detail: purchase.displayName });
       onDeleted();
     } catch {
       alertError(t('errors.deleteFailed'));

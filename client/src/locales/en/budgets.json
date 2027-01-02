@@ -9,10 +9,10 @@
     "categoriesLoadError": "Failed to load categories",
     "transactionsLoadError": "Failed to load transactions",
     "budgetsLoadError": "Failed to load budgets",
-    "budgetCreated": "Budget created successfully",
+    "budgetCreated": "Budget created",
     "budgetSetForMonths": "Budget set for {{number}} months",
-    "budgetSaveFailed": "Failed to save budget",
-    "budgetDeleteFailed": "Failed to delete budget",
+    "budgetSaveFailed": "The budget wasn't saved. Please try again.",
+    "budgetDeleteFailed": "The budget wasn't deleted. Please try again.",
     "budgetOfDeleted": "{{name}} budget deleted"
   },
   "categories": {

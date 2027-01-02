@@ -79,7 +79,12 @@ const DeleteRegularCategoryDialog = ({
     alertSuccess(
       count > 0
         ? t(`messages.deletedAndMoved.${category.type}`, { count, name })
-        : t('messages.deleteSuccess')
+        : t('messages.deleteSuccess'),
+      {
+        icon: category.icon,
+        color: category.color,
+        detail: count > 0 ? undefined : getCategoryName(category),
+      }
     );
 
   const deleteIntoNew = async ({ expenseCount }: CategoryImpact) => {

@@ -17,7 +17,7 @@
     },
     "messages": {
       "saved": "העסקאות סודרו",
-      "saveError": "סידור העסקאות נכשל. נסה שוב.",
+      "saveError": "העסקאות לא נשמרו. אפשר לנסות שוב.",
       "categoryRequired": "בחר קטגוריה כדי לשמור"
     },
     "banner": {
@@ -214,14 +214,14 @@
       "categorized": "מקוטלגות",
       "addCategory": "+ קטגוריה",
       "bulkAssign": {
-        "message": "נמצאו {{count}} עסקאות נוספות של \"{{name}}\" — לשייך לאותה קטגוריה?",
         "confirm": "החל על כולן",
-        "dismiss": "דלג"
+        "dismiss": "דלג",
+        "question": "לשייך גם אותן לאותה קטגוריה?"
       },
       "bulkRename": {
-        "message": "נמצאו {{count}} עסקאות נוספות של \"{{oldName}}\" — לשנות שם לכולן ל-\"{{newName}}\"?",
         "confirm": "שנה שם לכולן",
-        "dismiss": "דלג"
+        "dismiss": "דלג",
+        "question": "לשנות גם להן את השם ל\"{{newName}}\"?"
       },
       "refund": "זיכוי",
       "tabExpenses": "הוצאות",
@@ -234,7 +234,10 @@
       "cardProgress": "כרטיס {{current}} מתוך {{total}}",
       "cardLabel": "•••• {{last4}}",
       "cardUnassigned": "כרטיס לא משויך",
-      "cardRowCount": "{{count}} עסקאות"
+      "cardRowCount": "{{count}} עסקאות",
+      "moreOfName_one": "עוד עסקה אחת של {{name}}",
+      "moreOfName_two": "עוד {{count}} עסקאות של {{name}}",
+      "moreOfName_other": "עוד {{count}} עסקאות של {{name}}"
     },
     "confirm": {
       "readyToImport": "עסקאות מוכנות לייבוא",
@@ -336,14 +339,15 @@
     "irreversible": "לא ניתן לבטל פעולה זו."
   },
   "messages": {
-    "createSuccess": "העסקה נוצרה בהצלחה",
+    "createSuccess": "העסקה נשמרה",
     "createSuccessBillingCycle": "העסקה נשמרה לחיוב של {{month}}",
-    "createError": "יצירת העסקה נכשלה",
-    "updateSuccess": "העסקה עודכנה בהצלחה",
-    "updateError": "עדכון העסקה נכשל",
+    "createError": "העסקה לא נשמרה. אפשר לנסות שוב.",
+    "updateSuccess": "העסקה עודכנה",
+    "updateError": "העסקה לא עודכנה. אפשר לנסות שוב.",
     "deleteSuccess": "העסקה נמחקה בהצלחה",
-    "deleteError": "מחיקת העסקה נכשלה",
-    "transactionDeleted": "העסקה נמחקה"
+    "deleteError": "העסקה לא נמחקה. אפשר לנסות שוב.",
+    "transactionDeleted": "העסקה נמחקה",
+    "budgetOfMonth": "{{name}} · תקציב {{month}}"
   },
   "deleteRecurring": {
     "title": "מחיקת עסקה חוזרת",
@@ -452,13 +456,13 @@
       "unsupportedType": "סוג הקובץ לא נתמך. אפשר לצרף PDF או תמונה (JPG, PNG, WebP, HEIC).",
       "tooLarge": "הקובץ גדול מדי. הגודל המרבי הוא 10MB.",
       "tooMany": "אפשר לצרף עד {{max}} קבצים לעסקה.",
-      "unreadable": "לא הצלחנו לקרוא את הקובץ. נסו קובץ אחר.",
-      "uploadFailed": "העלאת הקובץ נכשלה. בדקו את החיבור ונסו שוב.",
+      "unreadable": "לא הצלחנו לקרוא את הקובץ. אפשר לנסות קובץ אחר.",
+      "uploadFailed": "הקובץ לא עלה. אפשר לבדוק את החיבור ולנסות שוב.",
       "notAllowed": "הקובץ לא התקבל. אפשר לצרף PDF או תמונה עד 10MB.",
       "storageFull": "מקום האחסון מלא. מחקו קבצים כדי להוסיף חדשים.",
       "premiumRequired": "צירוף קבצים זמין בחשבונות פרימיום.",
-      "savedButUploadFailed": "העסקה נשמרה, אבל הקובץ לא הועלה. אפשר לנסות שוב בעריכת העסקה.",
-      "removeFailed": "מחיקת הקובץ נכשלה. נסו שוב."
+      "savedButUploadFailed": "הקובץ לא עלה. העסקה נשמרה. אפשר לנסות שוב בעריכה.",
+      "removeFailed": "הקובץ לא נמחק. אפשר לנסות שוב."
     },
     "belongsTo": {
       "firstPayment": "הקובץ יישמר עם התשלום הראשון.",

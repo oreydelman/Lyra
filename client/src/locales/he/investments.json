@@ -78,8 +78,6 @@
     "foreignUnavailable": "קרנות חו״ל לא זמינות כרגע — מוצגות קרנות ישראליות בלבד"
   },
   "toast": {
-    "added": "הרכישה נוספה",
-    "updated": "הרכישה עודכנה",
     "deleted": "הרכישה נמחקה"
   },
   "delete": {
@@ -92,10 +90,10 @@
     "futureDate": "אי אפשר לבחור תאריך עתידי",
     "invalidDate": "התאריך אינו תקין",
     "noPriceForDate": "אין מחיר לקרן הזו בתאריך הזה",
-    "marketDataUnavailable": "נתוני השוק לא זמינים כרגע, נסה שוב בעוד רגע",
+    "marketDataUnavailable": "נתוני השוק לא זמינים כרגע. אפשר לנסות שוב בעוד רגע.",
     "purchaseNotFound": "הרכישה לא נמצאה",
-    "saveFailed": "לא הצלחנו לשמור את הרכישה",
-    "deleteFailed": "לא הצלחנו למחוק את הרכישה",
+    "saveFailed": "הרכישה לא נשמרה. אפשר לנסות שוב.",
+    "deleteFailed": "הרכישה לא נמחקה. אפשר לנסות שוב.",
     "fundRequired": "בחר קרן",
     "instrumentNotFound": "לא מצאנו קרן כזו"
   },

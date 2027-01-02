@@ -33,7 +33,7 @@ interface PurchaseDialogProps extends BaseDialogProps {
 const PurchaseDialog = ({ isOpen, closeDialog, purchase }: PurchaseDialogProps) => {
   const { t } = useTranslation('investments');
   const { t: tCommon } = useTranslation('common');
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertError } = useSnackbar();
   const createPurchase = useCreateInvestmentPurchase();
   const updatePurchase = useUpdateInvestmentPurchase();
   const [isDeleteOpen, openDelete, closeDelete] = useOpen();
@@ -64,10 +64,8 @@ const PurchaseDialog = ({ isOpen, closeDialog, purchase }: PurchaseDialogProps) 
     try {
       if (purchase) {
         await updatePurchase.mutateAsync({ id: purchase.id, patch: toUpdateInput(values, purchase) });
-        alertSuccess(t('toast.updated'));
       } else {
         await createPurchase.mutateAsync(toCreateInput(values));
-        alertSuccess(t('toast.added'));
       }
 
       closeDialog();
@@ -121,7 +119,7 @@ const PurchaseDialog = ({ isOpen, closeDialog, purchase }: PurchaseDialogProps) 
         <DeletePurchaseDialog
           isOpen={isDeleteOpen}
           closeDialog={closeDelete}
-          purchaseId={purchase.id}
+          purchase={purchase}
           onDeleted={closeBothDialogs}
         />
       )}

@@ -79,7 +79,7 @@ test('a Google user who just signed in adds a password in Settings with no code,
 
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.getByText('הוגדרה', { exact: true })).toBeVisible();
-  await expect(page.getByText('הסיסמה נשמרה. עכשיו אפשר להתחבר גם עם אימייל.')).toBeVisible();
+  await expect(page.getByText('הסיסמה נשמרה', { exact: true })).toBeVisible();
   expect(await emailsTo(email)).toHaveLength(0);
   await verifyAccount(page, { email, hasPassword: true, providers: ['google'] });
   await expectNotStoredAnywhere(NEW_PASSWORD);

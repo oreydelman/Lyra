@@ -48,7 +48,7 @@ const CreateSharedHouseholdDialog = ({
 }: CreateSharedHouseholdDialogProps) => {
   const { t } = useTranslation('user');
   const { user } = useAuth();
-  const { alertSuccess, alertError } = useSnackbar();
+  const { alertSuccess, alertError, alertLimit } = useSnackbar();
   const isEdit = !!workspace;
 
   const methods = useForm<HouseholdFormValues>({
@@ -78,7 +78,7 @@ const CreateSharedHouseholdDialog = ({
           : null;
 
         if (code === 'WORKSPACE_CAP_REACHED') {
-          alertError(t('sharedHousehold.create.capReached'));
+          alertLimit(t('sharedHousehold.create.capReached'), 'Home');
 
           return;
         }

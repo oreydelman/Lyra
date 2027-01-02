@@ -1,5 +1,6 @@
 import { CredentialResponse } from '@react-oauth/google';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { SignedInDto } from '@/api/passwordAuth';
@@ -26,6 +27,7 @@ const LoginPage = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
+  const { t } = useTranslation('login');
   const { alertError } = useSnackbar();
   const [flowState, setFlowState] = useState(EMPTY_FLOW_STATE);
 
@@ -102,7 +104,7 @@ const LoginPage = () => {
     <AuthStartScreen
       mode={mode}
       onGoogleCredential={finishGoogleSignIn}
-      onGoogleError={() => alertError('Google login failed')}
+      onGoogleError={() => alertError(t('errors.googleFailed'))}
       onGoogleOpen={() => {
         if (mode === 'signup') {
           countStep('google_chosen');

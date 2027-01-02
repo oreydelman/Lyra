@@ -17,7 +17,7 @@
     },
     "messages": {
       "saved": "Transactions reviewed",
-      "saveError": "Couldn't review the transactions. Please try again.",
+      "saveError": "The transactions weren't saved. Please try again.",
       "categoryRequired": "Pick a category to save"
     },
     "banner": {
@@ -214,14 +214,14 @@
       "categorized": "Categorized",
       "addCategory": "+ Category",
       "bulkAssign": {
-        "message": "{{count}} other \"{{name}}\" transaction(s) — assign to same category?",
         "confirm": "Apply to all",
-        "dismiss": "Skip"
+        "dismiss": "Skip",
+        "question": "Assign the same category?"
       },
       "bulkRename": {
-        "message": "{{count}} other \"{{oldName}}\" transaction(s) — rename all to \"{{newName}}\"?",
         "confirm": "Rename all",
-        "dismiss": "Skip"
+        "dismiss": "Skip",
+        "question": "Rename to \"{{newName}}\" too?"
       },
       "refund": "Refund",
       "tabExpenses": "Expenses",
@@ -234,7 +234,9 @@
       "cardProgress": "Card {{current}} of {{total}}",
       "cardLabel": "•••• {{last4}}",
       "cardUnassigned": "Unassigned card",
-      "cardRowCount": "{{count}} transactions"
+      "cardRowCount": "{{count}} transactions",
+      "moreOfName_one": "One more {{name}} transaction",
+      "moreOfName_other": "{{count}} more {{name}} transactions"
     },
     "confirm": {
       "readyToImport": "transactions ready to import",
@@ -336,14 +338,15 @@
     "irreversible": "This action cannot be undone."
   },
   "messages": {
-    "createSuccess": "Transaction created successfully",
+    "createSuccess": "Transaction saved",
     "createSuccessBillingCycle": "Transaction saved to {{month}}'s billing cycle",
-    "createError": "Failed to create transaction",
-    "updateSuccess": "Transaction updated successfully",
-    "updateError": "Failed to update transaction",
+    "createError": "The transaction wasn't saved. Please try again.",
+    "updateSuccess": "Transaction updated",
+    "updateError": "The transaction wasn't updated. Please try again.",
     "deleteSuccess": "Transaction deleted successfully",
-    "deleteError": "Failed to delete transaction",
-    "transactionDeleted": "Transaction deleted"
+    "deleteError": "The transaction wasn't deleted. Please try again.",
+    "transactionDeleted": "Transaction deleted",
+    "budgetOfMonth": "{{name}} · {{month}} budget"
   },
   "deleteRecurring": {
     "title": "Delete Recurring Transaction",
@@ -451,13 +454,13 @@
       "unsupportedType": "This file type isn't supported. You can attach a PDF or an image (JPG, PNG, WebP, HEIC).",
       "tooLarge": "The file is too large. The maximum size is 10MB.",
       "tooMany": "You can attach up to {{max}} files to a transaction.",
-      "unreadable": "We couldn't read the file. Try a different one.",
-      "uploadFailed": "The upload failed. Check your connection and try again.",
+      "unreadable": "We couldn't read the file. Please try a different one.",
+      "uploadFailed": "The file wasn't uploaded. Check your connection and try again.",
       "notAllowed": "The file was not accepted. You can attach a PDF or an image up to 10MB.",
       "storageFull": "Your file storage is full. Remove files to add new ones.",
       "premiumRequired": "Attaching files is available on premium accounts.",
-      "savedButUploadFailed": "The transaction was saved, but the file wasn't uploaded. You can try again from the edit screen.",
-      "removeFailed": "Couldn't remove the file. Try again."
+      "savedButUploadFailed": "The file wasn't uploaded. The transaction was saved. You can try again when editing it.",
+      "removeFailed": "The file wasn't removed. Please try again."
     },
     "belongsTo": {
       "firstPayment": "The file is kept with the first payment.",

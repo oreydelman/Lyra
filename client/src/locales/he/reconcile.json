@@ -12,7 +12,7 @@
     "close": "סגירה",
     "retry": "ניסיון נוסף",
     "loadError": "משהו השתבש בטעינה.",
-    "actionError": "זה לא הצליח. בדוק את החיבור ונסה שוב.",
+    "actionError": "זה לא הצליח. אפשר לבדוק את החיבור ולנסות שוב.",
     "showMore_one": "הצג עוד ({{count}})",
     "showMore_two": "הצג עוד ({{count}})",
     "showMore_other": "הצג עוד ({{count}})"

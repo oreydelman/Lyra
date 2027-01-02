@@ -43,7 +43,11 @@ const DeleteSubCategoryDialog = ({ category, closeDialog }: DeleteSubCategoryDia
 
   const deleteSub = async () => {
     await deleteCategory({ categoryId: category._id, moveTo: category.parentId ?? undefined });
-    alertSuccess(t('messages.deleteSuccess'));
+    alertSuccess(t('messages.deleteSuccess'), {
+      icon: category.icon,
+      color: category.color,
+      detail: getCategoryName(category),
+    });
   };
 
   return (

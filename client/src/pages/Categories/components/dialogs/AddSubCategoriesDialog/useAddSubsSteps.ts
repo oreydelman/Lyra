@@ -15,7 +15,6 @@ import { useAddSubCategories } from '@/hooks/entities/useCategoryChanges';
 import { fetchCategoryImpact } from '@/hooks/entities/useCategoryImpact';
 import { useCategoryName } from '@/hooks/entities/useCategoryName';
 import { useCategoryErrorAlert } from '@/pages/Categories/useCategoryErrorAlert';
-import { useSnackbar } from '@/providers/SnackbarProvider';
 import { CategoryDto } from '@/types/Category';
 
 export const SUBS_STEPS = ['names', 'budget', 'offer'] as const;
@@ -30,7 +29,6 @@ export const useAddSubsSteps = ({ category, closeDialog }: AddSubsStepsOptions) 
   const { t } = useTranslation('categories');
   const { categories } = useCategories();
   const getCategoryName = useCategoryName();
-  const { alertSuccess } = useSnackbar();
   const alertCategoryError = useCategoryErrorAlert();
   const { mutateAsync: addSubCategories } = useAddSubCategories();
   const [step, setStep] = useState<SubsStep>('names');
@@ -72,7 +70,6 @@ export const useAddSubsSteps = ({ category, closeDialog }: AddSubsStepsOptions) 
 
   const save = async (data: AddSubCategoriesDTO, currentImpact: CategoryImpact) => {
     await addSubCategories({ ...data, categoryId: category._id });
-    alertSuccess(t('messages.subsAdded', { count: data.subs.length }));
 
     if (currentImpact.expenseCount > 0) {
       setStep('offer');

@@ -118,16 +118,14 @@
     "errorHasTransactions": "The category has contributions. Choose 'Keep the category' or delete the transactions first."
   },
   "toast": {
-    "created": "Goal created",
-    "updated": "Goal updated",
     "deleted": "Goal deleted",
-    "statusAchieved": "Marked as achieved"
+    "statusAchieved": "Goal marked as achieved"
   },
   "errors": {
     "nameTaken": "A goal with this name already exists",
-    "createFailed": "Failed to create the goal",
-    "updateFailed": "Failed to update the goal",
-    "deleteFailed": "Failed to delete the goal"
+    "createFailed": "The goal wasn't created. Please try again.",
+    "updateFailed": "The goal wasn't updated. Please try again.",
+    "deleteFailed": "The goal wasn't deleted. Please try again."
   },
   "ghosts": {
     "section": "Not done yet · to stay on track this month",

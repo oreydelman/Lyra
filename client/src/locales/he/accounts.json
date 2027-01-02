@@ -35,12 +35,12 @@
     "accountNumberFormat": "מספר חשבון חייב להכיל בדיוק 4 ספרות"
   },
   "messages": {
-    "createSuccess": "החשבון נוצר בהצלחה",
-    "createError": "יצירת החשבון נכשלה",
-    "updateSuccess": "החשבון עודכן בהצלחה",
-    "updateError": "עדכון החשבון נכשל",
-    "deleteSuccess": "החשבון נמחק בהצלחה",
-    "deleteError": "מחיקת החשבון נכשלה"
+    "createError": "החשבון לא נוצר. אפשר לנסות שוב.",
+    "updateError": "החשבון לא עודכן. אפשר לנסות שוב.",
+    "deleteSuccess": "החשבון נמחק",
+    "deleteError": "החשבון לא נמחק. אפשר לנסות שוב.",
+    "setPrimarySuccess": "החשבון הוגדר כראשי",
+    "setPrimaryError": "החשבון לא הוגדר כראשי. אפשר לנסות שוב."
   },
   "newAccount": "חשבון חדש",
   "singleAccountHint": "כאן מגדירים מאיפה היתרה מתחילה. אפשר להוסיף עוד חשבונות, למשל חיסכון או חשבון דולרי."

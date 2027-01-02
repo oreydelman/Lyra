@@ -18,6 +18,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { useDeleteGoal } from '@/hooks/entities/useGoalMutations';
 import { extractApiErrorCode } from '@/pages/Goals/components/dialogs/goalDialogShared';
+import { getGoalColor } from '@/pages/Goals/utils/goalColor';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import type { GoalDto } from '@/types/Goal';
 
@@ -75,7 +76,11 @@ const DeleteGoalDialog = ({
 
     try {
       await deleteGoal.mutateAsync({ goalId: goal._id, keepCategory });
-      alertSuccess(t('toast.deleted'));
+      alertSuccess(t('toast.deleted'), {
+        icon: goal.icon ?? undefined,
+        color: getGoalColor(goal),
+        detail: goal.name,
+      });
       closeAndReset();
 
       if (redirectAfterDelete) {
